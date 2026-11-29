@@ -34,6 +34,7 @@ src/screens/<s>/  one folder per screen; App.tsx picks the screen for the route
 - Read with `useStudioQuery((repository) => repository.listVariants(id), [id])`, which refreshes after any write.
   Write with `useStudioMutation().run((repository) => …)` and show its `failed` state beside the kept input.
 - `useRoundProgress(roundId)` gives live counts and starts or resumes the round's generation, never twice.
+- The judgments chosen for the next round: `useJudgmentSelection(workspaceId)` (marked details writes, new round reads).
 - Draw designs with `<ArtworkCanvas artwork brief displayWidthPx crop? label>`.
 - `pnpm dev`, then open http://localhost:5173/?demo to create the demo workspace (Context poster, R1 of 20,
   two marked regions), the same data the canvas screens show. Dev only.
