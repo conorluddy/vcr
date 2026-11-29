@@ -42,6 +42,7 @@ function bindRepository(context: RepositoryContext): StudioRepository {
     createRound: (input) => rounds.createRound(context, input),
     listRounds: (workspaceId) => rounds.listRounds(context, workspaceId),
     getRound: (id) => rounds.getRound(context, id),
+    renameRound: (id, name) => rounds.renameRound(context, id, name),
     listVariants: (roundId) => rounds.listVariants(context, roundId),
     updateVariantGeneration: (id, generation) => rounds.updateVariantGeneration(context, id, generation),
     saveRegion: (input) => annotations.saveRegion(context, input),

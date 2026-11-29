@@ -127,6 +127,8 @@ export interface StudioRepository {
   createRound(input: NewRound): Promise<Result<Mutation<RoundWithVariants>>>;
   listRounds(workspaceId: WorkspaceId): Promise<Result<readonly Round[]>>;
   getRound(id: RoundId): Promise<Result<Round>>;
+  /** Names or renames a round; null clears the name. Its inputs and lineage never change. */
+  renameRound(id: RoundId, name: string | null): Promise<Result<Mutation<Round>>>;
 
   listVariants(roundId: RoundId): Promise<Result<readonly Variant[]>>;
   /** A done variant never leaves done: repeating the same completion is a no-op, anything else is rejected. */
