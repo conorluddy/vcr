@@ -1,11 +1,11 @@
 import { Kbd, Progress, Segmented, VariantTile } from "@vcr/design-system";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { RoundId, VariantId } from "../../domain/ids";
+import type { RoundId } from "../../domain/ids";
 import type { Variant } from "../../domain/studio.types";
 import type { Navigate } from "../../routing/useRoute";
 import { useStudioServices } from "../../services/StudioServices";
 import { useRoundProgress } from "../../services/useRoundProgress";
-import { releaseThumbnails, useArtworkThumbnailUrl } from "./artworkThumbnail";
+import { useArtworkThumbnailUrl } from "./artworkThumbnail";
 import styles from "./SheetView.module.css";
 import type { SheetData } from "./sheetData";
 import { formatVariantLabel } from "./sheetData";
@@ -24,9 +24,6 @@ export function SheetView({ data, navigate }: { data: SheetData; navigate: Navig
   );
   const gridRef = useRef<HTMLDivElement>(null);
 
-  const latestVariantIds = useRef<readonly VariantId[]>([]);
-  latestVariantIds.current = variants.map((variant) => variant.id);
-  useEffect(() => () => releaseThumbnails(latestVariantIds.current), []);
   useRestoredPosition(round.id, gridRef);
   useRememberScroll(round.id);
   useMarkedShortcut(() => changeFilter((current) => (current === "marked" ? "all" : "marked")));

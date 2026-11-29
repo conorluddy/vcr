@@ -35,22 +35,16 @@ export function useArtworkThumbnailUrl(
   return url;
 }
 
-/** Frees the object URLs of a sheet's designs when it goes away, so a long session does not hold every thumbnail. */
-export function releaseThumbnails(variantIds: readonly VariantId[]): void {
-  for (const variantId of variantIds) {
-    const url = thumbnailUrlByVariant.get(variantId);
-    if (url) {
-      URL.revokeObjectURL(url);
-      thumbnailUrlByVariant.delete(variantId);
-    }
-  }
-}
-
 // === PRIVATE HELPERS ===
 
 const THUMBNAIL_WIDTH_PX = 360;
 
-/** A done design never changes, so its URL is kept for the life of the tab; a sheet reopens instantly. */
+/**
+ * A done design never changes, so its URL is reused and a sheet reopens instantly. The cache is bounded rather
+ * than released when a sheet unmounts: a tile may still hold the URL then (React remounts screens in development),
+ * and a released URL fails to load. Well above the largest sheet, so a visible tile's URL is never evicted.
+ */
+const MAX_CACHED_THUMBNAILS = 400;
 const thumbnailUrlByVariant = new Map<VariantId, string>();
 const thumbnailRequestByVariant = new Map<VariantId, Promise<string | null>>();
 let drawQueue: Promise<unknown> = Promise.resolve();
@@ -75,13 +69,25 @@ function thumbnailFor(
     .then((thumbnailUrl) => {
       thumbnailRequestByVariant.delete(variantId);
       if (thumbnailUrl) {
-        thumbnailUrlByVariant.set(variantId, thumbnailUrl);
+        rememberThumbnail(variantId, thumbnailUrl);
       }
       return thumbnailUrl;
     });
   thumbnailRequestByVariant.set(variantId, request);
   drawQueue = request.catch(() => undefined);
   return request;
+}
+
+/** Keeps the URL, releasing the oldest once the cache is full (a Map iterates in insertion order). */
+function rememberThumbnail(variantId: VariantId, thumbnailUrl: string): void {
+  thumbnailUrlByVariant.set(variantId, thumbnailUrl);
+  for (const [oldestVariantId, oldestUrl] of thumbnailUrlByVariant) {
+    if (thumbnailUrlByVariant.size <= MAX_CACHED_THUMBNAILS) {
+      return;
+    }
+    URL.revokeObjectURL(oldestUrl);
+    thumbnailUrlByVariant.delete(oldestVariantId);
+  }
 }
 
 async function drawThumbnail(
