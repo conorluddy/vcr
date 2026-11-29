@@ -53,15 +53,17 @@ export function ContactSheetScreen({ route, navigate }: ScreenProps<"sheet">) {
 function LoadedSheet({ data, route, navigate }: ScreenProps<"sheet"> & { data: SheetData }) {
   const { workspace, round } = data;
   useRecordVisit(workspace.id, workspace.lastVisitedRoundId, round.id);
+  const historyLink = (
+    <RouteLink
+      className={styles.historyLink}
+      to={{ name: "history", workspaceId: route.workspaceId }}
+      navigate={navigate}
+    >
+      R{round.number} · HISTORY ▾
+    </RouteLink>
+  );
   const topBarActions = (
     <>
-      <RouteLink
-        className={styles.historyLink}
-        to={{ name: "history", workspaceId: route.workspaceId }}
-        navigate={navigate}
-      >
-        R{round.number} · HISTORY ▾
-      </RouteLink>
       <RouteLink
         className={styles.topBarLink}
         to={{ name: "marked", workspaceId: route.workspaceId }}
@@ -78,7 +80,12 @@ function LoadedSheet({ data, route, navigate }: ScreenProps<"sheet"> & { data: S
     </>
   );
   return (
-    <ScreenFrame title={workspace.name} navigate={navigate} actions={topBarActions}>
+    <ScreenFrame
+      title={workspace.name}
+      navigate={navigate}
+      actions={topBarActions}
+      titleAdornment={historyLink}
+    >
       <SheetView data={data} navigate={navigate} />
     </ScreenFrame>
   );

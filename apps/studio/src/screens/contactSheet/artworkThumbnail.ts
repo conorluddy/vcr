@@ -35,6 +35,17 @@ export function useArtworkThumbnailUrl(
   return url;
 }
 
+/** Frees the object URLs of a sheet's designs when it goes away, so a long session does not hold every thumbnail. */
+export function releaseThumbnails(variantIds: readonly VariantId[]): void {
+  for (const variantId of variantIds) {
+    const url = thumbnailUrlByVariant.get(variantId);
+    if (url) {
+      URL.revokeObjectURL(url);
+      thumbnailUrlByVariant.delete(variantId);
+    }
+  }
+}
+
 // === PRIVATE HELPERS ===
 
 const THUMBNAIL_WIDTH_PX = 360;
