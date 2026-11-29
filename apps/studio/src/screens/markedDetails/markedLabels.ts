@@ -1,5 +1,4 @@
 import { describePolarity } from "@vcr/design-system";
-import { polarityOf } from "../../domain/polarity";
 import type { Judgment, Polarity, Region, Round, Variant } from "../../domain/studio.types";
 
 // === PUBLIC API ===
@@ -26,12 +25,6 @@ export const POLARITY_WORDS: Readonly<Record<Polarity, string>> = {
 export function ratingGlyphLabel(judgment: Judgment): string {
   const { glyph } = describePolarity(judgment.rating);
   return judgment.rating === 0 ? glyph : `${glyph} ${judgment.rating}★`;
-}
-
-/** What a screen reader hears for a judgment's rating: "5 of 5, positive". */
-export function ratingSpokenLabel(judgment: Judgment): string {
-  const polarity = POLARITY_WORDS[polarityOf(judgment.rating)].toLowerCase();
-  return judgment.rating === 0 ? "unrated" : `${judgment.rating} of 5, ${polarity}`;
 }
 
 export function pluralise(count: number, singular: string): string {

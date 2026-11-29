@@ -117,6 +117,16 @@ describe("InspectScreen", () => {
     fireEvent.keyDown(window, { key: "ArrowLeft" });
     expect(navigate).toHaveBeenLastCalledWith(expect.objectContaining({ variantId: firstVariantId }));
   });
+
+  test("marking and zoom stay on when stepping to the next design", async () => {
+    const { showVariant } = await renderInspect(0);
+    fireEvent.click(await screen.findByRole("button", { name: "◆ Marking" }));
+    fireEvent.click(screen.getByRole("button", { name: "100%" }));
+    showVariant(1);
+    expect(await screen.findByRole("heading", { level: 1, name: "V-02" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "◆ Marking" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: "100%" }).getAttribute("aria-pressed")).toBe("true");
+  });
 });
 
 // === HELPERS ===
@@ -143,14 +153,25 @@ async function renderInspect(index = 0) {
     roundId: round,
     variantId: variantIds[index] ?? "",
   };
-  render(
-    <StudioServicesTestProvider services={createStudioServices(repository)}>
+  const services = createStudioServices(repository);
+  const screenFor = (shownRoute: typeof route) => (
+    <StudioServicesTestProvider services={services}>
       <ThemeProvider>
-        <InspectScreen route={route} navigate={navigate} />
+        <InspectScreen route={shownRoute} navigate={navigate} />
       </ThemeProvider>
-    </StudioServicesTestProvider>,
+    </StudioServicesTestProvider>
   );
-  return { repository, variantIds, firstVariantId: variantIds[0] ?? asId<VariantId>("missing"), navigate };
+  const { rerender } = render(screenFor(route));
+  /** Moves to another variant the way the router does: same screen, new route. */
+  const showVariant = (shownIndex: number) =>
+    rerender(screenFor({ ...route, variantId: variantIds[shownIndex] ?? "" }));
+  return {
+    repository,
+    variantIds,
+    firstVariantId: variantIds[0] ?? asId<VariantId>("missing"),
+    navigate,
+    showVariant,
+  };
 }
 
 async function renderInspectWithRegion() {

@@ -35,7 +35,7 @@ export function RoundHistoryScreen({ route, navigate }: ScreenProps<"history">) 
   }
 
   const currentRoundId = workspace.value.lastVisitedRoundId;
-  const { rounds, variantsByRoundId } = history.value;
+  const { rounds, variantsByRoundId, markCountByRoundId } = history.value;
   const fallbackRoundId = currentRoundId ?? rounds.at(-1)?.id ?? null;
   const selectedRoundId = pickedRoundId ?? fallbackRoundId;
   const selectedEntry = entries.find((entry) => entry.round.id === selectedRoundId);
@@ -73,6 +73,7 @@ export function RoundHistoryScreen({ route, navigate }: ScreenProps<"history">) 
             <LineageList
               entries={entries}
               variantsByRoundId={variantsByRoundId}
+              markCountByRoundId={markCountByRoundId}
               currentRoundId={currentRoundId}
               selectedRoundId={selectedRoundId}
               onSelect={setPickedRoundId}

@@ -9,6 +9,8 @@ import type { StudioRepository } from "../../storage/storage.types";
 export interface RoundsWithVariants {
   rounds: readonly Round[];
   variantsByRoundId: ReadonlyMap<RoundId, readonly Variant[]>;
+  /** Regions marked on each round's designs: the ◆ count, as on the contact sheet. */
+  markCountByRoundId: ReadonlyMap<RoundId, number>;
 }
 
 // === PUBLIC API ===
@@ -33,7 +35,15 @@ export async function loadRoundsWithVariants(
       variantsByRoundId.set(round.id, variantResult.value);
     }
   }
-  return succeed({ rounds, variantsByRoundId });
+  const regions = await repository.listRegions({ workspaceId });
+  if (!regions.ok) {
+    return regions;
+  }
+  const markCountByRoundId = new Map<RoundId, number>();
+  for (const region of regions.value) {
+    markCountByRoundId.set(region.roundId, (markCountByRoundId.get(region.roundId) ?? 0) + 1);
+  }
+  return succeed({ rounds, variantsByRoundId, markCountByRoundId });
 }
 
 export function roundLabel(round: Round): string {

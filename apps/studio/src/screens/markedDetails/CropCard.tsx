@@ -6,7 +6,7 @@ import type { Judgment, Region, Round, Variant } from "../../domain/studio.types
 import { RouteLink } from "../../routing/RouteLink";
 import type { Navigate } from "../../routing/useRoute";
 import styles from "./CropCard.module.css";
-import { POLARITY_WORDS, ratingSpokenLabel, sourceLabel } from "./markedLabels";
+import { POLARITY_WORDS, sourceLabel } from "./markedLabels";
 
 // === PUBLIC API ===
 
@@ -63,12 +63,7 @@ export function CropCard(props: CropCardProps) {
                   onCheckedChange={() => props.onToggleJudgment(judgment.id)}
                   aria-label={`Send ${categoryName} judgment on ${source} to the next round`}
                 />
-                <StarRating
-                  value={judgment.rating}
-                  density="list"
-                  isReadOnly
-                  label={`${categoryName}: ${ratingSpokenLabel(judgment)}`}
-                />
+                <StarRating value={judgment.rating} density="list" isReadOnly label={categoryName} />
                 <span className={styles.text}>
                   <span className={styles.polarity}>{POLARITY_WORDS[polarityOf(judgment.rating)]}</span>
                   {judgment.note ? <span className={styles.note}>{judgment.note}</span> : null}
