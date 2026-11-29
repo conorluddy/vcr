@@ -23,6 +23,9 @@ import { usePopoverPosition, useViewportSize } from "./useStageLayout";
 /** Canvas screen: 03 Inspect and mark + 04 Region popover. PRD-0001 §4–5. */
 export function InspectScreen({ route, navigate }: ScreenProps<"inspect">) {
   const data = useInspectData(route.workspaceId, route.roundId, route.variantId);
+  // Held above the per-variant view, so a reviewer stepping through designs keeps marking at the same zoom.
+  const [zoomMode, setZoomMode] = useState<ZoomMode>("fit");
+  const [isMarking, setIsMarking] = useState(false);
   if (data.status !== "ready") {
     return (
       <ScreenFrame title="Inspect" navigate={navigate}>
@@ -32,7 +35,15 @@ export function InspectScreen({ route, navigate }: ScreenProps<"inspect">) {
       </ScreenFrame>
     );
   }
-  return <InspectReady key={route.variantId} data={data.value} route={route} navigate={navigate} />;
+  return (
+    <InspectReady
+      key={route.variantId}
+      data={data.value}
+      route={route}
+      navigate={navigate}
+      viewing={{ zoomMode, setZoomMode, isMarking, setIsMarking }}
+    />
+  );
 }
 
 // === PRIVATE HELPERS ===
@@ -42,13 +53,24 @@ const ZOOM_OPTIONS = [
   { value: "actual", label: "100%" },
 ] as const;
 
-function InspectReady({ data, route, navigate }: ScreenProps<"inspect"> & { data: InspectData }) {
+interface ViewingState {
+  zoomMode: ZoomMode;
+  setZoomMode(zoomMode: ZoomMode): void;
+  isMarking: boolean;
+  setIsMarking(update: boolean | ((current: boolean) => boolean)): void;
+}
+
+function InspectReady({
+  data,
+  route,
+  navigate,
+  viewing,
+}: ScreenProps<"inspect"> & { data: InspectData; viewing: ViewingState }) {
+  const { zoomMode, setZoomMode, isMarking, setIsMarking } = viewing;
   const { round, variant, variants, regions } = data;
   const brief = round.inputs.brief;
   const artwork = variant.generation.status === "done" ? variant.generation.artwork : null;
   const variantLabel = `V-${String(variant.number).padStart(2, "0")}`;
-  const [zoomMode, setZoomMode] = useState<ZoomMode>("fit");
-  const [isMarking, setIsMarking] = useState(false);
   const [isOverlayHidden, setIsOverlayHidden] = useState(false);
   const [draft, setDraft] = useState<RegionDraft>({ kind: "none" });
   const [selectedRegionId, setSelectedRegionId] = useState<RegionId | null>(null);

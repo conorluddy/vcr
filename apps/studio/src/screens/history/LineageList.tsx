@@ -11,6 +11,7 @@ import { roundLabel } from "./roundsWithVariants";
 export interface LineageListProps {
   entries: readonly LineageEntry[];
   variantsByRoundId: ReadonlyMap<RoundId, readonly Variant[]>;
+  markCountByRoundId: ReadonlyMap<RoundId, number>;
   currentRoundId: RoundId | null;
   selectedRoundId: RoundId | null;
   onSelect(roundId: RoundId): void;
@@ -20,6 +21,7 @@ export interface LineageListProps {
 export function LineageList({
   entries,
   variantsByRoundId,
+  markCountByRoundId,
   currentRoundId,
   selectedRoundId,
   onSelect,
@@ -47,7 +49,9 @@ export function LineageList({
                 {round.name ?? "Unnamed"}
               </span>
               {round.id === currentRoundId ? <Tag variant="solid">CURRENT</Tag> : null}
-              <span className={styles.roundMeta}>{describeRound(entry, variants)}</span>
+              <span className={styles.roundMeta}>
+                {describeRound(entry, variants, markCountByRoundId.get(round.id) ?? 0)}
+              </span>
             </button>
           </li>
         );
@@ -58,14 +62,17 @@ export function LineageList({
 
 // === PRIVATE HELPERS ===
 
-function describeRound(entry: LineageEntry, variants: readonly Variant[]): string {
+function describeRound(entry: LineageEntry, variants: readonly Variant[], markCount: number): string {
+  const sentCount = entry.round.inputs.selectedJudgments.length;
   const parts = [
     describeParent(entry.parent),
     ...(entry.earlierSiblings.length > 0
       ? [`SIBLING OF ${entry.earlierSiblings.map(roundLabel).join(", ")}`]
       : []),
     describeProgress(variants),
-    `◆ ${String(entry.round.inputs.selectedJudgments.length).padStart(2, "0")}`,
+    // ◆ means marks everywhere in the studio; judgments sent into the round are named, not glyphed.
+    `◆ ${String(markCount).padStart(2, "0")}`,
+    ...(sentCount > 0 ? [`${String(sentCount).padStart(2, "0")} SENT`] : []),
     formatDayMonth(entry.round.createdAt),
   ];
   return parts.join(" · ");

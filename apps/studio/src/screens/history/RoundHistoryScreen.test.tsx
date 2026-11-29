@@ -92,6 +92,44 @@ describe("RoundHistoryScreen", () => {
     expect(navigate).toHaveBeenCalledWith(expect.objectContaining({ name: "inspect", roundId: "r3" }));
   });
 
+  test("◆ counts each round's marks, as on the sheet, and sent judgments are named", async () => {
+    await openHistory(async (repository) => {
+      await addRound(repository, "r1", rootParent);
+      const [variant] = unwrap(await repository.listVariants(asId<RoundId>("r1")));
+      if (!variant) {
+        throw new Error("round 1 has no variants");
+      }
+      const rect = { xPx: 0, yPx: 0, widthPx: 10, heightPx: 10 };
+      for (const id of ["m-1", "m-2"]) {
+        unwrap(
+          await repository.saveRegion({
+            id: asId<RegionId>(id),
+            variantId: variant.id,
+            rect,
+            elementLabel: null,
+          }),
+        );
+      }
+      const snapshot: JudgmentSnapshot = {
+        judgmentId: asId<JudgmentId>("j-1"),
+        source: {
+          roundId: asId<RoundId>("r1"),
+          variantId: variant.id,
+          regionId: asId<RegionId>("m-1"),
+          rect,
+        },
+        rating: 4,
+        note: null,
+        category: null,
+      };
+      await addRound(repository, "r2", fromRound("r1"), { selectedJudgments: [snapshot] });
+    });
+    expect(rowOf("R1").textContent).toContain("◆ 02");
+    expect(rowOf("R1").textContent).not.toContain("SENT");
+    expect(rowOf("R2").textContent).toContain("◆ 00");
+    expect(rowOf("R2").textContent).toContain("01 SENT");
+  });
+
   test("new round from here proposes the selected round as the parent", async () => {
     const { navigate } = await openHistory(async (repository) => {
       await addRound(repository, "r1", rootParent);

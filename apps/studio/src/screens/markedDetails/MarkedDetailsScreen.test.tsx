@@ -100,6 +100,14 @@ describe("MarkedDetailsScreen", () => {
     expect(within(colourGroup).queryByText("The letterforms")).toBeNull();
   });
 
+  test("a judgment's stars are announced once: its category, then its rating", async () => {
+    const { services } = await setUp();
+    renderScreen(services);
+    expect(
+      await screen.findByRole("group", { name: "Typography: 5 of 5, Strongest preference" }),
+    ).toBeTruthy();
+  });
+
   test("regions are counted once while judgments are counted separately", async () => {
     const { services } = await setUp();
     renderScreen(services);
