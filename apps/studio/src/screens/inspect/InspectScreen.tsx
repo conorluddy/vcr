@@ -125,7 +125,7 @@ function InspectReady({ data, route, navigate }: ScreenProps<"inspect"> & { data
     onNext: () => goToVariant(1),
   });
 
-  const actions = (
+  const titleAdornment = (
     <>
       <RouteLink
         className={styles.sheetLink}
@@ -138,7 +138,11 @@ function InspectReady({ data, route, navigate }: ScreenProps<"inspect"> & { data
         {String(variant.number).padStart(2, "0")} / {String(variants.length).padStart(2, "0")} ·{" "}
         {brief.canvas.widthPx} × {brief.canvas.heightPx}
       </span>
-      <span className={styles.spacer} />
+    </>
+  );
+
+  const actions = (
+    <>
       <Button variant="text" disabled={index <= 0} onClick={() => goToVariant(-1)}>
         ‹ Prev
       </Button>
@@ -177,7 +181,7 @@ function InspectReady({ data, route, navigate }: ScreenProps<"inspect"> & { data
   );
 
   return (
-    <ScreenFrame title={variantLabel} navigate={navigate} actions={actions}>
+    <ScreenFrame title={variantLabel} navigate={navigate} titleAdornment={titleAdornment} actions={actions}>
       <div ref={stageRef} className={styles.stage}>
         <div className={styles.canvasArea}>
           <InspectCanvas
