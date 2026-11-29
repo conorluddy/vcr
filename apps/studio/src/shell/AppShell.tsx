@@ -12,13 +12,23 @@ export interface AppShellProps {
   navigate: Navigate;
   theme: Theme;
   onToggleTheme: () => void;
+  /** Sits right after the title, e.g. "R1 · HISTORY ▾" or "07 / 20 · 1080 × 1350". */
+  titleAdornment?: ReactNode;
   /** Right-hand top-bar actions for the current screen. */
   actions?: ReactNode;
   children: ReactNode;
 }
 
 /** The frame every screen sits in: the glass top bar (home, title, actions, theme) and the screen below it. */
-export function AppShell({ title, navigate, theme, onToggleTheme, actions, children }: AppShellProps) {
+export function AppShell({
+  title,
+  navigate,
+  theme,
+  onToggleTheme,
+  titleAdornment,
+  actions,
+  children,
+}: AppShellProps) {
   return (
     <div className={styles.shell}>
       <header className={styles.topBar}>
@@ -27,6 +37,7 @@ export function AppShell({ title, navigate, theme, onToggleTheme, actions, child
         </RouteLink>
         <span className={styles.divider} aria-hidden="true" />
         <h1 className={styles.title}>{title}</h1>
+        {titleAdornment}
         <span className={styles.spacer} />
         {actions}
         <Button
