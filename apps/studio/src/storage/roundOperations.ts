@@ -88,6 +88,23 @@ export function getRound(context: RepositoryContext, id: RoundId): Promise<Resul
   );
 }
 
+export function renameRound(
+  context: RepositoryContext,
+  id: RoundId,
+  name: string | null,
+): Promise<Result<Mutation<Round>>> {
+  const trimmedName = name?.trim() || null;
+  return runTransaction(context.database, ["rounds"], "readwrite", async (tx) => {
+    const round = await requireRecord<Round>(tx, "rounds", id, "round");
+    if (round.name === trimmedName) {
+      return { data: round, changes: [], warnings: [] };
+    }
+    const renamed: Round = { ...round, name: trimmedName };
+    await putRecord(tx, "rounds", renamed);
+    return { data: renamed, changes: [changed("updated", "round", id)], warnings: [] };
+  });
+}
+
 export function listVariants(
   context: RepositoryContext,
   roundId: RoundId,

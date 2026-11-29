@@ -99,6 +99,18 @@ describe("workspaces", () => {
 });
 
 describe("rounds and variants", () => {
+  test("renaming a round keeps its inputs and lineage, and an empty name clears it", async () => {
+    const repository = await newRepository();
+    const { round } = await workspaceWithRound(repository, 2);
+    const renamed = unwrap(await repository.renameRound(round.id, "  Typography studies "));
+    expect([renamed.data.name, renamed.data.inputs, renamed.data.parent]).toEqual([
+      "Typography studies",
+      round.inputs,
+      round.parent,
+    ]);
+    expect(unwrap(await repository.renameRound(round.id, "")).data.name).toBeNull();
+  });
+
   test("a round reserves its pending variants in one batch", async () => {
     const repository = await newRepository();
     const { round, variants } = await workspaceWithRound(repository, 4);
