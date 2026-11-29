@@ -1,6 +1,6 @@
 ---
 name: three-js
-description: Browser 3D scenes with Three.js rendered once per seek with alpha, for product shots, hero objects, camera moves and shader-driven visuals captured frame by frame. Covers scene and camera setup, loaders, materials and lights, postprocessing and TSL.
+description: Browser 3D scenes with Three.js rendered once per seek with alpha, for product shots, hero objects, camera moves and shader-driven visuals captured frame by frame. Covers scene and camera setup, loaders, materials and lights, postprocessing and TSL. Not for path-traced or compositor work (use blender-background) or 2D raster scenes (use canvas-2d).
 ---
 
 # Three.js
@@ -26,16 +26,17 @@ The browser 3D renderer for VCR. A scene is a pure function of time: `seek(t)` s
 npm install three
 node -e "console.log(require('three/package.json').version)"
 ```
-Validated with Chromium 156 (ANGLE on Apple Silicon) via `examples/three-capture`.
+Validated via `examples/three-capture`: three 0.186.1 on Linux x86_64 (container, Chrome for Testing 153 headless shell standing in for the pinned build), and an earlier run on macOS arm64 with Chromium 156 that did not record the three version. Nothing beyond that scope (other OS, GPU, three versions, WebGPU) is validated.
 
 ## Smoke test
 ```text
-vcr example create three-capture                 # copies the scene into examples/three-capture, prints these steps
+vcr example create three-capture                 # copies the scene into examples/three-capture
 npm install --prefix examples/three-capture
 vcr setup capture --yes                 # once per machine: Playwright + Chromium into ~/.vcr
-vcr capture examples/three-capture/scene.html --width 1280 --height 720 --fps 30 --verify
-# expect: captured 90 frames, alpha min 0 max 1; shuffled matches sequential: true
+examples/three-capture/run.sh
+# expect: three-capture: OK (<fps> fps)   # expected/summary.json diff passed: 90 frames, 1280x720, shuffled_matches_sequential true
 ```
+The fps figure varies by machine. `run.sh` also prints frame 30's alpha range (`alpha min=0 max=1` on the first run); alpha is observed, not asserted by `expected/`. To run the capture by hand: `vcr capture examples/three-capture/scene.html --width 1280 --height 720 --fps 30 --verify`.
 
 ## Scene and camera
 ```js
@@ -70,6 +71,12 @@ window.__scene = { duration: 3, seek: (t) => requestAnimationFrame(() => renderA
 
 ## Capture
 `vcr capture <scene.html> … --verify`, screenshot mode. 1280x720 runs at roughly 12 frames per second including the determinism re-run; 4K will want a frame cache.
+
+## Technique recipes
+Technique records that name this tool (`vcr techniques info <id>`):
+- **camera-pull-back** (route `three-camera`): drive `camera.position` from t with `setFromSphericalCoords` as above, easing out to a steady hold. Keep an anchor in frame (MOTION-CAM-006) and keep sustained full-frame moves short (A11Y-MOTION-FULLFRAME; `vcr rules info`). Documented only; no fixture runs this route.
+- **bloom-glow** (route `three-postprocessing`): the `postprocessing` package bloom pass inside `renderAt`, on chosen elements only, never on text or UI (LIGHT-BLOOM-RESTRAINT, FX-INTENSITY-RESTRAINT). Exercised by `examples/postprocessing-capture`; its own evidence scope applies.
+- **toon-shading** (routes `three-toon-material`, `three-post-outline`): documented in the Three.js manual (`MeshToonMaterial` with a gradient map) and governed by MAT-TOON-RAMP-STEPS; untested in VCR.
 
 ## Troubleshooting
 - CORS error on the module import: the page was opened with file://; use `sceneFile` so the harness serves it.
