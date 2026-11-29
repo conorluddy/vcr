@@ -10,8 +10,12 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    color: var(--vcr-text-body);
-    font-size: var(--vcr-font-size-body);
+    /* The studio's field labels are small mono capitals, as every canvas screen draws them. */
+    color: var(--vcr-text-tertiary);
+    font-family: var(--font-vcr-mono);
+    font-size: var(--vcr-font-size-label);
+    letter-spacing: var(--vcr-tracking-label);
+    text-transform: uppercase;
   }
 
   .unit {

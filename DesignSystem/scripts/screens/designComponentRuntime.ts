@@ -145,8 +145,14 @@ function propName(attribute: string, isImport: boolean): string {
 
 function resolveAttribute(value: string, values: RenderValues): unknown {
   const whole = WHOLE_HOLE_PATTERN.exec(value);
-  return whole?.[1] ? lookup(values, whole[1]) : interpolate(value, values);
+  if (!whole?.[1]) {
+    return interpolate(value, values);
+  }
+  return whole[1] in LITERALS ? LITERALS[whole[1]] : lookup(values, whole[1]);
 }
+
+/** `{{ true }}` and `{{ false }}` are values in the canvas format, not names to look up. */
+const LITERALS: Readonly<Record<string, boolean | null>> = { true: true, false: false, null: null };
 
 function interpolate(text: string, values: RenderValues): string {
   return text.replace(HOLE_PATTERN, (_match, path: string) => String(lookup(values, path) ?? ""));

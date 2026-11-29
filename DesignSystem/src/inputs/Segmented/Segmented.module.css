@@ -27,7 +27,8 @@
   }
 
   .segment {
-    block-size: 100%;
+    /* The bar minus its padding and border. A percentage height doesn't reliably resolve inside a fieldset. */
+    block-size: calc(var(--vcr-height-bar) - 8px);
     min-inline-size: 38px;
     padding: 0 var(--vcr-space-5);
     border: 0;
