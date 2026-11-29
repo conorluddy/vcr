@@ -1,6 +1,6 @@
 # Camera direction within image direction
 
-Reference-only craft guidance, reviewed 2026-11-07. Image Direction owns the image requirement and viewpoint; Story owns coverage and sequence; Motion owns camera movement; Lighting and Materials own appearance. This extends the existing pillar rather than creating a twentieth review stage. Recommendations below are heuristics, not automatic gates.
+Reference-only craft guidance, reviewed 2026-11-07. Image Direction owns the image requirement and viewpoint; Story owns coverage and sequence; Motion owns easing and timing; Lighting and Materials own appearance. The measurable craft of a virtual camera (lens and FOV per aspect, screen-space speed, horizon, projected subject size, depth of field and parallax) lives in the [cinematography pillar](../cinematography/README.md) (`CAMERA-*`). This document stays Image Direction's viewpoint handoff. Recommendations below are heuristics, not automatic gates.
 
 ## Choose what the viewer must see
 
@@ -24,4 +24,4 @@ For a connected sequence, record screen positions, travel direction, gaze target
 
 Workspace shot notes retain: purpose; shot scale; position/height/angle; field of view or lens plus filmback when known; focus target and required planes; screen direction and gaze; crop variants; camera/focus motion; observed reference locator; inferred settings labelled unknown; selected test view and rejected alternative. Do not infer unseen settings from a finished image.
 
-Art Direction judges composition. Image Direction tests candidate fit and crop survival. Story tests coverage and visual logic. Motion tests movement and temporal continuity. Use existing owning rules for safe zones, reading holds and accessibility; this document introduces no numeric thresholds or camera simulator.
+Art Direction judges composition. Image Direction tests candidate fit and crop survival. Story tests coverage and visual logic. Motion tests movement and temporal continuity. Use existing owning rules for safe zones, reading holds and accessibility; this document introduces no numeric thresholds or camera simulator; `CAMERA-*` holds the proposed ones.
