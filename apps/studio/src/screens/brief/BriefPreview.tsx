@@ -16,7 +16,10 @@ export function BriefPreview({ draft, imageUrl }: BriefPreviewProps) {
   const canvas = validateCanvas(draft);
   const widthPx = canvas.isValid ? canvas.widthPx : 1080;
   const heightPx = canvas.isValid ? canvas.heightPx : 1350;
-  const artboardStyle: CSSProperties = { aspectRatio: `${widthPx} / ${heightPx}` };
+  const artboardStyle = {
+    aspectRatio: `${widthPx} / ${heightPx}`,
+    "--artboard-ratio": widthPx / heightPx,
+  } as CSSProperties;
   const copyLines = draft.requiredCopy.filter((line) => line.trim().length > 0);
   const imageLabel = draft.image
     ? `${draft.image.role.toUpperCase()} · ${draft.image.fileName.toUpperCase()}`

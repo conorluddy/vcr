@@ -35,6 +35,7 @@ export function BriefForm(props: BriefFormProps) {
       <div>
         <Field
           label="Workspace name"
+          className={styles.nameField}
           value={draft.name}
           placeholder="Context poster"
           aria-invalid={props.nameMessage ? true : undefined}

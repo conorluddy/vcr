@@ -17,10 +17,11 @@
 }
 
 .backing {
+  --artboard-max-height: min(480px, calc(62vh - 40px));
   display: flex;
   align-items: center;
   justify-content: center;
-  height: min(520px, 62vh);
+  align-self: center;
   padding: 20px;
   box-sizing: border-box;
   background: var(--vcr-artboard-backing);
@@ -28,8 +29,7 @@
 
 .artboard {
   position: relative;
-  max-width: 100%;
-  max-height: 100%;
+  width: min(376px, calc(var(--artboard-max-height) * var(--artboard-ratio)));
   background: var(--vcr-placeholder);
   overflow: hidden;
 }

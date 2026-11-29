@@ -154,3 +154,17 @@
   opacity: 0;
   cursor: pointer;
 }
+
+/* Match the canvas: field labels are small mono caps, the name is set in sans. */
+.form label {
+  font-family: var(--font-vcr-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vcr-text-tertiary);
+}
+
+.nameField input {
+  font-family: var(--font-vcr-sans);
+  font-size: 12px;
+}
