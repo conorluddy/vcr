@@ -1,49 +1,59 @@
-import type { Route } from "./routing/route.types";
 import { useRoute } from "./routing/useRoute";
+import { BriefScreen } from "./screens/brief/BriefScreen";
+import { CategorySettingsScreen } from "./screens/categories/CategorySettingsScreen";
+import { ContactSheetScreen } from "./screens/contactSheet/ContactSheetScreen";
+import { ExportScreen } from "./screens/export/ExportScreen";
+import { RoundHistoryScreen } from "./screens/history/RoundHistoryScreen";
+import { HomeScreen } from "./screens/home/HomeScreen";
+import { InspectScreen } from "./screens/inspect/InspectScreen";
+import { MarkedDetailsScreen } from "./screens/markedDetails/MarkedDetailsScreen";
+import { NewRoundScreen } from "./screens/newRound/NewRoundScreen";
 import { PlaceholderScreen } from "./screens/PlaceholderScreen";
-import { AppShell } from "./shell/AppShell";
-import { useTheme } from "./theme/useTheme";
+import { StudioServicesProvider } from "./services/StudioServices";
+import { ScreenFrame } from "./shell/ScreenFrame";
+import { ThemeProvider } from "./theme/ThemeContext";
 
 // === PUBLIC API ===
 
-/** The studio: reads the address, frames the matching screen in the shell. */
+/** The studio: theme, storage and generation for every screen, then the screen the address names. */
 export function App() {
-  const { route, navigate } = useRoute();
-  const { theme, toggleTheme } = useTheme();
-  const screen = describeScreen(route);
   return (
-    <AppShell title={screen.title} navigate={navigate} theme={theme} onToggleTheme={toggleTheme}>
-      <PlaceholderScreen canvasScreen={screen.canvasScreen} prdSection={screen.prdSection} />
-    </AppShell>
+    <ThemeProvider>
+      <StudioServicesProvider>
+        <CurrentScreen />
+      </StudioServicesProvider>
+    </ThemeProvider>
   );
 }
 
 // === PRIVATE HELPERS ===
 
-type ScreenDescription = { title: string; canvasScreen: string; prdSection: string };
-
-/** Which design each route follows. Wave 3 replaces each placeholder with its screen. */
-function describeScreen(route: Route): ScreenDescription {
+function CurrentScreen() {
+  const { route, navigate } = useRoute();
   switch (route.name) {
     case "home":
-      return { title: "VCR Studio", canvasScreen: "Home", prdSection: "§1" };
+      return <HomeScreen route={route} navigate={navigate} />;
     case "brief":
-      return { title: "New exploration", canvasScreen: "01 Brief", prdSection: "§2" };
+      return <BriefScreen route={route} navigate={navigate} />;
     case "sheet":
-      return { title: route.workspaceId, canvasScreen: "02 Contact sheet", prdSection: "§3" };
+      return <ContactSheetScreen route={route} navigate={navigate} />;
     case "inspect":
-      return { title: route.variantId, canvasScreen: "03 Inspect and mark", prdSection: "§4–5" };
+      return <InspectScreen route={route} navigate={navigate} />;
     case "categories":
-      return { title: route.workspaceId, canvasScreen: "05 Category settings", prdSection: "§6" };
+      return <CategorySettingsScreen route={route} navigate={navigate} />;
     case "marked":
-      return { title: route.workspaceId, canvasScreen: "06 Marked details", prdSection: "§7" };
+      return <MarkedDetailsScreen route={route} navigate={navigate} />;
     case "history":
-      return { title: route.workspaceId, canvasScreen: "07 Round history", prdSection: "§8" };
+      return <RoundHistoryScreen route={route} navigate={navigate} />;
     case "newRound":
-      return { title: route.workspaceId, canvasScreen: "08 New round", prdSection: "§8" };
+      return <NewRoundScreen route={route} navigate={navigate} />;
     case "export":
-      return { title: route.variantId, canvasScreen: "09 Export", prdSection: "§10" };
+      return <ExportScreen route={route} navigate={navigate} />;
     case "notFound":
-      return { title: "Not found", canvasScreen: `Nothing at ${route.path}`, prdSection: "§1" };
+      return (
+        <ScreenFrame title="Not found" navigate={navigate}>
+          <PlaceholderScreen canvasScreen={`Nothing at ${route.path}`} prdSection="§1" />
+        </ScreenFrame>
+      );
   }
 }
