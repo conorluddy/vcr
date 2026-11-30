@@ -1,6 +1,6 @@
 ---
 name: p5-js
-description: Generative and procedural 2D and WebGL visuals with p5.js, written as a pure function of time and seed so they capture deterministically. Use for backgrounds, particle fields, noise textures, data-driven abstracts and sketch-style motion.
+description: Generative and procedural 2D and WebGL visuals with p5.js, written as a pure function of time and seed so they capture deterministically. Use for backgrounds, particle fields, noise textures, data-driven abstracts and sketch-style motion. Not for text layout or vector output (use svg or typography), nor for 3D scenes (use three-js).
 ---
 
 # p5.js
@@ -25,16 +25,18 @@ VCR fixture evidence covers a noLoop/redraw sketch using canvas drawing, seeded 
 npm install p5
 ls node_modules/p5/lib/p5.min.js   # the UMD bundle; the exports map hides it from require.resolve
 ```
-Validated p5 2.3.4 with Chromium 156 via `examples/p5-capture`.
+Evidence covers p5 2.3.4 via `examples/p5-capture`, on two hosts: macOS arm64 with Chromium 156 (2026-10-26), and a Linux x86_64 container with a Chrome for Testing 153 stand-in (2026-11-04). Nothing here is validated on Windows or on another p5 major version. Check with `vcr doctor`; it does not say p5 is installed.
 
 ## Smoke test
 ```text
-vcr example create p5-capture                 # copies the scene into examples/p5-capture, prints these steps
+examples/p5-capture/run.sh
+# expect: alpha min=0 max=1, then "p5-capture: OK (<n> fps)"; expected/summary.json matches: 90 frames, 1280x720, shuffled_matches_sequential true
+# fps is an observed capture rate and varies by machine; it is not a target.
+```
+The script runs the capture, diffs `output/summary.json` against `expected/summary.json` and prints the alpha range of frame 30. The Linux run printed the alpha line but did not assert it. Running the pieces by hand (needs `vcr setup capture --yes` once per machine):
+```text
 npm install --prefix examples/p5-capture
-vcr setup capture --yes                 # once per machine: Playwright + Chromium into ~/.vcr
 vcr capture examples/p5-capture/scene.html --width 1280 --height 720 --fps 30 --verify
-# expect: captured 90 frames; shuffled matches sequential: true; alpha min 0 max 1
-# FPS is an observed capture rate and varies by machine/runtime; it is not a target.
 ```
 
 ## Draw loop and seeding
@@ -65,6 +67,15 @@ new p5((sketch) => {
 - `noise(x, y, t)` with a seeded `noiseSeed` is the deterministic motion source of choice; scale inputs (`i * 0.13`) rather than outputs.
 - `noiseDetail(octaves, falloff)` changes the character globally; set it once in setup and record it in the scene's parameters.
 - Loops: sample noise around a circle (`cos(a) * r, sin(a) * r`) so the last frame meets the first.
+
+## Line boil (untested recipe)
+Technique: `line-boil` (route `generative-sketch`); rules `FX-BOIL-STEPPED`, `FX-SEED-DECLARED`, `FX-NO-WALLCLOCK` (`vcr rules info <ID>`; the rules own the thresholds). Documentation only: the fixture does not step a seed.
+```js
+// in draw(): the seed changes only on step frames, so lines hold between steps
+const step = Math.floor(t * fps / k);          // k and fps declared in the scene's parameters
+sketch.randomSeed(7 + step); sketch.noiseSeed(7 + step);
+```
+Keep the wobble amplitude constant across steps and record `k` and the base seed with the scene. Any frame must still match whether reached in order or by jumping; check with `--verify`.
 
 ## Capture
 `vcr capture <scene.html> … --verify` (the harness serves the scene's directory, so `<script src="./node_modules/p5/lib/p5.min.js">` resolves). Screenshot mode; 1280x720 runs at roughly 12 frames per second including the determinism re-run.
