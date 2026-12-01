@@ -4,7 +4,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync
 import { dirname, join } from "node:path";
 import { fail, ok, type Result } from "./result.types.js";
 import { buildSiteModel } from "./site-model.js";
-import { renderCatalogPage, renderLandingPage, renderStatusPage, renderTechniquePage, renderToolPage } from "./site-pages.js";
+import { renderCatalogPage, renderLandingPage, renderNetworkPage, renderStatusPage, renderTechniquePage, renderToolPage } from "./site-pages.js";
 
 // === TYPES ===
 
@@ -33,6 +33,7 @@ export function buildSite(harnessRoot: string, outputDirectory = join(harnessRoo
   const pages = new Map<string, string>([
     ["index.html", renderLandingPage(model.value)],
     ["tools/index.html", renderCatalogPage(model.value)],
+    ["network.html", renderNetworkPage(model.value)],
     ["status.html", renderStatusPage(model.value)],
     ...model.value.tools.map((tool) => [`tools/${tool.id}.html`, renderToolPage(tool, model.value)] as [string, string]),
     ...model.value.techniques.map((technique) => [`techniques/${technique.id}.html`, renderTechniquePage(technique, model.value)] as [string, string]),
@@ -46,6 +47,10 @@ export function buildSite(harnessRoot: string, outputDirectory = join(harnessRoo
   writeOutput(join(outputDirectory, SITE_DATA_FILE), `${JSON.stringify({ schema_version: SITE_DATA_SCHEMA_VERSION, ...model.value }, null, 2)}\n`);
   mkdirSync(join(outputDirectory, "assets"), { recursive: true });
   for (const asset of readdirSync(assetsSource)) copyFileSync(join(assetsSource, asset), join(outputDirectory, "assets", asset));
+
+  const d3 = join(harnessRoot, "node_modules/d3");
+  copyFileSync(join(d3, "dist/d3.min.js"), join(outputDirectory, "assets/d3.min.js"));
+  copyFileSync(join(d3, "LICENSE"), join(outputDirectory, "assets/d3.LICENSE"));
 
   return ok({ directory: outputDirectory, pageCount: pages.size, toolPages: model.value.tools.length, techniquePages: model.value.techniques.length });
 }
