@@ -482,7 +482,6 @@ function fillSheet() {
 }
 function inspect() {
   const refs = round.refs,
-    src = refs[reference],
     r = round.items[vi];
   by("content").innerHTML =
     '<div class="inspect-head row">' +
@@ -522,11 +521,11 @@ function inspect() {
               ">" +
               variant(m.round, m.item) +
               " · " +
-              esc(inputLabel(m)) +
+              esc(m.judgmentId ? feedbackLabel({ ...m, note: "" }) : categories[m.role] || "Crop") +
               "</option>",
           )
           .join("") +
-        '</select><div class="stage" id="sourceStage"><div class="board" id="sourceBoard"><canvas></canvas></div></div></section>'
+        '</select><p class="source-note" id="sourceNote"></p><div class="stage" id="sourceStage"><div class="board" id="sourceBoard"><canvas></canvas></div></div></section>'
       : "") +
     '</div><div id="markControls"></div>';
   on("back", () => (location.hash = path(p, ri)));
@@ -556,7 +555,7 @@ function inspect() {
   if (compare) {
     by("sources").onchange = (e) => {
       reference = +e.target.value;
-      render();
+      paintSource(refs[reference]);
     };
     on("switch", () => {
       const source = by("views").classList.toggle("source");
@@ -592,20 +591,20 @@ function inspect() {
   });
   observer.observe(by("stage"));
   if (compare) {
-    const source = by("sourceBoard");
-    paint(
-      source.firstElementChild,
-      p,
-      p.rounds[src.round].items[src.item],
-      1200,
-    );
-    outline(source, src.box);
+    paintSource(refs[reference]);
     observer.observe(by("sourceStage"));
   }
   if (!hidden)
     for (const m of p.marks.filter((m) => m.round === ri && m.item === vi))
       outline(board, m.box);
   if (marking) editMark(board, r);
+}
+function paintSource(ref) {
+  const board = by("sourceBoard");
+  by("sourceNote").textContent = ref.note || "";
+  paint(board.firstElementChild, p, p.rounds[ref.round].items[ref.item], 1200);
+  board.querySelector(".outline")?.remove();
+  outline(board, ref.box);
 }
 function sizeBoard(board, stage, actual) {
   if (!stage || !board) return;

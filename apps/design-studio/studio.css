@@ -289,6 +289,16 @@ dialog,
 .compare > * {
   min-width: 0;
 }
+.reference select {
+  max-width: 100%;
+}
+.source-note {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+.source-note:empty {
+  display: none;
+}
 .mobileSwitch {
   display: none;
 }

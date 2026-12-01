@@ -92,6 +92,8 @@ const assert = require("node:assert/strict");
     await page.waitForSelector("#sourceBoard canvas");
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator("#switch").click();
+    assert.equal(await page.locator("#sourceNote").innerText(), "Avoid these colours");
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await page.locator("#switch").click();
     const download = page.waitForEvent("download");
     await page.locator("#export").click();
