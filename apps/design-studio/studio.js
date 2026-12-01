@@ -41,6 +41,17 @@ let db,
 const jobs = new Set(),
   positions = new Map();
 function message(s) {
+  if (dialog.open) {
+    let notice = dialog.querySelector('[role="alert"]');
+    if (!notice) {
+      notice = document.createElement("p");
+      notice.setAttribute("role", "alert");
+      dialog.append(notice);
+    }
+    notice.textContent = s;
+    notice.scrollIntoView({ block: "nearest" });
+    return;
+  }
   by("status").textContent = s;
   clearTimeout(timer);
   timer = setTimeout(() => (by("status").textContent = ""), 4500);
@@ -106,8 +117,18 @@ async function init() {
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
   });
-  for (const project of projects)
+  for (const project of projects) {
+    for (const mark of project.marks) {
+      if (mark.judgments) continue;
+      const { note, selected, role } = mark;
+      mark.judgments = note
+        ? [{ id: mark.id + "-note", category: role, rating: null, note, selected }]
+        : [];
+      mark.selected = !note && selected;
+      delete mark.note;
+    }
     if (project.asset) project.picture = await loadImage(project.asset);
+  }
   route();
 }
 function loadImage(url) {
@@ -186,8 +207,65 @@ function home() {
   }
   on("new", () => form(false));
 }
+const categories = { title: "Typography", palette: "Colour", spacing: "Spacing", art: "Imagery" };
+const meanings = ["Unrated", "Strongly dislike", "Dislike", "Neutral", "Like", "Strongly like"];
+
+function judgmentFields() {
+  const options = Object.entries(categories).map(([id, name]) =>
+    '<option value="' + id + '">' + name + '</option>').join("");
+  const ratings = meanings.map((name, i) =>
+    '<option value="' + (i || "") + '">' + (i ? i + " ★ · " : "") + name + '</option>').join("");
+  return '<label class="field">Category<select name="category"><option value="">Uncategorised</option>' +
+    options + '</select></label><label class="field">Rating<select name="rating">' +
+    ratings + '</select></label><label class="field">Note (optional)<input name="note" maxlength="300"></label>';
+}
+
+function readJudgment(form) {
+  const data = new FormData(form);
+  return { category: data.get("category"), rating: Number(data.get("rating")) || null,
+    note: data.get("note").trim() };
+}
+
+function feedbackLabel(j) {
+  return [categories[j.category] || "Uncategorised", j.rating
+    ? j.rating + " ★ · " + meanings[j.rating] : "Unrated", j.note].filter(Boolean).join(" · ");
+}
+
+function selectedInputs(project) {
+  return project.marks.flatMap(m => {
+    const crop = { id: m.id, round: m.round, item: m.item, box: m.box, role: m.role };
+    if (!m.judgments.length && m.selected) return [{ ...crop, rating: null, note: "" }];
+    return m.judgments.filter(j => j.selected).map(j => ({
+      ...crop, judgmentId: j.id, category: j.category, rating: j.rating, note: j.note
+    }));
+  });
+}
+function inputLabel(ref) {
+  if (ref.judgmentId) return feedbackLabel(ref);
+  return ref.note || (Object.hasOwn(ref, "rating") ? "Crop only" : categories[ref.role] || "Crop");
+}
+function inputSummary(container, refs, selectable = false) {
+  for (const [index, m] of refs.entries()) {
+    const row = document.createElement(selectable ? "label" : "div");
+    row.className = "input-summary";
+    if (selectable) {
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.name = "reference";
+      box.value = index;
+      box.checked = true;
+      row.append(box);
+    }
+    const canvas = document.createElement("canvas");
+    canvas.className = "crop";
+    paint(canvas, p, p.rounds[m.round].items[m.item], 140, m.box);
+    row.append(canvas, document.createTextNode(variant(m.round, m.item) + " · " + inputLabel(m)));
+    container.append(row);
+  }
+}
+
 function form(next) {
-  const refs = next ? p.marks.filter((m) => m.selected) : [];
+  const refs = next ? selectedInputs(p) : [];
   dialog.innerHTML =
     '<form><div class="row"><h2>' +
     (next ? "New round" : "New exploration") +
@@ -213,14 +291,10 @@ function form(next) {
     '<label class="field">Variants' +
     counts +
     '</label><button class="primary">Generate</button></form>';
-  if (next)
-    for (const m of refs) {
-      const c = document.createElement("canvas");
-      c.className = "crop";
-      c.title = m.note || variant(m.round, m.item);
-      by("chosen").append(c);
-      paint(c, p, p.rounds[m.round].items[m.item], 140, m.box);
-    }
+  if (next) {
+    by("chosen").textContent = refs.length ? "Feedback for this round" : "No feedback selected";
+    inputSummary(by("chosen"), refs, true);
+  }
   dialog.showModal();
   on("close", () => dialog.close());
   dialog.querySelector("form").onsubmit = async (e) => {
@@ -257,9 +331,10 @@ function form(next) {
         id: uid(),
         count: +f.get("count"),
         direction: f.get("direction") || "",
-        refs: structuredClone(refs),
+        refs: structuredClone(f.getAll("reference").map(index => refs[Number(index)])),
         items: [],
       };
+      StudioArt.checkFeedback(project, r);
       project.rounds.push(r);
       try {
         await save(project);
@@ -344,6 +419,12 @@ function sheet() {
     button("Marked", "marked") +
     button("New round", "nextRound", true) +
     '</div></div><p class="sub" id="progress"></p><div class="sheet" id="grid"></div>';
+  if (round.refs.length) {
+    const details = document.createElement("details");
+    details.innerHTML = "<summary>Feedback used (" + round.refs.length + ")</summary>";
+    inputSummary(details, round.refs);
+    by("progress").before(details);
+  }
   by("all").setAttribute("aria-pressed", !filtered);
   by("marked").setAttribute("aria-pressed", filtered);
   on("all", () => {
@@ -441,7 +522,7 @@ function inspect() {
               ">" +
               variant(m.round, m.item) +
               " · " +
-              esc(m.note || m.role) +
+              esc(inputLabel(m)) +
               "</option>",
           )
           .join("") +
@@ -563,7 +644,7 @@ function editMark(board, r) {
   by("markControls").innerHTML =
     '<form class="markform"><div class="mark-actions"><span>Tap a detail or drag a region.</span><button class="primary" id="keep">Keep</button>' +
     button("Cancel", "cancelMark") +
-    '</div><details><summary>Mark options</summary><div class="mark-options"><label>Keep this detail<select name="trait"><option value="">From marked region</option><option value="art">Artwork treatment</option><option value="title">Typography</option><option value="spacing">Layout and spacing</option><option value="palette">Colours</option></select></label><label>Note (optional)<input name="note" maxlength="300"></label><div class="coordinates">' +
+    '</div><details><summary>Mark options</summary><div class="mark-options">' + judgmentFields() + '<div class="coordinates">' +
     ["Left", "Top", "Width", "Height"]
       .map(
         (k, i) =>
@@ -644,14 +725,16 @@ function editMark(board, r) {
   on("cancelMark", cancelMark);
   by("markControls").firstElementChild.onsubmit = async (e) => {
     e.preventDefault();
+    const judgment = readJudgment(e.target);
     const mark = {
       id: uid(),
       round: ri,
       item: vi,
       box: pending.slice(),
-      role: new FormData(e.target).get("trait") || roleAt(r, pending),
-      note: new FormData(e.target).get("note"),
-      selected: true,
+      role: roleAt(r, pending),
+      judgments: judgment.note || judgment.rating || judgment.category
+        ? [{ id: uid(), selected: false, ...judgment }] : [],
+      selected: false,
     };
     const project = p;
     e.submitter.disabled = true;
@@ -667,6 +750,7 @@ function editMark(board, r) {
     marking = false;
     pending = null;
     render();
+    by("marks").focus();
     message("Mark saved");
   };
 }
@@ -706,15 +790,7 @@ function showTray() {
     a.innerHTML =
       '<div class="row"><button class="openCrop" aria-label="Open source ' +
       variant(m.round, m.item) +
-      '"><canvas class="crop"></canvas></button><label><input type="checkbox" ' +
-      (m.selected ? "checked" : "") +
-      "> Use in round</label></div><small>" +
-      variant(m.round, m.item) +
-      " · " +
-      esc(m.role) +
-      "</small><p>" +
-      esc(m.note) +
-      "</p>";
+      '"><canvas class="crop"></canvas></button><small>' + variant(m.round, m.item) + '</small></div>';
     by("markList").append(a);
     paint(
       a.querySelector("canvas"),
@@ -723,10 +799,36 @@ function showTray() {
       140,
       m.box,
     );
-    a.querySelector("input").onchange = async (e) => {
-      m.selected = e.target.checked;
-      await save(p);
-    };
+    for (const j of m.judgments.length ? m.judgments : [null]) {
+      const entry = document.createElement("div");
+      const target = j || m;
+      entry.innerHTML = '<label><input type="checkbox"> ' +
+        esc(j ? feedbackLabel(j) : "Crop only") + ' · Use in round</label>';
+      const box = entry.querySelector("input");
+      box.checked = !!target.selected;
+      box.onchange = async () => {
+        const previous = target.selected;
+        target.selected = box.checked;
+        box.disabled = true;
+        try { await save(p); }
+        catch (error) {
+          box.checked = target.selected = previous;
+          message(error.message);
+        } finally { box.disabled = false; }
+      };
+      if (j) {
+        const edit = document.createElement("button");
+        edit.textContent = "Edit";
+        edit.setAttribute("aria-label", "Edit " + feedbackLabel(j));
+        edit.onclick = () => judgmentDialog(m, j);
+        entry.append(edit);
+      }
+      a.append(entry);
+    }
+    const add = document.createElement("button");
+    add.textContent = "Add judgment";
+    add.onclick = () => judgmentDialog(m);
+    a.append(add);
     a.querySelector("button").onclick = () => {
       tray = false;
       hidden = false;
@@ -734,6 +836,50 @@ function showTray() {
       route();
     };
   }
+}
+function judgmentDialog(mark, existing) {
+  dialog.innerHTML = '<form><div class="row"><h2>' + (existing ? "Edit judgment" : "Add judgment") +
+    '</h2>' + button("Cancel", "dismiss") + '</div><canvas class="crop"></canvas>' + judgmentFields() +
+    '<div class="row"><button class="primary">Save judgment</button>' +
+    (existing ? '<button name="remove" formnovalidate>Delete judgment</button>' : "") + '</div></form>';
+  const form = dialog.querySelector("form");
+  paint(form.querySelector("canvas"), p, p.rounds[mark.round].items[mark.item], 140, mark.box);
+  if (existing) for (const key of ["category", "rating", "note"]) {
+    form.elements[key].value = existing[key] || "";
+  }
+  on("dismiss", () => dialog.close());
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const previous = mark.judgments;
+    const wasSelected = mark.selected;
+    const remove = e.submitter.name === "remove";
+    const updated = { id: existing?.id || uid(), selected: existing?.selected || false, ...readJudgment(form) };
+    if (!remove && !updated.category && !updated.rating && !updated.note) {
+      form.elements.note.setCustomValidity("Choose a category, give a rating or enter a note.");
+      form.elements.note.reportValidity();
+      form.elements.note.setCustomValidity("");
+      return;
+    }
+    mark.judgments = existing
+      ? previous.flatMap(j => j.id === existing.id ? (remove ? [] : [updated]) : [j])
+      : [...previous, updated];
+    mark.selected = false;
+    const controls = form.querySelectorAll("button");
+    controls.forEach(b => b.disabled = true);
+    try {
+      await save(p);
+    } catch (error) {
+      mark.judgments = previous;
+      mark.selected = wasSelected;
+      controls.forEach(b => b.disabled = false);
+      message(error.message);
+      return;
+    }
+    dialog.close();
+    showTray();
+    by("tray").querySelectorAll("article")[p.marks.indexOf(mark)]?.querySelector(".openCrop").focus();
+  };
+  dialog.showModal();
 }
 addEventListener("hashchange", route);
 addEventListener("keydown", (e) => {

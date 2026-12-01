@@ -23,7 +23,7 @@ Freehand layout editing, video timelines, print preflight and collaborative appr
 
 The product is a single-person browser studio for static graphic design. Its deliverable is a finished image. The person can reach that image through one round or return days later to combine decisions from several design directions.
 
-The [working prototype](../../apps/design-studio/index.html) runs locally. It accepts copy, an optional image and a brief, generates procedural layouts, displays a contact sheet, saves region marks with a trait and note, reuses marked traits in later rounds, compares a candidate with its references and exports PNG. Workspaces live in the browser. The following requirements describe the target product. Agent launch, AI generation, explicit branch history, independently rated judgments, editable categories and the workspace-wide details sheet are proposed capabilities.
+The [working prototype](../../apps/design-studio/index.html) runs locally. It accepts copy, an optional image and a brief, generates procedural layouts, displays a contact sheet, saves independent ratings and notes on regions, previews selected judgments for procedural generation, retains the feedback used by each new round, compares a candidate with its references and exports PNG. Workspaces live in the browser. The following requirements describe the target product. Agent launch, AI generation, explicit branch history, editable categories and the workspace-wide details sheet are proposed capabilities.
 
 ## Requirements
 

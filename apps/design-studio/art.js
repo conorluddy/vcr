@@ -15,6 +15,34 @@ const StudioArt = (() => {
     for (const char of value) n = Math.imul(n ^ char.charCodeAt(0), 16777619);
     return n >>> 0;
   }
+  const traits = {
+    palette: { key: "palette", count: palettes.length + 1 },
+    title: { key: "font", count: fonts.length },
+    art: { key: "motif", count: 4 },
+    spacing: { key: "layout", count: layouts.length }
+  };
+  function feedbackRules(project, round) {
+    const avoided = new Map(), preferred = new Map();
+    for (const ref of round.refs) {
+      if (!ref.rating || ref.rating === 3) continue;
+      const { key } = traits[ref.category || ref.role];
+      const values = ref.rating < 3 ? avoided : preferred;
+      if (!values.has(key)) values.set(key, new Set());
+      values.get(key).add(project.rounds[ref.round].items[ref.item][key]);
+    }
+    return { avoided, preferred };
+  }
+  function checkFeedback(project, round) {
+    const { avoided, preferred } = feedbackRules(project, round);
+    for (const { key, count } of Object.values(traits)) {
+      const excluded = avoided.get(key);
+      if (!excluded) continue;
+      if (excluded.size === count)
+        throw Error("Every " + key + " option is excluded. Deselect a judgment and retry.");
+      if ([...excluded].some(value => preferred.get(key)?.has(value)))
+        throw Error("These judgments both favour and exclude the same " + key + ". Deselect one and retry.");
+    }
+  }
   function recipe(project, round, i) {
     const brief = project.brief + " " + round.direction;
     const seed = hash(project.id + round.id + brief + i);
@@ -30,19 +58,29 @@ const StudioArt = (() => {
     if (/serif/i.test(brief)) r.font = /sans.serif/i.test(brief) ? 1 : 0;
     if (/minimal|quiet/i.test(brief)) r.motif = 0;
     for (const [index, mark] of round.refs.entries()) {
+      // Old round snapshots used the detected region role directly.
+      if ("rating" in mark && !(mark.rating >= 4)) continue;
       const source = project.rounds[mark.round].items[mark.item];
+      const role = mark.category || mark.role;
       const keys =
-        mark.role === "palette"
+        role === "palette"
           ? ["palette"]
-          : mark.role === "title"
+          : role === "title"
             ? ["font"]
-            : mark.role === "art"
-              ? ["motif", "phase", "palette"]
+            : role === "art"
+              ? ("rating" in mark ? ["motif", "phase"] : ["motif", "phase", "palette"])
               : ["inset", "layout"];
       for (const key of keys) {
         // Alternate precedence when several references constrain the same trait.
         if (index === 0 || (i + index) % 3 !== 0) r[key] = source[key];
       }
+    }
+    const { avoided } = feedbackRules(project, round);
+    for (const { key, count } of Object.values(traits)) {
+      const excluded = avoided.get(key);
+      if (!excluded?.has(r[key])) continue;
+      const allowed = Array.from({ length: count }, (_, n) => n).filter(n => !excluded.has(n));
+      r[key] = allowed[seed % allowed.length];
     }
     return r;
   }
@@ -224,5 +262,5 @@ const StudioArt = (() => {
       lettering(ctx, p.copy, tw, th, r.font);
     }
   }
-  return { recipe, draw, regions, layouts };
+  return { checkFeedback, recipe, draw, regions, layouts };
 })();

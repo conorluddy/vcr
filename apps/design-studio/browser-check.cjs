@@ -32,13 +32,61 @@ const assert = require("node:assert/strict");
     await page.waitForFunction(
       () => document.querySelector("#marks").textContent === "Marks (1)",
     );
+    // Seed the record shape saved by the original prototype.
+    const original = await page.evaluate(async () => {
+      const mark = p.marks[0];
+      delete mark.judgments;
+      Object.assign(mark, { role: "spacing", note: "Keep the margin", selected: true });
+      await save(p);
+      return { items: round.items, box: mark.box };
+    });
     await page.reload();
     await page.locator("#marks").click();
-    await page.waitForSelector(".crop");
+    const legacy = page.getByRole("checkbox", { name: /Unrated.*Keep the margin/ });
+    assert.equal(await legacy.isChecked(), true);
+    assert.deepEqual(await page.evaluate(() => ({ items: round.items, box: p.marks[0].box })), original);
+    await legacy.uncheck();
+    async function addFeedback(category, rating, note) {
+      await page.getByRole("button", { name: "Add judgment" }).click();
+      await page.getByLabel("Category").selectOption(category);
+      await page.getByLabel("Rating").selectOption(rating);
+      await page.getByLabel("Note (optional)").fill(note);
+      await page.getByRole("button", { name: "Save judgment" }).focus();
+      await page.keyboard.press("Enter");
+      await page.waitForSelector("dialog", { state: "hidden" });
+    }
+    await addFeedback("title", "5", "Keep the letterforms");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await addFeedback("palette", "2", "Avoid these colours");
+    const colour = page.getByRole("checkbox", { name: /Colour.*Avoid these colours/ });
+    assert.equal(await colour.isChecked(), false);
+    await colour.focus();
+    await page.keyboard.press("Space");
     await page.locator("#fromMarks").click();
+    assert.equal(await page.locator("#chosen input").count(), 1);
+    assert.match(await page.locator("#chosen").innerText(), /Colour.*2 ★.*Avoid these colours/);
     await page.getByLabel("Variants").selectOption("100");
     await page.getByRole("button", { name: "Generate", exact: true }).click();
     await page.waitForSelector("#tile99:enabled");
+    assert.equal(await page.evaluate(() => {
+      const [ref] = round.refs;
+      const source = p.rounds[ref.round].items[ref.item];
+      return round.refs.length === 1 && round.items.every(item => item.palette !== source.palette);
+    }), true);
+    await page.locator("#marks").click();
+    await page.getByRole("button", { name: /Edit Colour/ }).click();
+    await page.getByLabel("Rating").selectOption("");
+    await page.getByLabel("Note (optional)").fill("Later assessment");
+    await page.getByRole("button", { name: "Save judgment" }).click();
+    await page.waitForSelector("dialog", { state: "hidden" });
+    await page.reload();
+    await page.getByText("Feedback used (1)").click();
+    assert.match(await page.locator("#content details").innerText(), /2 ★.*Avoid these colours/);
+    await page.locator("#marks").click();
+    assert.equal(await page.getByRole("checkbox", { name: /Colour.*Unrated.*Later assessment/ }).count(), 1, await page.locator("#tray").innerText());
+    assert.equal(await page.getByRole("checkbox", { name: /Typography.*5 ★/ }).isChecked(), false);
+    await page.locator("#closeTray").click();
+    await page.setViewportSize({ width: 1280, height: 800 });
     await page.locator("#tile99").click();
     await page.locator("#compare").click();
     await page.waitForSelector("#sourceBoard canvas");
@@ -62,7 +110,7 @@ const assert = require("node:assert/strict");
     }
     assert.deepEqual(errors, []);
     console.log(
-      "Passed batch sizes, marking, persistence, follow-up, comparison, mobile and PNG dimensions.",
+      "Passed legacy migration, independent judgments, palette avoidance, saved feedback, batch sizes, comparison, mobile and PNG export.",
     );
   } finally {
     await browser.close();

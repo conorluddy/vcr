@@ -458,3 +458,12 @@ progress {
     height: clamp(180px, 47dvh, 440px);
   }
 }
+.input-summary,
+.tray article > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 8px;
+  overflow-wrap: anywhere;
+}
