@@ -75,6 +75,10 @@ export function buildPlugin(harnessRoot: string, outputDirectory = join(harnessR
     if (existsSync(join(harnessRoot, "skills", skill, "SKILL.md"))) cpSync(join(harnessRoot, "skills", skill), join(outputDirectory, "skills", skill), { recursive: true });
   }
   cpSync(join(harnessRoot, "agents"), join(outputDirectory, "agents"), { recursive: true });
+  for (const file of ["index.html", "art.js", "studio.js", "studio.css", "fonts"]) {
+    const path = join("apps/design-studio", file);
+    cpSync(join(harnessRoot, path), join(outputDirectory, path), { recursive: true });
+  }
   const examplesRoot = join(harnessRoot, "examples");
   cpSync(examplesRoot, join(outputDirectory, "examples"), { recursive: true, filter: (source) => !SKIPPED_DIRECTORIES.has(basename(source)) && !isRepoOnlyExample(examplesRoot, source) });
   writeManifests(outputDirectory, version.value);

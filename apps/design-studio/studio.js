@@ -129,6 +129,18 @@ async function init() {
     }
     if (project.asset) project.picture = await loadImage(project.asset);
   }
+  const seedElement = by("launch-seed");
+  if (seedElement && !location.hash) {
+    const seed = JSON.parse(seedElement.textContent);
+    const existing = projects.find(project => project.id === seed.id);
+    if (existing) {
+      location.replace(path(existing, existing.rounds.length - 1));
+      return;
+    }
+    home();
+    form(false, seed);
+    return;
+  }
   route();
 }
 function loadImage(url) {
@@ -264,7 +276,7 @@ function inputSummary(container, refs, selectable = false) {
   }
 }
 
-function form(next) {
+function form(next, seed) {
   const refs = next ? selectedInputs(p) : [];
   dialog.innerHTML =
     '<form><div class="row"><h2>' +
@@ -306,7 +318,7 @@ function form(next) {
       let project = p;
       if (!next) {
         project = {
-          id: uid(),
+          id: seed?.id || uid(),
           name: f.get("name").trim(),
           brief: f.get("brief").trim(),
           copy: f.get("copy"),
@@ -324,8 +336,10 @@ function form(next) {
             reader.onerror = reject;
             reader.readAsDataURL(file);
           });
-          project.picture = await loadImage(project.asset);
+        } else if (seed?.asset) {
+          project.asset = seed.asset;
         }
+        if (project.asset) project.picture = await loadImage(project.asset);
       }
       const r = {
         id: uid(),
@@ -353,6 +367,26 @@ function form(next) {
       submit.disabled = false;
     }
   };
+  if (seed) {
+    const fields = dialog.querySelector("form");
+    for (const key of ["name", "brief", "copy", "width", "height", "count"]) {
+      if (seed[key] !== undefined) fields.elements[key].value = seed[key];
+    }
+    if (seed.asset) {
+      const preview = document.createElement("img");
+      preview.className = "crop";
+      preview.alt = "Supplied image";
+      preview.src = seed.asset;
+      fields.elements.image.before(preview);
+    }
+    const missing = ["name", "brief", "copy"].find(key => !fields.elements[key].value.trim());
+    if (missing) {
+      fields.elements[missing].focus();
+      fields.elements[missing].reportValidity();
+    } else {
+      fields.requestSubmit(fields.querySelector("button.primary"));
+    }
+  }
 }
 async function generate(project, r) {
   if (jobs.has(r.id)) return;

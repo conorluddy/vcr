@@ -4,6 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import { applyCaptureSetup, formatCaptureSetupPlan, planCaptureSetup, runCapture } from "./capture.js";
 import { parsePreviewOptions, runPreview } from "./preview.js";
 import { COMMANDS, findCommand, findCommandGroup, formatCommandHelp, formatGlobalUsage, GLOBAL_FLAGS } from "./commands.js";
+import { launchStudio } from "./studio.js";
 import { buildCatalogIndex, formatToolStatusTable, writeCatalogIndex } from "./catalog.js";
 import { filterPillarRules, findPillarRule, formatPillarRule, formatPillarRuleList, loadPillarRules, loadPillars, readKnowledgeBaseSection, renderReferencesIndex, writeReferencesIndex } from "./references.js";
 import { DEFAULT_LINT_SAMPLES, formatLintReport, parseSampleTimes, runLint } from "./lint.js";
@@ -62,6 +63,13 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
   const repositoryRoot = roots.harness;
   const harnessVersion = readHarnessVersion(roots.harness);
   if (!harnessVersion.ok) return failWith(harnessVersion.error, asJson);
+
+  if (command === "studio" && !subcommand) {
+    const result = launchStudio(repositoryRoot, roots.workspace, text(options.session), text(options.input), options["print-url"] === true);
+    if (!result.ok) return failWith(result.error, asJson);
+    print(asJson ? result.value : result.value.url);
+    return 0;
+  }
 
   if (command === "status" && options["brief"] === true) {
     const storageWarnings = roots.workspace ? storageReport({ workspace: roots.workspace, machine: roots.machine }, loadBudgets(roots.workspace)).warnings : [];

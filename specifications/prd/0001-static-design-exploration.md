@@ -23,7 +23,7 @@ Freehand layout editing, video timelines, print preflight and collaborative appr
 
 The product is a single-person browser studio for static graphic design. Its deliverable is a finished image. The person can reach that image through one round or return days later to combine decisions from several design directions.
 
-The [working prototype](../../apps/design-studio/index.html) runs locally. It accepts copy, an optional image and a brief, generates procedural layouts, displays a contact sheet, saves independent ratings and notes on regions, previews selected judgments for procedural generation, retains the feedback used by each new round, compares a candidate with its references and exports PNG. Workspaces live in the browser. The following requirements describe the target product. Agent launch, AI generation, explicit branch history, editable categories and the workspace-wide details sheet are proposed capabilities.
+The [working prototype](../../apps/design-studio/index.html) runs locally. It accepts copy, an optional image and a brief, generates procedural layouts, displays a contact sheet, saves independent ratings and notes on regions, previews selected judgments for procedural generation, retains the feedback used by each new round, compares a candidate with its references and exports PNG. Workspaces live in the browser. The following requirements describe the target product. The `studio` skill and `vcr studio` open a local browser with a new or existing exploration. AI generation, explicit branch history, editable categories and the workspace-wide details sheet are proposed capabilities.
 
 ## Requirements
 
@@ -31,7 +31,7 @@ The [working prototype](../../apps/design-studio/index.html) runs locally. It ac
 
 Home offers **New exploration** and recent workspaces with their names and last activity. Starting manually opens a brief. Opening a recent workspace restores the last visited round. Each workspace, round and variant has a restorable address. Opening a variant directly gives the person a route back to its contact sheet.
 
-An agent can also launch the studio from an existing conversation. “Show me 20 directions for this brief” should use the supplied brief, copy and assets, start the requested batch and open its sheet. If required information is missing, open the prefilled brief with those fields identified. A request to inspect an existing exploration opens it without starting a batch. Retrying the same launch after a lost response must return the same round. The command spelling and host integration remain open.
+An agent can also launch the studio from an existing conversation. “Show me 20 directions for this brief” should use the supplied brief, copy and assets, start the requested batch and open its sheet. If required information is missing, open the prefilled brief with those fields identified. A request to inspect an existing exploration opens it without starting a batch. Retrying the same launch after a lost response must return the same round. Local desktop launch uses the studio skill and CLI.
 
 ### 2. Brief and first generation
 
@@ -129,4 +129,4 @@ These are proposed release tests.
 2. **Assisted generation.** Connect the conversation launcher and an image-generation path. Verify what the generator actually receives and measure whether users recognise their selected preferences in the results.
 3. **Production trial.** Run the usability, variation, feedback and recovery tests above on real briefs before treating the product as ready for routine use.
 
-Generator selection, host integration, workspace portability beyond one browser and the set of exactly reproducible properties remain open. Choose them against the behaviours and release tests above.
+Generator selection, remote host integration, workspace portability beyond one browser and the set of exactly reproducible properties remain open. Choose them against the behaviours and release tests above.
