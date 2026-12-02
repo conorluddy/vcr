@@ -18,9 +18,28 @@
     &:hover:not(:disabled) {
       border-color: var(--vcr-line-hover);
     }
+
+    &[data-density="compact"] {
+      gap: var(--vcr-space-3);
+      min-inline-size: 0;
+      block-size: auto;
+      padding: var(--vcr-space-2) var(--vcr-space-4);
+      border-color: var(--vcr-line-strong);
+      background: transparent;
+      color: var(--vcr-text-primary);
+      font-family: var(--font-vcr-mono);
+      font-size: var(--vcr-font-size-label);
+      letter-spacing: var(--vcr-tracking-ui);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
   }
 
   .position {
+    .select[data-density="compact"] & {
+      color: inherit;
+    }
+
     color: var(--vcr-text-tertiary);
     font-family: var(--font-vcr-mono);
     font-size: var(--vcr-font-size-label);

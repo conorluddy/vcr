@@ -15,6 +15,10 @@
     white-space: nowrap;
   }
 
+  .index {
+    color: var(--vcr-text-tertiary);
+  }
+
   .rule {
     flex: 1;
     block-size: 1px;

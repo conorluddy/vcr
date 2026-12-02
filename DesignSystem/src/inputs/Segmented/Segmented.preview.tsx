@@ -9,6 +9,7 @@ renderPreview(
     </PreviewRow>
     <PreviewRow>
       <Segmented aria-label="Format" options={["PNG", "JPG", "SVG"]} value="PNG" />
+      <Segmented aria-label="Typography" density="compact" options={["GUIDE", "LOCK"]} value="LOCK" />
       <div style={{ width: 240 }}>
         <Segmented
           aria-label="Format"

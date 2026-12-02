@@ -9,5 +9,7 @@ renderPreview(
     <SignalMark tone="phosphor" />
     <SignalMark shape="diamond" />
     <SignalMark shape="diamond-outline" />
+    <SignalMark tone="quiet" />
+    <SignalMark tone="quiet" shape="diamond-outline" />
   </PreviewRow>,
 );

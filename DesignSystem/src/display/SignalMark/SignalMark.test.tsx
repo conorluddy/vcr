@@ -8,3 +8,8 @@ test("is hidden from assistive technology and sized by shape", () => {
   expect(mark.getAttribute("aria-hidden")).toBe("true");
   expect(mark.style.getPropertyValue("--signal-size")).toBe("8px");
 });
+
+test("takes the quiet tone for marks beside tertiary text", () => {
+  const { container } = render(<SignalMark tone="quiet" shape="diamond-outline" />);
+  expect((container.firstElementChild as HTMLElement).dataset.tone).toBe("quiet");
+});

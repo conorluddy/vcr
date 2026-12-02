@@ -6,7 +6,6 @@ export { Button } from "./actions/Button/Button";
 export type { ButtonProps, ButtonVariant } from "./actions/Button/Button.types";
 export { IconButton } from "./actions/IconButton/IconButton";
 export type { IconButtonProps } from "./actions/IconButton/IconButton.types";
-
 // === DISPLAY ===
 export { GroupHeader } from "./display/GroupHeader/GroupHeader";
 export type { GroupHeaderProps } from "./display/GroupHeader/GroupHeader.types";
@@ -20,7 +19,6 @@ export { SignalMark } from "./display/SignalMark/SignalMark";
 export type { SignalMarkProps, SignalShape, SignalTone } from "./display/SignalMark/SignalMark.types";
 export { Tag } from "./display/Tag/Tag";
 export type { TagProps, TagVariant } from "./display/Tag/Tag.types";
-
 // === INPUTS ===
 export { Checkbox } from "./inputs/Checkbox/Checkbox";
 export type { CheckboxProps } from "./inputs/Checkbox/Checkbox.types";
@@ -46,6 +44,17 @@ export { Switch } from "./inputs/Switch/Switch";
 export type { SwitchProps } from "./inputs/Switch/Switch.types";
 export { Textarea } from "./inputs/Textarea/Textarea";
 export type { TextareaProps } from "./inputs/Textarea/Textarea.types";
+// === PRIMITIVES ===
+export { ArtworkPlaceholder, WireframeBox } from "./primitives/ArtworkPlaceholder/ArtworkPlaceholder";
+export type {
+  ArtworkPattern,
+  ArtworkPlaceholderProps,
+  WireframeBoxProps,
+} from "./primitives/ArtworkPlaceholder/ArtworkPlaceholder.types";
+export { Divider } from "./primitives/Divider/Divider";
+export type { DividerOrientation, DividerProps, DividerTone } from "./primitives/Divider/Divider.types";
+export { GlassPanel } from "./primitives/GlassPanel/GlassPanel";
+export type { GlassElevation, GlassLevel, GlassPanelProps } from "./primitives/GlassPanel/GlassPanel.types";
 
 // === REVIEW ===
 export { CropThumb } from "./review/CropThumb/CropThumb";
@@ -68,12 +77,11 @@ export type { StarRatingDensity, StarRatingProps } from "./review/StarRating/Sta
 export { VariantTile } from "./review/VariantTile/VariantTile";
 export type { VariantState, VariantTileProps } from "./review/VariantTile/VariantTile.types";
 // === SHARED ===
+export type { ControlDensity } from "./shared/controlDensity.types";
 export type { ControlSize } from "./shared/controlSize.types";
 // === SURFACES ===
 export { FaultCard } from "./surfaces/FaultCard/FaultCard";
 export type { FaultCardProps } from "./surfaces/FaultCard/FaultCard.types";
-export { GlassPanel } from "./surfaces/GlassPanel/GlassPanel";
-export type { GlassElevation, GlassLevel, GlassPanelProps } from "./surfaces/GlassPanel/GlassPanel.types";
 export { ModeBar } from "./surfaces/ModeBar/ModeBar";
 export type { ModeBarProps } from "./surfaces/ModeBar/ModeBar.types";
 export { StatusMessage } from "./surfaces/StatusMessage/StatusMessage";

@@ -12,6 +12,7 @@ export function Segmented({
   isGlass = false,
   size = "desktop",
   isStretched = false,
+  density = "regular",
   className,
   ...divAttributes
 }: SegmentedProps) {
@@ -21,6 +22,7 @@ export function Segmented({
       data-glass={isGlass || undefined}
       data-size={size}
       data-stretched={isStretched || undefined}
+      data-density={density}
       {...divAttributes}
     >
       {options.map(toOption).map((option) => (

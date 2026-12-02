@@ -29,3 +29,10 @@ describe("Select", () => {
     );
   });
 });
+
+test("compact density shows a menu glyph and keeps the position for screen readers", () => {
+  render(<Select label="Category" options={["Typography", "Colour"]} value="Typography" density="compact" />);
+  const trigger = screen.getByRole("button", { name: "Category: Typography, 1 of 2" });
+  expect(trigger.dataset.density).toBe("compact");
+  expect(trigger.textContent).toBe("Typography▾");
+});

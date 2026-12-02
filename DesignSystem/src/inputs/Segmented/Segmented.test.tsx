@@ -16,3 +16,10 @@ test("marks the selected segment and reports a new value", () => {
   fireEvent.click(screen.getByRole("button", { name: "JPG" }));
   expect(handleValueChange).toHaveBeenCalledWith("jpg");
 });
+
+test("compact density marks the group for inline toggles", () => {
+  const { container } = render(
+    <Segmented options={["Guide", "Lock"]} value="Lock" density="compact" aria-label="Typography" />,
+  );
+  expect((container.firstElementChild as HTMLElement).dataset.density).toBe("compact");
+});

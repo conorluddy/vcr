@@ -24,6 +24,16 @@
       block-size: auto;
       font-size: var(--vcr-font-size-value-small);
     }
+
+    &[data-density="compact"] {
+      display: inline-flex;
+      gap: 0;
+      block-size: auto;
+      padding: 0;
+      border-color: var(--vcr-bone);
+      border-radius: var(--vcr-radius-control);
+      font-size: var(--vcr-font-size-label);
+    }
   }
 
   .segment {
@@ -55,6 +65,18 @@
 
     .segmented[data-size="mobile"] & {
       block-size: var(--vcr-height-footer);
+    }
+
+    .segmented[data-density="compact"] & {
+      block-size: auto;
+      min-inline-size: 0;
+      padding: var(--vcr-space-2) var(--vcr-space-4);
+      border-radius: 0;
+      color: var(--vcr-text-tertiary);
+    }
+
+    .segmented[data-density="compact"] &[aria-pressed="true"] {
+      color: var(--vcr-text-on-bone);
     }
 
     .segmented[data-stretched] & {

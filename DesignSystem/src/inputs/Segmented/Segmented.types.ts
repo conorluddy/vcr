@@ -1,4 +1,5 @@
 import type { FieldsetHTMLAttributes } from "react";
+import type { ControlDensity } from "../../shared/controlDensity.types";
 import type { ControlSize } from "../../shared/controlSize.types";
 
 // === TYPES ===
@@ -19,4 +20,6 @@ export interface SegmentedProps extends Omit<FieldsetHTMLAttributes<HTMLFieldSet
   size?: ControlSize | undefined;
   /** Share the width equally between segments. */
   isStretched?: boolean | undefined;
+  /** Default "regular", a 40px bar. "compact" is an inline two-cell toggle in a row, e.g. GUIDE / LOCK. Desktop only. */
+  density?: ControlDensity | undefined;
 }

@@ -10,6 +10,7 @@ export function Select({
   options,
   value,
   onValueChange,
+  density = "regular",
   className,
   ...buttonAttributes
 }: SelectProps) {
@@ -21,6 +22,7 @@ export function Select({
       {...buttonAttributes}
       type="button"
       className={joinClassNames(styles.select, className)}
+      data-density={density}
       aria-label={
         options.length === 0
           ? `${label}: no options`
@@ -35,7 +37,7 @@ export function Select({
     >
       <span>{options[selectedIndex] ?? "—"}</span>
       <span className={styles.position} aria-hidden="true">
-        {position}
+        {density === "compact" ? "▾" : position}
       </span>
     </button>
   );

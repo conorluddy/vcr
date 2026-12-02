@@ -18,6 +18,7 @@ export interface ComponentEntry {
 
 /** Folder name → section title, in the order the artifact shows them. */
 export const COMPONENT_GROUPS: ReadonlyArray<readonly [folder: string, title: string]> = [
+  ["primitives", "Primitives"],
   ["actions", "Actions"],
   ["display", "Display"],
   ["inputs", "Inputs"],
