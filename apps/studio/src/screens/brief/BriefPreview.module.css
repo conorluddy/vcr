@@ -1,0 +1,127 @@
+.preview {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(416px, 100%);
+}
+
+.backing {
+  --artboard-max-height: min(480px, calc(62vh - 40px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background: var(--vcr-artboard-backing);
+}
+
+.artboard {
+  position: relative;
+  width: min(376px, calc(var(--artboard-max-height) * var(--artboard-ratio)));
+  background: var(--vcr-placeholder);
+  overflow: hidden;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.imageLabel {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 1;
+  font-family: var(--font-vcr-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--vcr-ink-3);
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-vcr-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--vcr-text-tertiary);
+}
+
+.note {
+  margin: 0;
+  font-size: 11px;
+  color: var(--vcr-text-tertiary);
+}
+
+.summary {
+  width: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-vcr-mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: var(--vcr-text-strong);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 10px;
+  margin-bottom: 10px;
+  border-top: 1px solid var(--vcr-line);
+}
+
+.label {
+  margin: 4px 0 0;
+  font-family: var(--font-vcr-mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--vcr-text-tertiary);
+}
+
+.value,
+.mono,
+.quiet,
+.variation {
+  margin: 0;
+  color: var(--vcr-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.mono {
+  font-family: var(--font-vcr-mono);
+  font-size: 11px;
+}
+
+.quiet {
+  color: var(--vcr-text-quiet);
+}
+
+.variation {
+  padding-top: 10px;
+  border-top: 1px solid var(--vcr-line);
+  color: var(--vcr-text-secondary);
+}

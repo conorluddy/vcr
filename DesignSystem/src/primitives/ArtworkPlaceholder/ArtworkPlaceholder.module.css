@@ -1,0 +1,32 @@
+@layer vcr.components {
+  .artworkPlaceholder {
+    position: relative;
+    overflow: hidden;
+    inline-size: 100%;
+    background: var(--vcr-artboard-backing);
+
+    &[data-pattern="solid"] {
+      background: var(--vcr-placeholder);
+    }
+
+    &[data-pattern="hatch"] {
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--vcr-hatch-ink) 0 2px,
+        var(--vcr-hatch-light) 2px 9px
+      );
+    }
+  }
+
+  .image {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .wireframeBox {
+    position: absolute;
+    border: 1px solid var(--vcr-placeholder-stroke);
+  }
+}

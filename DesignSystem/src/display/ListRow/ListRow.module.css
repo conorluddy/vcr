@@ -1,0 +1,54 @@
+@layer vcr.components {
+  .listRow {
+    --row-inset: var(--vcr-space-7);
+    --row-indent: var(--vcr-space-8);
+
+    display: flex;
+    align-items: center;
+    gap: var(--vcr-space-6);
+    padding-block: var(--vcr-space-5);
+    padding-inline: calc(var(--row-inset) + var(--row-depth) * var(--row-indent)) var(--row-inset);
+    color: var(--vcr-text-primary);
+    font-family: var(--font-vcr-sans);
+    font-size: var(--vcr-font-size-body);
+    transition: background-color var(--vcr-duration-fast) var(--vcr-easing-standard);
+
+    &[data-density="compact"] {
+      --row-inset: var(--vcr-space-5);
+
+      gap: var(--vcr-space-5);
+      padding-block: var(--vcr-space-3);
+    }
+
+    &[data-divider] {
+      border-block-end: 1px solid var(--vcr-line-divider);
+    }
+
+    &[data-selected] {
+      background: var(--vcr-fill-active);
+      box-shadow: inset 1px 0 0 var(--vcr-bone);
+    }
+  }
+
+  .leading,
+  .trailing {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--vcr-space-4);
+  }
+
+  .body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-inline-size: 0;
+  }
+
+  .title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
