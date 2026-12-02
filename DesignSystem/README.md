@@ -1,6 +1,6 @@
 # DesignSystem
 
-VCRStudio, the design system for the design studio: tokens, 30 React components with CSS modules, and the build that publishes them as a Claude Design System artifact. The brand book is [`docs/README.md`](docs/README.md); read it before designing with the system.
+VCRStudio, the design system for the design studio: tokens, 32 React components with CSS modules, and the build that publishes them as a Claude Design System artifact. The brand book is [`docs/README.md`](docs/README.md); read it before designing with the system.
 
 ## Layout
 
