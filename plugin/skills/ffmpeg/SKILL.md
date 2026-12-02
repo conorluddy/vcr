@@ -29,11 +29,13 @@ Validated 8.0.1 on macOS arm64 and 6.1.1 on Linux x86_64 (2026-11-04), see `exam
 
 ## Smoke test
 ```text
-vcr example create ffmpeg-assembly && (cd examples/ffmpeg-assembly && ./run.sh)
-# expect: ffmpeg-assembly: OK  (48 frames at 24 fps = 2.000000 s, aac audio 48 kHz)
+examples/ffmpeg-assembly/run.sh
+# expect: ffmpeg-assembly: OK
 ```
+Outside the VCR repository, `vcr example create ffmpeg-assembly` copies the example into the workspace first. It builds 48 frames at 24 fps with a 2 s 440 Hz tone, muxes them with `-shortest`, and diffs the streams and format of `ffprobe` against `expected/` (2.000000 s, AAC 48 kHz). Evidence: 8.0.1 on macOS arm64 and 6.1.1 on Linux x86_64.
 
 ## Encode
+Documentation-only in VCR: the fixture encodes H.264 `yuv420p` and nothing else here (see the capability map). Delivery rules for these flags: `DELIVERY-CHROMA-SUBSAMPLING`, `DELIVERY-EVEN-DIMENSIONS`, `DELIVERY-FASTSTART`, `DELIVERY-COLOR-TAGS`, `DELIVERY-MASTER-ALPHA` (read with `vcr rules info <ID>`; the thresholds live there).
 ```text
 ffmpeg -y -i in.mov -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -movflags +faststart out.mp4   # web delivery
 ffmpeg -y -i in.mov -c:v libvpx-vp9 -b:v 0 -crf 30 -pix_fmt yuva420p out.webm                        # web with alpha
@@ -42,12 +44,14 @@ ffmpeg -y -i in.mov -c:v prores_ks -profile:v 4444 -pix_fmt yuva444p10le out.mov
 `yuv420p` needs even dimensions: `-vf "scale=trunc(iw/2)*2:trunc(ih/2)*2"` when in doubt.
 
 ## GIF
+Untested in VCR (documentation only).
 ```text
 ffmpeg -y -framerate 24 -i frames/frame-%04d.png -vf "split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=3" -loop 0 out.gif
 ```
 Build the palette from the frames themselves; without it colours band badly. GIF has 1-bit alpha only, so soft edges need a matte colour. For higher quality, use gifski on the same frames.
 
 ## Mux
+The `-shortest` mux of PNG frames and a tone is shown by the fixture; the `-c:v copy` and `concat` lines are untested. Duration check: `DELIVERY-DURATION-MATCH`.
 ```text
 ffmpeg -y -i video.mp4 -i voice.wav -c:v copy -c:a aac -b:a 192k -shortest out.mp4
 ffmpeg -y -i a.mp4 -i b.mp4 -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0[v]" -map "[v]" out.mp4
@@ -55,6 +59,7 @@ ffmpeg -y -i a.mp4 -i b.mp4 -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0[v]" -m
 `-shortest` ends at the shorter stream; declare which stream is authoritative in the render manifest.
 
 ## Filtergraph
+Untested in VCR (documentation only).
 ```text
 ffmpeg -y -i bg.mp4 -i fg.mov -filter_complex "[0:v][1:v]overlay=x=100:y=50:format=auto[v]" -map "[v]" out.mp4
 ffmpeg -y -i a.mp4 -i b.mp4 -filter_complex "[0:v][1:v]xfade=transition=fade:duration=1:offset=4[v]" -map "[v]" out.mp4
@@ -62,6 +67,7 @@ ffmpeg -y -i a.mp4 -i b.mp4 -filter_complex "[0:v][1:v]xfade=transition=fade:dur
 `format=auto` on overlay keeps the foreground's alpha. Filters run in the input's colour range; PNGs are full range, so set `-color_range pc` awareness deliberately.
 
 ## Probe
+The first command is the fixture's pattern (stream and format JSON); the per-frame command is untested. Constant frame rate check: `DELIVERY-FPS-CONSTANT`.
 ```text
 ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,pix_fmt -show_entries format=duration -of json in.mp4
 ffprobe -v error -select_streams v:0 -show_frames -show_entries frame=pts_time -of csv=p=0 in.mp4 | head
@@ -69,6 +75,7 @@ ffprobe -v error -select_streams v:0 -show_frames -show_entries frame=pts_time -
 The JSON form is what the examples diff against.
 
 ## Image sequences
+The first command matches the fixture; the still hold and the back-to-frames lines are untested.
 ```text
 ffmpeg -y -framerate 30 -i frames/frame-%04d.png -c:v libx264 -pix_fmt yuv420p -movflags +faststart out.mp4
 ffmpeg -y -loop 1 -framerate 30 -i card.png -t 3 -c:v libx264 -pix_fmt yuv420p out.mp4     # hold a still
@@ -84,4 +91,4 @@ ffmpeg -y -i in.mp4 -vf fps=30 frames/frame-%04d.png                            
 - Alpha lost: the codec or pixel format has no alpha; use prores_ks 4444, vp9 yuva420p, or PNG/qtrle.
 
 ## Official docs
-https://ffmpeg.org/documentation.html · https://ffmpeg.org/ffmpeg-filters.html
+https://ffmpeg.org/documentation.html · https://ffmpeg.org/ffmpeg-filters.html (evidence ran 8.0.1 and 6.1.1; pick the manual for your build)
