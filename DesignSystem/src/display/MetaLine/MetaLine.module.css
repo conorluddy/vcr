@@ -1,0 +1,11 @@
+@layer vcr.components {
+  .metaLine {
+    color: var(--vcr-text-tertiary);
+    font-family: var(--font-vcr-mono);
+    font-size: var(--vcr-font-size-label);
+    line-height: 1.3;
+    letter-spacing: var(--vcr-tracking-ui);
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+}

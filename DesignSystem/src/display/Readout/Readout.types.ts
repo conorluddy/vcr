@@ -10,4 +10,6 @@ export interface ReadoutProps extends HTMLAttributes<HTMLDivElement> {
   value: ReactNode;
   /** Default "desktop"; mobile sets the value at 13px. */
   size?: ControlSize | undefined;
+  /** Default "mono", for facts the machine reports. "text" sets the value in sans, for a person's words such as a brief summary. */
+  variant?: "mono" | "text" | undefined;
 }

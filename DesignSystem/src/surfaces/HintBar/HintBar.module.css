@@ -1,0 +1,35 @@
+@layer vcr.components {
+  .hintBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--vcr-space-4);
+    inline-size: max-content;
+    max-inline-size: min(560px, calc(100% - 2 * var(--vcr-space-10)));
+    padding: var(--vcr-space-4) var(--vcr-space-6);
+    color: var(--vcr-text-secondary);
+    font-family: var(--font-vcr-sans);
+    font-size: var(--vcr-font-size-hint);
+    line-height: var(--vcr-line-height-hint);
+
+    &:not([data-placement="inline"]) {
+      position: absolute;
+    }
+
+    &[data-placement^="bottom"] {
+      inset-block-end: var(--vcr-space-10);
+    }
+
+    &[data-placement^="top"] {
+      inset-block-start: var(--vcr-space-10);
+    }
+
+    &[data-placement$="start"] {
+      inset-inline-start: var(--vcr-space-10);
+    }
+
+    &[data-placement$="end"] {
+      inset-inline-end: var(--vcr-space-10);
+    }
+  }
+}

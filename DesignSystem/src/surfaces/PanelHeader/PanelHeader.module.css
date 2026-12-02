@@ -1,0 +1,27 @@
+@layer vcr.components {
+  .panelHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--vcr-space-6);
+    padding: var(--vcr-space-6) var(--vcr-space-7);
+    border-block-end: 1px solid var(--vcr-line-divider);
+    font-family: var(--font-vcr-mono);
+    font-size: var(--vcr-font-size-label);
+    text-transform: uppercase;
+  }
+
+  .title {
+    color: var(--vcr-text-strong);
+    letter-spacing: var(--vcr-tracking-heading);
+    white-space: nowrap;
+  }
+
+  .trailing {
+    display: flex;
+    align-items: center;
+    gap: var(--vcr-space-4);
+    color: var(--vcr-text-tertiary);
+    letter-spacing: var(--vcr-tracking-ui);
+  }
+}

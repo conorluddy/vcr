@@ -18,6 +18,13 @@
     font-size: var(--vcr-font-size-value);
     font-variant-numeric: tabular-nums;
 
+    .readout[data-variant="text"] & {
+      color: var(--vcr-text-primary);
+      font-family: var(--font-vcr-sans);
+      font-size: var(--vcr-font-size-body);
+      font-variant-numeric: normal;
+    }
+
     .readout[data-size="mobile"] & {
       font-size: var(--vcr-font-size-mobile-value);
     }
