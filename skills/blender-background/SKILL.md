@@ -1,6 +1,6 @@
 ---
 name: blender-background
-description: Render Blender scenes headlessly from the macOS app bundle with a Python script, one frame or a range, to PNG with alpha, choosing between Cycles, EEVEE and Workbench and using the compositor. Use for 3D product shots, procedural scenes and compositing passes that enter VCR as image sequences.
+description: Render Blender scenes headlessly from the macOS app bundle with a Python script, one frame or a range, to PNG with alpha, choosing between Cycles, EEVEE and Workbench and using the compositor. Use for 3D product shots, procedural scenes and compositing passes that enter VCR as image sequences; for a light browser scene use three-js instead, and for an exact CAD part build123d.
 ---
 
 # Blender in background mode
@@ -11,6 +11,7 @@ description: Render Blender scenes headlessly from the macOS app bundle with a P
 - Deterministic frame renders from a `.blend` file or a scene built in Python. Blender owns its own clock: VCR asks for frame N, Blender renders frame N.
 - Over Three.js when the look needs path tracing, the compositor, simulation caches or an existing `.blend`.
 - Not on PATH on macOS; call the bundle executable directly. GPU backend and colour management vary per machine; record them in evidence.
+- Pillar rules this guide meets: LIGHT-TONEMAP-EXPLICIT (set the view transform on purpose; see Python scene build) and, for toon looks, MAT-TOON-RAMP-STEPS and MAT-OUTLINE-WIDTH-STABLE (see Toon shading). Read them with `vcr rules info <ID>`; thresholds live there, not here.
 - Licence GPL-3.0 for Blender itself; renders are yours.
 
 ## Capability map
@@ -53,6 +54,7 @@ bpy.ops.render.render(write_still=True)
 ```
 - Set enums by reading valid values rather than guessing; a wrong `scene.render.engine` raises a `TypeError` whose message lists the ids.
 - Seed every randomised modifier and particle system; record `bpy.app.version_string` and the engine in the render manifest.
+- Colour: set `scene.view_settings.view_transform` deliberately (LIGHT-TONEMAP-EXPLICIT) and record it with the engine. The fixture leaves it at the factory default and does not record it, so that choice is untested here; valid ids come from the enum error, as above.
 - Scene time: `scene.frame_set(n)` with `scene.render.fps` and `fps_base` for rational rates (`fps=30000, fps_base=1001` is 29.97).
 
 ## Compositor
@@ -64,6 +66,12 @@ bpy.ops.render.render(write_still=True)
 - Workbench: seconds per frame, byte-stable, no materials beyond flat shading. Fixtures and previews.
 - EEVEE (`BLENDER_EEVEE_NEXT` in 4.2+): real-time quality with shadows and bloom; near-deterministic per machine.
 - Cycles: path traced; set `scene.cycles.samples` and `seed`, and `use_animated_seed = False`. Output varies between GPU and CPU backends, so treat it as visually-equivalent reproducibility (PRD §12), not byte-exact.
+
+## Toon shading (documentation-only, untested in VCR)
+The technique record `toon-shading` routes through Blender, but the evidence is one Workbench still with no stepped shading or outline. Below is what the Blender 4.4 manual describes; treat it as a starting point and verify on your own frames.
+- Stepped shading (EEVEE): a Shader to RGB node into a Color Ramp set to `Constant` interpolation. Use the same step count across the scene and keep filtering nearest (MAT-TOON-RAMP-STEPS). Shader to RGB is documented as EEVEE only.
+- Outlines: Freestyle (`scene.render.use_freestyle`, the view layer's Freestyle settings, line style `thickness`). Hold one thickness for the whole shot so width does not drift between frames (MAT-OUTLINE-WIDTH-STABLE). See the [Freestyle manual](https://docs.blender.org/manual/en/4.4/render/freestyle/index.html).
+- Not verified: determinism of EEVEE or Freestyle output, line-boil behaviour, and whether either survives a platform re-encode.
 
 ## Troubleshooting
 - Blank or black frame: no camera assigned, or no light with Workbench studio lighting disabled.
