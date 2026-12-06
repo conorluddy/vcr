@@ -38,3 +38,37 @@ jobs:
       - run: pnpm test
       - run: pnpm --filter @vcr/design-system verify
       - run: pnpm --filter @vcr/studio verify
+
+  studio-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-studio-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+      # Same capped retry as the check job: the browser download has hung on the runner.
+      - name: Install Chromium
+        timeout-minutes: 10
+        run: |
+          for attempt in 1 2 3; do
+            timeout 180 pnpm --filter @vcr/studio exec playwright install --with-deps chromium && exit 0
+            echo "::warning::Chromium install attempt $attempt failed or timed out; retrying"
+          done
+          exit 1
+      - run: pnpm studio:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: studio-e2e-results
+          path: apps/studio/test-results
+          if-no-files-found: ignore
