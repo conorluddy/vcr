@@ -10,6 +10,7 @@ import { createStudioRepository } from "../storage/studioRepository";
 import { createAssetImageLoader } from "./assetImages";
 import { createDataRevision, type DataRevision } from "./dataRevision";
 import { GenerationRunner } from "./GenerationRunner";
+import { fetchLaunchSeed, openLaunchSession, SESSION_PARAMETER } from "./launchSession";
 
 // === TYPES ===
 
@@ -119,7 +120,22 @@ async function openServices(): Promise<Result<StudioServices>> {
     const { ensureDemoWorkspace } = await import("./demoWorkspace");
     await ensureDemoWorkspace(services);
   }
+  await openRequestedSession(repository.value);
   return { ok: true, value: services };
+}
+
+/** `?session=<slug>` comes from `vcr studio --session`: seed or reopen it, then move the address to its screen. */
+async function openRequestedSession(repository: StudioRepository): Promise<void> {
+  const slug = new URLSearchParams(window.location.search).get(SESSION_PARAMETER);
+  if (!slug) {
+    return;
+  }
+  try {
+    const outcome = await openLaunchSession(repository, slug, await fetchLaunchSeed(slug));
+    window.history.replaceState(null, "", outcome.ok ? outcome.value.path : "/new");
+  } catch {
+    window.history.replaceState(null, "", "/");
+  }
 }
 
 function StorageFailure({ message }: { message: string }) {

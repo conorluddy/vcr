@@ -20,6 +20,8 @@ environment/*.local.json
 .vscode/
 node_modules/
 dist/
+# The plugin ships the built studio app (vcr studio serves it).
+!plugin/apps/studio/dist/
 coverage/
 *.tsbuildinfo
 
