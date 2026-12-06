@@ -1,0 +1,37 @@
+.message {
+  margin: auto;
+  max-width: 420px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--vcr-text-secondary);
+}
+
+.messageHeading {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  color: var(--vcr-text-primary);
+}
+
+.historyLink,
+.topBarLink {
+  font-family: var(--font-vcr-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--vcr-text-secondary);
+  text-decoration: none;
+}
+
+.historyLink {
+  padding: 5px 8px;
+  border: 1px solid var(--vcr-line);
+  border-radius: 2px;
+}
+
+.historyLink:hover,
+.topBarLink:hover {
+  color: var(--vcr-text-primary);
+}

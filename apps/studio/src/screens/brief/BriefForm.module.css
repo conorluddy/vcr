@@ -1,0 +1,170 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.label {
+  font-family: var(--font-vcr-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--vcr-text-tertiary);
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+}
+
+.error {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: var(--vcr-text-primary);
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--vcr-text-tertiary);
+}
+
+.copyList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--vcr-line);
+  border-radius: 2px;
+}
+
+.copyLine {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px 0 10px;
+  border-bottom: 1px solid var(--vcr-line-divider);
+}
+
+.lineNumber {
+  font-family: var(--font-vcr-mono);
+  font-size: 9px;
+  color: var(--vcr-text-quiet);
+}
+
+.lineInput {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--vcr-text-primary);
+  font: inherit;
+}
+
+.lineInput:focus-visible {
+  outline: 1px solid var(--vcr-bone);
+  outline-offset: 2px;
+}
+
+.addLine {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  padding-left: 4px;
+}
+
+.asset {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--vcr-line);
+  border-radius: 2px;
+}
+
+.thumb {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 1px;
+  background: repeating-linear-gradient(-45deg, var(--vcr-hatch-ink) 0 2px, var(--vcr-hatch-light) 2px 9px);
+}
+
+.assetText {
+  flex: 1;
+  min-width: 0;
+}
+
+.assetName {
+  color: var(--vcr-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assetMeta {
+  font-family: var(--font-vcr-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--vcr-text-tertiary);
+}
+
+.upload {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  min-height: 44px;
+  border: 1px dashed var(--vcr-line-strong);
+  border-radius: 2px;
+  font-family: var(--font-vcr-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--vcr-text-secondary);
+  cursor: pointer;
+  position: relative;
+}
+
+.upload:focus-within {
+  outline: 1px solid var(--vcr-bone);
+  outline-offset: 2px;
+}
+
+.fileInput {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Match the canvas: field labels are small mono caps, the name is set in sans. */
+.form label {
+  font-family: var(--font-vcr-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vcr-text-tertiary);
+}
+
+.nameField input {
+  font-family: var(--font-vcr-sans);
+  font-size: 12px;
+}

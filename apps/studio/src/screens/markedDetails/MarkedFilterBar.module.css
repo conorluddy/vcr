@@ -1,0 +1,20 @@
+.bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.label {
+  font-family: var(--font-vcr-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--vcr-text-tertiary);
+}
+
+.divider {
+  width: 1px;
+  height: 14px;
+  background: var(--vcr-line-strong);
+  margin: 0 4px;
+}
