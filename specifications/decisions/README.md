@@ -17,6 +17,7 @@ One line on what each record decides. Status and date are in the generated [`IND
 - 0012 — what a person stated, a tool measured and a model judged are kept in separate, labelled fields; no agent writes a person's statement and a judged field never satisfies a stated check.
 - 0013 — models are chosen per agent in the workspace (`vcr.json` `models`); the agent definition is the default and VCR never recommends or validates a model name.
 - 0014 — a video's look is approved on look frames (stills, a recorded human choice) before motion; stills are a stage, not a project type.
+- 0015 — the VCRStudio design system and studio app are an experimental, scoped exception to ADR-0002's no-editor rule.
 
 One file per decision, `NNNN-kebab-title.md`, managed with `whatwhy` (`node scripts/whatwhy.mjs`; see the process section of `AGENTS.md`). Create a record with `whatwhy new adr "<title>"` from `TEMPLATE.md`, and change its status with `whatwhy accept|reject|deprecate <ID>`; never edit an `id`, a number or a `status` by hand. An accepted record is frozen once merged: supersede it with a new one.
 

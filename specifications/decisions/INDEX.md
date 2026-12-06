@@ -17,3 +17,4 @@
 | [ADR-0012](0012-stated-measured-judged-kept-apart.md) | Stated, measured and judged are kept apart | accepted | 2026-11-21 |
 | [ADR-0013](0013-models-chosen-per-agent-in-workspace.md) | Models are chosen per agent, in the workspace | accepted | 2026-11-21 |
 | [ADR-0014](0014-look-approved-in-stills-before-motion.md) | A look is approved in stills before motion | proposed | 2026-11-21 |
+| [ADR-0015](0015-vcrstudio-design-system-and-studio-app-are-experimental-exceptions-to-headless.md) | The VCRStudio design system and studio app are an experimental exception to headless | proposed | 2026-12-06 |
