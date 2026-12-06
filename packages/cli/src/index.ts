@@ -162,7 +162,7 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
     if (asJson) print(report);
     else {
       for (const diagnostic of report.diagnostics) {
-        print(`${diagnostic.severity.toUpperCase()} ${diagnostic.file}${diagnostic.path}: ${diagnostic.message}${diagnostic.suggestion ? ` (${diagnostic.suggestion})` : ""}`);
+        print(`${diagnostic.severity.toUpperCase()}${diagnostic.code ? ` ${diagnostic.code}` : ""} ${diagnostic.file}${diagnostic.path}: ${diagnostic.message}${diagnostic.suggestion ? ` (${diagnostic.suggestion})` : ""}`);
       }
       print(`${report.filesChecked} files checked, ${report.diagnostics.length} diagnostics`);
     }

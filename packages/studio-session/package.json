@@ -1,0 +1,14 @@
+{
+  "name": "@vcr/studio-session",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The studio session folder contract (PRD-0002 §1, ADR-0016): types, round status transitions and cross-file checks shared by the CLI and the studio app.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "license": "Apache-2.0"
+}

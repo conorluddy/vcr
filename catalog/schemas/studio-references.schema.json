@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vcr.local/schemas/studio-references.schema.json",
+  "title": "VCR studio session references",
+  "description": "studio/<session>/references/references.json: the files copied into references/ and where each came from (PRD-0002 §4, ADR-0011, ADR-0012).",
+  "type": "object",
+  "required": ["schema_version", "references"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\." },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "file", "role", "sha256", "provenance", "note", "added_at"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$" },
+          "file": { "type": "string", "pattern": "^[^/.][^/]*$", "description": "A file name inside references/." },
+          "role": { "enum": ["fixed", "guide"] },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "provenance": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": ["kind", "source_path"],
+                "properties": { "kind": { "const": "file" }, "source_path": { "type": "string", "minLength": 1 } },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": ["kind", "item_id"],
+                "properties": { "kind": { "const": "inspiration" }, "item_id": { "type": "string", "minLength": 1 } },
+                "additionalProperties": false
+              }
+            ]
+          },
+          "note": { "type": ["string", "null"], "description": "The person's own words, kept apart from agent observations." },
+          "added_at": { "type": "string", "format": "date-time" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
