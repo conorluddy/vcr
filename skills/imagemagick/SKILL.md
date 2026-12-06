@@ -1,6 +1,6 @@
 ---
 name: imagemagick
-description: Generate, convert, inspect, compare and montage images from the CLI with ImageMagick 7 (`magick`). Use for test frames, contact sheets, pixel probes, alpha checks and image-sequence fixes in VCR.
+description: Generate, convert, inspect, compare and montage images from the CLI with ImageMagick 7 (`magick`). Load for test frames, contact sheets, pixel probes, alpha checks and image-sequence fixes in VCR; use FFmpeg for video, libvips for fast bulk resizing and OpenImageIO for EXR or colour-managed work.
 ---
 
 # ImageMagick 7
@@ -14,17 +14,25 @@ description: Generate, convert, inspect, compare and montage images from the CLI
 ## Capability map
 ImageMagick 7's CLI surface is grouped around `magick` (read, transform, compose, draw and write images), `identify` (image properties), `compare` (image differences), `montage` (contact sheets), and `mogrify` (in-place batch transforms). The broad `magick` command covers format conversion, resize/crop, colour, layers, masks, drawing, annotations and metadata; consult the [command-line tools guide](https://imagemagick.org/script/command-line-tools.php/) and [command-line options](https://imagemagick.org/script/command-line-options.php/) for exact syntax and delegates.
 
-Existing VCR evidence directly exercises synthetic drawing via `magick` in `ffmpeg-assembly`. The card also records `identify` and alpha-statistics use in other fixtures, but those operations are not directly cited in retained evidence; compare, montage, mogrify, broad transforms, delegates and colour-managed workflows remain untested by VCR evidence. Discovery of a CLI command does not imply VCR support.
+Existing VCR evidence directly exercises synthetic drawing via `magick` in `examples/ffmpeg-assembly` (macOS arm64, 7.1.2-15; Linux x86_64, 6.9.12-98 through a shim). Other examples call `identify` and alpha statistics, but no retained evidence cites them, so those recipes are documentation-only; compare, montage, mogrify, broad transforms, delegates and colour-managed workflows remain untested by VCR evidence. Discovery of a CLI command does not imply VCR support.
 
 ## Install and doctor
 ```text
 brew install imagemagick
 magick --version | head -1   # expect: Version: ImageMagick 7.x
 ```
-Validated: 7.1.2-15 on macOS arm64, see `examples/ffmpeg-assembly` and `examples/browser-capture`.
+Run `pnpm vcr doctor`; this guide never means the tool is installed. Evidence covers ImageMagick 7.1.2-15 on macOS arm64 and, separately, ImageMagick 6.9.12-98 on Linux x86_64 reached through a `magick` to `convert` shim (v6 syntax is not otherwise tested).
+
+## Smoke test
+```text
+examples/ffmpeg-assembly/run.sh   # expect: ffmpeg-assembly: OK
+```
+`magick` draws 48 numbered 320x180 frames, FFmpeg muxes them, and ffprobe must count 48 h264 frames (see `examples/ffmpeg-assembly`). The frames are not kept, so the check is indirect; only the drawing recipe below is shown by this fixture.
 
 ## Recipes
-Synthetic frame with a per-frame marker (no fonts needed):
+Only the first recipe is shown by the fixture; the others are from the official docs and untested in VCR.
+
+Synthetic frame (tested) with a per-frame marker (no fonts needed):
 ```text
 magick -size 320x180 "xc:hsl(120,60%,30%)" -fill white -draw "rectangle 0,0 60,20" frame-0010.png
 ```
@@ -45,9 +53,16 @@ Perceptual difference between two renders:
 magick compare -metric AE -fuzz 1% a.png b.png diff.png
 ```
 
+## Techniques (untested)
+Technique records that list ImageMagick: `duotone`, `film-grain`, `halftone-screen`, `device-framing` (`pnpm vcr techniques info <id>`). Their own limits say the evidence draws solid frames and does not cover colour mapping, grain or compositing. A starting point for duotone, documentation-only (grey, then a two-colour ramp, [`+level-colors`](https://imagemagick.org/script/command-line-options.php#level-colors)):
+```text
+magick in.png -colorspace Gray +level-colors "#101820","#f2d16b" out.png
+```
+Declare a seed for any grain or noise so a re-render matches (`FX-SEED-DECLARED`), and inspect alpha edges after any resample (`FX-PREMULT-EDGES`); `vcr rules info <ID>` owns both rules' thresholds.
+
 ## Troubleshooting
 - `unable to read font`: pass `-font /System/Library/Fonts/Supplemental/Arial.ttf` or avoid text.
-- `convert` is deprecated in v7; always call `magick`.
+- `convert` is deprecated in v7; always call `magick`. On a host with ImageMagick 6 only, the fixture ran through a `magick` to `convert` shim; syntax beyond the fixture is untested there.
 
 ## Official docs
 https://imagemagick.org/script/command-line-tools.php

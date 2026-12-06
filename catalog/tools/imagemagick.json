@@ -103,7 +103,8 @@
   "notes": [
     "2026-10-26: official_url ends in a trailing slash and the fetch returned a redirect to /command-line-tools/; consider dropping the slash. Homebrew formula is at 7.1.2-34 while validation evidence was taken on 7.1.2-15.",
     "2026-11-04: Evidence scope (capability-graph G0 audit, specifications/spikes/capability-graph-g0.md): the ffmpeg-assembly frames are not retained; their count is evidenced only indirectly through the retained ffprobe probe.",
-    "2026-11-04: vcr doctor probes only `magick` (ImageMagick 7), so a host with only ImageMagick 6 (`convert`) reads as missing even though the fixtures ran there through a shim."
+    "2026-11-04: vcr doctor probes only `magick` (ImageMagick 7), so a host with only ImageMagick 6 (`convert`) reads as missing even though the fixtures ran there through a shim.",
+    "2026-12-04: documentation_status set to skill-written: no recorded verification of the guide exists. Guide revised for coverage (smoke test, scope, technique pointers); the skill-verified claim was not backed by a verification record."
   ],
   "assessment": {
     "date": "2026-10-26",
@@ -118,7 +119,7 @@
       "https://formulae.brew.sh/api/formula/imagemagick.json"
     ]
   },
-  "documentation_status": "skill-verified",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
     "status": "validated",
