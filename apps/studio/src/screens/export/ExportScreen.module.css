@@ -57,20 +57,20 @@
 
 .eyebrow {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
   color: var(--vcr-text-tertiary);
 }
 
 .strong {
   color: var(--vcr-text-strong);
-  letter-spacing: 0.16em;
+  letter-spacing: var(--vcr-tracking-heading);
 }
 
 .closeLink {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.16em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-heading);
   color: var(--vcr-text-tertiary);
 }
 
@@ -86,15 +86,15 @@
 .facts dd {
   margin: 0;
   font-family: var(--font-vcr-mono);
-  font-size: 11px;
+  font-size: var(--vcr-font-size-hint);
   color: var(--vcr-text-primary);
   word-break: break-all;
 }
 
 .facts dt {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
   color: var(--vcr-text-tertiary);
 }
 
@@ -114,16 +114,16 @@
 
 .noticeTitle {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
   color: var(--vcr-text-primary);
 }
 
 .status {
   margin: 0;
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
   color: var(--vcr-text-secondary);
 }
 

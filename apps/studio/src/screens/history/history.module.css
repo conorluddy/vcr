@@ -27,7 +27,7 @@
 
 .panelTitle {
   margin: 0;
-  font-size: 22px;
+  font-size: var(--vcr-font-size-title);
   font-weight: 300;
   letter-spacing: -0.01em;
   color: var(--vcr-text-primary);
@@ -35,7 +35,7 @@
 
 .quiet {
   margin: 2px 0 0;
-  font-size: 11px;
+  font-size: var(--vcr-font-size-hint);
   color: var(--vcr-text-tertiary);
 }
 
@@ -100,8 +100,8 @@
 .roundNumber {
   width: 28px;
   font-family: var(--font-vcr-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
+  font-size: var(--vcr-font-size-hint);
+  letter-spacing: var(--vcr-tracking-coordinate);
   color: var(--vcr-text-primary);
 }
 
@@ -118,8 +118,8 @@
 
 .roundMeta {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.12em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-ui);
   color: var(--vcr-text-tertiary);
   text-align: right;
 }
@@ -127,7 +127,7 @@
 .treeFooter {
   padding: 12px 18px;
   border-top: 1px solid var(--vcr-line-divider);
-  font-size: 11px;
+  font-size: var(--vcr-font-size-hint);
   color: var(--vcr-text-tertiary);
 }
 
@@ -137,8 +137,8 @@
   padding: 12px 16px;
   border-bottom: 1px solid var(--vcr-line-divider);
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.16em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-heading);
 }
 
 .summaryTitle {
@@ -165,8 +165,8 @@
 
 .facts dt {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
   color: var(--vcr-text-tertiary);
 }
 
@@ -187,7 +187,7 @@
 
 .mono {
   font-family: var(--font-vcr-mono);
-  font-size: 11px;
+  font-size: var(--vcr-font-size-hint);
 }
 
 .judgmentsHeading {
@@ -195,9 +195,9 @@
   padding-top: 10px;
   border-top: 1px solid var(--vcr-line-divider);
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
+  font-size: var(--vcr-font-size-label);
   font-weight: 400;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--vcr-tracking-heading);
   color: var(--vcr-text-strong);
 }
 
@@ -227,8 +227,8 @@
 
 .sentMeta {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.1em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-tag);
   color: var(--vcr-text-tertiary);
 }
 

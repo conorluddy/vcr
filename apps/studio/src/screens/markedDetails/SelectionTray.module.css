@@ -21,13 +21,13 @@
 
 .title {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.16em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-heading);
   color: var(--vcr-text-primary);
 }
 
 .hint {
-  font-size: 11px;
+  font-size: var(--vcr-font-size-hint);
   color: var(--vcr-text-tertiary);
 }
 
@@ -58,8 +58,8 @@
 
 .regionLabel {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.1em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-tag);
   color: var(--vcr-text-tertiary);
 }
 

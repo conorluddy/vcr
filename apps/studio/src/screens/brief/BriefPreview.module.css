@@ -48,8 +48,8 @@
   top: 8px;
   z-index: 1;
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
   color: var(--vcr-ink-3);
 }
 
@@ -57,14 +57,14 @@
   display: flex;
   justify-content: space-between;
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.06em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-coordinate);
   color: var(--vcr-text-tertiary);
 }
 
 .note {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--vcr-font-size-hint);
   color: var(--vcr-text-tertiary);
 }
 
@@ -78,9 +78,9 @@
 .heading {
   margin: 0;
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
+  font-size: var(--vcr-font-size-label);
   font-weight: 400;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--vcr-tracking-heading);
   color: var(--vcr-text-strong);
 }
 
@@ -96,9 +96,9 @@
 .label {
   margin: 4px 0 0;
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
+  font-size: var(--vcr-font-size-label);
   font-weight: 400;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--vcr-tracking-label);
   color: var(--vcr-text-tertiary);
 }
 
@@ -113,7 +113,7 @@
 
 .mono {
   font-family: var(--font-vcr-mono);
-  font-size: 11px;
+  font-size: var(--vcr-font-size-hint);
 }
 
 .quiet {

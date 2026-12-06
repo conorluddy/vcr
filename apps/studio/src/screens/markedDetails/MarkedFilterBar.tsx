@@ -1,4 +1,4 @@
-import { Chip, Segmented, Select } from "@vcr/design-system";
+import { Chip, Divider, Segmented, Select } from "@vcr/design-system";
 import type { CategoryId, RoundId } from "../../domain/ids";
 import type { Category, Polarity, Round } from "../../domain/studio.types";
 import styles from "./MarkedFilterBar.module.css";
@@ -31,7 +31,7 @@ export function MarkedFilterBar({ filters, categories, rounds, onChange }: Marke
         value={filters.browseBy}
         onValueChange={(value) => onChange({ ...filters, browseBy: value as BrowseBy })}
       />
-      <span className={styles.divider} aria-hidden="true" />
+      <Divider orientation="vertical" tone="strong" className={styles.divider} />
       <span className={styles.label}>FILTER</span>
       <Select
         label="Category filter"

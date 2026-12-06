@@ -1,4 +1,4 @@
-import { Button } from "@vcr/design-system";
+import { Button, Divider } from "@vcr/design-system";
 import type { ReactNode } from "react";
 import { RouteLink } from "../routing/RouteLink";
 import type { Navigate } from "../routing/useRoute";
@@ -35,7 +35,7 @@ export function AppShell({
         <RouteLink className={styles.homeLink} to={{ name: "home" }} navigate={navigate}>
           ← HOME
         </RouteLink>
-        <span className={styles.divider} aria-hidden="true" />
+        <Divider orientation="vertical" tone="strong" />
         <h1 className={styles.title}>{title}</h1>
         {titleAdornment}
         <span className={styles.spacer} />

@@ -11,7 +11,7 @@
 
 .heading {
   margin: 0;
-  font-size: 22px;
+  font-size: var(--vcr-font-size-title);
   font-weight: 300;
   letter-spacing: -0.01em;
   color: var(--vcr-text-primary);
@@ -20,7 +20,7 @@
 .detail {
   margin: 0;
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
   color: var(--vcr-text-tertiary);
 }

@@ -29,15 +29,15 @@
 
 .groupTitle {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--vcr-font-size-lead);
   font-weight: 400;
   color: var(--vcr-text-primary);
 }
 
 .counts {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.12em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-ui);
   color: var(--vcr-text-tertiary);
 }
 
@@ -54,19 +54,19 @@
   margin: 0;
   max-width: 56ch;
   color: var(--vcr-text-secondary);
-  font-size: 13px;
+  font-size: var(--vcr-font-size-mobile-value);
 }
 
 .topCounts {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.12em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-ui);
   color: var(--vcr-text-tertiary);
 }
 
 .sheetLink {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
   color: var(--vcr-text-secondary);
 }
