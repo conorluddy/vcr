@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vcr.local/schemas/studio-judgments.schema.json",
+  "title": "VCR studio judgments",
+  "description": "studio/<session>/rounds/<NN>/judgments.json: the person's regions and judgments on one round, in the PRD-0001 judgment model. Written by the app; locked once the round is judged.",
+  "type": "object",
+  "required": ["schema_version", "round", "locked", "regions", "judgments"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\." },
+    "round": { "type": "integer", "minimum": 1 },
+    "locked": { "type": "boolean" },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "variant_id", "number", "rect", "element_label", "created_at"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "variant_id": { "type": "string", "minLength": 1 },
+          "number": { "type": "integer", "minimum": 1 },
+          "rect": {
+            "type": "object",
+            "required": ["x_px", "y_px", "width_px", "height_px"],
+            "properties": {
+              "x_px": { "type": "number", "minimum": 0 },
+              "y_px": { "type": "number", "minimum": 0 },
+              "width_px": { "type": "number", "exclusiveMinimum": 0 },
+              "height_px": { "type": "number", "exclusiveMinimum": 0 }
+            },
+            "additionalProperties": false
+          },
+          "element_label": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "judgments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "region_id", "rating", "note", "category", "created_at", "updated_at"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "region_id": { "type": "string", "minLength": 1 },
+          "rating": { "enum": [0, 1, 2, 3, 4, 5], "description": "0 unrated, 1 strongest dislike … 5 strongest like." },
+          "note": { "type": ["string", "null"] },
+          "category": {
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "required": ["id", "name", "guidance"],
+                "properties": { "id": { "type": "string", "minLength": 1 }, "name": { "type": "string", "minLength": 1 }, "guidance": { "type": "string" } },
+                "additionalProperties": false
+              }
+            ]
+          },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

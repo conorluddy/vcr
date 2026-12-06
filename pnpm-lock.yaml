@@ -1667,6 +1667,9 @@ importers:
       '@vcr/lint':
         specifier: workspace:*
         version: link:../lint
+      '@vcr/studio-session':
+        specifier: workspace:*
+        version: link:../studio-session
       ajv:
         specifier: ^8.20.0
         version: 8.20.0
@@ -1679,6 +1682,8 @@ importers:
       '@vcr/capture':
         specifier: workspace:*
         version: link:../capture
+
+  packages/studio-session: {}
 
   packages/timeline: {}
 
