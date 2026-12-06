@@ -45,7 +45,7 @@ In [PRD-0001](0001-static-design-exploration.md), the studio generates its own v
 1. `vcr studio --session <s> --input <brief>` creates the session folder and opens the app on it. Running it again is idempotent.
 2. `vcr studio round new --session <s>` creates the next round folder in `rendering` status and prints its path.
 3. `vcr studio round ready --session <s>` validates the round's variants and moves it to `ready`. The app then shows it without a reload.
-4. `vcr studio feedback --session <s> [--wait]` prints the latest round's judgments as structured JSON. `--wait` blocks until the person marks the round judged and supports a timeout.
+4. `vcr studio feedback --session <s> [--wait]` prints the latest round's judgments as structured JSON. `--wait` blocks until the person marks the round judged and supports a timeout. Judged rounds are read-only.
 5. Every command returns machine-parseable errors `{ code, message, retryable }`.
 
 ### 3. Person side (app)
@@ -82,9 +82,9 @@ In [PRD-0001](0001-static-design-exploration.md), the studio generates its own v
 - No generation code remains in `apps/studio`.
 - `vcr validate` passes on a session folder, and a damaged session folder gives an actionable error.
 
-## Open questions
+## Decisions
 
-- How does the app learn that files changed: polling the server, server-sent events, or a file watcher in the server? Server-sent events are the simplest that feels live.
-- Variant count per round: fixed by the brief, or chosen by the agent within a limit?
-- Does a judged round lock, or can the person revise it after sending?
-- Where does the agent's judgment-to-next-round reasoning live: only in `round.json`, or also as findings in the existing review contract?
+- **Live updates:** the local server watches the session folder and pushes changes to the app with server-sent events. Judgments go back to the server as ordinary requests.
+- **Round size:** the brief sets an upper limit (default 12). The agent chooses how many variants to make, up to that limit: wide early, narrower as judgments converge. `round.json` records the count and why.
+- **Lock on send:** **Send to agent** locks the round's judgments. Anything the person adds afterwards belongs to the next round, so each round's history shows exactly what the agent acted on.
+- **Agent reasoning:** lives only in `round.json` (round summary) and the variant JSON (judgments responded to). It is not written as review findings, which stay for critiques.
