@@ -4,3 +4,4 @@
 | ID | Title | Status | Date |
 | --- | --- | --- | --- |
 | [PRD-0001](0001-static-design-exploration.md) | Static design exploration | draft | 2026-11-27 |
+| [PRD-0002](0002-studio-as-the-review-surface-between-person-and-agent.md) | Studio as the review surface between person and agent | draft | 2026-12-06 |
