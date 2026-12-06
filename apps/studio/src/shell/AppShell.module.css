@@ -7,7 +7,7 @@
   background: var(--vcr-ground);
   color: var(--vcr-text-body);
   font-family: var(--font-vcr-sans);
-  font-size: 12px;
+  font-size: var(--vcr-font-size-body);
   line-height: 1.45;
 }
 
@@ -24,15 +24,9 @@
 
 .homeLink {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
   color: var(--vcr-text-secondary);
-}
-
-.divider {
-  width: 1px;
-  height: 14px;
-  background: var(--vcr-line-strong);
 }
 
 .title {

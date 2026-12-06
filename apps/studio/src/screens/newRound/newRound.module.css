@@ -52,9 +52,9 @@
 .sectionHeadingRuled {
   margin: 0;
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
+  font-size: var(--vcr-font-size-label);
   font-weight: 400;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--vcr-tracking-heading);
   color: var(--vcr-text-strong);
 }
 
@@ -67,8 +67,8 @@
 .rowMeta,
 .usage {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.12em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-ui);
   color: var(--vcr-text-tertiary);
 }
 
@@ -78,13 +78,13 @@
 
 .hint {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--vcr-font-size-hint);
   color: var(--vcr-text-tertiary);
 }
 
 .mono {
   font-family: var(--font-vcr-mono);
-  font-size: 11px;
+  font-size: var(--vcr-font-size-hint);
   color: var(--vcr-text-primary);
 }
 
@@ -174,8 +174,8 @@
   padding: 7px 12px;
   border-bottom: 1px solid var(--vcr-line-divider);
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
   color: var(--vcr-text-primary);
 }
 
@@ -193,7 +193,7 @@
   grid-template-columns: 1fr auto;
   gap: 5px 12px;
   margin: 0;
-  font-size: 11px;
+  font-size: var(--vcr-font-size-hint);
   color: var(--vcr-text-secondary);
 }
 
@@ -204,7 +204,7 @@
 
 .receives dd {
   font-family: var(--font-vcr-mono);
-  font-size: 10px;
+  font-size: var(--vcr-font-size-ui);
   color: var(--vcr-text-primary);
 }
 

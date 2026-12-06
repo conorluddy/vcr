@@ -22,8 +22,8 @@
 
 .label {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
   color: var(--vcr-text-tertiary);
 }
 
@@ -34,12 +34,12 @@
 
 .error {
   margin: 4px 0 0;
-  font-size: 11px;
+  font-size: var(--vcr-font-size-hint);
   color: var(--vcr-text-primary);
 }
 
 .hint {
-  font-size: 11px;
+  font-size: var(--vcr-font-size-hint);
   color: var(--vcr-text-tertiary);
 }
 
@@ -64,7 +64,7 @@
 
 .lineNumber {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
+  font-size: var(--vcr-font-size-label);
   color: var(--vcr-text-quiet);
 }
 
@@ -123,8 +123,8 @@
 
 .assetMeta {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.06em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-coordinate);
   color: var(--vcr-text-tertiary);
 }
 
@@ -136,8 +136,8 @@
   border: 1px dashed var(--vcr-line-strong);
   border-radius: 2px;
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
   color: var(--vcr-text-secondary);
   cursor: pointer;
   position: relative;
@@ -158,13 +158,13 @@
 /* Match the canvas: field labels are small mono caps, the name is set in sans. */
 .form label {
   font-family: var(--font-vcr-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
   text-transform: uppercase;
   color: var(--vcr-text-tertiary);
 }
 
 .nameField input {
   font-family: var(--font-vcr-sans);
-  font-size: 12px;
+  font-size: var(--vcr-font-size-body);
 }
