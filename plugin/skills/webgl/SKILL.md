@@ -1,6 +1,6 @@
 ---
 name: webgl
-description: Use native WebGL when browser work needs direct GPU geometry, shaders, or pixel readback. This guide covers a WebGL 1 triangle with uniform-driven positioning and deterministic readPixels checks on Chromium SwiftShader.
+description: Use native WebGL when browser work needs direct GPU geometry, shaders, or pixel readback; load it when a scene is a pure function of time and a library would add unwanted abstraction. Not for scene graphs (use three-js or pixijs) or GPU compute (use webgpu). Covers a WebGL 1 triangle with uniform-driven positioning and deterministic readPixels checks on Chromium SwiftShader.
 ---
 
 # WebGL
@@ -21,20 +21,24 @@ Use WebGL for direct browser GPU drawing when a rendering library adds unwanted 
 
 ## Install and doctor
 
-WebGL is a native browser API; there is no package to install and `vcr doctor` does not probe it. The fixture uses Playwright 1.64.1 with Chromium 156.0.8078.4 on macOS arm64 and forces ANGLE SwiftShader. This is software rendering, not a hardware GPU check.
+WebGL is a native browser API; there is no package to install and `vcr doctor` does not probe it. Evidence covers `WebGL 1.0 on Chromium 156.0.8078.4 (Playwright 1.64.1)` on macOS arm64 (`examples/webgl-readpixels`), forcing ANGLE SwiftShader. This is software rendering, not a hardware GPU check.
 
 ## Smoke test
 
 ```sh
-./run.sh
-# expect: pass; WebGL 1.0; 96x72 RGBA readback; 1,442 triangle pixels; sequential and shuffled hashes match
+examples/webgl-readpixels/run.sh
+# expect: ANGLE SwiftShader; 96x72 RGBA readPixels, 1,442 triangle pixels, bounds [17,13,78,58]; sequential hashes d475c5d5/12446f99/3de97401 match shuffled order
 ```
 
-Run from the repository root with `vcr tools examples webgl` to locate the fixture. The retained exact metrics include renderer/version, context attributes, bounds `[17,13,78,58]` and three frame hashes. Other Chromium builds or renderers may produce different hashes.
+Run from the repository root; `vcr tools examples webgl` lists the fixtures. The retained exact metrics include renderer/version, context attributes, bounds `[17,13,78,58]` and three frame hashes. Other Chromium builds or renderers may produce different hashes.
 
 ## Scene contract
 
 The fixture exposes `window.fixture.render(time)`. Supply an explicit time value, set the matching uniform, draw, call `finish()`, then read pixels. Do not use a wall clock or depend on the browser animation loop when frames must be reproducible. The fixture tests this tiny direct WebGL path only; it is not a shared VCR scene adapter.
+
+## Fragment-shader looks (untested)
+
+Catalogue techniques route per-pixel looks through a fragment shader on this tool: `duotone` (luminance ramp lookup), `film-grain` (seeded grain) and `halftone-screen` (screen cells from pixel position and `t`). The fixture draws only a flat-colour triangle, so none of these recipes is validated here; `examples/gl-transitions-seek` is a separate, not-validated fixture that runs a transition shader in raw WebGL 1. Rules to meet when you build them (look each up with `vcr rules info <ID>`, thresholds live in the rule): `FX-LUT-SPACE` and `FX-BLEND-SPACE-DECLARED` for ramps and blends, `FX-SEED-DECLARED` for grain, `FX-SCREEN-SPACE-DECLARED` for halftone. Derive every input from `t` and a declared seed, as in the scene contract.
 
 ## Troubleshooting
 
