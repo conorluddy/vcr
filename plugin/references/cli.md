@@ -28,6 +28,23 @@ Show the harness, workspace and machine roots, and the workspace's per-agent mod
 vcr status --brief
 ```
 
+## `vcr studio [--session slug] [--input file] [--print-url] [--port number] [--rebuild] [--serve]`
+
+Serve the design studio locally and open it in the desktop browser
+
+| Flag | Description | Default |
+| --- | --- | --- |
+| `--session slug` | Create or reopen a named studio session |  |
+| `--input file` | Seed a new session from a JSON brief |  |
+| `--print-url` | Return the local URL without opening a browser |  |
+| `--port number` | Local studio server port (default 5174); the browser keeps workspaces per port |  |
+| `--rebuild` | Rebuild the studio app before serving it |  |
+| `--serve` | Run the studio server in the foreground (started for you by default) |  |
+
+```sh
+vcr studio --session poster-study --input brief.json
+```
+
 ## `vcr workspace init`
 
 Make this directory (or --workspace) a VCR workspace; idempotent

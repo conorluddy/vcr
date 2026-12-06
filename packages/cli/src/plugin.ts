@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { basename, extname, join, relative } from "node:path";
 import { renderCliReference } from "./commands.js";
+import { ensureStudioBuild } from "./studio.js";
 import { fail, ok, type Result } from "./result.types.js";
 import type { Diagnostic } from "./validate.js";
 
@@ -18,7 +19,7 @@ export interface PluginBuildOutcome {
 }
 
 export const PLUGIN_DIRECTORY = "plugin";
-export const PLUGIN_MAX_BYTES = 12 * 1024 * 1024;
+export const PLUGIN_MAX_BYTES = 13 * 1024 * 1024;
 export const CLI_REFERENCE_PATH = "references/cli.md";
 /** `references/` entries that are not pillars and stay out of the plugin: research briefs and exploratory notes. */
 const NON_PILLAR_REFERENCES = new Set(["research-prompts", "ideas"]);
@@ -75,6 +76,9 @@ export function buildPlugin(harnessRoot: string, outputDirectory = join(harnessR
     if (existsSync(join(harnessRoot, "skills", skill, "SKILL.md"))) cpSync(join(harnessRoot, "skills", skill), join(outputDirectory, "skills", skill), { recursive: true });
   }
   cpSync(join(harnessRoot, "agents"), join(outputDirectory, "agents"), { recursive: true });
+  const studio = ensureStudioBuild(harnessRoot, false);
+  if (!studio.ok) return studio;
+  cpSync(studio.value, join(outputDirectory, "apps/studio/dist"), { recursive: true });
   const examplesRoot = join(harnessRoot, "examples");
   cpSync(examplesRoot, join(outputDirectory, "examples"), { recursive: true, filter: (source) => !SKIPPED_DIRECTORIES.has(basename(source)) && !isRepoOnlyExample(examplesRoot, source) });
   writeManifests(outputDirectory, version.value);

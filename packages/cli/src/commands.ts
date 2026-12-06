@@ -46,6 +46,18 @@ export const COMMANDS: CommandSpec[] = [
     flags: [{ name: "brief", description: "Videos needing attention first, with open-finding counts and warnings" }],
     example: "vcr status --brief",
   },
+  {
+    name: "studio", summary: "Serve the design studio locally and open it in the desktop browser",
+    flags: [
+      { name: "session", value: "slug", description: "Create or reopen a named studio session" },
+      { name: "input", value: "file", description: "Seed a new session from a JSON brief" },
+      { name: "print-url", description: "Return the local URL without opening a browser" },
+      { name: "port", value: "number", description: "Local studio server port (default 5174); the browser keeps workspaces per port" },
+      { name: "rebuild", description: "Rebuild the studio app before serving it" },
+      { name: "serve", description: "Run the studio server in the foreground (started for you by default)" },
+    ],
+    example: "vcr studio --session poster-study --input brief.json",
+  },
   { name: "workspace init", summary: "Make this directory (or --workspace) a VCR workspace; idempotent", flags: [], example: "vcr workspace init" },
   { name: "video init", argumentsHint: "<project>/<video>", summary: "Register a video: the project in vcr.json and project.json, plus its review/ directories; idempotent", flags: [], example: "vcr video init demo/teaser" },
   { name: "validate", summary: "Validate the workspace (in the harness repository: everything)", flags: [], example: "vcr validate --json" },
