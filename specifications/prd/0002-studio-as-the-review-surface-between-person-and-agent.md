@@ -28,7 +28,7 @@ In [PRD-0001](0001-static-design-exploration.md), the studio generates its own v
 
 ## Background
 
-`vcr studio` (PR #315) starts a local server for the built app and passes it a brief with `--input`. Only the brief goes in, and nothing comes back. [ADR-0015](../decisions/) records the studio as an experimental exception to ADR-0002. Moving generation out of the app replaces part of PRD-0001 §2 and needs a short ADR before implementation.
+`vcr studio` (PR #315) starts a local server for the built app and passes it a brief with `--input`. Only the brief goes in, and nothing comes back. [ADR-0015](../decisions/0015-vcrstudio-design-system-and-studio-app-are-experimental-exceptions-to-headless.md) records the studio as an experimental exception to ADR-0002. Moving generation out of the app replaces part of PRD-0001 §2 and is recorded in [ADR-0016](../decisions/0016-studio-rounds-are-made-by-the-agent-not-the-app.md).
 
 ## Requirements
 
