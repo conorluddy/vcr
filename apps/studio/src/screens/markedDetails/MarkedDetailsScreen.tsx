@@ -6,6 +6,7 @@ import { RouteLink } from "../../routing/RouteLink";
 import type { Navigate } from "../../routing/useRoute";
 import { useStudioServices } from "../../services/StudioServices";
 import { useStudioQuery } from "../../services/useStudioQuery";
+import { RoundAction } from "../../shell/RoundAction";
 import { ScreenFrame } from "../../shell/ScreenFrame";
 import type { ScreenProps } from "../screen.types";
 import { CropCard } from "./CropCard";
@@ -115,14 +116,7 @@ function MarkedOverviewView({ data, navigate }: { data: MarkedData; navigate: Na
               SHEET
             </RouteLink>
           ) : null}
-          {latestRound?.status === "ready" ? (
-            <Button
-              variant="primary"
-              onClick={() => navigate({ name: "send", workspaceId: workspace.id, roundId: latestRound.id })}
-            >
-              Send to agent
-            </Button>
-          ) : null}
+          <RoundAction workspaceId={workspace.id} navigate={navigate} />
           <span className={styles.topCounts}>
             {pluralise(totals.regionCount, "REGION")} · {pluralise(totals.judgmentCount, "JUDGMENT")} ·{" "}
             {padNumber(totals.awaitingReviewCount)} AWAITING REVIEW

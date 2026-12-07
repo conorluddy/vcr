@@ -44,6 +44,28 @@ export function createMemorySessionClient(initial: readonly MemorySession[]): Me
         listener();
       }
     },
+    async listSessions() {
+      const summaries = [...sessions.values()].map(({ session, rounds }) => {
+        const latest = rounds.at(-1)?.round ?? null;
+        const timestamps = [
+          session.brief.created_at,
+          ...rounds.flatMap(({ round }) =>
+            Object.entries(round).flatMap(([key, value]) =>
+              key.endsWith("_at") && typeof value === "string" ? [value] : [],
+            ),
+          ),
+        ];
+        return {
+          session: session.session,
+          title: session.brief.title,
+          rounds: rounds.length,
+          latest_round: latest ? String(latest.number).padStart(2, "0") : null,
+          latest_round_status: latest?.status ?? null,
+          updated_at: timestamps.sort().at(-1) ?? session.brief.created_at,
+        };
+      });
+      return succeed(summaries.sort((first, second) => second.updated_at.localeCompare(first.updated_at)));
+    },
     async fetchSession(sessionId) {
       const found = sessions.get(sessionId);
       if (!found) {

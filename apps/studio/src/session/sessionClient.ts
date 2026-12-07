@@ -25,7 +25,20 @@ export interface RoundDocument {
   judgments: JudgmentsRecord | null;
 }
 
+/** One row of `GET /__vcr/sessions`, newest activity first. */
+export interface SessionSummary {
+  session: string;
+  title: string;
+  rounds: number;
+  /** The latest round's folder, e.g. "02"; null before the first round. */
+  latest_round: string | null;
+  latest_round_status: RoundRecord["status"] | null;
+  updated_at: string;
+}
+
 export interface SessionClient {
+  /** Every session in the workspace, newest activity first. */
+  listSessions(): Promise<Result<readonly SessionSummary[]>>;
   fetchSession(sessionId: string): Promise<Result<SessionDocument>>;
   /** `directory` is the round folder, e.g. "01". */
   fetchRound(sessionId: string, directory: string): Promise<Result<RoundDocument>>;
@@ -80,6 +93,10 @@ export function createHttpSessionClient(
   });
 
   return {
+    async listSessions() {
+      const listed = await request<{ sessions: SessionSummary[] }>(SESSION_API_ROOT);
+      return listed.ok ? succeed(listed.value.sessions) : listed;
+    },
     fetchSession: (sessionId) => request(sessionUrl(sessionId)),
     fetchRound: (sessionId, directory) => request(roundUrl(sessionId, directory)),
     async putJudgments(sessionId, directory, judgments) {

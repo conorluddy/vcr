@@ -1,8 +1,7 @@
-import { Button } from "@vcr/design-system";
 import { asId, type RoundId, type WorkspaceId } from "../../domain/ids";
 import { RouteLink } from "../../routing/RouteLink";
-import type { Navigate } from "../../routing/useRoute";
 import { useStudioQuery } from "../../services/useStudioQuery";
+import { RoundAction } from "../../shell/RoundAction";
 import { ScreenFrame } from "../../shell/ScreenFrame";
 import type { ScreenProps } from "../screen.types";
 import styles from "./ContactSheetScreen.module.css";
@@ -69,7 +68,7 @@ function LoadedSheet({ data, route, navigate }: ScreenProps<"sheet"> & { data: S
       >
         ◆ MARKED DETAILS · {String(data.regionCount).padStart(2, "0")}
       </RouteLink>
-      {renderRoundAction(data, route, navigate)}
+      <RoundAction workspaceId={route.workspaceId} roundId={route.roundId} navigate={navigate} />
     </>
   );
   return (
@@ -82,35 +81,4 @@ function LoadedSheet({ data, route, navigate }: ScreenProps<"sheet"> & { data: S
       <SheetView data={data} navigate={navigate} />
     </ScreenFrame>
   );
-}
-
-function renderRoundAction(data: SheetData, route: ScreenProps<"sheet">["route"], navigate: Navigate) {
-  const { round, nextRound } = data;
-  if (round.status === "ready") {
-    return (
-      <Button
-        glyph="→"
-        onClick={() => navigate({ name: "send", workspaceId: route.workspaceId, roundId: route.roundId })}
-      >
-        Send to agent
-      </Button>
-    );
-  }
-  if (round.status === "judged") {
-    return (
-      <>
-        <span className={styles.sentLabel}>SENT TO AGENT</span>
-        {nextRound ? (
-          <RouteLink
-            className={styles.topBarLink}
-            to={{ name: "sheet", workspaceId: route.workspaceId, roundId: nextRound.id }}
-            navigate={navigate}
-          >
-            Next round R{nextRound.number} →
-          </RouteLink>
-        ) : null}
-      </>
-    );
-  }
-  return null;
 }

@@ -44,6 +44,7 @@ src/screens/<s>/  one folder per screen; App.tsx picks the screen for the route
 ## Decisions
 
 - **Every screen has an address** (PRD-0001 §1): `/w/:session`, `/w/:session/r/:round`, `/w/:session/r/:round/v/:variant`, `/w/:session/r/:round/send` and so on, in `src/routing/routes.ts`. `vcr studio --session s` opens `/?session=s`, which moves to the session's latest round.
-- **Rounds start from the agent, not the app.** There is no brief form: home explains how to ask the agent, and the agent writes `brief.json` through `vcr studio --session s --input brief.json`. Send to agent (`/send`) is the only way a round ends.
+- **Rounds start from the agent, not the app.** There is no brief form: home explains how to ask the agent, and the agent writes `brief.json` through `vcr studio --session s --input brief.json`. Send to agent (`/send`) is the only way a round ends; `RoundAction` puts it (or SENT TO AGENT and the next round) in the top bar of every screen within a round. Home lists the workspace's sessions from `GET /__vcr/sessions`, each linking to its latest round.
+- **A typed note is never dropped silently.** Leaving the note field, closing the popover or leaving the screen saves a non-empty draft; only CANCEL discards it.
 - **Components come from the design system's source**, so a component fix shows up without republishing. Tokens come from its build (`@vcr/design-system/tokens.css`), which `dev` and `build` run first.
 - **The canvas screens are the visual spec.** `DesignSystem/screens/` (`pnpm screens` there) shows each one; build against it.

@@ -6,6 +6,7 @@ import type { RegionRect, RoundStatus } from "../../domain/studio.types";
 import { RouteLink } from "../../routing/RouteLink";
 import { useStudioMutation } from "../../services/useStudioMutation";
 import type { DeletedRegion } from "../../session/repository.types";
+import { RoundAction } from "../../shell/RoundAction";
 import { ScreenFrame } from "../../shell/ScreenFrame";
 import type { ScreenProps } from "../screen.types";
 import styles from "./Inspect.module.css";
@@ -202,6 +203,7 @@ function InspectReady({
       >
         ◆ Marking
       </Button>
+      <RoundAction workspaceId={route.workspaceId} roundId={route.roundId} navigate={navigate} />
     </>
   );
 

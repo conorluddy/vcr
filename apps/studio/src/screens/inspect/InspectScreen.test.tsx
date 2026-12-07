@@ -62,6 +62,68 @@ describe("InspectScreen on a ready round", () => {
   });
 });
 
+describe("InspectScreen keeps what the person was doing", () => {
+  test("a ready round offers Send to agent from the top bar", async () => {
+    const { navigate } = await renderInspect("02", "02-v01");
+    fireEvent.click(await screen.findByRole("button", { name: /Send to agent/ }));
+    expect(navigate).toHaveBeenCalledWith({ name: "send", workspaceId: "demo", roundId: "02" });
+  });
+
+  test("a judged round says it was sent and links to the next round", async () => {
+    await renderInspect("01", "01-v02");
+    expect(await screen.findByText("SENT TO AGENT")).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Next round R2/ })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Send to agent/ })).toBeNull();
+  });
+
+  test("a typed note is saved when the popover closes without SAVE NOTE", async () => {
+    const { client } = await renderInspect("02", "02-v01");
+    await openNewRegionNote();
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() =>
+      expect(client.putLog.at(-1)?.judgments.judgments.map((judgment) => judgment.note)).toEqual([
+        "Kerning feels loose",
+      ]),
+    );
+  });
+
+  test("a typed note is saved when focus leaves the note", async () => {
+    const { client } = await renderInspect("02", "02-v01");
+    const field = await openNewRegionNote();
+    fireEvent.blur(field, { relatedTarget: document.body });
+    await waitFor(() =>
+      expect(client.putLog.at(-1)?.judgments.judgments.map((judgment) => judgment.note)).toEqual([
+        "Kerning feels loose",
+      ]),
+    );
+  });
+
+  test("CANCEL discards a typed note", async () => {
+    const { client } = await renderInspect("02", "02-v01");
+    await openNewRegionNote();
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "CANCEL" }));
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(client.putLog.flatMap((put) => put.judgments.judgments)).toEqual([]);
+  });
+
+  test("a separate note in progress is saved when the popover closes", async () => {
+    const { client } = await renderInspect("02", "02-v01");
+    await startMarking();
+    drawRectangle({ x: 10, y: 20 }, { x: 110, y: 70 });
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.click(within(dialog).getByRole("button", { name: "+ Add note" }));
+    fireEvent.change(within(dialog).getByLabelText("Note"), { target: { value: "Try a warmer red" } });
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() =>
+      expect(client.putLog.at(-1)?.judgments.judgments.map((judgment) => judgment.note)).toEqual([
+        "Try a warmer red",
+      ]),
+    );
+  });
+});
+
 describe("InspectScreen on a judged round", () => {
   test("marking is disabled and the reason is shown", async () => {
     await renderInspect("01", "01-v02");
@@ -115,6 +177,16 @@ function drawRectangle(from: { x: number; y: number }, to: { x: number; y: numbe
   fireEvent.pointerDown(viewport, { button: 0, clientX: from.x, clientY: from.y });
   fireEvent.pointerMove(viewport, { clientX: to.x, clientY: to.y });
   fireEvent.pointerUp(viewport, { clientX: to.x, clientY: to.y });
+}
+
+async function openNewRegionNote() {
+  await startMarking();
+  drawRectangle({ x: 10, y: 20 }, { x: 110, y: 70 });
+  const dialog = await screen.findByRole("dialog");
+  fireEvent.click(within(dialog).getByRole("button", { name: "Add note on Typography" }));
+  const field = within(dialog).getByLabelText("Note on Typography");
+  fireEvent.change(field, { target: { value: "Kerning feels loose " } });
+  return field;
 }
 
 function rate(categoryName: string, stars: number) {

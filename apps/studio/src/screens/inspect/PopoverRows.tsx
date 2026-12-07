@@ -1,5 +1,5 @@
 import { Button, Chip, JudgmentRow, type Rating, StarRating, Textarea } from "@vcr/design-system";
-import { useState } from "react";
+import { type FocusEvent, useEffect, useRef, useState } from "react";
 import type { CategoryId } from "../../domain/ids";
 import type { Category, Judgment } from "../../domain/studio.types";
 import styles from "./Inspect.module.css";
@@ -88,12 +88,22 @@ export interface SeparateNoteFormProps {
   onCancel: () => void;
 }
 
-/** "+ Add note": a new judgment with its own optional category and rating. */
+/**
+ * "+ Add note": a new judgment with its own optional category and rating. Closing the popover or leaving the screen
+ * with something entered saves it; only CANCEL discards it.
+ */
 export function SeparateNoteForm({ categories, onSave, onCancel }: SeparateNoteFormProps) {
   const [categoryId, setCategoryId] = useState<CategoryId | null>(null);
   const [rating, setRating] = useState<Rating>(0);
   const [note, setNote] = useState("");
   const canSave = rating !== 0 || note.trim() !== "";
+  const pendingSave = useRef<(() => void) | null>(null);
+  pendingSave.current = canSave ? () => onSave({ categoryId, rating, note: note.trim() }) : null;
+  useRunOnUnmount(pendingSave);
+  const finish = (action: () => void) => {
+    pendingSave.current = null;
+    action();
+  };
   return (
     <section className={styles.separateNote} aria-label="Separate note">
       <h3 className={styles.sectionLabel}>SEPARATE NOTE</h3>
@@ -114,13 +124,13 @@ export function SeparateNoteForm({ categories, onSave, onCancel }: SeparateNoteF
       <StarRating value={rating} onRatingChange={setRating} density="list" label="Rating for this note" />
       <Textarea label="Note" rows={2} value={note} onValueChange={setNote} maxLength={600} />
       <div className={styles.rowActions}>
-        <Button variant="text" onClick={onCancel}>
+        <Button variant="text" onClick={() => finish(onCancel)}>
           CANCEL
         </Button>
         <Button
           variant="secondary"
           disabled={!canSave}
-          onClick={() => onSave({ categoryId, rating, note: note.trim() })}
+          onClick={() => finish(() => onSave({ categoryId, rating, note: note.trim() }))}
         >
           SAVE NOTE
         </Button>
@@ -169,37 +179,73 @@ interface NoteEditorProps {
   onSave: (note: string) => void;
 }
 
+/**
+ * A note being written is never lost silently: leaving the field, closing the popover or leaving the screen saves a
+ * changed, non-empty draft. CANCEL discards it; removing a note takes an explicit REMOVE NOTE.
+ */
 function NoteEditor({ note, subject, onSave }: NoteEditorProps) {
   const [draft, setDraft] = useState<string | null>(null);
+  const lastSaved = useRef(note ?? "");
+  const pendingSave = useRef<(() => void) | null>(null);
+  const editorRef = useRef<HTMLDivElement>(null);
+  const saveDraft = (text: string) => {
+    const trimmed = text.trim();
+    if (trimmed === "" || trimmed === lastSaved.current) {
+      return;
+    }
+    lastSaved.current = trimmed;
+    onSave(trimmed);
+  };
+  pendingSave.current = draft === null ? null : () => saveDraft(draft);
+  useRunOnUnmount(pendingSave);
+
   if (draft === null) {
     return (
       <button
         type="button"
         className={styles.textAction}
         aria-label={`${note ? "Edit" : "Add"} note on ${subject}`}
-        onClick={() => setDraft(note ?? "")}
+        onClick={() => {
+          lastSaved.current = note ?? "";
+          setDraft(note ?? "");
+        }}
       >
         {note ? "EDIT NOTE" : "+ NOTE"}
       </button>
     );
   }
+  const saveWhenFocusLeaves = (event: FocusEvent<HTMLTextAreaElement>) => {
+    // SAVE NOTE and CANCEL take focus from the field and decide for themselves.
+    if (!editorRef.current?.contains(event.relatedTarget as Node | null)) {
+      saveDraft(draft);
+    }
+  };
   return (
-    <div className={styles.noteEditor}>
+    <div ref={editorRef} className={styles.noteEditor}>
       <Textarea
         label={`Note on ${subject}`}
         rows={2}
         value={draft}
         onValueChange={setDraft}
         maxLength={600}
+        onBlur={saveWhenFocusLeaves}
       />
       <div className={styles.rowActions}>
-        <Button variant="text" onClick={() => setDraft(null)}>
+        <Button
+          variant="text"
+          onClick={() => {
+            pendingSave.current = null;
+            setDraft(null);
+          }}
+        >
           CANCEL
         </Button>
         <Button
           variant="secondary"
           onClick={() => {
-            onSave(draft.trim());
+            const trimmed = draft.trim();
+            lastSaved.current = trimmed;
+            onSave(trimmed);
             setDraft(null);
           }}
         >
@@ -208,4 +254,9 @@ function NoteEditor({ note, subject, onSave }: NoteEditorProps) {
       </div>
     </div>
   );
+}
+
+/** Calls the ref's latest function, if any, when the component unmounts. */
+function useRunOnUnmount(pending: { current: (() => void) | null }) {
+  useEffect(() => () => pending.current?.(), [pending]);
 }

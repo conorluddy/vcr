@@ -1,8 +1,9 @@
 import { existsSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, watch, type FSWatcher } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { extname, join, sep } from "node:path";
+import { basename, extname, join, sep } from "node:path";
 import { ensureJudgmentsEditable, lockJudgments, markRoundJudged, emptyJudgments, ROUND_DIRECTORY_PATTERN, SESSION_ID_PATTERN, SESSION_PATHS, type JudgmentsRecord, type ReferenceManifest, type RoundRecord, type SessionBrief, type VariantRecord } from "@vcr/studio-session";
 import { readJson, sessionDirectoryFor, writeJson } from "./studio-rounds.js";
+import { listStudioSessionDirectories } from "./studio-session.js";
 import { validateStudioSession } from "./validate.js";
 
 // Session endpoints of the studio server (PRD-0002 §2): read the session folder, stream changes, record the
@@ -22,12 +23,17 @@ const SAFE_FILE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 
 // === PUBLIC API ===
 
-/** Handles /__vcr/sessions/... requests. Returns false when the path is not a session path. */
+/** Handles /__vcr/sessions and /__vcr/sessions/... requests. Returns false when the path is not a session path. */
 export function handleSessionRequest(context: StudioApiContext, request: IncomingMessage, response: ServerResponse, path: string): boolean {
   const segments = path.split("/").filter(Boolean);
   if (segments[0] !== "__vcr" || segments[1] !== "sessions") return false;
   const send = (status: number, body: unknown) => { response.writeHead(status, { "content-type": "application/json", "cache-control": "no-store" }); response.end(JSON.stringify(body)); };
   const problem = (status: number, code: string, message: string, retryable = false) => send(status, { error: { code, message, retryable } });
+  if (segments.length === 2) {
+    if ((request.method ?? "GET") !== "GET") { problem(405, "METHOD_NOT_ALLOWED", "Use GET."); return true; }
+    send(200, { sessions: listSessions(context.workspaceRoot) });
+    return true;
+  }
   const session = segments[2];
   if (!session || !SESSION_ID_PATTERN.test(session)) { problem(400, "INVALID_ARGUMENT", "Invalid session name."); return true; }
   const directory = sessionDirectoryFor(context.workspaceRoot, session);
@@ -66,6 +72,22 @@ export function handleSessionRequest(context: StudioApiContext, request: Incomin
 
 type Send = (status: number, body: unknown) => void;
 type Problem = (status: number, code: string, message: string, retryable?: boolean) => void;
+
+/** Every session with a brief, newest activity first, for home's recent sessions. */
+function listSessions(workspaceRoot: string) {
+  const summaries = listStudioSessionDirectories(workspaceRoot).flatMap((directory) => {
+    const session = basename(directory);
+    const brief = readJson<SessionBrief>(join(directory, SESSION_PATHS.brief));
+    if (!SESSION_ID_PATTERN.test(session) || !brief) return [];
+    const roundsDirectory = join(directory, SESSION_PATHS.rounds);
+    const names = existsSync(roundsDirectory) ? readdirSync(roundsDirectory).filter((name) => ROUND_DIRECTORY_PATTERN.test(name)).sort() : [];
+    const rounds = names.flatMap((name) => { const round = readJson<RoundRecord>(join(roundsDirectory, name, SESSION_PATHS.roundFile)); return round ? [{ name, round }] : []; });
+    const latest = rounds.at(-1);
+    const timestamps = [brief.created_at, ...rounds.flatMap(({ round }) => Object.entries(round).filter(([key, value]) => key.endsWith("_at") && typeof value === "string").map(([, value]) => value as string))];
+    return [{ session, title: brief.title, rounds: rounds.length, latest_round: latest?.name ?? null, latest_round_status: latest?.round.status ?? null, updated_at: timestamps.sort().at(-1)! }];
+  });
+  return summaries.sort((first, second) => second.updated_at.localeCompare(first.updated_at) || first.session.localeCompare(second.session));
+}
 
 function describeSession(directory: string, session: string) {
   const roundsDirectory = join(directory, SESSION_PATHS.rounds);

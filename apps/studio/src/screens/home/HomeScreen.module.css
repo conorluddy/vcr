@@ -66,3 +66,32 @@
   letter-spacing: var(--vcr-tracking-label);
   color: var(--vcr-text-tertiary);
 }
+
+.sessionList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.sessionLink {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--vcr-line-divider);
+  color: var(--vcr-text-primary);
+  text-decoration: none;
+}
+
+.sessionLink:hover .sessionTitle {
+  text-decoration: underline;
+}
+
+.sessionMeta {
+  font-family: var(--font-vcr-mono);
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
+  color: var(--vcr-text-tertiary);
+}

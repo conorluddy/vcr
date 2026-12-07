@@ -60,12 +60,18 @@ test("an agent and a person take a session through two rounds", async ({ page })
 
   await test.step("mark V-02 with a positive typography judgment", async () => {
     await page.getByRole("button", { name: "Open V-02" }).click();
-    await markRegionAndRate(page, { category: "Typography", stars: 4, from: [0.1, 0.1], to: [0.6, 0.4] });
+    await markRegionAndRate(page, {
+      category: "Typography",
+      stars: 4,
+      from: [0.1, 0.1],
+      to: [0.6, 0.4],
+      // Typed, then the popover closed with Done rather than SAVE NOTE: the note must still be kept.
+      unsavedNote: "Kerning feels loose.",
+    });
     await expect(page.getByRole("status").filter({ hasText: "SAVED" })).toBeVisible();
   });
 
-  await test.step("send round 1 to the agent with a note", async () => {
-    await page.getByRole("link", { name: /SHEET · R1/ }).click();
+  await test.step("send round 1 to the agent from Inspect with a note", async () => {
     await page.getByRole("button", { name: "Send to agent" }).click();
     await expect(page.getByText("01 MARKS · 01 JUDGMENTS")).toBeVisible();
     await page.getByRole("textbox", { name: /Note on the whole round/ }).fill("Bigger headline.");
@@ -81,7 +87,7 @@ test("an agent and a person take a session through two rounds", async ({ page })
       judgments: {
         locked: boolean;
         regions: { variant_id: string }[];
-        judgments: { id: string; rating: number; category: { name: string } | null }[];
+        judgments: { id: string; rating: number; note: string | null; category: { name: string } | null }[];
       };
     }>("studio", "feedback", "--session", SESSION, "--wait", "--timeout", "30");
     expect(feedback).toMatchObject({
@@ -91,7 +97,11 @@ test("an agent and a person take a session through two rounds", async ({ page })
     });
     expect(feedback.judgments.regions.map((region) => region.variant_id)).toEqual(["v02"]);
     expect(feedback.judgments.judgments).toEqual([
-      expect.objectContaining({ rating: 4, category: expect.objectContaining({ name: "Typography" }) }),
+      expect.objectContaining({
+        rating: 4,
+        note: "Kerning feels loose.",
+        category: expect.objectContaining({ name: "Typography" }),
+      }),
     ]);
     judgmentIds = feedback.judgments.judgments.map((judgment) => judgment.id);
   });
@@ -233,7 +243,13 @@ function crc32(bytes: Buffer): number {
 
 async function markRegionAndRate(
   page: Page,
-  options: { category: string; stars: number; from: [number, number]; to: [number, number] },
+  options: {
+    category: string;
+    stars: number;
+    from: [number, number];
+    to: [number, number];
+    unsavedNote?: string;
+  },
 ): Promise<void> {
   const marking = page.getByRole("button", { name: "◆ Marking" });
   if ((await marking.getAttribute("aria-pressed")) !== "true") {
@@ -258,6 +274,10 @@ async function markRegionAndRate(
   await expect(
     popover.getByRole("group", { name: new RegExp(`^${options.category}: ${options.stars} of 5`) }),
   ).toBeVisible();
+  if (options.unsavedNote) {
+    await popover.getByRole("button", { name: `Add note on ${options.category}` }).click();
+    await popover.getByRole("textbox", { name: `Note on ${options.category}` }).fill(options.unsavedNote);
+  }
   await popover.getByRole("button", { name: "Done" }).click();
   await expect(popover).toBeHidden();
 }

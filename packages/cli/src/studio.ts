@@ -25,7 +25,7 @@ export function serveStudio(dist: string, port: number, sessions?: { harnessRoot
     let path: string;
     try { path = decodeURIComponent(((request.url ?? "/").split("?")[0] ?? "/")); } catch { return send(400, "Bad path"); }
     if (path === "/__vcr/studio") return send(200, JSON.stringify({ app: "vcr-studio", workspace: sessions?.workspaceRoot ?? null }), mimeTypes[".json"]);
-    if (path.startsWith("/__vcr/sessions/")) {
+    if (path === "/__vcr/sessions" || path.startsWith("/__vcr/sessions/")) {
       if (!sessions) return send(404, JSON.stringify({ error: { code: "WORKSPACE_NOT_FOUND", message: "This studio server has no workspace; restart it from a VCR workspace.", retryable: false } }), mimeTypes[".json"]);
       if (handleSessionRequest(sessions, request, response, path)) return;
     }
