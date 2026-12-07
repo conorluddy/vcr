@@ -35,3 +35,10 @@
 .topBarLink:hover {
   color: var(--vcr-text-primary);
 }
+
+.sentLabel {
+  font-family: var(--font-vcr-mono);
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
+  color: var(--vcr-text-tertiary);
+}

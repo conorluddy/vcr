@@ -13,11 +13,12 @@ export interface StudioError {
 export type StudioErrorCode =
   | "not-found"
   | "invalid-input"
-  | "storage-unavailable"
-  | "storage-quota"
-  | "storage-failed"
-  | "generation-failed"
-  | "cancelled";
+  /** The round was sent to the agent; its judgments no longer change. */
+  | "locked"
+  /** The studio server could not be reached. */
+  | "server-unavailable"
+  /** The studio server answered with an error; the message is its own. */
+  | "server-failed";
 
 // === PUBLIC API ===
 

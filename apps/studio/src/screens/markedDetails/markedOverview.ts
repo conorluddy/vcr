@@ -1,4 +1,4 @@
-import type { CategoryId, JudgmentId, RoundId } from "../../domain/ids";
+import type { CategoryId, RoundId } from "../../domain/ids";
 import { polarityOf } from "../../domain/polarity";
 import type { Category, Judgment, Polarity, Region, Round } from "../../domain/studio.types";
 
@@ -39,7 +39,6 @@ export interface MarkedOverview {
   totals: { regionCount: number; judgmentCount: number; awaitingReviewCount: number };
   groups: readonly MarkedGroup[];
   /** Every judgment the filters currently show, in any group. */
-  visibleJudgmentIds: ReadonlySet<JudgmentId>;
 }
 
 export interface MarkedOverviewInput {
@@ -105,7 +104,6 @@ export function buildMarkedOverview(input: MarkedOverviewInput): MarkedOverview 
       awaitingReviewCount: awaitingRegions.length,
     },
     groups,
-    visibleJudgmentIds: new Set(visibleJudgments.map((judgment) => judgment.id)),
   };
 }
 

@@ -165,7 +165,7 @@ function GuidanceHistory({
     <section className={styles.history} aria-label="Guidance history">
       <h2 className={styles.historyHeading}>GUIDANCE HISTORY</h2>
       <div className={styles.historyRow}>
-        <span className={styles.historyLabel}>NEXT BATCH</span>
+        <span className={styles.historyLabel}>NEXT ROUND</span>
         <span>
           Uses the wording above.
           {currentGuidance.trim() === "" ? " (Empty for now.)" : ""}

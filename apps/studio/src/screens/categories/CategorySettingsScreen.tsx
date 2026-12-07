@@ -4,8 +4,8 @@ import { fail, type Result, succeed } from "../../domain/result";
 import type { Category, Judgment, Round, Workspace } from "../../domain/studio.types";
 import { useStudioMutation } from "../../services/useStudioMutation";
 import { useStudioQuery } from "../../services/useStudioQuery";
+import type { StudioRepository } from "../../session/repository.types";
 import { ScreenFrame } from "../../shell/ScreenFrame";
-import type { StudioRepository } from "../../storage/storage.types";
 import type { ScreenProps } from "../screen.types";
 import { CategoryEditPanel } from "./CategoryEditPanel";
 import styles from "./CategorySettingsScreen.module.css";
@@ -49,7 +49,7 @@ export function CategorySettingsScreen({ route, navigate }: ScreenProps<"categor
       <ScreenFrame title="Categories" navigate={navigate}>
         <p className={styles.status} role="alert">
           {query.error.code === "not-found"
-            ? "This workspace does not exist. Go home to open or create one."
+            ? "This session does not exist. Go home to open one."
             : `Could not load categories: ${query.error.message}`}
         </p>
       </ScreenFrame>
@@ -79,7 +79,7 @@ async function loadSettings(
     return failure;
   }
   if (!workspace.ok || !categories.ok || !judgments.ok || !rounds.ok) {
-    return fail("storage-failed", "Could not load the category settings.");
+    return fail("invalid-input", "Could not load the category settings.");
   }
   return succeed<SettingsData>({
     workspace: workspace.value,
@@ -155,13 +155,15 @@ function SettingsLayout({ data }: { data: SettingsData }) {
           category={editedCategory}
           categories={categories}
           judgmentCount={editedCategory ? (judgmentCounts.get(editedCategory.id) ?? 0) : 0}
-          history={editedCategory ? collectGuidanceHistory(rounds, editedCategory.id) : []}
+          history={editedCategory ? collectGuidanceHistory(rounds, editedCategory) : []}
           onClose={() => setEditing(null)}
         />
       ) : (
         <div className={styles.panel}>
           <div className={styles.panelHeading}>EDIT CATEGORY</div>
-          <p className={styles.panelEmpty}>Pick a category to edit, or add a new one.</p>
+          <p className={styles.panelEmpty}>
+            Pick a category to edit, or add a new one. Categories are kept in this browser.
+          </p>
         </div>
       )}
     </div>

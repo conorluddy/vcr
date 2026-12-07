@@ -1,7 +1,7 @@
 import type { WorkspaceId } from "../../domain/ids";
 import type { Result } from "../../domain/result";
 import type { Category, Judgment, Region, Round, Variant, Workspace } from "../../domain/studio.types";
-import type { StudioRepository } from "../../storage/storage.types";
+import type { StudioRepository } from "../../session/repository.types";
 
 // === TYPES ===
 

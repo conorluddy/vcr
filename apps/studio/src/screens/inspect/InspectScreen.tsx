@@ -2,11 +2,11 @@ import { Button, Kbd, Segmented } from "@vcr/design-system";
 import { useRef, useState } from "react";
 import { createId, type RegionId } from "../../domain/ids";
 import type { StudioError } from "../../domain/result";
-import type { RegionRect } from "../../domain/studio.types";
+import type { RegionRect, RoundStatus } from "../../domain/studio.types";
 import { RouteLink } from "../../routing/RouteLink";
 import { useStudioMutation } from "../../services/useStudioMutation";
+import type { DeletedRegion } from "../../session/repository.types";
 import { ScreenFrame } from "../../shell/ScreenFrame";
-import type { DeletedRegion } from "../../storage/storage.types";
 import type { ScreenProps } from "../screen.types";
 import styles from "./Inspect.module.css";
 import { InspectCanvas, type RegionDraft } from "./InspectCanvas";
@@ -69,7 +69,9 @@ function InspectReady({
   const { zoomMode, setZoomMode, isMarking, setIsMarking } = viewing;
   const { round, variant, variants, regions } = data;
   const brief = round.inputs.brief;
-  const artwork = variant.generation.status === "done" ? variant.generation.artwork : null;
+  const { artwork } = variant;
+  const lockedReason = lockedReasonFor(round.status);
+  const isMarkingActive = isMarking && lockedReason === null;
   const variantLabel = `V-${String(variant.number).padStart(2, "0")}`;
   const [isOverlayHidden, setIsOverlayHidden] = useState(false);
   const [draft, setDraft] = useState<RegionDraft>({ kind: "none" });
@@ -136,7 +138,7 @@ function InspectReady({
   };
 
   useInspectKeyboard({
-    isMarking,
+    isMarking: isMarkingActive,
     isPopoverOpen: selectedRegion !== null,
     draft,
     artwork: brief.canvas,
@@ -190,8 +192,9 @@ function InspectReady({
         Export
       </Button>
       <Button
-        variant={isMarking ? "primary" : "secondary"}
-        aria-pressed={isMarking}
+        variant={isMarkingActive ? "primary" : "secondary"}
+        aria-pressed={isMarkingActive}
+        disabled={lockedReason !== null}
         onClick={() => {
           setIsMarking((wasMarking) => !wasMarking);
           setDraft({ kind: "none" });
@@ -214,7 +217,7 @@ function InspectReady({
             regions={regions}
             selectedRegionId={selectedRegionId}
             draft={draft}
-            isMarking={isMarking}
+            isMarking={isMarkingActive}
             isOverlayHidden={isOverlayHidden}
             viewportRef={viewportRef}
             artboardRef={artboardRef}
@@ -223,7 +226,12 @@ function InspectReady({
             onDrawComplete={(rect) => void saveDrawnRegion(rect)}
             onSelectRegion={setSelectedRegionId}
           />
-          {isMarking && !isOverlayHidden && !selectedRegion ? <MarkingTip /> : null}
+          {lockedReason ? (
+            <p className={`${styles.lockNote} ${styles.lockNoteFloating}`} role="note">
+              {lockedReason}
+            </p>
+          ) : null}
+          {isMarkingActive && !isOverlayHidden && !selectedRegion ? <MarkingTip /> : null}
           {selectedRegion ? (
             <div className={styles.legendDock}>
               <RatingLegend />
@@ -239,6 +247,7 @@ function InspectReady({
           categories={data.categories}
           selectedRegionId={selectedRegionId}
           removed={removed}
+          isLocked={lockedReason !== null}
           errorMessage={
             regionWrites.state.status === "failed" ? `Not saved. ${regionWrites.state.error.message}` : null
           }
@@ -257,6 +266,7 @@ function InspectReady({
             variantLabel={variantLabel}
             artwork={artwork}
             brief={brief}
+            lockedReason={lockedReason}
             position={popover.position}
             onDone={closePopover}
           />
@@ -264,6 +274,13 @@ function InspectReady({
       </div>
     </ScreenFrame>
   );
+}
+
+function lockedReasonFor(status: RoundStatus): string | null {
+  if (status === "judged") {
+    return "Sent to the agent; marks are locked.";
+  }
+  return status === "rendering" ? "The agent is still rendering this round." : null;
 }
 
 function MarkingTip() {

@@ -1,4 +1,4 @@
-import { Button, Tag } from "@vcr/design-system";
+import { Button } from "@vcr/design-system";
 import type { RoundId } from "../../domain/ids";
 import { polarityOf } from "../../domain/polarity";
 import type { JudgmentSnapshot, Round, Variant } from "../../domain/studio.types";
@@ -20,49 +20,47 @@ export interface InputSummaryProps {
   navigate: Navigate;
 }
 
-/** What a round was started with, as committed: the snapshot, not today's wording of notes and categories. */
+/** What the agent did in a round and the judgments it acted on, as committed: not today's wording of notes and categories. */
 export function InputSummary({ entry, rounds, variantsByRoundId, workspaceId, navigate }: InputSummaryProps) {
   const { round } = entry;
   const { inputs } = round;
+  const selectedCount = inputs.selectedJudgments.length;
   const sheetRoute = { name: "sheet", workspaceId, roundId: round.id } as const;
   return (
-    <section className={styles.summary} aria-label={`${roundLabel(round)} input summary`}>
+    <section className={styles.summary} aria-label={`${roundLabel(round)} summary`}>
       <header className={styles.summaryHeader}>
-        <span className={styles.summaryTitle}>{roundLabel(round)} · INPUT SUMMARY</span>
-        <span className={styles.summaryStamp}>SNAPSHOT · {formatDayMonthTime(round.createdAt)}</span>
+        <span className={styles.summaryTitle}>{roundLabel(round)} · SUMMARY</span>
+        <span className={styles.summaryStamp}>
+          {round.status.toUpperCase()} · {formatDayMonthTime(round.createdAt)}
+        </span>
       </header>
       <div className={styles.summaryBody}>
         <dl className={styles.facts}>
-          <dt>STARTED FROM</dt>
-          <dd>
-            {entry.parent.kind === "round" ? (
-              <RouteLink
-                to={{ name: "sheet", workspaceId, roundId: entry.parent.parent.id }}
-                navigate={navigate}
-              >
-                {roundLabelWithName(entry.parent.parent)} ↗
-              </RouteLink>
-            ) : entry.parent.kind === "root" ? (
-              "Nothing: a first round"
-            ) : (
-              "Parent not recorded"
-            )}
-          </dd>
-          <dt>DIRECTION</dt>
-          <dd>{inputs.direction || "None given"}</dd>
-          <dt>FIXED</dt>
-          <dd>
-            {inputs.brief.requiredCopy.length} copy lines · {inputs.brief.canvas.widthPx} ×{" "}
-            {inputs.brief.canvas.heightPx} PX
-          </dd>
-          <dt>COUNT</dt>
+          <dt>AGENT SUMMARY</dt>
+          <dd>{round.summary ?? "The agent is still rendering this round."}</dd>
+          <dt>YOUR NOTE</dt>
+          <dd>{round.personNote ?? "None"}</dd>
+          <dt>VARIANT LIMIT</dt>
           <dd className={styles.mono}>{inputs.requestedCount}</dd>
+          {entry.previousRound ? (
+            <>
+              <dt>MADE FROM</dt>
+              <dd>
+                <RouteLink
+                  to={{ name: "sheet", workspaceId, roundId: entry.previousRound.id }}
+                  navigate={navigate}
+                >
+                  {roundLabelWithName(entry.previousRound)} ↗
+                </RouteLink>
+              </dd>
+            </>
+          ) : null}
         </dl>
         <h3 className={styles.judgmentsHeading}>
-          JUDGMENTS SENT · {String(inputs.selectedJudgments.length).padStart(2, "0")}
+          JUDGMENTS ACTED ON · {String(selectedCount).padStart(2, "0")}
         </h3>
         {inputs.selectedJudgments.length === 0 ? (
-          <p className={styles.quiet}>None. This round started from its parent alone.</p>
+          <p className={styles.quiet}>None. This round did not respond to earlier judgments.</p>
         ) : (
           <ul className={styles.judgmentList}>
             {inputs.selectedJudgments.map((snapshot) => (
@@ -80,12 +78,6 @@ export function InputSummary({ entry, rounds, variantsByRoundId, workspaceId, na
         )}
       </div>
       <footer className={styles.summaryActions}>
-        <Button
-          variant="secondary"
-          onClick={() => navigate({ name: "newRound", workspaceId, roundId: round.id })}
-        >
-          {`New round from ${roundLabel(round)}`}
-        </Button>
         <Button glyph="→" onClick={() => navigate(sheetRoute)}>
           Open sheet
         </Button>
@@ -141,7 +133,6 @@ function SentJudgment({
           )}
         </div>
       </div>
-      {relation === "other-branch" ? <Tag>REFERENCE</Tag> : null}
     </li>
   );
 }
@@ -155,9 +146,8 @@ function polarityMark(snapshot: JudgmentSnapshot): string {
 function describeRelation(relation: SourceRelation): string {
   const descriptions: Record<SourceRelation, string> = {
     "same-round": "THIS ROUND",
-    parent: "PARENT ROUND",
-    ancestor: "EARLIER IN THIS BRANCH",
-    "other-branch": "REFERENCE FROM ANOTHER BRANCH",
+    previous: "PREVIOUS ROUND",
+    earlier: "EARLIER ROUND",
   };
   return descriptions[relation];
 }

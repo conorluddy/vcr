@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import type { Navigate } from "../routing/useRoute";
+import { useOptionalStudioServices } from "../services/StudioServices";
 import { useThemeContext } from "../theme/ThemeContext";
 import { AppShell } from "./AppShell";
+import { SaveStatus } from "./SaveStatus";
 
 // === PUBLIC API ===
 
@@ -17,6 +19,7 @@ export interface ScreenFrameProps {
 /** Every screen renders inside this: the shell with the current theme, its title and its top-bar actions. */
 export function ScreenFrame({ title, navigate, titleAdornment, actions, children }: ScreenFrameProps) {
   const { theme, toggleTheme } = useThemeContext();
+  const services = useOptionalStudioServices();
   return (
     <AppShell
       title={title}
@@ -24,7 +27,12 @@ export function ScreenFrame({ title, navigate, titleAdornment, actions, children
       theme={theme}
       onToggleTheme={toggleTheme}
       titleAdornment={titleAdornment}
-      actions={actions}
+      actions={
+        <>
+          {services ? <SaveStatus saves={services.repository.saves} /> : null}
+          {actions}
+        </>
+      }
     >
       {children}
     </AppShell>

@@ -129,7 +129,7 @@ export function SeparateNoteForm({ categories, onSave, onCancel }: SeparateNoteF
   );
 }
 
-/** What each rating means and does if the judgment is later sent to a round. */
+/** What each rating means and what the agent does with it. */
 export function RatingLegend() {
   return (
     <table className={styles.legend}>
@@ -138,7 +138,7 @@ export function RatingLegend() {
         <tr>
           <th scope="col">RATING</th>
           <th scope="col">MEANS</th>
-          <th scope="col">IF SENT TO A ROUND</th>
+          <th scope="col">AGENT WILL</th>
         </tr>
       </thead>
       <tbody>

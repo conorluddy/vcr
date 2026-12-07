@@ -9,7 +9,6 @@ export type VariantId = Branded<string, "VariantId">;
 export type RegionId = Branded<string, "RegionId">;
 export type JudgmentId = Branded<string, "JudgmentId">;
 export type CategoryId = Branded<string, "CategoryId">;
-export type AssetId = Branded<string, "AssetId">;
 
 // === PUBLIC API ===
 

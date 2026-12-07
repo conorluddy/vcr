@@ -1,67 +1,77 @@
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
-import type { Result } from "../domain/result";
-import type { Brief } from "../domain/studio.types";
-import type { ArtworkRenderer } from "../generation/generator.types";
-import { ProceduralGenerator } from "../generation/ProceduralGenerator";
-import { ProceduralRenderer } from "../generation/ProceduralRenderer";
-import { importLegacyWorkspaces } from "../storage/legacyImport";
-import type { StudioRepository } from "../storage/storage.types";
-import { createStudioRepository } from "../storage/studioRepository";
-import { createAssetImageLoader } from "./assetImages";
+import { asId, type WorkspaceId } from "../domain/ids";
+import type { StudioError } from "../domain/result";
+import { createCategoryStore, type KeyValueStorage } from "../session/categoryStore";
+import { createHttpSessionClient, type SessionClient } from "../session/sessionClient";
+import { createSessionRepository, type SessionRepository } from "../session/sessionRepository";
 import { createDataRevision, type DataRevision } from "./dataRevision";
-import { GenerationRunner } from "./GenerationRunner";
-import { fetchLaunchSeed, openLaunchSession, SESSION_PARAMETER } from "./launchSession";
 
 // === TYPES ===
 
-/** Everything a screen needs beyond its route. One instance per tab. */
+/** Everything a session screen needs beyond its route. One instance per open session. */
 export interface StudioServices {
-  repository: StudioRepository;
-  generation: GenerationRunner;
+  repository: SessionRepository;
   revision: DataRevision;
-  /** A renderer with the brief's images decoded. */
-  createRenderer(brief: Brief): Promise<Result<ArtworkRenderer>>;
 }
 
 type ServicesState =
   | { status: "opening" }
   | { status: "ready"; services: StudioServices }
-  | { status: "failed"; message: string };
+  | { status: "failed"; error: StudioError };
 
 // === PUBLIC API ===
 
-/** Opens storage (importing prototype workspaces once), then provides the services to every screen. */
-export function StudioServicesProvider({ children }: { children: ReactNode }) {
+/**
+ * Opens one session from the studio server, then keeps it current: every change event from the server reloads it
+ * and refreshes every query, so rounds fill in while the agent renders.
+ */
+export function SessionServicesProvider({
+  sessionId,
+  client = defaultClient,
+  storage = browserStorage(),
+  failure,
+  children,
+}: {
+  sessionId: string;
+  client?: SessionClient;
+  storage?: KeyValueStorage | null;
+  /** Shown when the session cannot be opened. */
+  failure: (error: StudioError) => ReactNode;
+  children: ReactNode;
+}) {
   const [state, setState] = useState<ServicesState>({ status: "opening" });
 
   useEffect(() => {
+    const id = asId<WorkspaceId>(sessionId);
+    const services = createStudioServices(client, id, storage);
     let isCurrent = true;
-    let opened: StudioServices | null = null;
-    void openServices().then((result) => {
-      if (!isCurrent) {
-        if (result.ok) {
-          result.value.generation.stopAll();
+    const reload = () =>
+      void services.repository.refresh().then((loaded) => {
+        if (!isCurrent) {
+          return;
         }
-        return;
-      }
-      if (result.ok) {
-        opened = result.value;
-        setState({ status: "ready", services: result.value });
-      } else {
-        setState({ status: "failed", message: result.error.message });
-      }
-    });
+        if (loaded.ok) {
+          services.revision.bump();
+          setState((current) => (current.status === "ready" ? current : { status: "ready", services }));
+        } else {
+          setState((current) =>
+            current.status === "ready" ? current : { status: "failed", error: loaded.error },
+          );
+        }
+      });
+    reload();
+    const unsubscribe = client.subscribe(sessionId, reload);
     return () => {
       isCurrent = false;
-      opened?.generation.stopAll();
+      unsubscribe();
     };
-  }, []);
+  }, [client, sessionId, storage]);
 
   if (state.status === "opening") {
     return null;
   }
   if (state.status === "failed") {
-    return <StorageFailure message={state.message} />;
+    return <>{failure(state.error)}</>;
   }
   return <ServicesContext.Provider value={state.services}>{children}</ServicesContext.Provider>;
 }
@@ -69,12 +79,17 @@ export function StudioServicesProvider({ children }: { children: ReactNode }) {
 export function useStudioServices(): StudioServices {
   const services = useContext(ServicesContext);
   if (!services) {
-    throw new Error("useStudioServices: render inside <StudioServicesProvider>.");
+    throw new Error("useStudioServices: render inside <SessionServicesProvider>.");
   }
   return services;
 }
 
-/** For tests and stories: provide ready-made services. */
+/** For the shell: the open session's services, or null on screens outside a session. */
+export function useOptionalStudioServices(): StudioServices | null {
+  return useContext(ServicesContext);
+}
+
+/** For tests: provide ready-made services. */
 export function StudioServicesTestProvider({
   services,
   children,
@@ -85,67 +100,32 @@ export function StudioServicesTestProvider({
   return <ServicesContext.Provider value={services}>{children}</ServicesContext.Provider>;
 }
 
-/** Wires services from a repository; the app opens IndexedDB, tests pass a fake-indexeddb repository. */
-export function createStudioServices(repository: StudioRepository): StudioServices {
-  const revision = createDataRevision();
-  const loadAssetSource = createAssetImageLoader(repository);
+export function createStudioServices(
+  client: SessionClient,
+  sessionId: WorkspaceId,
+  storage: KeyValueStorage | null,
+  saveDelayMs?: number,
+): StudioServices {
   return {
-    repository,
-    revision,
-    generation: new GenerationRunner({
-      repository,
-      generator: new ProceduralGenerator(),
-      onDataChanged: () => revision.bump(),
+    repository: createSessionRepository({
+      sessionId,
+      client,
+      categories: createCategoryStore(sessionId, storage),
+      ...(saveDelayMs === undefined ? {} : { saveDelayMs }),
     }),
-    async createRenderer(brief) {
-      const assets = await loadAssetSource(brief);
-      return assets.ok ? { ok: true, value: new ProceduralRenderer(assets.value) } : assets;
-    },
+    revision: createDataRevision(),
   };
 }
 
 // === PRIVATE HELPERS ===
 
 const ServicesContext = createContext<StudioServices | null>(null);
+const defaultClient = createHttpSessionClient();
 
-async function openServices(): Promise<Result<StudioServices>> {
-  const repository = await createStudioRepository();
-  if (!repository.ok) {
-    return repository;
-  }
-  // A failed legacy import must not block the studio; the prototype data stays where it was.
-  await importLegacyWorkspaces(repository.value);
-  const services = createStudioServices(repository.value);
-  if (import.meta.env.DEV && new URLSearchParams(window.location.search).has("demo")) {
-    const { ensureDemoWorkspace } = await import("./demoWorkspace");
-    await ensureDemoWorkspace(services);
-  }
-  await openRequestedSession(repository.value);
-  return { ok: true, value: services };
-}
-
-/** `?session=<slug>` comes from `vcr studio --session`: seed or reopen it, then move the address to its screen. */
-async function openRequestedSession(repository: StudioRepository): Promise<void> {
-  const slug = new URLSearchParams(window.location.search).get(SESSION_PARAMETER);
-  if (!slug) {
-    return;
-  }
+function browserStorage(): KeyValueStorage | null {
   try {
-    const outcome = await openLaunchSession(repository, slug, await fetchLaunchSeed(slug));
-    window.history.replaceState(null, "", outcome.ok ? outcome.value.path : "/new");
+    return window.localStorage;
   } catch {
-    window.history.replaceState(null, "", "/");
+    return null;
   }
-}
-
-function StorageFailure({ message }: { message: string }) {
-  return (
-    <main style={{ padding: 24, color: "var(--vcr-text-primary)", fontFamily: "var(--font-vcr-sans)" }}>
-      <h1 style={{ fontWeight: 300 }}>The studio could not open its storage</h1>
-      <p>{message}</p>
-      <p>
-        Workspaces are kept in this browser. Private windows and some browser settings block that storage.
-      </p>
-    </main>
-  );
 }

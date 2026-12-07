@@ -1,4 +1,4 @@
-import { Button, StatusMessage } from "@vcr/design-system";
+import { StatusMessage } from "@vcr/design-system";
 import { useMemo, useState } from "react";
 import { asId, type RoundId, type WorkspaceId } from "../../domain/ids";
 import { type QueryState, useStudioQuery } from "../../services/useStudioQuery";
@@ -12,7 +12,7 @@ import { loadRoundsWithVariants } from "./roundsWithVariants";
 
 // === PUBLIC API ===
 
-/** Canvas screen: 07 Round history. PRD-0001 §8. Round names are read-only: the repository has no round update. */
+/** Canvas screen: 07 Round history. PRD-0001 §8. Rounds are linear and written by the agent. */
 export function RoundHistoryScreen({ route, navigate }: ScreenProps<"history">) {
   const workspaceId = asId<WorkspaceId>(route.workspaceId);
   const workspace = useStudioQuery((repository) => repository.getWorkspace(workspaceId), [workspaceId]);
@@ -34,41 +34,24 @@ export function RoundHistoryScreen({ route, navigate }: ScreenProps<"history">) 
     );
   }
 
-  const currentRoundId = workspace.value.lastVisitedRoundId;
   const { rounds, variantsByRoundId, markCountByRoundId } = history.value;
-  const fallbackRoundId = currentRoundId ?? rounds.at(-1)?.id ?? null;
-  const selectedRoundId = pickedRoundId ?? fallbackRoundId;
+  const currentRoundId = rounds.at(-1)?.id ?? null;
+  const selectedRoundId = pickedRoundId ?? currentRoundId;
   const selectedEntry = entries.find((entry) => entry.round.id === selectedRoundId);
 
   return (
-    <ScreenFrame
-      title={workspace.value.name}
-      navigate={navigate}
-      actions={
-        <Button
-          variant="secondary"
-          glyph="→"
-          disabled={!fallbackRoundId}
-          onClick={() =>
-            fallbackRoundId &&
-            navigate({ name: "newRound", workspaceId: route.workspaceId, roundId: fallbackRoundId })
-          }
-        >
-          New round
-        </Button>
-      }
-    >
+    <ScreenFrame title={workspace.value.name} navigate={navigate}>
       <div className={styles.layout}>
         <section className={styles.treePanel}>
           <header className={styles.panelHeader}>
             <h2 className={styles.panelTitle}>Round history</h2>
             <p className={styles.quiet}>
-              Indent shows the round each was started from. References to details in other branches are listed
-              in each round's input summary.
+              Each round is the agent's answer to the one before. Open one to see what it changed and which
+              judgments it acted on.
             </p>
           </header>
           {rounds.length === 0 ? (
-            <p className={styles.empty}>No rounds yet. Generate the first one from the brief.</p>
+            <p className={styles.empty}>No rounds yet. The agent has not rendered one.</p>
           ) : (
             <LineageList
               entries={entries}
@@ -79,9 +62,6 @@ export function RoundHistoryScreen({ route, navigate }: ScreenProps<"history">) 
               onSelect={setPickedRoundId}
             />
           )}
-          <footer className={styles.treeFooter}>
-            Starting a new round from an older sheet adds a sibling. Earlier branches stay intact.
-          </footer>
         </section>
         {selectedEntry ? (
           <InputSummary

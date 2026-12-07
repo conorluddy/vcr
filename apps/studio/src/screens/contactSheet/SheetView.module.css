@@ -31,24 +31,32 @@
   flex: 1;
 }
 
-.progress {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  width: 300px;
-}
-
-.counts {
-  display: flex;
-  justify-content: space-between;
+.state {
   font-family: var(--font-vcr-mono);
   font-size: var(--vcr-font-size-label);
   letter-spacing: var(--vcr-tracking-ui);
   color: var(--vcr-text-secondary);
 }
 
-.failedCount {
-  color: var(--vcr-text-primary);
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 720px;
+  color: var(--vcr-text-secondary);
+  font-size: var(--vcr-font-size-ui);
+}
+
+.notes p {
+  margin: 0;
+}
+
+.noteLabel {
+  font-family: var(--font-vcr-mono);
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
+  color: var(--vcr-text-tertiary);
+  margin-right: 8px;
 }
 
 .grid {

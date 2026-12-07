@@ -1,8 +1,7 @@
 import { Button } from "@vcr/design-system";
-import { useEffect } from "react";
 import { asId, type RoundId, type WorkspaceId } from "../../domain/ids";
 import { RouteLink } from "../../routing/RouteLink";
-import { useStudioMutation } from "../../services/useStudioMutation";
+import type { Navigate } from "../../routing/useRoute";
 import { useStudioQuery } from "../../services/useStudioQuery";
 import { ScreenFrame } from "../../shell/ScreenFrame";
 import type { ScreenProps } from "../screen.types";
@@ -52,7 +51,6 @@ export function ContactSheetScreen({ route, navigate }: ScreenProps<"sheet">) {
 
 function LoadedSheet({ data, route, navigate }: ScreenProps<"sheet"> & { data: SheetData }) {
   const { workspace, round } = data;
-  useRecordVisit(workspace.id, workspace.lastVisitedRoundId, round.id);
   const historyLink = (
     <RouteLink
       className={styles.historyLink}
@@ -71,12 +69,7 @@ function LoadedSheet({ data, route, navigate }: ScreenProps<"sheet"> & { data: S
       >
         ◆ MARKED DETAILS · {String(data.regionCount).padStart(2, "0")}
       </RouteLink>
-      <Button
-        glyph="→"
-        onClick={() => navigate({ name: "newRound", workspaceId: route.workspaceId, roundId: route.roundId })}
-      >
-        New round
-      </Button>
+      {renderRoundAction(data, route, navigate)}
     </>
   );
   return (
@@ -91,16 +84,33 @@ function LoadedSheet({ data, route, navigate }: ScreenProps<"sheet"> & { data: S
   );
 }
 
-/** Home restores the last visited round (PRD §1). Writes only when it changed, so the refresh it causes ends there. */
-function useRecordVisit(
-  workspaceId: WorkspaceId,
-  lastVisitedRoundId: RoundId | null,
-  roundId: RoundId,
-): void {
-  const { run } = useStudioMutation();
-  useEffect(() => {
-    if (lastVisitedRoundId !== roundId) {
-      void run((repository) => repository.updateWorkspace(workspaceId, { lastVisitedRoundId: roundId }));
-    }
-  }, [run, workspaceId, lastVisitedRoundId, roundId]);
+function renderRoundAction(data: SheetData, route: ScreenProps<"sheet">["route"], navigate: Navigate) {
+  const { round, nextRound } = data;
+  if (round.status === "ready") {
+    return (
+      <Button
+        glyph="→"
+        onClick={() => navigate({ name: "send", workspaceId: route.workspaceId, roundId: route.roundId })}
+      >
+        Send to agent
+      </Button>
+    );
+  }
+  if (round.status === "judged") {
+    return (
+      <>
+        <span className={styles.sentLabel}>SENT TO AGENT</span>
+        {nextRound ? (
+          <RouteLink
+            className={styles.topBarLink}
+            to={{ name: "sheet", workspaceId: route.workspaceId, roundId: nextRound.id }}
+            navigate={navigate}
+          >
+            Next round R{nextRound.number} →
+          </RouteLink>
+        ) : null}
+      </>
+    );
+  }
+  return null;
 }

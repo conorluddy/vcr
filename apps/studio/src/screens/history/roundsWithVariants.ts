@@ -1,7 +1,7 @@
 import type { RoundId, WorkspaceId } from "../../domain/ids";
 import { type Result, succeed } from "../../domain/result";
 import type { Round, Variant } from "../../domain/studio.types";
-import type { StudioRepository } from "../../storage/storage.types";
+import type { StudioRepository } from "../../session/repository.types";
 
 // === TYPES ===
 

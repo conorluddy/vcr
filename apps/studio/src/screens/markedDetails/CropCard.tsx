@@ -1,6 +1,5 @@
-import { Checkbox, CropThumb, StarRating } from "@vcr/design-system";
+import { CropThumb, StarRating } from "@vcr/design-system";
 import { ArtworkCanvas } from "../../components/ArtworkCanvas";
-import type { JudgmentId } from "../../domain/ids";
 import { polarityOf } from "../../domain/polarity";
 import type { Judgment, Region, Round, Variant } from "../../domain/studio.types";
 import { RouteLink } from "../../routing/RouteLink";
@@ -18,18 +17,15 @@ export interface CropCardProps {
   variant: Variant | undefined;
   round: Round | undefined;
   categoryNameById: ReadonlyMap<string, string>;
-  selectedJudgmentIds: readonly JudgmentId[];
-  onToggleJudgment: (judgmentId: JudgmentId) => void;
   navigate: Navigate;
 }
 
-/** One saved region: its crop (a link to the full design), where it came from, and its judgments to select. */
+/** One saved region: its crop (a link to the full design), where it came from and its judgments. */
 export function CropCard(props: CropCardProps) {
   const { region, judgments, alsoInTitles, variant, round, categoryNameById } = props;
   const source = sourceLabel(region, variant, round);
-  const hasSelection = judgments.some((judgment) => props.selectedJudgmentIds.includes(judgment.id));
   return (
-    <article className={styles.card} data-selected={hasSelection || undefined}>
+    <article className={styles.card}>
       <RouteLink
         className={styles.cropLink}
         to={{
@@ -58,11 +54,6 @@ export function CropCard(props: CropCardProps) {
               : "No category";
             return (
               <li key={judgment.id} className={styles.judgment}>
-                <Checkbox
-                  isChecked={props.selectedJudgmentIds.includes(judgment.id)}
-                  onCheckedChange={() => props.onToggleJudgment(judgment.id)}
-                  aria-label={`Send ${categoryName} judgment on ${source} to the next round`}
-                />
                 <StarRating value={judgment.rating} density="list" isReadOnly label={categoryName} />
                 <span className={styles.text}>
                   <span className={styles.polarity}>{POLARITY_WORDS[polarityOf(judgment.rating)]}</span>
@@ -93,7 +84,7 @@ function Crop({
   round: Round | undefined;
   label: string;
 }) {
-  if (variant?.generation.status !== "done" || !round) {
+  if (!variant || !round) {
     return <CropThumb isPadded heightPx={CROP_MAX_HEIGHT_PX} label="NOT DRAWN" isHatched />;
   }
   const { rect } = region;
@@ -101,7 +92,7 @@ function Crop({
   return (
     <div className={styles.artboard}>
       <ArtworkCanvas
-        artwork={variant.generation.artwork}
+        artwork={variant.artwork}
         brief={round.inputs.brief}
         crop={rect}
         displayWidthPx={Math.round(displayWidthPx)}

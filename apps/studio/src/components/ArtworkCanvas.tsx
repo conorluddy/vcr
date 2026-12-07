@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Artwork, Brief, RegionRect } from "../domain/studio.types";
-import { useStudioServices } from "../services/StudioServices";
 
 // === PUBLIC API ===
 
@@ -17,9 +16,8 @@ export interface ArtworkCanvasProps {
 }
 
 /**
- * Draws a design. It renders at the brief's full size, so type fits exactly as it will export, then scales into
- * a canvas sized for the screen. Renders run one at a time through a shared buffer, so a sheet of 100 tiles never
- * holds 100 full-size bitmaps.
+ * Draws a variant image the agent rendered, whole or cropped, scaled into a canvas sized for the screen.
+ * Region rects are in the brief's canvas pixels; an image of another size is scaled to match.
  */
 export function ArtworkCanvas({
   artwork,
@@ -29,7 +27,6 @@ export function ArtworkCanvas({
   label,
   className,
 }: ArtworkCanvasProps) {
-  const { createRenderer } = useStudioServices();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [error, setError] = useState<string | null>(null);
   const source = useMemo(
@@ -44,23 +41,20 @@ export function ArtworkCanvas({
       return;
     }
     let isCurrent = true;
-    void renderScaled({
-      artwork,
-      brief,
-      source,
-      canvas,
-      displayWidthPx,
-      displayHeightPx,
-      createRenderer,
-    }).then((message) => {
-      if (isCurrent) {
-        setError(message);
+    void loadImage(artwork.imageUrl).then((image) => {
+      if (!isCurrent) {
+        return;
       }
+      if (!image) {
+        setError("The image did not load.");
+        return;
+      }
+      setError(drawScaled(image, brief, source, canvas, displayWidthPx, displayHeightPx));
     });
     return () => {
       isCurrent = false;
     };
-  }, [artwork, brief, source, displayWidthPx, displayHeightPx, createRenderer]);
+  }, [artwork.imageUrl, brief, source, displayWidthPx, displayHeightPx]);
 
   return (
     <canvas
@@ -75,64 +69,55 @@ export function ArtworkCanvas({
 
 // === PRIVATE HELPERS ===
 
-interface RenderJob {
-  artwork: Artwork;
-  brief: Brief;
-  source: RegionRect;
-  canvas: HTMLCanvasElement;
-  displayWidthPx: number;
-  displayHeightPx: number;
-  createRenderer: ReturnType<typeof useStudioServices>["createRenderer"];
+/** One decode per image URL, shared by every canvas that shows it (tiles, crops, the inspect stage). */
+const imageByUrl = new Map<string, Promise<HTMLImageElement | null>>();
+
+function loadImage(url: string): Promise<HTMLImageElement | null> {
+  const cached = imageByUrl.get(url);
+  if (cached) {
+    return cached;
+  }
+  const loading = new Promise<HTMLImageElement | null>((resolve) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => {
+      imageByUrl.delete(url);
+      resolve(null);
+    };
+    image.src = url;
+  });
+  imageByUrl.set(url, loading);
+  return loading;
 }
 
-let renderChain: Promise<unknown> = Promise.resolve();
-let sharedBuffer: OffscreenCanvas | null = null;
-
-/** Queues behind earlier renders; resolves to an error message, or null when drawn. */
-function renderScaled(job: RenderJob): Promise<string | null> {
-  const next = renderChain.then(() => renderNow(job));
-  renderChain = next.catch(() => undefined);
-  return next;
-}
-
-async function renderNow(job: RenderJob): Promise<string | null> {
-  const { brief, source, canvas } = job;
-  const renderer = await job.createRenderer(brief);
-  if (!renderer.ok) {
-    return renderer.error.message;
-  }
-  const buffer = bufferOfSize(brief.canvas.widthPx, brief.canvas.heightPx);
-  const rendered = await renderer.value.render(job.artwork, brief, buffer);
-  if (!rendered.ok) {
-    return rendered.error.message;
-  }
+function drawScaled(
+  image: HTMLImageElement,
+  brief: Brief,
+  source: RegionRect,
+  canvas: HTMLCanvasElement,
+  displayWidthPx: number,
+  displayHeightPx: number,
+): string | null {
   const pixelRatio = window.devicePixelRatio || 1;
-  canvas.width = Math.round(job.displayWidthPx * pixelRatio);
-  canvas.height = Math.round(job.displayHeightPx * pixelRatio);
+  canvas.width = Math.round(displayWidthPx * pixelRatio);
+  canvas.height = Math.round(displayHeightPx * pixelRatio);
   const context = canvas.getContext("2d");
   if (!context) {
     return "This browser gave no 2D canvas.";
   }
+  const scaleX = image.naturalWidth / brief.canvas.widthPx;
+  const scaleY = image.naturalHeight / brief.canvas.heightPx;
   context.imageSmoothingQuality = "high";
   context.drawImage(
-    buffer,
-    source.xPx,
-    source.yPx,
-    source.widthPx,
-    source.heightPx,
+    image,
+    source.xPx * scaleX,
+    source.yPx * scaleY,
+    source.widthPx * scaleX,
+    source.heightPx * scaleY,
     0,
     0,
     canvas.width,
     canvas.height,
   );
   return null;
-}
-
-function bufferOfSize(widthPx: number, heightPx: number): OffscreenCanvas {
-  if (!sharedBuffer) {
-    sharedBuffer = new OffscreenCanvas(widthPx, heightPx);
-  }
-  sharedBuffer.width = widthPx;
-  sharedBuffer.height = heightPx;
-  return sharedBuffer;
 }

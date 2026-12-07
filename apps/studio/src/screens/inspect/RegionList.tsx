@@ -1,7 +1,7 @@
 import { StarRating } from "@vcr/design-system";
 import type { RegionId } from "../../domain/ids";
 import type { Artwork, Brief, Category, Judgment, Region } from "../../domain/studio.types";
-import type { DeletedRegion } from "../../storage/storage.types";
+import type { DeletedRegion } from "../../session/repository.types";
 import styles from "./Inspect.module.css";
 import { regionLabel } from "./InspectCanvas";
 import { RegionCrop } from "./RegionCrop";
@@ -17,6 +17,8 @@ export interface RegionListProps {
   categories: readonly Category[];
   selectedRegionId: RegionId | null;
   removed: DeletedRegion | null;
+  /** Judged and rendering rounds cannot change, so regions cannot be removed. */
+  isLocked: boolean;
   errorMessage: string | null;
   onSelect: (regionId: RegionId) => void;
   onRemove: (regionId: RegionId) => void;
@@ -83,6 +85,7 @@ export function RegionList(props: RegionListProps) {
                   type="button"
                   className={styles.textAction}
                   aria-label={`Remove region ${label}`}
+                  disabled={props.isLocked}
                   onClick={() => props.onRemove(region.id)}
                 >
                   REMOVE

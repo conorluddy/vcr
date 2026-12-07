@@ -51,12 +51,15 @@ export function moveCategory(
 /** Newest round first; one entry per round, however many of its judgments used the category. */
 export function collectGuidanceHistory(
   rounds: readonly Round[],
-  categoryId: CategoryId,
+  category: Pick<Category, "id" | "name">,
 ): readonly GuidanceSnapshot[] {
+  // Another browser may have sent the same category under another ID; the name still identifies it.
+  const isSameCategory = (snapshot: { id: string; name: string }) =>
+    snapshot.id === category.id || snapshot.name.toLowerCase() === category.name.toLowerCase();
   const history: GuidanceSnapshot[] = [];
   for (const round of rounds) {
     const snapshot = round.inputs.selectedJudgments.find(
-      (judgment) => judgment.category?.id === categoryId,
+      (judgment) => judgment.category !== null && isSameCategory(judgment.category),
     )?.category;
     if (snapshot) {
       history.push({ roundId: round.id, roundNumber: round.number, guidance: snapshot.guidance });

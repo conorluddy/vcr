@@ -7,9 +7,18 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "types": ["node", "vite/client"],
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "declaration": false,
     "sourceMap": false,
     "verbatimModuleSyntax": true
   },
-  "include": ["src", "vite.config.ts", "vitest.setup.ts", "e2e", "playwright.config.ts"]
+  "include": [
+    "src",
+    "vite.config.ts",
+    "devSessionServer.ts",
+    "scripts",
+    "vitest.setup.ts",
+    "e2e",
+    "playwright.config.ts"
+  ]
 }
