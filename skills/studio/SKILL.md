@@ -50,4 +50,4 @@ A variant record: `{"schema_version":"1.0.0","id":"v01","number":1,"image":"vari
 
 ## References
 
-Whatever the person has added is in `references/references.json`; read it and the files before choosing a look. Check `vcr studio --help` for how to add more, and ask the person for a missing one rather than inventing a source.
+Whatever the person has added is in `references/references.json`; read it and the files before choosing a look. Add more with `vcr studio reference add --session <s> (--file <image> | --inspiration <item-id>) [--role fixed|guide] [--note "<their words>"]` (at creation: `vcr studio --session <s> --input brief.json --reference <image> --inspiration <item-id> --role fixed`; repeats are no-ops), and ask the person for a missing one rather than inventing a source.
