@@ -16,6 +16,12 @@ describe("ContactSheetScreen", () => {
     expect(shownVariantNumbers()).toEqual([1, 2, 3]);
   });
 
+  test("the heading shows a thumbnail strip of the brief's references", async () => {
+    await renderSheet("01");
+    const strip = await screen.findByRole("list", { name: "References" });
+    expect(within(strip).getByRole("img", { name: /Guide reference: palette-swatch/ })).toBeTruthy();
+  });
+
   test("tiles show the rendered image", async () => {
     await renderSheet("01");
     await screen.findByRole("button", { name: "Open V-01" });

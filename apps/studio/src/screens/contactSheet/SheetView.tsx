@@ -1,5 +1,6 @@
 import { Kbd, Segmented, VariantTile } from "@vcr/design-system";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ReferenceStrip } from "../../components/References";
 import type { RoundId } from "../../domain/ids";
 import type { Round, Variant } from "../../domain/studio.types";
 import type { Navigate } from "../../routing/useRoute";
@@ -45,6 +46,7 @@ export function SheetView({ data, navigate }: { data: SheetData; navigate: Navig
       <div className={styles.heading}>
         <h2 className={styles.roundName}>{round.name ?? `Round ${round.number}`}</h2>
         <span className={styles.lineage}>{describeLineage(data)}</span>
+        <ReferenceStrip references={data.workspace.references} />
         <span className={styles.spacer} />
         <span className={styles.state} role="status" aria-live="polite">
           {describeRoundState(round.status, variants.length)}

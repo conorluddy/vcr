@@ -1,5 +1,6 @@
 import type {
   JudgmentRecord,
+  ReferenceEntry,
   RegionRecord,
   RoundRecord,
   SessionBrief,
@@ -12,6 +13,7 @@ import type {
   Category,
   Judgment,
   JudgmentSnapshot,
+  Reference,
   Region,
   RegionRect,
   Round,
@@ -51,6 +53,19 @@ export function toBrief(brief: SessionBrief, maxVariantsDefault: number): Brief 
     requiredCopy: brief.required_copy,
     canvas: { widthPx: brief.canvas.width_px, heightPx: brief.canvas.height_px },
     maxVariants: brief.max_variants ?? maxVariantsDefault,
+  };
+}
+
+export function toReference(entry: ReferenceEntry, imageUrl: string): Reference {
+  return {
+    id: entry.id,
+    imageUrl,
+    role: entry.role,
+    note: entry.note,
+    provenance:
+      entry.provenance.kind === "file"
+        ? { kind: "file", sourcePath: entry.provenance.source_path }
+        : { kind: "inspiration", itemId: entry.provenance.item_id },
   };
 }
 

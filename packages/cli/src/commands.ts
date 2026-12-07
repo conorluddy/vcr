@@ -51,12 +51,26 @@ export const COMMANDS: CommandSpec[] = [
     flags: [
       { name: "session", value: "slug", description: "Create or reopen a named studio session" },
       { name: "input", value: "file", description: "Create the session from a JSON session brief (title, direction, required_copy, canvas)" },
+      { name: "reference", value: "file", description: "With --input: copy this image into the session's references/ (repeat the flag for more)" },
+      { name: "inspiration", value: "item-id", description: "With --input: copy this inspiration-library image into references/ (repeat the flag for more)" },
+      { name: "role", value: "fixed|guide", description: "Role for the --reference and --inspiration references: fixed appears unaltered in every variant, guide steers the look (default guide)" },
       { name: "print-url", description: "Return the local URL without opening a browser" },
       { name: "port", value: "number", description: "Local studio server port (default 5174); one server per workspace" },
       { name: "rebuild", description: "Rebuild the studio app before serving it" },
       { name: "serve", description: "Run the studio server in the foreground (started for you by default)" },
     ],
-    example: "vcr studio --session poster-study --input brief.json",
+    example: "vcr studio --session poster-study --input brief.json --reference logo.png --role fixed --inspiration poster-orange",
+  },
+  {
+    name: "studio reference add", summary: "Copy one image into the session's references/ with its sha256 and provenance; the same file or item twice is a no-op",
+    flags: [
+      { name: "session", value: "slug", description: "The studio session", isRequired: true },
+      { name: "file", value: "path", description: "An image file to copy (or use --inspiration)" },
+      { name: "inspiration", value: "item-id", description: "An inspiration-library image item to copy (or use --file); its own note is carried over" },
+      { name: "role", value: "fixed|guide", description: "fixed appears unaltered in every variant; guide steers the look", defaultValue: "guide" },
+      { name: "note", value: "text", description: "The person's own words about it; never an agent observation" },
+    ],
+    example: "vcr studio reference add --session poster-study --file logo.png --role fixed --note \"Do not redraw this\"",
   },
   {
     name: "studio round new", summary: "Create the next studio round folder in rendering; refused until the latest round is judged. Prints the path (--json: round, path, variants_path)",

@@ -1,4 +1,5 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
+import type { ReferenceEntry } from "@vcr/studio-session";
 import { describe, expect, test, vi } from "vitest";
 import { DEMO_SESSION_ID, openDemoServices, renderWithServices } from "../../session/testing";
 import { SessionScreen } from "./SessionScreen";
@@ -29,5 +30,38 @@ describe("SessionScreen", () => {
     );
     expect(await screen.findByText(/preparing the first round/)).toBeTruthy();
     expect(screen.getByText("Open studio night")).toBeTruthy();
+  });
+
+  test("references appear with the brief, grouped by role, with the person's note labelled as theirs", async () => {
+    const { services } = await openDemoServices((session) => {
+      session.rounds = [];
+      const guide: ReferenceEntry = {
+        id: "palette-swatch",
+        file: "palette-swatch.png",
+        role: "guide",
+        sha256: "0".repeat(64),
+        provenance: { kind: "file", source_path: "inputs/palette-swatch.png" },
+        note: null,
+        added_at: "2026-12-01T09:00:00.000Z",
+      };
+      session.session.references = {
+        schema_version: "1.0.0",
+        references: [{ ...guide, id: "logo", file: "logo.png", role: "fixed", note: "Do not redraw" }, guide],
+      };
+    });
+    renderWithServices(
+      services,
+      <SessionScreen route={{ name: "session", workspaceId: DEMO_SESSION_ID }} navigate={vi.fn()} />,
+    );
+    const fixed = await screen.findByRole("region", { name: "fixed references" });
+    expect(
+      within(fixed)
+        .getByRole("img", { name: /Fixed reference: logo/ })
+        .getAttribute("src"),
+    ).toBe("/__vcr/sessions/demo/references/logo.png");
+    expect(within(fixed).getByText("Do not redraw")).toBeTruthy();
+    expect(within(fixed).getByText("YOUR NOTE")).toBeTruthy();
+    const guides = screen.getByRole("region", { name: "guide references" });
+    expect(within(guides).getByRole("img", { name: /Guide reference: palette-swatch/ })).toBeTruthy();
   });
 });
