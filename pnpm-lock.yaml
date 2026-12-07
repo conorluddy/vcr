@@ -11,6 +11,9 @@ importers:
       '@types/node':
         specifier: ^26.6.5
         version: 26.6.5
+      d3:
+        specifier: 7.9.2
+        version: 7.9.2
       esbuild:
         specifier: ~0.25.12
         version: 0.25.12

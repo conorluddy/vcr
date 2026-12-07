@@ -6,7 +6,7 @@ import type { RouteEvidenceClass } from "./techniques.js";
 
 // === TYPES ===
 
-type Section = "map" | "tools" | "status";
+type Section = "map" | "network" | "tools" | "status";
 
 export const REPOSITORY_URL = "https://github.com/conorluddy/vcr";
 
@@ -55,6 +55,25 @@ export function renderLandingPage(model: SiteModel): string {
   <p><a href="${base}tools/index.html">Browse all ${model.tools.length} tools</a>, filtered by what they do and how far they have been tested. <a href="${base}status.html">See where testing stands</a> across every capability.</p>
 </section>`;
   return layout("VCR technique map", base, "map", body);
+}
+
+export function renderNetworkPage(model: SiteModel): string {
+  const tools = model.tools.map(({ id, name, category, role, pairsWith, tier }) => ({ id, name, category, role, pairsWith, tier }));
+  return layout("Tool network · VCR", "", "network", `
+<section class="page-head"><h1>Tool network</h1>
+<p class="lede">Each dot is a tool. Follow a line to see which tools the catalogue pairs together.</p></section>
+<div class="network-workbench">
+  <figure class="network-figure"><svg id="tool-network" viewBox="-320 -320 640 640" role="img" aria-label="Tool pairings grouped by catalogue category"></svg>
+  <figcaption id="network-count"></figcaption></figure>
+  <aside class="network-panel" aria-label="Explore the network">
+    <label for="network-tool">Explore a tool</label>
+    <select id="network-tool"><option value="">All tools</option>${[...tools].sort((a,b) => a.name.localeCompare(b.name)).map(tool => `<option value="${escapeHtml(tool.id)}">${escapeHtml(tool.name)}</option>`).join("")}</select>
+    <div id="network-detail"></div>
+  </aside>
+</div>
+<noscript><a href="tools/index.html">Browse the tool catalogue</a> to explore pairings on individual tool pages.</noscript>
+<script id="network-data" type="application/json">${JSON.stringify(tools).replaceAll("<", "\\u003c")}</script>
+<script defer src="assets/d3.min.js"></script><script defer src="assets/network.js"></script>`);
 }
 
 export function renderCatalogPage(model: SiteModel): string {
@@ -242,7 +261,7 @@ function layout(title: string, base: string, current: Section, body: string): st
   <div class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="masthead-inner">
     <a class="wordmark" href="${base}index.html">VCR</a>
-    <nav aria-label="Site">${link("map", "index.html", "Techniques")}${link("tools", "tools/index.html", "Tools")}${link("status", "status.html", "Status")}<a href="${REPOSITORY_URL}">Source</a></nav>
+    <nav aria-label="Site">${link("map", "index.html", "Techniques")}${link("tools", "tools/index.html", "Tools")}${link("network", "network.html", "Tool network")}${link("status", "status.html", "Status")}<a href="${REPOSITORY_URL}">Source</a></nav>
   </div>
 </header>
 <main id="main">
