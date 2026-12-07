@@ -13,9 +13,21 @@ export interface Workspace {
   id: WorkspaceId;
   name: string;
   brief: Brief;
+  references: readonly Reference[];
   /** Ordered; the first four are offered in the region popover (PRD-0001 §6). Kept in this browser. */
   categoryOrder: readonly CategoryId[];
   createdAt: string;
+}
+
+/** An image the person gave the agent with the brief (PRD-0002 §4). */
+export interface Reference {
+  id: string;
+  imageUrl: string;
+  /** fixed: appears unaltered in every variant. guide: steers the look only. */
+  role: "fixed" | "guide";
+  /** The person's own words. Agent observations are never merged in (ADR-0012). */
+  note: string | null;
+  provenance: { kind: "file"; sourcePath: string } | { kind: "inspiration"; itemId: string };
 }
 
 export interface Brief {

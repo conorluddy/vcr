@@ -39,6 +39,8 @@ export interface SessionClient {
   judgeRound(sessionId: string, directory: string, personNote: string | null): Promise<Result<RoundDocument>>;
   /** Where the browser loads a variant image; `image` is relative to the round folder (variants/v01.png). */
   variantImageUrl(sessionId: string, directory: string, image: string): string;
+  /** Where the browser loads a reference image; `file` is relative to references/. */
+  referenceImageUrl(sessionId: string, file: string): string;
   /** Calls `onChange` whenever a file in the session folder changes. Returns the unsubscribe. */
   subscribe(sessionId: string, onChange: () => void): () => void;
 }
@@ -91,6 +93,7 @@ export function createHttpSessionClient(
       request(`${roundUrl(sessionId, directory)}/judge`, write("POST", { person_note: personNote })),
     variantImageUrl: (sessionId, directory, image) =>
       `${roundUrl(sessionId, directory)}/variants/${encodeURIComponent(image.replace(/^variants\//, ""))}`,
+    referenceImageUrl: (sessionId, file) => `${sessionUrl(sessionId)}/references/${encodeURIComponent(file)}`,
     subscribe(sessionId, onChange) {
       if (typeof EventSource === "undefined") {
         return () => undefined;

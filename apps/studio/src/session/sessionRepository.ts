@@ -3,6 +3,7 @@ import {
   emptyJudgments,
   ensureJudgmentsEditable,
   type JudgmentsRecord,
+  type ReferenceEntry,
   type SessionBrief,
 } from "@vcr/studio-session";
 import { asId, type WorkspaceId } from "../domain/ids";
@@ -19,6 +20,7 @@ import {
   parseVariantId,
   toBrief,
   toJudgment,
+  toReference,
   toRegion,
   toRound,
   toVariant,
@@ -51,6 +53,7 @@ export function createSessionRepository(options: SessionRepositoryOptions): Sess
   const { sessionId, client, categories } = options;
   const now = options.now ?? (() => new Date().toISOString());
   let brief: SessionBrief | null = null;
+  let referenceEntries: readonly ReferenceEntry[] = [];
   let rounds: LoadedRoundDocument[] = [];
 
   const findRound = (directory: string) => rounds.find((round) => round.directory === directory);
@@ -151,6 +154,7 @@ export function createSessionRepository(options: SessionRepositoryOptions): Sess
         });
       }
       brief = session.value.brief;
+      referenceEntries = session.value.references?.references ?? [];
       rounds = loaded;
       return succeed(undefined);
     },
@@ -163,7 +167,16 @@ export function createSessionRepository(options: SessionRepositoryOptions): Sess
       if (id !== sessionId) {
         return fail("not-found", `This studio has session ${sessionId} open, not ${id}.`);
       }
-      return succeed(workspaceOf(sessionId, loaded.value, categoryList().order));
+      return succeed(
+        workspaceOf(
+          sessionId,
+          loaded.value,
+          referenceEntries.map((entry) =>
+            toReference(entry, client.referenceImageUrl(sessionId, entry.file)),
+          ),
+          categoryList().order,
+        ),
+      );
     },
 
     async updateWorkspace(id, edit) {
@@ -407,12 +420,14 @@ export function createSessionRepository(options: SessionRepositoryOptions): Sess
 function workspaceOf(
   sessionId: WorkspaceId,
   brief: SessionBrief,
+  references: Workspace["references"],
   categoryOrder: Workspace["categoryOrder"],
 ): Workspace {
   return {
     id: sessionId,
     name: brief.title,
     brief: toBrief(brief, DEFAULT_MAX_VARIANTS),
+    references,
     categoryOrder,
     createdAt: brief.created_at,
   };

@@ -1,5 +1,6 @@
 import { GlassPanel, StatusMessage } from "@vcr/design-system";
 import { useEffect } from "react";
+import { ReferenceGroups } from "../../components/References";
 import { asId, type WorkspaceId } from "../../domain/ids";
 import { succeed } from "../../domain/result";
 import { useStudioQuery } from "../../services/useStudioQuery";
@@ -54,7 +55,7 @@ export function SessionScreen({ route, navigate }: ScreenProps<"session">) {
       </ScreenFrame>
     );
   }
-  const { brief, name } = session.value.workspace;
+  const { brief, name, references } = session.value.workspace;
   return (
     <ScreenFrame title={name} navigate={navigate}>
       <GlassPanel className={styles.panel}>
@@ -81,6 +82,7 @@ export function SessionScreen({ route, navigate }: ScreenProps<"session">) {
             {brief.canvas.widthPx} × {brief.canvas.heightPx} PX · UP TO {brief.maxVariants} PER ROUND
           </dd>
         </dl>
+        <ReferenceGroups references={references} />
       </GlassPanel>
     </ScreenFrame>
   );

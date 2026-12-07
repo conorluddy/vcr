@@ -89,6 +89,7 @@ export function createMemorySessionClient(initial: readonly MemorySession[]): Me
     },
     variantImageUrl: (sessionId, directory, image) =>
       `/__vcr/sessions/${sessionId}/rounds/${directory}/${image}`,
+    referenceImageUrl: (sessionId, file) => `/__vcr/sessions/${sessionId}/references/${file}`,
     subscribe(sessionId, onChange) {
       const set = listeners.get(sessionId) ?? new Set();
       set.add(onChange);

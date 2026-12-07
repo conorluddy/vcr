@@ -4,6 +4,7 @@ import { createServer, type Server } from "node:http";
 import { extname, join, normalize, sep } from "node:path";
 import { fail, ok } from "./result.types.js";
 import { handleSessionRequest } from "./studio-api.js";
+import { addStudioReference, parseReferenceRole } from "./studio-references.js";
 import { ensureStudioSession, type StudioCommandContext } from "./studio-rounds.js";
 
 export const DEFAULT_STUDIO_PORT = 5174;
@@ -51,10 +52,15 @@ export function ensureStudioBuild(harness: string, rebuild: boolean) {
   return ok(dist);
 }
 
-export async function launchStudio(harness: string, options: { session: string | undefined; input: string | undefined; urlOnly: boolean; rebuild: boolean; port: number; serve: boolean; workspaceRoot?: string }) {
+export async function launchStudio(harness: string, options: { session: string | undefined; input: string | undefined; references?: string[]; inspirations?: string[]; role?: string | undefined; urlOnly: boolean; rebuild: boolean; port: number; serve: boolean; workspaceRoot?: string }) {
   const { session, input, urlOnly, port } = options;
   if (input && !session) return fail("INVALID_ARGUMENT", "Supply --session <name> with --input so retries reopen that session.");
   if (session && !SESSION_PATTERN.test(session)) return fail("INVALID_ARGUMENT", "Use a short lowercase session name with letters, digits, hyphens or underscores.");
+  const references = options.references ?? [];
+  const inspirations = options.inspirations ?? [];
+  if ((references.length > 0 || inspirations.length > 0) && !input) return fail("INVALID_ARGUMENT", "--reference and --inspiration need --input <brief> and --session; or add them later with `vcr studio reference add`.");
+  const role = parseReferenceRole(options.role);
+  if (!role.ok) return role;
   const build = ensureStudioBuild(harness, options.rebuild);
   if (!build.ok) return build;
   if (options.serve) {
@@ -76,8 +82,13 @@ export async function launchStudio(harness: string, options: { session: string |
   if (input) {
     let brief: unknown;
     try { brief = JSON.parse(readFileSync(input, "utf8")); } catch (error) { return fail("INVALID_ARGUMENT", `Could not read the brief ${input}: ${error}`); }
-    const created = ensureStudioSession({ harnessRoot: harness, workspaceRoot: options.workspaceRoot!, now: new Date() } satisfies StudioCommandContext, session!, brief);
+    const context = { harnessRoot: harness, workspaceRoot: options.workspaceRoot!, now: new Date() } satisfies StudioCommandContext;
+    const created = ensureStudioSession(context, session!, brief);
     if (!created.ok) return created;
+    for (const request of [...references.map((file) => ({ file })), ...inspirations.map((inspirationId) => ({ inspirationId }))]) {
+      const added = addStudioReference(context, session!, { ...request, role: role.value });
+      if (!added.ok) return added;
+    }
   }
   const url = session ? `${origin}/?session=${session}` : origin + "/";
   if (!urlOnly) {
