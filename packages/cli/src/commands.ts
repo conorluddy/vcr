@@ -58,6 +58,28 @@ export const COMMANDS: CommandSpec[] = [
     ],
     example: "vcr studio --session poster-study --input brief.json",
   },
+  {
+    name: "studio round new", summary: "Create the next studio round folder in rendering; refused until the latest round is judged. Prints the path (--json: round, path, variants_path)",
+    flags: [{ name: "session", value: "slug", description: "The studio session", isRequired: true }],
+    example: "vcr studio round new --session poster-study --json",
+  },
+  {
+    name: "studio round ready", summary: "Validate the latest rendering round and mark it ready for the person; writes round.json and an empty judgments.json",
+    flags: [
+      { name: "session", value: "slug", description: "The studio session", isRequired: true },
+      { name: "summary", value: "text", description: "What changed since the last round and why", isRequired: true },
+    ],
+    example: "vcr studio round ready --session poster-study --summary \"Tightened the grid\"",
+  },
+  {
+    name: "studio feedback", summary: "Print the latest judged round (judgments, person note, round summary) as JSON; --wait blocks until a ready round is judged",
+    flags: [
+      { name: "session", value: "slug", description: "The studio session", isRequired: true },
+      { name: "wait", description: "Block until the latest ready round is judged" },
+      { name: "timeout", value: "seconds", description: "With --wait: give up after this long with a retryable error", defaultValue: "600" },
+    ],
+    example: "vcr studio feedback --session poster-study --wait --timeout 900",
+  },
   { name: "workspace init", summary: "Make this directory (or --workspace) a VCR workspace; idempotent", flags: [], example: "vcr workspace init" },
   { name: "video init", argumentsHint: "<project>/<video>", summary: "Register a video: the project in vcr.json and project.json, plus its review/ directories; idempotent", flags: [], example: "vcr video init demo/teaser" },
   { name: "validate", summary: "Validate the workspace (in the harness repository: everything)", flags: [], example: "vcr validate --json" },

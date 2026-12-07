@@ -45,6 +45,45 @@ Serve the design studio locally and open it in the desktop browser
 vcr studio --session poster-study --input brief.json
 ```
 
+## `vcr studio round new --session slug`
+
+Create the next studio round folder in rendering; refused until the latest round is judged. Prints the path (--json: round, path, variants_path)
+
+| Flag | Description | Default |
+| --- | --- | --- |
+| `--session slug` (required) | The studio session |  |
+
+```sh
+vcr studio round new --session poster-study --json
+```
+
+## `vcr studio round ready --session slug --summary text`
+
+Validate the latest rendering round and mark it ready for the person; writes round.json and an empty judgments.json
+
+| Flag | Description | Default |
+| --- | --- | --- |
+| `--session slug` (required) | The studio session |  |
+| `--summary text` (required) | What changed since the last round and why |  |
+
+```sh
+vcr studio round ready --session poster-study --summary "Tightened the grid"
+```
+
+## `vcr studio feedback --session slug [--wait] [--timeout seconds]`
+
+Print the latest judged round (judgments, person note, round summary) as JSON; --wait blocks until a ready round is judged
+
+| Flag | Description | Default |
+| --- | --- | --- |
+| `--session slug` (required) | The studio session |  |
+| `--wait` | Block until the latest ready round is judged |  |
+| `--timeout seconds` | With --wait: give up after this long with a retryable error | `600` |
+
+```sh
+vcr studio feedback --session poster-study --wait --timeout 900
+```
+
 ## `vcr workspace init`
 
 Make this directory (or --workspace) a VCR workspace; idempotent
