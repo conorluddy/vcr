@@ -98,9 +98,13 @@ export function SeparateNoteForm({ categories, onSave, onCancel }: SeparateNoteF
   const [note, setNote] = useState("");
   const canSave = rating !== 0 || note.trim() !== "";
   const pendingSave = useRef<(() => void) | null>(null);
-  pendingSave.current = canSave ? () => onSave({ categoryId, rating, note: note.trim() }) : null;
+  // Once SAVE NOTE or CANCEL is pressed, a re-render before unmount must not re-arm the save-on-close (#333).
+  const isFinished = useRef(false);
+  pendingSave.current =
+    canSave && !isFinished.current ? () => onSave({ categoryId, rating, note: note.trim() }) : null;
   useRunOnUnmount(pendingSave);
   const finish = (action: () => void) => {
+    isFinished.current = true;
     pendingSave.current = null;
     action();
   };

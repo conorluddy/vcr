@@ -122,6 +122,23 @@ describe("InspectScreen keeps what the person was doing", () => {
       ]),
     );
   });
+
+  test("SAVE NOTE on a separate note saves it once, even after the popover closes (#333)", async () => {
+    const { client } = await renderInspect("02", "02-v01");
+    await startMarking();
+    drawRectangle({ x: 10, y: 20 }, { x: 110, y: 70 });
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.click(within(dialog).getByRole("button", { name: "+ Add note" }));
+    fireEvent.change(within(dialog).getByLabelText("Note"), { target: { value: "Nice" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "SAVE NOTE" }));
+    await waitFor(() => expect(within(dialog).queryByLabelText("Note")).toBeNull());
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    const savedNotes = client.putLog
+      .at(-1)
+      ?.judgments.judgments.filter((judgment) => judgment.note === "Nice");
+    expect(savedNotes).toHaveLength(1);
+  });
 });
 
 describe("InspectScreen on a judged round", () => {

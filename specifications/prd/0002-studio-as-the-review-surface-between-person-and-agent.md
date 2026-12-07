@@ -1,7 +1,7 @@
 ---
 id: PRD-0002
 title: Studio as the review surface between person and agent
-status: draft
+status: approved
 date: "2026-12-06"
 ---
 
