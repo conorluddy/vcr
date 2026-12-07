@@ -5,6 +5,7 @@ import { applyCaptureSetup, formatCaptureSetupPlan, planCaptureSetup, runCapture
 import { parsePreviewOptions, runPreview } from "./preview.js";
 import { COMMANDS, findCommand, findCommandGroup, formatCommandHelp, formatGlobalUsage, GLOBAL_FLAGS } from "./commands.js";
 import { DEFAULT_STUDIO_PORT, launchStudio } from "./studio.js";
+import { checkSessionId, DEFAULT_FEEDBACK_TIMEOUT_SECONDS, newRound, readFeedback, readyRound } from "./studio-rounds.js";
 import { buildCatalogIndex, formatToolStatusTable, writeCatalogIndex } from "./catalog.js";
 import { filterPillarRules, findPillarRule, formatPillarRule, formatPillarRuleList, loadPillarRules, loadPillars, readKnowledgeBaseSection, renderReferencesIndex, writeReferencesIndex } from "./references.js";
 import { DEFAULT_LINT_SAMPLES, formatLintReport, parseSampleTimes, runLint } from "./lint.js";
@@ -64,10 +65,27 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
   const harnessVersion = readHarnessVersion(roots.harness);
   if (!harnessVersion.ok) return failWith(harnessVersion.error, asJson);
 
+  if (command === "studio" && (subcommand === "feedback" || (subcommand === "round" && (target === "new" || target === "ready")))) {
+    const workspace = requireWorkspace(roots);
+    if (!workspace.ok) return failWith(workspace.error, asJson);
+    const session = checkSessionId(text(options.session));
+    if (!session.ok) return failWith(session.error, asJson, 2);
+    const context = { harnessRoot: repositoryRoot, workspaceRoot: workspace.value, now: new Date() };
+    let outcome;
+    if (subcommand === "feedback") {
+      const timeout = options.timeout === undefined ? DEFAULT_FEEDBACK_TIMEOUT_SECONDS : Number(text(options.timeout));
+      if (!Number.isFinite(timeout) || timeout <= 0) return failWith({ code: "INVALID_ARGUMENT", message: "--timeout must be a positive number of seconds." }, asJson, 2);
+      outcome = await readFeedback(context, session.value, { wait: options.wait === true, timeoutSeconds: timeout });
+    } else outcome = target === "new" ? newRound(context, session.value) : readyRound(context, session.value, text(options.summary));
+    if (!outcome.ok) return failWith(outcome.error, asJson, outcome.error.code === "INVALID_ARGUMENT" ? 2 : 1);
+    print(asJson || subcommand === "feedback" ? outcome.value.json : outcome.value.text);
+    return 0;
+  }
+
   if (command === "studio" && !subcommand) {
     const port = options.port === undefined ? DEFAULT_STUDIO_PORT : Number(text(options.port));
     if (!Number.isInteger(port) || port < 1024 || port > 65535) return failWith({ code: "INVALID_ARGUMENT", message: "--port must be a whole number from 1024 to 65535.", retryable: false }, asJson);
-    const result = await launchStudio(repositoryRoot, { session: text(options.session), input: text(options.input), urlOnly: options["print-url"] === true, rebuild: options.rebuild === true, port, serve: options.serve === true });
+    const result = await launchStudio(repositoryRoot, { session: text(options.session), input: text(options.input), urlOnly: options["print-url"] === true, rebuild: options.rebuild === true, port, serve: options.serve === true, ...(roots.workspace && existsSync(join(roots.workspace, "vcr.json")) ? { workspaceRoot: roots.workspace } : {}) });
     if (!result.ok) return failWith(result.error, asJson);
     print(asJson ? result.value : result.value.url);
     return 0;
