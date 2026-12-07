@@ -34,6 +34,17 @@ describe("session read endpoints", () => {
     expect((await (await get("/__vcr/studio")).json())).toMatchObject({ workspace: workspaceRoot });
   });
 
+  test("GET sessions lists each session with its latest round, newest first", async () => {
+    cpSync(FIXTURE_SESSION, join(workspaceRoot, "studio", "newer"), { recursive: true });
+    const briefPath = join(workspaceRoot, "studio/newer/brief.json");
+    writeFileSync(briefPath, JSON.stringify({ ...JSON.parse(readFileSync(briefPath, "utf8")), title: "Newer study", created_at: "2030-01-01T00:00:00.000Z" }));
+    mkdirSync(join(workspaceRoot, "studio", "no-brief"), { recursive: true });
+    const body = await (await get("/__vcr/sessions")).json();
+    expect(body.sessions.map((entry: { session: string }) => entry.session)).toEqual(["newer", "demo"]);
+    expect(body.sessions[1]).toMatchObject({ title: "Poster study", rounds: 2, latest_round: "02", latest_round_status: "ready" });
+    expect(typeof body.sessions[1].updated_at).toBe("string");
+  });
+
   test("GET session returns brief, references and rounds", async () => {
     const body = await (await get(sessionBase)).json();
     expect(body.brief.title).toBe("Poster study");

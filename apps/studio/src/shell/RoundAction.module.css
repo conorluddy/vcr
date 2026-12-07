@@ -1,0 +1,18 @@
+.label {
+  font-family: var(--font-vcr-mono);
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
+  color: var(--vcr-text-tertiary);
+}
+
+.link {
+  font-family: var(--font-vcr-mono);
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
+  color: var(--vcr-text-secondary);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--vcr-text-primary);
+}

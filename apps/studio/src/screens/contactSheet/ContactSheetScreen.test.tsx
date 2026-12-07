@@ -46,7 +46,7 @@ describe("ContactSheetScreen", () => {
   test("a ready round counts its designs and offers Send to agent", async () => {
     const { navigate } = await renderSheet("02");
     expect(await screen.findByText("02 DESIGNS")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: /Send to agent/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /Send to agent/ }));
     expect(navigate).toHaveBeenCalledWith({ name: "send", workspaceId: DEMO_SESSION_ID, roundId: "02" });
   });
 

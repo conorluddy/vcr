@@ -1,13 +1,15 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, test, vi } from "vitest";
+import { createMemorySessionClient } from "../../session/memorySessionClient";
+import { readDemoSession } from "../../session/testing";
 import { ThemeProvider } from "../../theme/ThemeContext";
 import { HomeScreen } from "./HomeScreen";
 
-function renderHome() {
+function renderHome(client = createMemorySessionClient([])) {
   const navigate = vi.fn();
   render(
     <ThemeProvider>
-      <HomeScreen route={{ name: "home" }} navigate={navigate} />
+      <HomeScreen route={{ name: "home" }} navigate={navigate} client={client} />
     </ThemeProvider>,
   );
   return navigate;
@@ -38,5 +40,19 @@ describe("HomeScreen", () => {
     expect(input.getAttribute("aria-invalid")).toBe("true");
     expect(input.getAttribute("aria-describedby")).toBe(screen.getByRole("alert").id);
     expect(navigate).not.toHaveBeenCalled();
+  });
+
+  test("lists recent sessions, each linking to its latest round", async () => {
+    const navigate = renderHome(createMemorySessionClient([readDemoSession()]));
+    const link = await screen.findByRole("link", { name: /Poster study/ });
+    expect(link.textContent).toContain("demo · R2 · READY TO JUDGE");
+    fireEvent.click(link);
+    expect(navigate).toHaveBeenCalledWith({ name: "sheet", workspaceId: "demo", roundId: "02" });
+  });
+
+  test("with no sessions, home shows no recent list", async () => {
+    renderHome();
+    await Promise.resolve();
+    expect(screen.queryByText("RECENT SESSIONS")).toBeNull();
   });
 });

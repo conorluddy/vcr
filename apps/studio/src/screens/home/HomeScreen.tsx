@@ -1,5 +1,13 @@
 import { Button, Field, GlassPanel } from "@vcr/design-system";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
+import { RouteLink } from "../../routing/RouteLink";
+import type { Route } from "../../routing/route.types";
+import type { Navigate } from "../../routing/useRoute";
+import {
+  createHttpSessionClient,
+  type SessionClient,
+  type SessionSummary,
+} from "../../session/sessionClient";
 import { ScreenFrame } from "../../shell/ScreenFrame";
 import type { ScreenProps } from "../screen.types";
 import styles from "./HomeScreen.module.css";
@@ -10,8 +18,14 @@ const SESSION_NAME_ERROR =
 
 // === PUBLIC API ===
 
-/** Canvas screen: Home. Explains how a session starts; sessions are made by the agent, not here. */
-export function HomeScreen({ navigate }: ScreenProps<"home">) {
+/**
+ * Canvas screen: Home. Lists the workspace's sessions, newest first, and explains how one starts; sessions are made
+ * by the agent, not here.
+ */
+export function HomeScreen({
+  navigate,
+  client = defaultClient,
+}: ScreenProps<"home"> & { client?: SessionClient }) {
   const [sessionName, setSessionName] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -36,6 +50,7 @@ export function HomeScreen({ navigate }: ScreenProps<"home">) {
               Your agent renders rounds. You mark what works and send them back.
             </p>
           </div>
+          <RecentSessions client={client} navigate={navigate} />
           <section className={styles.section} aria-labelledby="start-heading">
             <h3 className={styles.label} id="start-heading">
               START A SESSION
@@ -75,4 +90,60 @@ export function HomeScreen({ navigate }: ScreenProps<"home">) {
       </div>
     </ScreenFrame>
   );
+}
+
+// === PRIVATE HELPERS ===
+
+const defaultClient = createHttpSessionClient();
+
+const STATUS_LABELS: Record<NonNullable<SessionSummary["latest_round_status"]>, string> = {
+  rendering: "RENDERING",
+  ready: "READY TO JUDGE",
+  judged: "SENT TO AGENT",
+};
+
+/** Nothing while loading or when the server cannot list sessions; the open field below still works. */
+function RecentSessions({ client, navigate }: { client: SessionClient; navigate: Navigate }) {
+  const [sessions, setSessions] = useState<readonly SessionSummary[]>([]);
+  useEffect(() => {
+    let isCurrent = true;
+    void client.listSessions().then((listed) => {
+      if (isCurrent && listed.ok) {
+        setSessions(listed.value);
+      }
+    });
+    return () => {
+      isCurrent = false;
+    };
+  }, [client]);
+  if (sessions.length === 0) {
+    return null;
+  }
+  return (
+    <section className={styles.section} aria-labelledby="recent-heading">
+      <h3 className={styles.label} id="recent-heading">
+        RECENT SESSIONS
+      </h3>
+      <ul className={styles.sessionList}>
+        {sessions.map((summary) => (
+          <li key={summary.session}>
+            <RouteLink className={styles.sessionLink} to={latestRoundRoute(summary)} navigate={navigate}>
+              <span className={styles.sessionTitle}>{summary.title}</span>
+              <span className={styles.sessionMeta}>
+                {summary.session}
+                {summary.latest_round ? ` · R${Number(summary.latest_round)}` : ""}
+                {summary.latest_round_status ? ` · ${STATUS_LABELS[summary.latest_round_status]}` : ""}
+              </span>
+            </RouteLink>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function latestRoundRoute(summary: SessionSummary): Route {
+  return summary.latest_round
+    ? { name: "sheet", workspaceId: summary.session, roundId: summary.latest_round }
+    : { name: "session", workspaceId: summary.session };
 }
