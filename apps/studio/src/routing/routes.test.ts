@@ -4,10 +4,10 @@ import { formatRoute, parseRoute } from "./routes";
 
 const EVERY_ROUTE: readonly Route[] = [
   { name: "home" },
-  { name: "brief" },
+  { name: "session", workspaceId: "poster-study" },
   { name: "sheet", workspaceId: "ws-1", roundId: "r1" },
   { name: "inspect", workspaceId: "ws-1", roundId: "r1", variantId: "V-07" },
-  { name: "newRound", workspaceId: "ws-1", roundId: "r1" },
+  { name: "send", workspaceId: "ws-1", roundId: "01" },
   { name: "export", workspaceId: "ws-1", roundId: "r1", variantId: "V-07" },
   { name: "history", workspaceId: "ws-1" },
   { name: "marked", workspaceId: "ws-1" },

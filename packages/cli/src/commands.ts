@@ -50,9 +50,9 @@ export const COMMANDS: CommandSpec[] = [
     name: "studio", summary: "Serve the design studio locally and open it in the desktop browser",
     flags: [
       { name: "session", value: "slug", description: "Create or reopen a named studio session" },
-      { name: "input", value: "file", description: "Seed a new session from a JSON brief" },
+      { name: "input", value: "file", description: "Create the session from a JSON session brief (title, direction, required_copy, canvas)" },
       { name: "print-url", description: "Return the local URL without opening a browser" },
-      { name: "port", value: "number", description: "Local studio server port (default 5174); the browser keeps workspaces per port" },
+      { name: "port", value: "number", description: "Local studio server port (default 5174); one server per workspace" },
       { name: "rebuild", description: "Rebuild the studio app before serving it" },
       { name: "serve", description: "Run the studio server in the foreground (started for you by default)" },
     ],

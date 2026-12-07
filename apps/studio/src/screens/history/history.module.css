@@ -53,12 +53,6 @@
   list-style: none;
 }
 
-.unrecordedStart {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--vcr-line-divider);
-}
-
 .roundRow,
 .roundRowSelected {
   display: flex;
@@ -122,13 +116,6 @@
   letter-spacing: var(--vcr-tracking-ui);
   color: var(--vcr-text-tertiary);
   text-align: right;
-}
-
-.treeFooter {
-  padding: 12px 18px;
-  border-top: 1px solid var(--vcr-line-divider);
-  font-size: var(--vcr-font-size-hint);
-  color: var(--vcr-text-tertiary);
 }
 
 .summaryHeader {

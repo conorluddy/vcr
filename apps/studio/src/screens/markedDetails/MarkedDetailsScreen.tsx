@@ -4,7 +4,6 @@ import type { WorkspaceId } from "../../domain/ids";
 import type { StudioError } from "../../domain/result";
 import { RouteLink } from "../../routing/RouteLink";
 import type { Navigate } from "../../routing/useRoute";
-import { useJudgmentSelection } from "../../services/judgmentSelection";
 import { useStudioServices } from "../../services/StudioServices";
 import { useStudioQuery } from "../../services/useStudioQuery";
 import { ScreenFrame } from "../../shell/ScreenFrame";
@@ -15,7 +14,6 @@ import styles from "./MarkedDetailsScreen.module.css";
 import { MarkedFilterBar } from "./MarkedFilterBar";
 import { padNumber, pluralise } from "./markedLabels";
 import { buildMarkedOverview, DEFAULT_FILTERS } from "./markedOverview";
-import { SelectionTray } from "./SelectionTray";
 import { useMarkedViewState } from "./useMarkedViewState";
 
 // === PUBLIC API ===
@@ -72,7 +70,6 @@ function LoadFailure({ error, onRetry }: { error: StudioError; onRetry: () => vo
 function MarkedOverviewView({ data, navigate }: { data: MarkedData; navigate: Navigate }) {
   const { workspace, regions, judgments, categories, rounds, variants } = data;
   const { filters, setFilters, savedScrollPx, saveScrollPx } = useMarkedViewState(workspace.id);
-  const selection = useJudgmentSelection(workspace.id);
 
   useLayoutEffect(() => {
     if (savedScrollPx > 0) {
@@ -99,18 +96,8 @@ function MarkedOverviewView({ data, navigate }: { data: MarkedData; navigate: Na
     [variants, rounds, regions, categories],
   );
 
-  const nextRoundSourceId = workspace.lastVisitedRoundId ?? latestRoundId(rounds);
-  const selected = selection.selectedJudgmentIds.flatMap((judgmentId) => {
-    const judgment = judgments.find((candidate) => candidate.id === judgmentId);
-    const region = judgment ? lookups.regionById.get(judgment.regionId) : undefined;
-    if (!judgment || !region) {
-      return [];
-    }
-    const categoryName = judgment.categoryId
-      ? (lookups.categoryNameById.get(judgment.categoryId) ?? "Category")
-      : "No category";
-    return [{ judgment, region, categoryName }];
-  });
+  const latestRound = [...rounds].sort((first, second) => second.number - first.number)[0] ?? null;
+  const sheetRoundId = latestRound?.id ?? null;
 
   const { totals } = overview;
   return (
@@ -119,14 +106,22 @@ function MarkedOverviewView({ data, navigate }: { data: MarkedData; navigate: Na
       navigate={navigate}
       actions={
         <>
-          {nextRoundSourceId ? (
+          {sheetRoundId ? (
             <RouteLink
               className={styles.sheetLink}
-              to={{ name: "sheet", workspaceId: workspace.id, roundId: nextRoundSourceId }}
+              to={{ name: "sheet", workspaceId: workspace.id, roundId: sheetRoundId }}
               navigate={navigate}
             >
               SHEET
             </RouteLink>
+          ) : null}
+          {latestRound?.status === "ready" ? (
+            <Button
+              variant="primary"
+              onClick={() => navigate({ name: "send", workspaceId: workspace.id, roundId: latestRound.id })}
+            >
+              Send to agent
+            </Button>
           ) : null}
           <span className={styles.topCounts}>
             {pluralise(totals.regionCount, "REGION")} · {pluralise(totals.judgmentCount, "JUDGMENT")} ·{" "}
@@ -174,8 +169,6 @@ function MarkedOverviewView({ data, navigate }: { data: MarkedData; navigate: Na
                           variant={lookups.variantById.get(card.region.variantId)}
                           round={lookups.roundById.get(card.region.roundId)}
                           categoryNameById={lookups.categoryNameById}
-                          selectedJudgmentIds={selection.selectedJudgmentIds}
-                          onToggleJudgment={selection.toggle}
                           navigate={navigate}
                         />
                       </li>
@@ -186,16 +179,6 @@ function MarkedOverviewView({ data, navigate }: { data: MarkedData; navigate: Na
             </div>
           </>
         )}
-        <SelectionTray
-          selected={selected}
-          visibleJudgmentIds={overview.visibleJudgmentIds}
-          canStartRound={nextRoundSourceId !== null}
-          onRemove={selection.remove}
-          onStartRound={() =>
-            nextRoundSourceId &&
-            navigate({ name: "newRound", workspaceId: workspace.id, roundId: nextRoundSourceId })
-          }
-        />
       </div>
     </ScreenFrame>
   );
@@ -210,8 +193,4 @@ function FilteredEmpty({ onReset }: { onReset: () => void }) {
       </Button>
     </div>
   );
-}
-
-function latestRoundId(rounds: MarkedData["rounds"]) {
-  return [...rounds].sort((first, second) => second.number - first.number)[0]?.id ?? null;
 }

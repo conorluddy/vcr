@@ -4,7 +4,7 @@ import { type CategoryId, createId, type JudgmentId } from "../../domain/ids";
 import type { Result } from "../../domain/result";
 import type { Artwork, Brief, Category, Judgment, Region, Round } from "../../domain/studio.types";
 import { useStudioMutation } from "../../services/useStudioMutation";
-import type { NewJudgment } from "../../storage/storage.types";
+import type { NewJudgment } from "../../session/repository.types";
 import styles from "./Inspect.module.css";
 import { regionLabel } from "./InspectCanvas";
 import { layoutPopover } from "./judgmentRows";
@@ -22,12 +22,14 @@ export interface RegionPopoverProps {
   variantLabel: string;
   artwork: Artwork | null;
   brief: Brief;
+  /** Why the rows cannot change, or null when they can. */
+  lockedReason: string | null;
   position: Point;
   onDone: () => void;
 }
 
 /**
- * Rate and note one region (PRD §5). Every tap saves at once; saving never selects anything for generation.
+ * Rate and note one region (PRD §5). Every tap saves at once. On a locked round it is read-only.
  * Each category row edits only its own judgment, so several judgments can share a category without interfering.
  */
 export const RegionPopover = forwardRef<HTMLDivElement, RegionPopoverProps>(
@@ -156,7 +158,12 @@ export const RegionPopover = forwardRef<HTMLDivElement, RegionPopoverProps>(
           </div>
           <span className={styles.quiet}>{judgments.length} SAVED</span>
         </div>
-        <div className={styles.popoverRows}>
+        {props.lockedReason ? (
+          <p className={styles.lockNote} role="note">
+            {props.lockedReason}
+          </p>
+        ) : null}
+        <fieldset className={styles.popoverRows} disabled={props.lockedReason !== null}>
           {shownCategories.map((category) => (
             <CategoryRow
               key={category.id}
@@ -188,7 +195,7 @@ export const RegionPopover = forwardRef<HTMLDivElement, RegionPopoverProps>(
               onDelete={() => void deleteJudgment(judgment.id)}
             />
           ))}
-        </div>
+        </fieldset>
         {isAddingNote ? (
           <SeparateNoteForm
             categories={activeCategories}
@@ -206,12 +213,20 @@ export const RegionPopover = forwardRef<HTMLDivElement, RegionPopoverProps>(
         ) : null}
         <div className={styles.popoverFooter}>
           {isAddingNote ? null : (
-            <Button variant="secondary" onClick={() => setIsAddingNote(true)}>
+            <Button
+              variant="secondary"
+              disabled={props.lockedReason !== null}
+              onClick={() => setIsAddingNote(true)}
+            >
               + Add note
             </Button>
           )}
           <span className={styles.footerHint} aria-live="polite">
-            {state.status === "saving" ? "Saving…" : "Saved as you go. Not sent to a round until selected."}
+            {state.status === "saving"
+              ? "Saving…"
+              : props.lockedReason
+                ? "Read-only."
+                : "Saved as you go. Sent to the agent with the round."}
           </span>
           <Button variant="primary" glyph="↵" onClick={props.onDone}>
             Done

@@ -14,12 +14,12 @@ export interface JudgmentCropProps {
   widthPx?: number;
 }
 
-/** The marked detail itself when its design is done, otherwise a hatched placeholder of the same proportions. */
+/** The marked detail itself when its design and brief are known, otherwise a hatched placeholder of the same proportions. */
 export function JudgmentCrop({ variant, brief, rect, widthPx = 72 }: JudgmentCropProps) {
-  if (variant?.generation.status === "done" && brief) {
+  if (variant && brief) {
     return (
       <ArtworkCanvas
-        artwork={variant.generation.artwork}
+        artwork={variant.artwork}
         brief={brief}
         displayWidthPx={widthPx}
         crop={rect}

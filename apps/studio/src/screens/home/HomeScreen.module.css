@@ -31,15 +31,31 @@
   color: var(--vcr-text-tertiary);
 }
 
-.primary {
-  margin-top: 18px;
-}
-
-.recent {
+.section {
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 16px 24px 24px;
+}
+
+.section + .section {
+  padding-top: 0;
+}
+
+.body {
+  margin: 0;
+  color: var(--vcr-text-secondary, var(--vcr-text-primary));
+}
+
+.body code {
+  font-family: var(--font-vcr-mono);
+  font-size: var(--vcr-font-size-hint);
+}
+
+.error {
+  margin: 0;
+  color: var(--vcr-text-primary);
+  font-size: var(--vcr-font-size-hint);
 }
 
 .label {
@@ -48,61 +64,5 @@
   font-size: var(--vcr-font-size-label);
   font-weight: 400;
   letter-spacing: var(--vcr-tracking-label);
-  color: var(--vcr-text-tertiary);
-}
-
-.quiet {
-  margin: 0;
-  color: var(--vcr-text-tertiary);
-}
-
-.list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border: 1px solid var(--vcr-line);
-  border-radius: 2px;
-}
-
-.list li + li {
-  border-top: 1px solid var(--vcr-line-divider);
-}
-
-.workspace {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.workspace:hover:not(:disabled) {
-  background: var(--vcr-fill-field);
-}
-
-.workspace:focus-visible {
-  outline: 1px solid var(--vcr-bone);
-  outline-offset: -2px;
-}
-
-.name {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--vcr-text-primary);
-}
-
-.meta {
-  font-family: var(--font-vcr-mono);
-  font-size: var(--vcr-font-size-label);
-  letter-spacing: var(--vcr-tracking-tag);
   color: var(--vcr-text-tertiary);
 }

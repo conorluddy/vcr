@@ -2,7 +2,7 @@ import { asId, type RoundId, type VariantId, type WorkspaceId } from "../../doma
 import { fail, type Result, succeed } from "../../domain/result";
 import type { Category, Judgment, Region, Round, Variant, Workspace } from "../../domain/studio.types";
 import { type QueryState, useStudioQuery } from "../../services/useStudioQuery";
-import type { StudioRepository } from "../../storage/storage.types";
+import type { StudioRepository } from "../../session/repository.types";
 
 // === TYPES ===
 

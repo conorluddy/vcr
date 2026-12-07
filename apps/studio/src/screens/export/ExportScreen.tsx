@@ -4,16 +4,15 @@ import { ArtworkCanvas } from "../../components/ArtworkCanvas";
 import { asId, type RoundId, type VariantId, type WorkspaceId } from "../../domain/ids";
 import { fail, type Result } from "../../domain/result";
 import type { Round, Variant, Workspace } from "../../domain/studio.types";
-import { exportFileName } from "../../generation/exportPng";
 import { RouteLink } from "../../routing/RouteLink";
 import type { Route } from "../../routing/route.types";
 import type { Navigate } from "../../routing/useRoute";
 import { useStudioQuery } from "../../services/useStudioQuery";
+import type { StudioRepository } from "../../session/repository.types";
 import { ScreenFrame } from "../../shell/ScreenFrame";
-import type { StudioRepository } from "../../storage/storage.types";
 import type { ScreenProps } from "../screen.types";
 import styles from "./ExportScreen.module.css";
-import { type DownloadState, useDownloadPng } from "./useDownloadPng";
+import { type DownloadState, exportFileName, useDownloadImage } from "./useDownloadImage";
 
 const PREVIEW_MAX_WIDTH_PX = 480;
 
@@ -25,7 +24,7 @@ interface ExportSubject {
 
 // === PUBLIC API ===
 
-/** Canvas screen: 09 Export. PRD-0001 §10. PNG at the brief's size, composition only. */
+/** Canvas screen: 09 Export. PRD-0001 §10. the rendered image, as is. */
 export function ExportScreen({ route, navigate }: ScreenProps<"export">) {
   const ids = pickIds(route);
   const subject = useStudioQuery(
@@ -67,29 +66,12 @@ export function ExportScreen({ route, navigate }: ScreenProps<"export">) {
   }
   const { workspace, round, variant } = subject.value;
   const label = `V-${String(variant.number).padStart(2, "0")}`;
-  if (variant.generation.status !== "done") {
-    const reason =
-      variant.generation.status === "pending" ? "is still being generated" : "failed to generate";
-    return (
-      <Frame navigate={navigate} title={workspace.name}>
-        <Unavailable
-          heading="◇ CANNOT EXPORT"
-          message={`${label} ${reason}, so there is nothing to export yet.`}
-        >
-          <RouteLink to={sheetRoute} navigate={navigate}>
-            Back to the sheet
-          </RouteLink>
-        </Unavailable>
-      </Frame>
-    );
-  }
   return (
     <Frame navigate={navigate} title={workspace.name}>
       <ExportView
         workspace={workspace}
         round={round}
         variant={variant}
-        artwork={variant.generation.artwork}
         label={label}
         navigate={navigate}
         inspectRoute={inspectRoute}
@@ -138,21 +120,22 @@ interface ExportViewProps {
   workspace: Workspace;
   round: Round;
   variant: Variant;
-  artwork: Extract<Variant["generation"], { status: "done" }>["artwork"];
   label: string;
   navigate: Navigate;
   inspectRoute: Route;
 }
 
-function ExportView({ workspace, round, variant, artwork, label, navigate, inspectRoute }: ExportViewProps) {
-  const { state, download } = useDownloadPng();
+function ExportView({ workspace, round, variant, label, navigate, inspectRoute }: ExportViewProps) {
+  const { state, download } = useDownloadImage();
   const { widthPx, heightPx } = workspace.brief.canvas;
   const fileName = exportFileName({
-    workspaceName: workspace.name,
+    sessionTitle: workspace.name,
     roundNumber: round.number,
     variantNumber: variant.number,
+    imageUrl: variant.artwork.imageUrl,
   });
-  const startDownload = () => download({ artwork, brief: workspace.brief, fileName });
+  const startDownload = () => download(variant.artwork.imageUrl, fileName);
+  const format = fileName.split(".").pop()?.toUpperCase() ?? "PNG";
   const previewWidthPx = Math.min(PREVIEW_MAX_WIDTH_PX, Math.round((widthPx / heightPx) * 600));
 
   return (
@@ -160,16 +143,16 @@ function ExportView({ workspace, round, variant, artwork, label, navigate, inspe
       <div className={styles.stage}>
         <div className={styles.backing}>
           <ArtworkCanvas
-            artwork={artwork}
+            artwork={variant.artwork}
             brief={workspace.brief}
             displayWidthPx={previewWidthPx}
             label={`${label} composition`}
           />
         </div>
       </div>
-      <section className={styles.panel} aria-label="Export PNG">
+      <section className={styles.panel} aria-label="Export image">
         <div className={styles.panelHeader}>
-          <span className={`${styles.eyebrow} ${styles.strong}`}>EXPORT PNG</span>
+          <span className={`${styles.eyebrow} ${styles.strong}`}>EXPORT IMAGE</span>
           <RouteLink
             to={inspectRoute}
             navigate={navigate}
@@ -182,7 +165,7 @@ function ExportView({ workspace, round, variant, artwork, label, navigate, inspe
         <div className={styles.panelBody}>
           <div>
             <span className={styles.eyebrow}>COMPOSITION ONLY</span>
-            <p>Outlines, stars, notes and editor controls are left out, even with overlays showing.</p>
+            <p>The image the agent rendered, as it is. Outlines, stars and notes are never part of it.</p>
           </div>
           <dl className={styles.facts}>
             <dt>VARIANT</dt>
@@ -194,7 +177,7 @@ function ExportView({ workspace, round, variant, artwork, label, navigate, inspe
               {widthPx} × {heightPx} PX
             </dd>
             <dt>FORMAT</dt>
-            <dd>PNG</dd>
+            <dd>{format}</dd>
             <dt>FILE</dt>
             <dd>{fileName}</dd>
           </dl>
@@ -209,7 +192,7 @@ function ExportView({ workspace, round, variant, artwork, label, navigate, inspe
             disabled={state.status === "working"}
             onClick={startDownload}
           >
-            {state.status === "working" ? "Preparing…" : "Download PNG"}
+            {state.status === "working" ? "Preparing…" : "Download image"}
           </Button>
         </div>
       </section>
@@ -220,7 +203,7 @@ function ExportView({ workspace, round, variant, artwork, label, navigate, inspe
 function DownloadFeedback({ state, onRetry }: { state: DownloadState; onRetry: () => void }) {
   return (
     <div aria-live="polite">
-      {state.status === "working" && <p className={styles.status}>RENDERING AT FULL SIZE…</p>}
+      {state.status === "working" && <p className={styles.status}>FETCHING THE IMAGE…</p>}
       {state.status === "done" && <p className={styles.status}>◆ DOWNLOADED</p>}
       {state.status === "failed" && (
         <div className={styles.notice} role="alert">

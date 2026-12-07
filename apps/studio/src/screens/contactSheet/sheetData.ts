@@ -1,7 +1,7 @@
 import type { RoundId, VariantId, WorkspaceId } from "../../domain/ids";
 import { fail, type Result, succeed } from "../../domain/result";
 import type { Region, Round, Variant, Workspace } from "../../domain/studio.types";
-import type { StudioRepository } from "../../storage/storage.types";
+import type { StudioRepository } from "../../session/repository.types";
 
 // === TYPES ===
 
@@ -10,6 +10,8 @@ export interface SheetData {
   round: Round;
   /** The parent round, when this one was started from another. */
   parentRound: Round | null;
+  /** The round the agent made from this one, once it was judged. */
+  nextRound: Round | null;
   /** In variant-number order. */
   variants: readonly Variant[];
   /** Workspace-wide: the top bar counts every region, the tiles count their own. */
@@ -52,10 +54,15 @@ export async function loadSheetData(
     parent.kind === "round"
       ? (rounds.value.find((candidate) => candidate.id === parent.roundId) ?? null)
       : null;
+  const nextRound =
+    rounds.value.find(
+      (candidate) => candidate.parent.kind === "round" && candidate.parent.roundId === round.id,
+    ) ?? null;
   return succeed({
     workspace: workspace.value,
     round,
     parentRound,
+    nextRound,
     variants: [...variants.value].sort((first, second) => first.number - second.number),
     regionCount: regions.value.length,
     markCountByVariant: countRegionsByVariant(regions.value),

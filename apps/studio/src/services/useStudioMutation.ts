@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import type { Result, StudioError } from "../domain/result";
-import type { StudioRepository } from "../storage/storage.types";
+import type { StudioRepository } from "../session/repository.types";
 import { useStudioServices } from "./StudioServices";
 
 // === TYPES ===

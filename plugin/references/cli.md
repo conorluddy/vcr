@@ -35,9 +35,9 @@ Serve the design studio locally and open it in the desktop browser
 | Flag | Description | Default |
 | --- | --- | --- |
 | `--session slug` | Create or reopen a named studio session |  |
-| `--input file` | Seed a new session from a JSON brief |  |
+| `--input file` | Create the session from a JSON session brief (title, direction, required_copy, canvas) |  |
 | `--print-url` | Return the local URL without opening a browser |  |
-| `--port number` | Local studio server port (default 5174); the browser keeps workspaces per port |  |
+| `--port number` | Local studio server port (default 5174); one server per workspace |  |
 | `--rebuild` | Rebuild the studio app before serving it |  |
 | `--serve` | Run the studio server in the foreground (started for you by default) |  |
 

@@ -343,6 +343,26 @@
 .popoverRows {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lockNote {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--vcr-text-secondary, inherit);
+  border-bottom: 1px solid var(--vcr-line-divider);
+}
+
+.lockNoteFloating {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: var(--vcr-glass-tip);
+  border: 1px solid var(--vcr-line-divider);
 }
 
 .popoverRow {

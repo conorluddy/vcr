@@ -6,10 +6,6 @@
   min-width: 0;
 }
 
-.card[data-selected] {
-  border-color: var(--vcr-bone);
-}
-
 .cropLink {
   display: block;
   text-decoration: none;

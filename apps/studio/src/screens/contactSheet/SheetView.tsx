@@ -1,11 +1,8 @@
-import { Kbd, Progress, Segmented, VariantTile } from "@vcr/design-system";
+import { Kbd, Segmented, VariantTile } from "@vcr/design-system";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { RoundId } from "../../domain/ids";
-import type { Variant } from "../../domain/studio.types";
+import type { Round, Variant } from "../../domain/studio.types";
 import type { Navigate } from "../../routing/useRoute";
-import { useStudioServices } from "../../services/StudioServices";
-import { useRoundProgress } from "../../services/useRoundProgress";
-import { useArtworkThumbnailUrl } from "./artworkThumbnail";
 import styles from "./SheetView.module.css";
 import type { SheetData } from "./sheetData";
 import { formatVariantLabel } from "./sheetData";
@@ -13,11 +10,9 @@ import { readSheetMemory, type SheetFilter, writeSheetMemory } from "./sheetMemo
 
 // === PUBLIC API ===
 
-/** Heading with live progress, the All / Marked filter and the grid of tiles. */
+/** Heading with the round's state, the All / Marked filter and the grid of tiles. */
 export function SheetView({ data, navigate }: { data: SheetData; navigate: Navigate }) {
   const { round, variants, markCountByVariant } = data;
-  const progress = useRoundProgress(round.id);
-  const counts = progress ?? countFromVariants(variants);
   const [filter, setFilter] = useState<SheetFilter>(() => readSheetMemory(round.id).filter);
   const [openedVariantNumber, setOpenedVariantNumber] = useState(
     () => readSheetMemory(round.id).openedVariantNumber,
@@ -30,8 +25,6 @@ export function SheetView({ data, navigate }: { data: SheetData; navigate: Navig
 
   const markedVariants = variants.filter((variant) => (markCountByVariant.get(variant.id) ?? 0) > 0);
   const shownVariants = filter === "marked" ? markedVariants : variants;
-  const totalCount = counts.total;
-  const percentComplete = totalCount === 0 ? 0 : (counts.done / totalCount) * 100;
 
   function changeFilter(next: SheetFilter | ((current: SheetFilter) => SheetFilter)) {
     setFilter((current) => {
@@ -53,16 +46,9 @@ export function SheetView({ data, navigate }: { data: SheetData; navigate: Navig
         <h2 className={styles.roundName}>{round.name ?? `Round ${round.number}`}</h2>
         <span className={styles.lineage}>{describeLineage(data)}</span>
         <span className={styles.spacer} />
-        <div className={styles.progress} aria-live="polite">
-          <div className={styles.counts}>
-            <span>■ {pad(counts.done)} DONE</span>
-            <span>□ {pad(counts.pending)} PENDING</span>
-            <span className={counts.failed > 0 ? styles.failedCount : undefined}>
-              ◇ {pad(counts.failed)} FAILED
-            </span>
-          </div>
-          <Progress valuePercent={percentComplete} label={`Round ${round.number} generating`} />
-        </div>
+        <span className={styles.state} role="status" aria-live="polite">
+          {describeRoundState(round.status, variants.length)}
+        </span>
         <Segmented
           aria-label="Filter variants"
           options={[
@@ -73,8 +59,9 @@ export function SheetView({ data, navigate }: { data: SheetData; navigate: Navig
           onValueChange={(value) => changeFilter(value === "marked" ? "marked" : "all")}
         />
       </div>
+      <RoundNotes summary={round.summary} personNote={round.personNote} />
       {shownVariants.length === 0 ? (
-        <EmptyFilter hasAnyDone={counts.done > 0} />
+        <EmptyFilter hasAnyVariant={variants.length > 0} />
       ) : (
         <div className={styles.grid} ref={gridRef}>
           {shownVariants.map((variant) => (
@@ -89,7 +76,7 @@ export function SheetView({ data, navigate }: { data: SheetData; navigate: Navig
         </div>
       )}
       <p className={styles.hint}>
-        Inspect while work continues. <Kbd>↵</Kbd> open <Kbd>M</Kbd> marked only
+        Designs appear as the agent renders them. <Kbd>↵</Kbd> open <Kbd>M</Kbd> marked only
       </p>
     </div>
   );
@@ -108,35 +95,63 @@ function SheetTile({
   isOpened: boolean;
   onOpen: () => void;
 }) {
-  const { generation } = useStudioServices();
   const { brief } = data.round.inputs;
-  const artwork = variant.generation.status === "done" ? variant.generation.artwork : null;
-  const thumbnailUrl = useArtworkThumbnailUrl(variant.id, artwork, brief);
   return (
     <VariantTile
       data-variant-number={variant.number}
       variantId={formatVariantLabel(variant.number)}
-      state={variant.generation.status}
-      src={thumbnailUrl}
+      state="done"
+      src={variant.artwork.imageUrl}
       aspectRatio={`${brief.canvas.widthPx} / ${brief.canvas.heightPx}`}
       markCount={data.markCountByVariant.get(variant.id) ?? 0}
       isSelected={isOpened}
       onOpen={onOpen}
-      onRetry={() => void generation.retry(data.round.id, variant.id)}
     />
   );
 }
 
-function EmptyFilter({ hasAnyDone }: { hasAnyDone: boolean }) {
+function RoundNotes({ summary, personNote }: { summary: string | null; personNote: string | null }) {
+  if (!summary && !personNote) {
+    return null;
+  }
+  return (
+    <div className={styles.notes}>
+      {summary ? (
+        <p>
+          <span className={styles.noteLabel}>AGENT</span>
+          {summary}
+        </p>
+      ) : null}
+      {personNote ? (
+        <p>
+          <span className={styles.noteLabel}>YOUR NOTE</span>
+          {personNote}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function describeRoundState(status: Round["status"], variantCount: number): string {
+  if (status === "rendering") {
+    return `AGENT RENDERING · ${pad(variantCount)} SO FAR`;
+  }
+  if (status === "ready") {
+    return `${pad(variantCount)} DESIGNS`;
+  }
+  return "SENT TO AGENT";
+}
+
+function EmptyFilter({ hasAnyVariant }: { hasAnyVariant: boolean }) {
   return (
     <div className={styles.empty} role="status">
       <h3 className={styles.emptyHeading}>
-        {hasAnyDone ? "Nothing marked yet" : "Waiting for the first image"}
+        {hasAnyVariant ? "Nothing marked yet" : "Waiting for the agent's first image"}
       </h3>
       <p>
-        {hasAnyDone
+        {hasAnyVariant
           ? "Open a design and mark a detail to see it here."
-          : "Designs appear as they finish. Marking starts once one is ready."}
+          : "Designs appear as the agent renders them."}
       </p>
     </div>
   );
@@ -151,12 +166,6 @@ function describeLineage({ round, parentRound }: SheetData): string {
     return `${label} · FROM R${parentRound.number}`;
   }
   return `${label} · PARENT UNKNOWN`;
-}
-
-function countFromVariants(variants: readonly Variant[]) {
-  const count = (status: Variant["generation"]["status"]) =>
-    variants.filter((variant) => variant.generation.status === status).length;
-  return { total: variants.length, done: count("done"), failed: count("failed"), pending: count("pending") };
 }
 
 function pad(count: number): string {

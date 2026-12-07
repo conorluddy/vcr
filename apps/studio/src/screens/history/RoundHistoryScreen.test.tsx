@@ -1,142 +1,98 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, test, vi } from "vitest";
-import { asId, type JudgmentId, type RegionId, type RoundId } from "../../domain/ids";
-import type { JudgmentSnapshot } from "../../domain/studio.types";
-import { unwrap } from "../../storage/testing";
+import { DEMO_SESSION_ID, openDemoServices, renderWithServices } from "../../session/testing";
 import { RoundHistoryScreen } from "./RoundHistoryScreen";
-import { addRound, renderWithServices, repositoryWithWorkspace, testWorkspaceId } from "./testing";
 
-const route = { name: "history", workspaceId: testWorkspaceId } as const;
-const rootParent = { kind: "root" } as const;
-const fromRound = (id: string) => ({ kind: "round", roundId: asId<RoundId>(id) }) as const;
-
-async function openHistory(
-  setUp: (repository: Awaited<ReturnType<typeof repositoryWithWorkspace>>) => Promise<void>,
-) {
-  const repository = await repositoryWithWorkspace();
-  await setUp(repository);
+async function openHistory(edit?: Parameters<typeof openDemoServices>[0]) {
+  const { services } = await openDemoServices(edit);
   const navigate = vi.fn();
-  renderWithServices(repository, <RoundHistoryScreen route={route} navigate={navigate} />);
-  await screen.findByRole("list", { name: /Rounds, indented/ });
-  return { repository, navigate };
+  renderWithServices(
+    services,
+    <RoundHistoryScreen route={{ name: "history", workspaceId: DEMO_SESSION_ID }} navigate={navigate} />,
+  );
+  await screen.findByRole("list", { name: "Rounds, oldest first" });
+  return { navigate };
 }
 
 function rowOf(roundLabel: string): HTMLElement {
   const row = screen
     .getAllByRole("button")
-    .find((button) => new RegExp(`^[■└]${roundLabel}(?!\\d)`).test(button.textContent ?? ""));
+    .find((button) => new RegExp(`^■${roundLabel}(?!\\d)`).test(button.textContent ?? ""));
   if (!row) {
     throw new Error(`No row for ${roundLabel}`);
   }
   return row;
 }
 
-const indentOf = (row: HTMLElement) => Number.parseInt(row.style.paddingLeft, 10);
-
 describe("RoundHistoryScreen", () => {
-  test("a child is indented under its parent and a sibling sits at the same depth", async () => {
-    await openHistory(async (repository) => {
-      await addRound(repository, "r1", rootParent);
-      await addRound(repository, "r2", fromRound("r1"));
-      await addRound(repository, "r3", fromRound("r1"));
-    });
-    expect(indentOf(rowOf("R2"))).toBeGreaterThan(indentOf(rowOf("R1")));
-    expect(indentOf(rowOf("R3"))).toBe(indentOf(rowOf("R2")));
-    expect(rowOf("R3").textContent).toContain("SIBLING OF R2");
+  test("rounds are listed with status, design count and mark count", async () => {
+    await openHistory();
+    expect(rowOf("R1").textContent).toMatch(/JUDGED · 3 DESIGNS · ◆ 02/);
+    expect(rowOf("R2").textContent).toMatch(/READY · 2 DESIGNS · ◆ 00/);
   });
 
-  test("a round whose parent was never recorded says so", async () => {
-    await openHistory(async (repository) => {
-      await addRound(repository, "r1", { kind: "unknown" });
-    });
-    expect(rowOf("R1").textContent).toContain("PARENT NOT RECORDED");
+  test("rounds are listed oldest first", async () => {
+    await openHistory();
+    const items = within(screen.getByRole("list", { name: "Rounds, oldest first" })).getAllByRole("listitem");
+    expect(items[0]?.textContent).toContain("R1");
+    expect(items[1]?.textContent).toContain("R2");
   });
 
-  test("the workspace's last visited round is marked current", async () => {
-    await openHistory(async (repository) => {
-      await addRound(repository, "r1", rootParent);
-      await addRound(repository, "r2", fromRound("r1"));
-      unwrap(await repository.updateWorkspace(testWorkspaceId, { lastVisitedRoundId: asId<RoundId>("r1") }));
-    });
-    expect(within(rowOf("R1")).getByText("CURRENT")).toBeTruthy();
-    expect(within(rowOf("R2")).queryByText("CURRENT")).toBeNull();
+  test("the latest round is current and selected first", async () => {
+    await openHistory();
+    expect(within(rowOf("R2")).getByText("CURRENT")).toBeTruthy();
+    expect(within(rowOf("R1")).queryByText("CURRENT")).toBeNull();
+    expect(rowOf("R2").getAttribute("aria-current")).toBe("true");
   });
 
-  test("the input summary links a crop from another branch and says it is a reference", async () => {
-    const { navigate } = await openHistory(async (repository) => {
-      await addRound(repository, "r1", rootParent);
-      await addRound(repository, "r2", fromRound("r1"));
-      await addRound(repository, "r3", fromRound("r1"));
-      const [sourceVariant] = unwrap(await repository.listVariants(asId<RoundId>("r3")));
-      if (!sourceVariant) {
-        throw new Error("round 3 has no variants");
-      }
-      const snapshot: JudgmentSnapshot = {
-        judgmentId: asId<JudgmentId>("j-1"),
-        source: {
-          roundId: asId<RoundId>("r3"),
-          variantId: sourceVariant.id,
-          regionId: asId<RegionId>("region-1"),
-          rect: { xPx: 0, yPx: 0, widthPx: 100, heightPx: 50 },
-        },
-        rating: 5,
-        note: "Crop bleeds off the right",
-        category: { id: "c-1" as never, name: "Imagery", guidance: "Look at the image" },
-      };
-      await addRound(repository, "r4", fromRound("r2"), { selectedJudgments: [snapshot] });
-    });
-    fireEvent.click(rowOf("R4"));
-    const link = await screen.findByRole("link", { name: /Inspect V-01 in R3/ });
-    expect(link.textContent).toContain("REFERENCE FROM ANOTHER BRANCH");
-    fireEvent.click(link);
-    expect(navigate).toHaveBeenCalledWith(expect.objectContaining({ name: "inspect", roundId: "r3" }));
+  test("the selected round shows the agent's summary and variant limit", async () => {
+    await openHistory();
+    const panel = screen.getByRole("region", { name: "R2 summary" });
+    expect(within(panel).getByText(/Narrowed to the split layout/)).toBeTruthy();
+    expect(within(panel).getByText("6")).toBeTruthy();
   });
 
-  test("◆ counts each round's marks, as on the sheet, and sent judgments are named", async () => {
-    await openHistory(async (repository) => {
-      await addRound(repository, "r1", rootParent);
-      const [variant] = unwrap(await repository.listVariants(asId<RoundId>("r1")));
-      if (!variant) {
-        throw new Error("round 1 has no variants");
-      }
-      const rect = { xPx: 0, yPx: 0, widthPx: 10, heightPx: 10 };
-      for (const id of ["m-1", "m-2"]) {
-        unwrap(
-          await repository.saveRegion({
-            id: asId<RegionId>(id),
-            variantId: variant.id,
-            rect,
-            elementLabel: null,
-          }),
-        );
-      }
-      const snapshot: JudgmentSnapshot = {
-        judgmentId: asId<JudgmentId>("j-1"),
-        source: {
-          roundId: asId<RoundId>("r1"),
-          variantId: variant.id,
-          regionId: asId<RegionId>("m-1"),
-          rect,
-        },
-        rating: 4,
-        note: null,
-        category: null,
-      };
-      await addRound(repository, "r2", fromRound("r1"), { selectedJudgments: [snapshot] });
-    });
-    expect(rowOf("R1").textContent).toContain("◆ 02");
-    expect(rowOf("R1").textContent).not.toContain("SENT");
-    expect(rowOf("R2").textContent).toContain("◆ 00");
-    expect(rowOf("R2").textContent).toContain("01 SENT");
-  });
-
-  test("new round from here proposes the selected round as the parent", async () => {
-    const { navigate } = await openHistory(async (repository) => {
-      await addRound(repository, "r1", rootParent);
-      await addRound(repository, "r2", fromRound("r1"));
-    });
+  test("selecting a judged round shows the person's note", async () => {
+    await openHistory();
     fireEvent.click(rowOf("R1"));
-    fireEvent.click(screen.getByRole("button", { name: "New round from R1" }));
-    expect(navigate).toHaveBeenCalledWith({ name: "newRound", workspaceId: testWorkspaceId, roundId: "r1" });
+    const panel = screen.getByRole("region", { name: "R1 summary" });
+    expect(within(panel).getByText("Split is closest; the headline needs more weight.")).toBeTruthy();
+  });
+
+  test("a round lists the judgments it acted on", async () => {
+    await openHistory();
+    const panel = screen.getByRole("region", { name: "R2 summary" });
+    expect(within(panel).getByText("JUDGMENTS ACTED ON · 02")).toBeTruthy();
+    expect(within(panel).getAllByRole("listitem")).toHaveLength(2);
+    expect(within(panel).getByRole("link", { name: /Inspect V-02 in R1/ })).toBeTruthy();
+  });
+
+  test("the first round acted on no judgments and was made from nothing", async () => {
+    await openHistory();
+    fireEvent.click(rowOf("R1"));
+    const panel = screen.getByRole("region", { name: "R1 summary" });
+    expect(within(panel).getByText("JUDGMENTS ACTED ON · 00")).toBeTruthy();
+    expect(within(panel).queryByText("MADE FROM")).toBeNull();
+  });
+
+  test("Open sheet goes to the selected round's sheet", async () => {
+    const { navigate } = await openHistory();
+    fireEvent.click(screen.getByRole("button", { name: /Open sheet/ }));
+    expect(navigate).toHaveBeenCalledWith({ name: "sheet", workspaceId: DEMO_SESSION_ID, roundId: "02" });
+  });
+
+  test("rounds start from the agent, so there is no New round button", async () => {
+    await openHistory();
+    expect(screen.queryByRole("button", { name: /New round/ })).toBeNull();
+  });
+
+  test("a rendering round says the agent is still working", async () => {
+    await openHistory((session) => {
+      const second = session.rounds[1];
+      if (second) {
+        second.round.status = "rendering";
+      }
+    });
+    expect(rowOf("R2").textContent).toContain("RENDERING");
   });
 });

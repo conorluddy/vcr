@@ -19,14 +19,14 @@ export function formatRoute(route: Route): string {
   switch (route.name) {
     case "home":
       return "/";
-    case "brief":
-      return "/new";
+    case "session":
+      return joinPath("w", route.workspaceId);
     case "sheet":
       return joinPath("w", route.workspaceId, "r", route.roundId);
     case "inspect":
       return joinPath("w", route.workspaceId, "r", route.roundId, "v", route.variantId);
-    case "newRound":
-      return joinPath("w", route.workspaceId, "r", route.roundId, "next");
+    case "send":
+      return joinPath("w", route.workspaceId, "r", route.roundId, "send");
     case "export":
       return joinPath("w", route.workspaceId, "r", route.roundId, "v", route.variantId, "export");
     case "history":
@@ -68,10 +68,10 @@ function pattern(template: string, build: (params: Readonly<Record<string, strin
 
 const ROUTE_PATTERNS: readonly RoutePattern[] = [
   pattern("/", () => ({ name: "home" })),
-  pattern("/new", () => ({ name: "brief" })),
+  pattern("/w/:w", (p) => ({ name: "session", workspaceId: required(p.w) })),
   pattern("/w/:w/r/:r", (p) => ({ name: "sheet", workspaceId: required(p.w), roundId: required(p.r) })),
-  pattern("/w/:w/r/:r/next", (p) => ({
-    name: "newRound",
+  pattern("/w/:w/r/:r/send", (p) => ({
+    name: "send",
     workspaceId: required(p.w),
     roundId: required(p.r),
   })),

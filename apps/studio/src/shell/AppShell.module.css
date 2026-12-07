@@ -44,3 +44,15 @@
   display: flex;
   flex-direction: column;
 }
+
+.saveStatus,
+.saveFailed {
+  font-family: var(--font-vcr-mono);
+  font-size: var(--vcr-font-size-label);
+  letter-spacing: var(--vcr-tracking-label);
+  color: var(--vcr-text-secondary);
+}
+
+.saveFailed {
+  color: var(--vcr-signal-negative, var(--vcr-text-primary));
+}

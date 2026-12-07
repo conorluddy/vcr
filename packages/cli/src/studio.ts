@@ -1,33 +1,10 @@
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
-import { dirname, basename, extname, join, normalize, resolve, sep } from "node:path";
+import { extname, join, normalize, sep } from "node:path";
 import { fail, ok } from "./result.types.js";
 import { handleSessionRequest } from "./studio-api.js";
 import { ensureStudioSession, type StudioCommandContext } from "./studio-rounds.js";
-
-const imageTypes: Record<string, string> = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };
-
-export function loadSeed(input: string | undefined) {
-  const data = input ? JSON.parse(readFileSync(input, "utf8")) : {};
-  if (!data || typeof data !== "object" || Array.isArray(data)) throw Error("The brief must be a JSON object.");
-  for (const [field, limit] of [["name", 80], ["brief", Infinity], ["copy", 1200], ["image", Infinity]] as const) {
-    if (data[field] !== undefined && (typeof data[field] !== "string" || data[field].length > limit))
-      throw Error(`Invalid ${field}; use a string within the studio field limit.`);
-  }
-  for (const field of ["width", "height"]) {
-    if (data[field] !== undefined && (!Number.isInteger(data[field]) || data[field] < 64 || data[field] > 4096))
-      throw Error(`${field} must be a whole number between 64 and 4096.`);
-  }
-  if (data.count !== undefined && ![10, 20, 50, 100].includes(data.count)) throw Error("Choose 10, 20, 50 or 100 variants.");
-  let asset;
-  if (data.image) {
-    const mime = imageTypes[extname(data.image).toLowerCase()];
-    if (!mime) throw Error("Use a PNG, JPEG or WebP image.");
-    asset = `data:${mime};base64,${readFileSync(resolve(dirname(input!), data.image)).toString("base64")}`;
-  }
-  return { name: data.name, brief: data.brief, copy: data.copy, width: data.width, height: data.height, count: data.count, image: asset && { fileName: basename(data.image), dataUrl: asset } };
-}
 
 export const DEFAULT_STUDIO_PORT = 5174;
 const SESSION_PATTERN = /^[a-z0-9][a-z0-9_-]{0,79}$/;
@@ -38,9 +15,8 @@ export function studioDistDirectory(harness: string) {
   return join(harness, "apps/studio/dist");
 }
 
-/** Serves the built studio on loopback, plus the in-memory session seeds the CLI posts. Resolves once listening. */
+/** Serves the built studio on loopback, plus the session endpoints (studio-api.ts) when it has a workspace. Resolves once listening. */
 export function serveStudio(dist: string, port: number, sessions?: { harnessRoot: string; workspaceRoot: string }): Promise<Server> {
-  const seeds = new Map<string, string>();
   const server = createServer((request, response) => {
     const send = (status: number, body: string | Buffer, type = "text/plain; charset=utf-8") => { response.writeHead(status, { "content-type": type, "cache-control": "no-store" }); response.end(body); };
     // A page on another site cannot read this server by rebinding its hostname to loopback.
@@ -51,17 +27,6 @@ export function serveStudio(dist: string, port: number, sessions?: { harnessRoot
     if (path.startsWith("/__vcr/sessions/")) {
       if (!sessions) return send(404, JSON.stringify({ error: { code: "WORKSPACE_NOT_FOUND", message: "This studio server has no workspace; restart it from a VCR workspace.", retryable: false } }), mimeTypes[".json"]);
       if (handleSessionRequest(sessions, request, response, path)) return;
-    }
-    const seedSession = /^\/__vcr\/seeds\/([^/]+)$/.exec(path)?.[1];
-    if (seedSession) {
-      if (!SESSION_PATTERN.test(seedSession)) return send(400, "Invalid session");
-      if (request.method === "GET") return seeds.has(seedSession) ? send(200, seeds.get(seedSession)!, mimeTypes[".json"]) : send(404, "No seed");
-      // The custom header forces a CORS preflight, so a web page cannot post a seed.
-      if (request.method !== "PUT" || request.headers["x-vcr-studio"] !== "1") return send(403, "Forbidden");
-      const chunks: Buffer[] = [];
-      request.on("data", (chunk: Buffer) => chunks.push(chunk));
-      request.on("end", () => { seeds.set(seedSession, Buffer.concat(chunks).toString("utf8")); send(204, ""); });
-      return;
     }
     const requested = normalize(join(dist, path));
     const isInside = requested === dist || requested.startsWith(dist + sep);
@@ -97,8 +62,7 @@ export async function launchStudio(harness: string, options: { session: string |
     return new Promise<never>(() => undefined);
   }
   const origin = `http://127.0.0.1:${port}`;
-  const isSessionBrief = input !== undefined && isSessionBriefFile(input);
-  if (isSessionBrief && !options.workspaceRoot) return fail("WORKSPACE_NOT_FOUND", "A session brief is stored in a workspace. Run `vcr workspace init`, or pass --workspace <dir>.");
+  if (input && !options.workspaceRoot) return fail("WORKSPACE_NOT_FOUND", "A session brief is stored in a workspace. Run `vcr workspace init`, or pass --workspace <dir>.");
   const running = await studioInfo(origin);
   if (running && options.workspaceRoot && running.workspace !== options.workspaceRoot && session) {
     return fail("STUDIO_WORKSPACE_MISMATCH", `The studio on port ${port} serves ${running.workspace ?? "no workspace"}, not ${options.workspaceRoot}. Stop that server, or use --port <number> for this workspace.`);
@@ -109,16 +73,11 @@ export async function launchStudio(harness: string, options: { session: string |
     child.unref();
     if (!(await waitForStudioServer(origin))) return fail("STUDIO_SERVE_FAILED", `The studio server did not start on port ${port}. Another program may hold it; try --port <number>.`, true);
   }
-  if (isSessionBrief) {
+  if (input) {
     let brief: unknown;
-    try { brief = JSON.parse(readFileSync(input!, "utf8")); } catch (error) { return fail("INVALID_ARGUMENT", `Could not read the brief ${input}: ${error}`); }
+    try { brief = JSON.parse(readFileSync(input, "utf8")); } catch (error) { return fail("INVALID_ARGUMENT", `Could not read the brief ${input}: ${error}`); }
     const created = ensureStudioSession({ harnessRoot: harness, workspaceRoot: options.workspaceRoot!, now: new Date() } satisfies StudioCommandContext, session!, brief);
     if (!created.ok) return created;
-  } else if (input) {
-    let seed;
-    try { seed = loadSeed(input); } catch (error) { return fail("STUDIO_SESSION_FAILED", String(error)); }
-    const posted = await fetch(`${origin}/__vcr/seeds/${session}`, { method: "PUT", headers: { "x-vcr-studio": "1" }, body: JSON.stringify(seed) });
-    if (!posted.ok) return fail("STUDIO_SESSION_FAILED", `The studio server refused the session seed (${posted.status}).`, true);
   }
   const url = session ? `${origin}/?session=${session}` : origin + "/";
   if (!urlOnly) {
@@ -138,12 +97,6 @@ async function studioInfo(origin: string): Promise<{ workspace: string | null } 
 
 async function isStudioServer(origin: string) {
   return (await studioInfo(origin)) !== undefined;
-}
-
-/** A session brief names a title and direction; the older seed format names a brief and copy. */
-function isSessionBriefFile(input: string): boolean {
-  try { const data = JSON.parse(readFileSync(input, "utf8")); return Boolean(data) && typeof data === "object" && ("direction" in data || "title" in data); }
-  catch { return false; }
 }
 
 async function waitForStudioServer(origin: string) {
