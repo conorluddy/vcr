@@ -392,12 +392,14 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "lint",
     argumentsHint: "<scene.html|dir>",
-    summary: "Check a browser scene's text against a safe zone, the frame edges and overflowing boxes at sampled times; exit 1 on findings",
+    summary: "Check a browser scene's text against a safe zone, the frame edges, its declared containers' insets and overflowing boxes at sampled times; exit 1 on findings",
     flags: [
       { name: "safe-zone", value: "preset", description: "ebu-16x9, tiktok, reels, shorts, composite-9x16 (references/typography/rules.json), or none", isRequired: true },
       { name: "at", value: "t1,t2", description: "Sample at these times in seconds" },
       { name: "markers", description: "Sample at window.__scene.markers (seconds or { t, id, role }), e.g. just before each beat ends" },
       { name: "samples", value: "n", description: "Evenly spaced samples from 0 to the last frame", defaultValue: "8" },
+      { name: "min-inset", value: "px", description: "TYPO-INSET: rendered gap text must keep from each edge of its nearest data-vcr-role=\"container\" (or regions(t) container)", defaultValue: "TYPO-INSET min_inset_px in references/typography/rules.json" },
+      { name: "report-insets", description: "Print all four measured text gaps per container at each sample, even when passing" },
       { name: "width", value: "n", description: "Viewport width in pixels; required with --safe-zone none", defaultValue: "the preset's canvas" },
       { name: "height", value: "n", description: "Viewport height in pixels; required with --safe-zone none", defaultValue: "the preset's canvas" },
       { name: "fps", value: "n", description: "Frames per second, for frame numbers and the last sample", defaultValue: "30, or the render's with --video" },

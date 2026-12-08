@@ -458,7 +458,7 @@ These are proposed checks, not implemented validation. Select a profile by mediu
 | `TYPO-RUNT` | Last line of a heading or title | not a single word and not under ~15% of the measure | heuristic | all |
 | `TYPO-RESILIENCE` | 200% zoom and WCAG 1.4.12 overrides | no clipping or overflow | standard | web pages only, not fixed-size frames |
 | `TYPO-SAFE` | Text boxes against safe-area rectangles | 16:9: EBU graphics safe 5%; 9:16: composite 288 top, 672 bottom, 65 left, 192 right; Meta 14/35/6 | standard (EBU) / heuristic (composite) / platform (Meta, unverified) | video |
-| `TYPO-INSET` | Rendered gap between text and each edge of its declared container, after transforms | no edge under 32 px on a 1080-wide frame (`--min-inset`) | heuristic | video |
+| `TYPO-INSET` | Rendered gap between text and each edge of its declared container (data-vcr-role="container" or a regions(t) container), after transforms | no edge under 32 px on a 1080-wide frame; override with vcr lint --min-inset | heuristic | video; text inside a declared card, panel or box |
 | `TYPO-CAPTION-CPS` | Caption reading speed | ≤20 cps adult, ≤17 children | platform | Netflix English (USA) profile; other languages/deliveries need their own profile |
 | `TYPO-CAPTION-LINES` | Characters per line and line count | ≤42 per line; ≤2 lines landscape; ≤3 vertical | standard (Netflix) / heuristic (BBC vertical, unverified) | selected caption delivery profile; vertical allowance unverified |
 | `TYPO-CAPTION-DURATION` | Event duration and gap | 5/6 s to 7 s; gap ≥2 frames | standard (duration) / heuristic (gap; no longer on Netflix's current pages) | selected caption delivery profile |

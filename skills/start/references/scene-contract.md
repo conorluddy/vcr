@@ -34,7 +34,7 @@ Each check implements the fields it needs when it lands. Until then a scene may 
 
 Decisions:
 
-1. **`regions(t)` generalises `textBounds()` and sits beside it.** Text is a region with `role: "text"` (or `key`, `cta`). `textBounds()` stays supported because lint reads it today. A reader takes text regions from `regions(t)` when it exists and falls back to `textBounds()`; a scene implements one or the other, not both. Region boxes use `x, y, width, height` like `textBounds()`, and `role` takes the `data-vcr-role` values below plus `focal`, `subject`, `logo` and `legal`. Mark a region `required` only if losing it is a defect.
+1. **`regions(t)` generalises `textBounds()` and sits beside it.** Text is a region with `role: "text"` (or `key`, `cta`). A card, panel or box whose padding matters is a region with `role: "container"`; `vcr lint` measures each text's gap to the nearest one (`TYPO-INSET`). `textBounds()` stays supported because lint reads it today. A reader takes text regions from `regions(t)` when it exists and falls back to `textBounds()`; a scene implements one or the other, not both. Region boxes use `x, y, width, height` like `textBounds()`, and `role` takes the `data-vcr-role` values below plus `focal`, `subject`, `logo` and `legal`. Mark a region `required` only if losing it is a defect.
 2. **Named markers sit beside plain seconds.** `markers` may mix numbers and `{ t, id, role? }`; lint accepts both and samples at `t`. Priorities belong on regions, not markers.
 3. **The minimum `params` echo is `width`, `height`, `fps` and `seed`.** The rest is optional and grows with the version record. Same `params`, same frames.
 4. **The data block is optional** and only for data scenes. Each mark's datum key is its `data-vcr-id` (or region `id`); rest intervals are named markers with `role: "rest"`.
@@ -60,5 +60,6 @@ No check reads these yet. The art, motion and pacing references plan checks that
   - `ui`: an interface-like element, held to UI timing (`MOTION-TIME-002`, `MOTION-TIME-006`);
   - `cinematic`: a watched move, exempt from UI timing;
   - `signature`: the series' signature move, rationed across a piece (`MOTION-SIG-004`).
+- `data-vcr-role="container"` is read today: `vcr lint` measures the rendered gap (after transforms) from each text to every edge of the smallest container around it and reports `TYPO-INSET` under `--min-inset` (default in `references/typography/rules.json`); `--report-insets` prints all four gaps per container at each sample.
 - Beat-level labels (`promise`, `payoff`) go on named markers as `role`.
 - An element with neither `ui` nor `cinematic` is judged as cinematic; a reviewer says it assumed so. Key text for reading holds and the mute test is `key`; there is no separate `proposition` role.

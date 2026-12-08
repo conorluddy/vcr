@@ -370,20 +370,20 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
     if (!times.ok) return failWith(times.error, asJson, 2);
     const target = await lintTarget(roots, text(options["video"]), text(options["render"]));
     if (!target.ok) return failWith(target.error, asJson);
-    const numbers = { width: optionalPositive(options["width"]), height: optionalPositive(options["height"]), samples: optionalPositive(options["samples"]) ?? DEFAULT_LINT_SAMPLES, fps: optionalPositive(options["fps"]) ?? target.value?.manifest.fps ?? 30 };
-    if (Object.values(numbers).some(Number.isNaN)) return failWith({ code: "INVALID_ARGUMENT", message: "lint's --width, --height, --samples and --fps must be positive numbers" }, asJson, 2);
+    const numbers = { width: optionalPositive(options["width"]), height: optionalPositive(options["height"]), samples: optionalPositive(options["samples"]) ?? DEFAULT_LINT_SAMPLES, minInsetPx: optionalNonNegative(options["min-inset"]), fps: optionalPositive(options["fps"]) ?? target.value?.manifest.fps ?? 30 };
+    if (Object.values(numbers).some(Number.isNaN)) return failWith({ code: "INVALID_ARGUMENT", message: "lint's --width, --height, --samples and --fps must be positive numbers, and --min-inset zero or more pixels" }, asJson, 2);
     const linted = await runLint(roots, { target: subcommand, safeZoneName, times: times.value, useMarkers: options["markers"] === true, ...numbers });
     if (!linted.ok) return failWith(linted.error, asJson);
     const { report, safeZone } = linted.value;
     if (!target.value) {
-      print(asJson ? report : formatLintReport(report));
+      print(asJson ? report : formatLintReport(report, options["report-insets"] === true));
       return report.findings.length > 0 ? 1 : 0;
     }
     const { workspace, video, manifest } = target.value;
     const filed = writeLintFindings(video.directory, workspace, report, manifest, safeZone, harnessVersion.value, new Date());
     writeReviewSummary(video.directory, video.videoId, readVideoReview(video.directory, workspace));
     const filedLine = `findings on ${video.videoId} ${manifest.render_id}: ${filed.created.length} new${filed.created.length > 0 ? ` (${filed.created.join(", ")})` : ""}, ${filed.unchanged.length} already filed${filed.skipped.length > 0 ? `, ${filed.skipped.length} skipped: ${filed.skipped.map((entry) => entry.reason).join("; ")}` : ""}`;
-    print(asJson ? { ...report, filed: { render_id: manifest.render_id, created: filed.created, unchanged: filed.unchanged, skipped: filed.skipped.map((entry) => ({ selector: entry.finding.selector, rule: entry.finding.rule, reason: entry.reason })) } } : `${formatLintReport(report)}\n${filedLine}`);
+    print(asJson ? { ...report, filed: { render_id: manifest.render_id, created: filed.created, unchanged: filed.unchanged, skipped: filed.skipped.map((entry) => ({ selector: entry.finding.selector, rule: entry.finding.rule, reason: entry.reason })) } } : `${formatLintReport(report, options["report-insets"] === true)}\n${filedLine}`);
     return report.findings.length > 0 ? 1 : 0;
   }
 
@@ -606,6 +606,12 @@ function text(value: string | true | undefined): string | undefined {
 }
 
 /** A numeric flag: undefined when absent, NaN when present but not a positive number. */
+function optionalNonNegative(value: string | true | undefined): number | undefined {
+  if (value === undefined) return undefined;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : Number.NaN;
+}
+
 function optionalPositive(value: string | true | undefined): number | undefined {
   if (value === undefined) return undefined;
   const parsed = Number(value);
