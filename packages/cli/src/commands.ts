@@ -360,6 +360,7 @@ export const COMMANDS: CommandSpec[] = [
       { name: "marker", value: "id1,id2", description: "Comma-separated IDs from window.__scene.markers" },
       { name: "neighbors", value: "n", description: "Include this many frames on each side of each selection", defaultValue: "0" },
       { name: "serve-root", value: "dir", description: "Ancestor directory to serve for shared assets", defaultValue: "<scene dir>" },
+      { name: "verify", description: "Recapture the frames in shuffled order and compare; exit 1 if any differ" },
     ],
     example: "vcr preview scene.html --width 1920 --height 1080 --fps 30 --at 10,18.25 --marker B03,B05 --neighbors 1",
   },

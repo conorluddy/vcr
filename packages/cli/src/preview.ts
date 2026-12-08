@@ -1,6 +1,7 @@
 import { mkdirSync, mkdtempSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
-import { captureSceneFrame, frameFilename, openScenePage, type OpenScenePage } from "@vcr/capture";
+import { createHash } from "node:crypto";
+import { captureSceneFrame, frameFilename, openScenePage, shuffle, type OpenScenePage } from "@vcr/capture";
 import { prepareBrowserRuntime } from "./capture.js";
 import { fail, ok, type Result } from "./result.types.js";
 import { requireWorkspace, type Roots } from "./roots.js";
@@ -14,6 +15,7 @@ interface PreviewOptions {
   times: number[];
   markerIds: string[];
   neighbors: number;
+  verify: boolean;
 }
 
 interface Selection {
@@ -37,6 +39,8 @@ interface PreviewReport {
   duration: number;
   frames: PreviewFrame[];
   contactSheet: string;
+  /** Present with --verify: frames whose pixels changed when recaptured in shuffled order. */
+  verification?: { isDeterministic: boolean; mismatchedFrames: number[] };
 }
 
 export function parsePreviewOptions(scene: string | undefined, flags: Record<string, string | true>): Result<PreviewOptions> {
@@ -54,6 +58,7 @@ export function parsePreviewOptions(scene: string | undefined, flags: Record<str
   const markerIds = typeof flags["marker"] === "string" ? flags["marker"].split(",").map((part) => part.trim()) : [];
   if (markerIds.some((id) => !id)) return fail("INVALID_ARGUMENT", "--marker takes comma-separated marker IDs, e.g. --marker B03,B05.");
   if (!times.length && !markerIds.length) return fail("INVALID_ARGUMENT", "preview needs --at, --marker, or both.");
+  const verify = flags["verify"] === true;
   const neighbors = Number(flags["neighbors"] ?? 0);
   if (!Number.isSafeInteger(neighbors) || neighbors < 0 || (typeof flags["neighbors"] === "string" && !flags["neighbors"].trim())) {
     return fail("INVALID_ARGUMENT", "--neighbors takes a whole number of frames, 0 or greater.");
@@ -71,7 +76,7 @@ export function parsePreviewOptions(scene: string | undefined, flags: Record<str
       return fail("INVALID_ARGUMENT", `Cannot inspect --serve-root: ${cause instanceof Error ? cause.message : String(cause)}`);
     }
   }
-  return ok({ sceneFile, serveRoot, width, height, fps, times: times.map(Number), markerIds, neighbors });
+  return ok({ sceneFile, serveRoot, width, height, fps, times: times.map(Number), markerIds, neighbors, verify });
 }
 
 export function selectPreviewFrames(options: Pick<PreviewOptions, "times" | "markerIds" | "fps" | "neighbors">, duration: number, markers: unknown): Result<PreviewFrame[]> {
@@ -142,9 +147,18 @@ export async function runPreview(roots: Roots, options: PreviewOptions): Promise
       const source = roots.workspace ? relative(roots.workspace, sceneFile) : sceneFile;
       report = { source, width, height, fps, duration: scene.duration, frames: frames.value, contactSheet: "contact-sheet.png" };
       mkdirSync(join(staging, "frames"));
+      const hashes = new Map<number, string>();
       for (const entry of report.frames) {
         const png = await captureSceneFrame(scene, entry.frame, fps);
+        hashes.set(entry.frame, sha256(png));
         writeFileSync(join(staging, entry.path), png);
+      }
+      if (options.verify) {
+        const mismatchedFrames: number[] = [];
+        for (const frame of shuffle(report.frames.map((entry) => entry.frame), 0x5eed)) {
+          if (sha256(await captureSceneFrame(scene, frame, fps)) !== hashes.get(frame)) mismatchedFrames.push(frame);
+        }
+        report.verification = { isDeterministic: mismatchedFrames.length === 0, mismatchedFrames: mismatchedFrames.sort((a, b) => a - b) };
       }
       await writeContactSheet(scene, staging, report);
       writeFileSync(join(staging, "preview.json"), `${JSON.stringify(report, null, 2)}\n`);
@@ -160,6 +174,10 @@ export async function runPreview(roots: Roots, options: PreviewOptions): Promise
   } finally {
     if (staging) rmSync(staging, { recursive: true, force: true });
   }
+}
+
+function sha256(png: Buffer): string {
+  return createHash("sha256").update(png).digest("hex");
 }
 
 async function writeContactSheet(scene: OpenScenePage, directory: string, report: PreviewReport): Promise<void> {

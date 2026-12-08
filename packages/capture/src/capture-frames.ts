@@ -260,7 +260,7 @@ export function frameFilename(frame: number): string {
 }
 
 /** Deterministic shuffle so a determinism failure reproduces. */
-function shuffle(frames: number[], seed: number): number[] {
+export function shuffle(frames: number[], seed: number): number[] {
   const out = [...frames];
   let state = seed;
   for (let index = out.length - 1; index > 0; index -= 1) {

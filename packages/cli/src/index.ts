@@ -312,7 +312,7 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
   }
 
   if (command === "preview") {
-    const unsupported = Object.keys(options).find((name) => !["json", "workspace", "width", "height", "fps", "at", "marker", "neighbors", "serve-root"].includes(name));
+    const unsupported = Object.keys(options).find((name) => !["json", "workspace", "width", "height", "fps", "at", "marker", "neighbors", "serve-root", "verify"].includes(name));
     if (unsupported || target) {
       const message = unsupported ? `preview does not accept --${unsupported}.` : "preview takes one scene.html.";
       return failWith({ code: "INVALID_ARGUMENT", message }, asJson, 2);
@@ -321,9 +321,10 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
     if (!previewOptions.ok) return failWith(previewOptions.error, asJson, 2);
     const preview = await runPreview(roots, previewOptions.value);
     if (!preview.ok) return failWith(preview.error, asJson);
-    const { contactSheet, frames } = preview.value;
-    print(asJson ? preview.value : `Previewed ${frames.length} ${frames.length === 1 ? "frame" : "frames"}: ${contactSheet}`);
-    return 0;
+    const { contactSheet, frames, verification } = preview.value;
+    const verdict = verification && !verification.isDeterministic ? `; NOT deterministic, frames differ: ${verification.mismatchedFrames.join(", ")}` : verification ? "; deterministic" : "";
+    print(asJson ? preview.value : `Previewed ${frames.length} ${frames.length === 1 ? "frame" : "frames"}: ${contactSheet}${verdict}`);
+    return verification && !verification.isDeterministic ? 1 : 0;
   }
 
   if (command === "capture" && subcommand) {
