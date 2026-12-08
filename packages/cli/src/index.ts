@@ -5,7 +5,7 @@ import { applyCaptureSetup, formatCaptureSetupPlan, planCaptureSetup, runCapture
 import { parsePreviewOptions, runPreview } from "./preview.js";
 import { COMMANDS, findCommand, findCommandGroup, formatCommandHelp, formatGlobalUsage, GLOBAL_FLAGS } from "./commands.js";
 import { DEFAULT_STUDIO_PORT, launchStudio } from "./studio.js";
-import { addStudioReference, parseReferenceRole } from "./studio-references.js";
+import { addStudioReference, annotateStudioReference, parseReferenceRole } from "./studio-references.js";
 import { checkSessionId, DEFAULT_FEEDBACK_TIMEOUT_SECONDS, newRound, readFeedback, readyRound } from "./studio-rounds.js";
 import { buildCatalogIndex, formatToolStatusTable, writeCatalogIndex } from "./catalog.js";
 import { filterPillarRules, findPillarRule, formatPillarRule, formatPillarRuleList, loadPillarRules, loadPillars, readKnowledgeBaseSection, renderReferencesIndex, writeReferencesIndex } from "./references.js";
@@ -83,14 +83,22 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
     return 0;
   }
 
-  if (command === "studio" && subcommand === "reference" && target === "add") {
+  if (command === "studio" && subcommand === "reference" && (target === "add" || target === "annotate")) {
     const workspace = requireWorkspace(roots);
     if (!workspace.ok) return failWith(workspace.error, asJson);
     const session = checkSessionId(text(options.session));
     if (!session.ok) return failWith(session.error, asJson, 2);
+    const note = text(options.note);
+    if (target === "annotate") {
+      const referenceId = positional[3];
+      if (!referenceId || note === undefined) return failWith({ code: "INVALID_ARGUMENT", message: "Usage: vcr studio reference annotate --session <s> <reference-id> --note <text>." }, asJson, 2);
+      const annotated = annotateStudioReference({ harnessRoot: repositoryRoot, workspaceRoot: workspace.value, now: new Date() }, session.value, referenceId, note);
+      if (!annotated.ok) return failWith(annotated.error, asJson, 1);
+      print(asJson ? annotated.value.json : annotated.value.text);
+      return 0;
+    }
     const role = parseReferenceRole(text(options.role));
     if (!role.ok) return failWith(role.error, asJson, 2);
-    const note = text(options.note);
     const outcome = addStudioReference({ harnessRoot: repositoryRoot, workspaceRoot: workspace.value, now: new Date() }, session.value, { ...(text(options.file) ? { file: text(options.file)! } : {}), ...(text(options.inspiration) ? { inspirationId: text(options.inspiration)! } : {}), role: role.value, ...(note ? { note } : {}) });
     if (!outcome.ok) return failWith(outcome.error, asJson, outcome.error.code === "INVALID_ARGUMENT" ? 2 : 1);
     print(asJson ? outcome.value.json : outcome.value.text);

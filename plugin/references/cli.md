@@ -104,13 +104,13 @@ vcr studio round ready --session poster-study --summary "Tightened the grid"
 
 ## `vcr studio feedback --session slug [--wait] [--timeout seconds]`
 
-Print the latest judged round (judgments, person note, round summary) as JSON; --wait blocks until a ready round is judged. Exit 0 judged, 1 failure, 2 bad arguments, 3 --wait timed out (run it again)
+Print the latest judged round (judgments, person note, round summary) as JSON; --wait blocks until a ready round is judged
 
 | Flag | Description | Default |
 | --- | --- | --- |
 | `--session slug` (required) | The studio session |  |
 | `--wait` | Block until the latest ready round is judged |  |
-| `--timeout seconds` | With --wait: give up after this long with a retryable error and exit code 3 | `600` |
+| `--timeout seconds` | With --wait: give up after this long with a retryable error | `600` |
 
 ```sh
 vcr studio feedback --session poster-study --wait --timeout 900

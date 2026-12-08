@@ -73,6 +73,14 @@ export const COMMANDS: CommandSpec[] = [
     example: "vcr studio reference add --session poster-study --file logo.png --role fixed --note \"Do not redraw this\"",
   },
   {
+    name: "studio reference annotate", argumentsHint: "<reference-id>", summary: "Set the person's own words (verbatim) on a reference added without a note; the same note again writes nothing",
+    flags: [
+      { name: "session", value: "slug", description: "The studio session", isRequired: true },
+      { name: "note", value: "text", description: "The person's own words about it; never an agent observation", isRequired: true },
+    ],
+    example: "vcr studio reference annotate --session poster-study logo --note \"Do not redraw this\"",
+  },
+  {
     name: "studio round new", summary: "Create the next studio round folder in rendering; refused until the latest round is judged. Prints the path (--json: round, path, variants_path)",
     flags: [{ name: "session", value: "slug", description: "The studio session", isRequired: true }],
     example: "vcr studio round new --session poster-study --json",
