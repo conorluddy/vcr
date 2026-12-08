@@ -140,7 +140,7 @@ export function planPruneEvidence(roots: StorageRoots, videoId: string, keep: nu
 
 /**
  * Plans removing a failed render's retained directory (manifest and evidence) once its output frames are
- * gone. Refuses while frames remain, or when the render is approved, latest-cited by a live finding.
+ * gone. Refuses while frames remain, or when the render is approved, or cited by a live finding.
  * An already-discarded render yields an empty plan, so repeating the command is safe.
  */
 export function planDiscardRender(roots: StorageRoots, videoId: string, renderId: string): Result<DeletionPlan> {
@@ -150,7 +150,7 @@ export function planDiscardRender(roots: StorageRoots, videoId: string, renderId
   if (!existsSync(retainedPath)) return ok(toPlan("evidence", []));
   const framesPath = join(roots.workspace, "output", ...video.value.videoId.split("/"), renderId);
   if (existsSync(framesPath)) return fail("RENDER_FRAMES_PRESENT", `${renderId} still has output frames in ${displayPath(framesPath, roots.workspace)}. Discard only removes the retained manifest of a render whose frames are gone; delete the frames first with \`vcr storage clear output --video ${videoId} --render ${renderId} --yes\`.`);
-  if (protectedRenderIds(readVideoReview(video.value.directory, roots.workspace)).has(renderId)) return fail("RENDER_PROTECTED", `${renderId} is approved, cited by an open or addressed finding, or the latest retained render, so its manifest is evidence. Resolve or close the findings that cite it first.`);
+  if (protectedRenderIds(readVideoReview(video.value.directory, roots.workspace), { includeLatest: false }).has(renderId)) return fail("RENDER_PROTECTED", `${renderId} is approved or cited by an open or addressed finding, so its manifest is evidence. Resolve or close the findings that cite it first.`);
   return ok(toPlan("evidence", [retainedPath]));
 }
 
@@ -207,10 +207,10 @@ function isSafeToClear(path: string, classRoot: string, workspaceRoot: string): 
   return !protectedRoots.some((protectedRoot) => isInside(absolute, protectedRoot) || isInside(protectedRoot, absolute)) && !absolute.split(sep).includes(REVIEW_PATHS.directory);
 }
 
-function protectedRenderIds(review: VideoReview): Set<string> {
+function protectedRenderIds(review: VideoReview, { includeLatest }: { includeLatest: boolean } = { includeLatest: true }): Set<string> {
   const ids = new Set<string>();
   const latest = latestManifest(review);
-  if (latest) ids.add(latest.render_id);
+  if (includeLatest && latest) ids.add(latest.render_id);
   for (const { approval } of review.approvals) if (approval.decision === "approved") ids.add(approval.render_id);
   for (const { finding } of review.findings) {
     if (finding.status !== "open" && finding.status !== "addressed") continue;

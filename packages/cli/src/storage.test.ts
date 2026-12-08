@@ -101,9 +101,7 @@ describe("discarding a failed render", () => {
     const [, , failed] = renderIds;
     expect(planDiscardRender(roots, "demo/teaser", failed!)).toMatchObject({ ok: false, error: { code: "RENDER_FRAMES_PRESENT" } });
     rmSync(join(roots.workspace, "output/demo/teaser", failed!), { recursive: true });
-    // r3 is the latest retained render, so it is protected until a newer one exists.
-    expect(planDiscardRender(roots, "demo/teaser", failed!)).toMatchObject({ ok: false, error: { code: "RENDER_PROTECTED" } });
-    writeRetainedManifest(videoDirectory, fixtureManifest({ render_id: "r-20261104T120000-ddddddd" }));
+    // r3 is the latest retained render, and a failed render usually is: it must still be discardable.
     const plan = planDiscardRender(roots, "demo/teaser", failed!);
     if (!plan.ok) throw new Error(plan.error.message);
     expect(plan.value.deletions.map((deletion) => relative(videoDirectory, deletion.path))).toEqual([`review/renders/${failed}`]);
