@@ -245,3 +245,8 @@ input,select {background:var(--surface);color:var(--ink);border:1px solid var(--
 .masthead {background:var(--vcr-glass-bar);backdrop-filter:blur(var(--vcr-blur-large))}
 .button {font:var(--vcr-font-size-ui) var(--font-vcr-mono);text-transform:uppercase;letter-spacing:var(--vcr-tracking-label);border-radius:var(--vcr-radius-control);padding:.8rem 1rem}
 .button.button-secondary {background:var(--surface);color:var(--ink)}
+.graph-view {min-width:0}
+#graph-legend {padding:1rem;background:var(--surface);border:1px solid var(--rule);font: .78rem var(--font-vcr-mono)}
+#graph-legend p {margin:0 0 .45rem}
+#graph-legend ul {display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0;margin:.8rem 0 0}
+#graph-legend li::before {content:"●";color:var(--swatch);margin-right:.4rem}

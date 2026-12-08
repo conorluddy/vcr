@@ -66,7 +66,8 @@ export function renderExplorer(model: SiteModel) {
     ...model.tools.map(t => ["tool-" + t.id, t.name]),
   ];
   return layout("Explore · VCR", "", "network", `<section><h1>Explore the workspace</h1><p class="lede">Follow a craft pillar into a technique, then see the tools used to make it.</p></section>
-  <section class="explorer"><div id="graph-stage" aria-label="Interactive 3D catalogue graph"></div><aside><label>Find a connection<input type="search" id="node-search" placeholder="Search pillars, techniques, tools"></label>
+  <section class="explorer"><div class="graph-view"><div id="graph-stage" aria-label="Interactive 3D catalogue graph"></div>
+  <div id="graph-legend" hidden><p>● Tool &nbsp; ◆ Technique &nbsp; ○ Craft pillar</p><p>Larger nodes have more distinct neighbours.</p><ul aria-label="Tool disciplines"></ul></div></div><aside><label>Find a connection<input type="search" id="node-search" placeholder="Search pillars, techniques, tools"></label>
   <div id="selection" aria-live="polite"></div><ul id="node-list">${entries.map(([key, name]) => `<li><a href="#${esc(key!)}">${esc(name!)} <small>${key!.split("-")[0]}</small></a></li>`).join("")}</ul></aside></section>
   <noscript><a href="library.html">Browse the library</a></noscript><script type="module" src="assets/explorer.js"></script>`);
 }

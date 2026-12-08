@@ -1,3 +1,4 @@
+import { disciplines } from "./disciplines.js";
 const stage = document.querySelector("#graph-stage");
 const detail = document.querySelector("#selection");
 const list = document.querySelector("#node-list");
@@ -26,7 +27,7 @@ async function start() {
     if (!node) return;
     const record = element("a", "Read library entry →");
     record.href = node.url;
-    detail.append(element("p", node.kind), element("h2", node.name), element("p", node.summary), record);
+    detail.append(element("p", [node.kind, node.category?.replace(/^A\d+\. /, ""), node.degree + " distinct neighbours"].filter(Boolean).join(" · ")), element("h2", node.name), element("p", node.summary), record);
     const connections = document.createElement("details");
     const links = data.links.filter(e => e.source === id || e.target === id);
     connections.append(element("summary", links.length + " recorded connections"));
@@ -47,6 +48,13 @@ async function start() {
     try {
       const { mount } = await import("./scene.jsx");
       scene = mount(stage, data);
+      const legend = document.querySelector("#graph-legend");
+      for (const { label, color } of disciplines) {
+        const item = element("li", label);
+        item.style.setProperty("--swatch", color);
+        legend.querySelector("ul").append(item);
+      }
+      legend.hidden = false;
       select();
     } catch { stage.hidden = true; }
   } else stage.hidden = true;

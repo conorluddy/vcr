@@ -83,6 +83,9 @@ importers:
       react-force-graph-3d:
         specifier: ^1.29.0
         version: 1.29.3(react@18.3.1)
+      three:
+        specifier: 0.186.1
+        version: 0.186.1
 
   apps/studio:
     dependencies:
