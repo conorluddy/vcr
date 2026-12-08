@@ -94,11 +94,11 @@ export const COMMANDS: CommandSpec[] = [
     example: "vcr studio round ready --session poster-study --summary \"Tightened the grid\"",
   },
   {
-    name: "studio feedback", summary: "Print the latest judged round (judgments, person note, round summary) as JSON; --wait blocks until a ready round is judged",
+    name: "studio feedback", summary: "Print the latest judged round (judgments, person note, round summary) as JSON; --wait blocks until a ready round is judged. Exit 0 judged, 1 failure, 2 bad arguments, 3 --wait timed out (run it again)",
     flags: [
       { name: "session", value: "slug", description: "The studio session", isRequired: true },
       { name: "wait", description: "Block until the latest ready round is judged" },
-      { name: "timeout", value: "seconds", description: "With --wait: give up after this long with a retryable error", defaultValue: "600" },
+      { name: "timeout", value: "seconds", description: "With --wait: give up after this long with a retryable error and exit code 3", defaultValue: "600" },
     ],
     example: "vcr studio feedback --session poster-study --wait --timeout 900",
   },

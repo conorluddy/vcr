@@ -6,7 +6,7 @@ import { parsePreviewOptions, runPreview } from "./preview.js";
 import { COMMANDS, findCommand, findCommandGroup, formatCommandHelp, formatGlobalUsage, GLOBAL_FLAGS } from "./commands.js";
 import { DEFAULT_STUDIO_PORT, launchStudio } from "./studio.js";
 import { addStudioReference, annotateStudioReference, parseReferenceRole } from "./studio-references.js";
-import { checkSessionId, DEFAULT_FEEDBACK_TIMEOUT_SECONDS, newRound, readFeedback, readyRound } from "./studio-rounds.js";
+import { checkSessionId, DEFAULT_FEEDBACK_TIMEOUT_SECONDS, FEEDBACK_TIMEOUT_EXIT_CODE, newRound, readFeedback, readyRound } from "./studio-rounds.js";
 import { buildCatalogIndex, formatToolStatusTable, writeCatalogIndex } from "./catalog.js";
 import { filterPillarRules, findPillarRule, formatPillarRule, formatPillarRuleList, loadPillarRules, loadPillars, readKnowledgeBaseSection, renderReferencesIndex, writeReferencesIndex } from "./references.js";
 import { checkLintSampleFlags, DEFAULT_LINT_SAMPLES, formatLintReport, parseSampleTimes, runLint } from "./lint.js";
@@ -78,7 +78,7 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
       if (!Number.isFinite(timeout) || timeout <= 0) return failWith({ code: "INVALID_ARGUMENT", message: "--timeout must be a positive number of seconds." }, asJson, 2);
       outcome = await readFeedback(context, session.value, { wait: options.wait === true, timeoutSeconds: timeout });
     } else outcome = target === "new" ? newRound(context, session.value) : await readyRound(context, session.value, text(options.summary));
-    if (!outcome.ok) return failWith(outcome.error, asJson, outcome.error.code === "INVALID_ARGUMENT" ? 2 : 1);
+    if (!outcome.ok) return failWith(outcome.error, asJson, outcome.error.code === "INVALID_ARGUMENT" ? 2 : outcome.error.code === "STUDIO_FEEDBACK_TIMEOUT" ? FEEDBACK_TIMEOUT_EXIT_CODE : 1);
     print(asJson || subcommand === "feedback" ? outcome.value.json : outcome.value.text);
     return 0;
   }

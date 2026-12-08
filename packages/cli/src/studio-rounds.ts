@@ -116,6 +116,9 @@ export async function readyRound(context: StudioCommandContext, session: string,
 }
 
 /** The latest round's feedback; with `wait`, blocks until a ready round is judged. */
+/** Exit code of `studio feedback --wait` when nobody has judged yet: not a failure, just run it again (0 ok, 1 failed, 2 bad arguments). */
+export const FEEDBACK_TIMEOUT_EXIT_CODE = 3;
+
 export async function readFeedback(context: StudioCommandContext, session: string, options: { wait: boolean; timeoutSeconds: number }): Promise<Result<CommandOutput>> {
   const read = (): Result<StudioFeedback | "pending"> => {
     const found = loadSession(context, session);
