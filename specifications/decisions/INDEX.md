@@ -19,3 +19,4 @@
 | [ADR-0014](0014-look-approved-in-stills-before-motion.md) | A look is approved in stills before motion | proposed | 2026-11-21 |
 | [ADR-0015](0015-vcrstudio-design-system-and-studio-app-are-experimental-exceptions-to-headless.md) | The VCRStudio design system and studio app are an experimental exception to headless | proposed | 2026-12-06 |
 | [ADR-0016](0016-studio-rounds-are-made-by-the-agent-not-the-app.md) | Studio rounds are made by the agent, not the app | accepted | 2026-12-06 |
+| [ADR-0017](0017-build-the-pages-explorer-from-static-workspace-records.md) | Build the Pages explorer from static workspace records | proposed | 2026-12-08 |

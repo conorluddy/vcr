@@ -1,6 +1,7 @@
 packages:
   - DesignSystem
   - apps/studio
+  - apps/pages
   - packages/*
   - examples/*
   - projects/*

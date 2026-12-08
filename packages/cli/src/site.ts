@@ -1,10 +1,12 @@
 // `vcr site build`: the public catalogue site, generated into an ignored, disposable directory and
 // published to GitHub Pages by CI. Pages come from site-pages.ts, graphs from site-graphs.ts.
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { renderSession, renderLibrary, renderExplorer } from "./site-workspace.js";
 import { dirname, join } from "node:path";
 import { fail, ok, type Result } from "./result.types.js";
 import { buildSiteModel } from "./site-model.js";
-import { renderCatalogPage, renderLandingPage, renderNetworkPage, renderStatusPage, renderTechniquePage, renderToolPage } from "./site-pages.js";
+import { renderCatalogPage, renderTechniquePage, renderToolPage } from "./site-pages.js";
 
 // === TYPES ===
 
@@ -31,10 +33,10 @@ export function buildSite(harnessRoot: string, outputDirectory = join(harnessRoo
   if (!existsSync(assetsSource)) return fail("SITE_ASSETS_MISSING", `${ASSETS_DIRECTORY} is missing; site build runs from the VCR repository only.`);
 
   const pages = new Map<string, string>([
-    ["index.html", renderLandingPage(model.value)],
+    ["index.html", renderSession(harnessRoot)],
     ["tools/index.html", renderCatalogPage(model.value)],
-    ["network.html", renderNetworkPage(model.value)],
-    ["status.html", renderStatusPage(model.value)],
+    ["network.html", renderExplorer(model.value)],
+    ["library.html", renderLibrary(harnessRoot, model.value)],
     ...model.value.tools.map((tool) => [`tools/${tool.id}.html`, renderToolPage(tool, model.value)] as [string, string]),
     ...model.value.techniques.map((technique) => [`techniques/${technique.id}.html`, renderTechniquePage(technique, model.value)] as [string, string]),
   ]);
@@ -48,9 +50,8 @@ export function buildSite(harnessRoot: string, outputDirectory = join(harnessRoo
   mkdirSync(join(outputDirectory, "assets"), { recursive: true });
   for (const asset of readdirSync(assetsSource)) copyFileSync(join(assetsSource, asset), join(outputDirectory, "assets", asset));
 
-  const d3 = join(harnessRoot, "node_modules/d3");
-  copyFileSync(join(d3, "dist/d3.min.js"), join(outputDirectory, "assets/d3.min.js"));
-  copyFileSync(join(d3, "LICENSE"), join(outputDirectory, "assets/d3.LICENSE"));
+  const assets = spawnSync(process.execPath, ["--import", "tsx", "apps/pages/build.mjs", outputDirectory], { cwd: harnessRoot, encoding: "utf8" });
+  if (assets.status !== 0) return fail("SITE_BUILD_FAILED", assets.stderr || assets.error?.message || "Pages assets failed to build.");
 
   return ok({ directory: outputDirectory, pageCount: pages.size, toolPages: model.value.tools.length, techniquePages: model.value.techniques.length });
 }

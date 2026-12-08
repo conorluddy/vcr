@@ -620,7 +620,7 @@ vcr catalog build --check
 
 ## `vcr site build`
 
-Generate the public catalogue site into site/ (ignored): technique map, tool pages, status Harness repository only.
+Generate the public design workspace site into site/ (ignored): Studio replay, relationship explorer and library Harness repository only.
 
 ```sh
 vcr site build

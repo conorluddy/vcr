@@ -79,10 +79,27 @@ describe("vcr site build", () => {
     }
   });
 
-  test("the landing page leads with the technique map", () => {
+  test("the explorer connects real library records at stable, finite positions", () => {
+    const graph = JSON.parse(readFileSync(join(outputDirectory, "assets/graph.json"), "utf8")) as {
+      nodes: Array<{id: string; url: string; fx: number; fy: number; fz: number}>;
+      links: Array<{source: string; target: string; relation: string}>;
+    };
+    const ids = new Set(graph.nodes.map(node => node.id));
+    expect(ids.size).toBe(graph.nodes.length);
+    for (const node of graph.nodes) {
+      expect([node.fx, node.fy, node.fz].every(Number.isFinite)).toBe(true);
+      expect(pages.has(join(outputDirectory, node.url.split("#")[0]!))).toBe(true);
+    }
+    for (const link of graph.links) expect(ids.has(link.source) && ids.has(link.target)).toBe(true);
+    expect(graph.links.map(link => link.relation)).toEqual(expect.arrayContaining(["Uses in a route", "Draws on", "Lists as a pairing"]));
+  });
+
+  test("the session links its recorded decision to a pair of revisions", () => {
     const landing = pages.get(join(outputDirectory, "index.html"))!;
-    expect(landing.indexOf("technique-map")).toBeGreaterThan(-1);
-    expect(landing.indexOf("technique-map")).toBeLessThan(landing.indexOf("related-network"));
+    expect(landing).toContain("Split is closest; the headline needs more weight.");
+    expect(landing).toContain("poster-02-v02.svg");
+    expect(landing).toContain("network.html#tool-svg");
+    expect(pages.get(join(outputDirectory, "library.html"))).toContain('id="skill-studio"');
   });
 });
 
