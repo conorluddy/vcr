@@ -1,0 +1,12 @@
+{
+  "name": "@vcr/pages",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vcr/design-system": "workspace:*",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-force-graph-3d": "^1.29.0",
+    "three": "0.186.1"
+  }
+}

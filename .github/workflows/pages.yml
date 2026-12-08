@@ -5,6 +5,10 @@ name: Pages
 on:
   pull_request:
     paths:
+      - "apps/pages/**"
+      - "DesignSystem/**"
+      - "skills/**"
+      - "packages/studio-session/fixtures/**"
       - "catalog/**"
       - "references/**"
       - "examples/**/example.json"

@@ -87,3 +87,18 @@ if (filters) {
   filters.addEventListener("submit", (event) => event.preventDefault());
   apply();
 }
+
+function revealEntry() {
+  const entry = document.getElementById(location.hash.slice(1));
+  if (entry instanceof HTMLDetailsElement) entry.open = true;
+}
+revealEntry();
+window.addEventListener("hashchange", revealEntry);
+
+const techniqueSearch = document.querySelector("#technique-search");
+techniqueSearch?.addEventListener("input", () => {
+  const query = techniqueSearch.value.trim().toLowerCase();
+  for (const entry of document.querySelectorAll(".directory li")) {
+    entry.hidden = !entry.textContent.toLowerCase().includes(query);
+  }
+});

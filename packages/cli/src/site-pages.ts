@@ -1,12 +1,12 @@
 // HTML pages for the catalogue site. Each renderer takes the site model and returns one document;
 // `base` is the relative path back to the site root, so the site works under any Pages subpath.
-import { escapeHtml, renderNeighbourhood, renderRelatedNetwork, renderTechniqueMap } from "./site-graphs.js";
+import { escapeHtml, renderNeighbourhood } from "./site-graphs.js";
 import { INFRASTRUCTURE_TOOLS, isInfrastructureTool, type SiteModel, type SiteTechnique, type SiteTool } from "./site-model.js";
 import type { RouteEvidenceClass } from "./techniques.js";
 
 // === TYPES ===
 
-type Section = "map" | "network" | "tools" | "status";
+type Section = "map" | "network" | "tools";
 
 export const REPOSITORY_URL = "https://github.com/conorluddy/vcr";
 
@@ -21,60 +21,6 @@ const VALIDATION_ORDER = ["validated", "partial", "not-validated"];
 const TIER_ORDER = ["core", "catalogued", "candidate"];
 
 // === PUBLIC API ===
-
-export function renderLandingPage(model: SiteModel): string {
-  const base = "";
-  const purposes = [...new Set(model.techniques.flatMap((technique) => technique.purposes))].sort();
-  const chips = purposes.map((purpose) => {
-    const techniques = model.techniques.filter((technique) => technique.purposes.includes(purpose)).map((technique) => `technique:${technique.id}`);
-    return `<button type="button" class="chip" aria-pressed="false" data-select="${techniques.join(" ")}">${escapeHtml(humanise(purpose))}</button>`;
-  }).join("");
-  const body = `
-<section class="hero">
-  <h1>Visual techniques, and the free tools that make them</h1>
-  <p class="lede">VCR is a studio for making motion graphics and video in code, driven by agents in Claude Code and Codex. This map joins each technique to the craft that judges it and the free software that can make it.</p>
-  <p class="actions">${sourceButton(REPOSITORY_URL, "View VCR on GitHub")}</p>
-</section>
-<section class="map-section" aria-labelledby="map-heading">
-  <h2 id="map-heading" class="visually-hidden">Technique map</h2>
-  <div class="purpose-picker">
-    <p id="purpose-label">What should the piece do?</p>
-    <div class="chips" role="group" aria-labelledby="purpose-label">${chips}</div>
-  </div>
-  <div class="graph-frame" data-graph>${renderTechniqueMap(model, base, REPOSITORY_URL)}</div>
-  ${evidenceLegend()}
-  <p class="hint">Point at any name to trace its links. Select one to open it.</p>
-</section>
-<section aria-labelledby="related-heading">
-  <h2 id="related-heading">Techniques that go together</h2>
-  <p class="section-intro">Solid lines join techniques that combine well. Dashed lines join techniques that pull in opposite directions, useful when one look is wrong and you want its opposite.</p>
-  <div class="graph-frame" data-graph>${renderRelatedNetwork(model, base)}</div>
-</section>
-<section aria-labelledby="next-heading" class="next">
-  <h2 id="next-heading">Go further</h2>
-  <p><a href="${base}tools/index.html">Browse all ${model.tools.length} tools</a>, filtered by what they do and how far they have been tested. <a href="${base}status.html">See where testing stands</a> across every capability.</p>
-</section>`;
-  return layout("VCR technique map", base, "map", body);
-}
-
-export function renderNetworkPage(model: SiteModel): string {
-  const tools = model.tools.map(({ id, name, category, role, pairsWith, tier }) => ({ id, name, category, role, pairsWith, tier }));
-  return layout("Tool network · VCR", "", "network", `
-<section class="page-head"><h1>Tool network</h1>
-<p class="lede">Each dot is a tool. Follow a line to see which tools the catalogue pairs together.</p></section>
-<div class="network-workbench">
-  <figure class="network-figure"><svg id="tool-network" viewBox="-320 -320 640 640" role="img" aria-label="Tool pairings grouped by catalogue category"></svg>
-  <figcaption id="network-count"></figcaption></figure>
-  <aside class="network-panel" aria-label="Explore the network">
-    <label for="network-tool">Explore a tool</label>
-    <select id="network-tool"><option value="">All tools</option>${[...tools].sort((a,b) => a.name.localeCompare(b.name)).map(tool => `<option value="${escapeHtml(tool.id)}">${escapeHtml(tool.name)}</option>`).join("")}</select>
-    <div id="network-detail"></div>
-  </aside>
-</div>
-<noscript><a href="tools/index.html">Browse the tool catalogue</a> to explore pairings on individual tool pages.</noscript>
-<script id="network-data" type="application/json">${JSON.stringify(tools).replaceAll("<", "\\u003c")}</script>
-<script defer src="assets/d3.min.js"></script><script defer src="assets/network.js"></script>`);
-}
 
 export function renderCatalogPage(model: SiteModel): string {
   const base = "../";
@@ -170,9 +116,9 @@ export function renderTechniquePage(technique: SiteTechnique, model: SiteModel):
   <ol class="steps">${route.steps.map((step) => `<li>${escapeHtml(step.does)}, with ${step.tools.map(toolLink).join(" and ")}</li>`).join("")}</ol>
   ${route.limits.length > 0 ? `<details><summary>Limits</summary><ul>${route.limits.map((limit) => `<li>${escapeHtml(limit)}</li>`).join("")}</ul></details>` : ""}
 </article>`).join("\n");
-  const craft = technique.craft.map((pointer) => `<li><a href="${REPOSITORY_URL}/tree/main/references/${pointer.pillar}">${escapeHtml(model.pillarNames[pointer.pillar] ?? pointer.pillar)}</a>, section ${escapeHtml(pointer.section)}<ul>${pointer.rules.map((rule) => `<li><code>${escapeHtml(rule.id)}</code>${rule.check ? ` ${escapeHtml(stripMarkdown(rule.check))}` : ""}</li>`).join("")}</ul></li>`).join("");
+  const craft = technique.craft.map((pointer) => `<li><a href="${base}library.html#pillar-${pointer.pillar}">${escapeHtml(model.pillarNames[pointer.pillar] ?? pointer.pillar)}</a>, section ${escapeHtml(pointer.section)}<ul>${pointer.rules.map((rule) => `<li><code>${escapeHtml(rule.id)}</code>${rule.check ? ` ${escapeHtml(stripMarkdown(rule.check))}` : ""}</li>`).join("")}</ul></li>`).join("");
   const body = `
-<nav class="crumbs" aria-label="Breadcrumb"><a href="${base}index.html">Technique map</a></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="${base}library.html#techniques">Techniques</a></nav>
 <section class="page-head">
   <h1>${escapeHtml(technique.name)}</h1>
   <p class="lede">${escapeHtml(technique.oneLine)}</p>
@@ -192,54 +138,12 @@ export function renderTechniquePage(technique: SiteTechnique, model: SiteModel):
   <ul class="craft">${craft}</ul>
 </section>
 ${technique.related.length > 0 ? `<section aria-labelledby="related-heading"><h2 id="related-heading">Related techniques</h2><ul class="plain">${technique.related.map((link) => `<li>${link.relation === "combines" ? "Combines with" : "Contrasts with"} <a href="${link.id}.html">${escapeHtml(techniqueName(link.id))}</a></li>`).join("")}</ul></section>` : ""}`;
-  return layout(`${technique.name}, VCR techniques`, base, "map", body);
-}
-
-/** Capability by testing status: rows with nothing validated come first, so the page doubles as a work list. */
-export function renderStatusPage(model: SiteModel): string {
-  const base = "";
-  const counts = model.capabilities.map((capability) => {
-    const tools = model.tools.filter((tool) => tool.capabilities.includes(capability));
-    return { capability, total: tools.length, byStatus: VALIDATION_ORDER.map((status) => tools.filter((tool) => tool.validationStatus === status).length) };
-  }).sort((left, right) => left.byStatus[0]! - right.byStatus[0]! || left.capability.localeCompare(right.capability));
-  const maximum = Math.max(1, ...counts.flatMap((row) => row.byStatus));
-  const heatRows = counts.map((row) => `<tr${row.byStatus[0] === 0 ? ` class="is-gap"` : ""}>
-  <th scope="row"><a href="tools/index.html?capability=${row.capability}">${escapeHtml(humanise(row.capability))}</a></th>
-  ${row.byStatus.map((count, index) => `<td class="heat heat-${VALIDATION_ORDER[index]}" style="--heat:${(count / maximum).toFixed(2)}">${count > 0 ? `<a href="tools/index.html?capability=${row.capability}&amp;validation=${VALIDATION_ORDER[index]}" aria-label="${count} ${VALIDATION_LABELS[VALIDATION_ORDER[index]!]!.toLowerCase()} tools for ${escapeHtml(humanise(row.capability))}">${count}</a>` : `<span aria-label="none">0</span>`}</td>`).join("")}
-  <td class="total">${row.total}</td>
-</tr>`).join("\n");
-  const gaps = counts.filter((row) => row.byStatus[0] === 0).length;
-  const routes = model.techniques.flatMap((technique) => technique.routes);
-  const routeCounts = (Object.keys(EVIDENCE_LABELS) as RouteEvidenceClass[]).map((evidenceClass) => `<li><span class="badge badge-${evidenceClass}">${EVIDENCE_LABELS[evidenceClass]}</span> ${routes.filter((route) => route.evidence.class === evidenceClass).length}</li>`).join("");
-  const tierRows = TIER_ORDER.map((tier) => {
-    const tools = model.tools.filter((tool) => tool.tier === tier);
-    return `<tr><th scope="row">${humanise(tier)}</th>${VALIDATION_ORDER.map((status) => `<td>${tools.filter((tool) => tool.validationStatus === status).length}</td>`).join("")}<td class="total">${tools.length}</td></tr>`;
-  }).join("");
-  const header = `<tr><th scope="col"></th>${VALIDATION_ORDER.map((status) => `<th scope="col">${VALIDATION_LABELS[status]}</th>`).join("")}<th scope="col">All</th></tr>`;
-  const body = `
-<section class="page-head">
-  <h1>Where testing stands</h1>
-  <p class="lede">A tool counts as validated when a fixture in this repository ran it and recorded what it covered. ${gaps === 0 ? "Every capability has at least one validated tool." : `${gaps} of ${counts.length} capabilities have no validated tool yet; they are listed first.`}</p>
-</section>
-<section aria-labelledby="tiers-heading">
-  <h2 id="tiers-heading">By tier</h2>
-  <table class="count-table"><thead>${header}</thead><tbody>${tierRows}</tbody></table>
-</section>
-<section aria-labelledby="routes-heading">
-  <h2 id="routes-heading">Technique routes</h2>
-  <p class="section-intro">A route is proven only when one fixture runs all of it; tools tested separately do not add up to a tested route.</p>
-  <ul class="route-counts">${routeCounts}</ul>
-</section>
-<section aria-labelledby="heat-heading">
-  <h2 id="heat-heading">By capability</h2>
-  <div class="table-scroll"><table class="heatmap"><thead>${header}</thead><tbody>${heatRows}</tbody></table></div>
-</section>`;
-  return layout("VCR testing status", base, "status", body);
+  return layout(`${technique.name}, VCR techniques`, base, "tools", body);
 }
 
 // === PRIVATE HELPERS ===
 
-function layout(title: string, base: string, current: Section, body: string): string {
+export function layout(title: string, base: string, current: Section, body: string): string {
   const link = (section: Section, href: string, label: string) => `<a href="${base}${href}"${section === current ? ` aria-current="page"` : ""}>${label}</a>`;
   return `<!doctype html>
 <html lang="en-IE">
@@ -247,21 +151,21 @@ function layout(title: string, base: string, current: Section, body: string): st
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
-<meta name="description" content="Visual techniques for motion graphics and video, and the free software tools that make them.">
+<meta name="description" content="An experimental workspace for AI-augmented design. Explore a recorded design session, craft guidance and creative tools.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpath fill='%23c0c0c0' d='M0 0h1v7H0z'/%3E%3Cpath fill='%23c0c000' d='M1 0h1v7H1z'/%3E%3Cpath fill='%2300c0c0' d='M2 0h1v7H2z'/%3E%3Cpath fill='%2300c000' d='M3 0h1v7H3z'/%3E%3Cpath fill='%23c000c0' d='M4 0h1v7H4z'/%3E%3Cpath fill='%23c00000' d='M5 0h1v7H5z'/%3E%3Cpath fill='%230000c0' d='M6 0h1v7H6z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;family=Fragment+Mono&display=swap">
+<link rel="stylesheet" href="${base}assets/tokens.css">
 <link rel="stylesheet" href="${base}assets/site.css">
 <script src="${base}assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  <div class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="masthead-inner">
     <a class="wordmark" href="${base}index.html">VCR</a>
-    <nav aria-label="Site">${link("map", "index.html", "Techniques")}${link("tools", "tools/index.html", "Tools")}${link("network", "network.html", "Tool network")}${link("status", "status.html", "Status")}<a href="${REPOSITORY_URL}">Source</a></nav>
+    <nav aria-label="Site">${link("map", "index.html", "Session")}${link("network", "network.html", "Explore")}${link("tools", "library.html", "Library")}</nav>
   </div>
 </header>
 <main id="main">
@@ -281,10 +185,6 @@ function recordUrl(kind: "tools" | "techniques", id: string): string {
 function sourceButton(href: string, label: string, isSecondary = false): string {
   const mark = href.startsWith("https://github.com/") ? GITHUB_MARK : "";
   return `<a class="button${isSecondary ? " button-secondary" : ""}" href="${escapeHtml(href)}" rel="noopener">${mark}${label}</a>`;
-}
-
-function evidenceLegend(): string {
-  return `<ul class="legend">${(Object.keys(EVIDENCE_LABELS) as RouteEvidenceClass[]).map((evidenceClass) => `<li><span class="swatch swatch-${evidenceClass}"></span>${EVIDENCE_LABELS[evidenceClass]}</li>`).join("")}<li><span class="swatch swatch-craft"></span>Craft pillar owns rules for it</li></ul>`;
 }
 
 function listSection(heading: string, items: string[]): string {

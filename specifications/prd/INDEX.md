@@ -5,3 +5,4 @@
 | --- | --- | --- | --- |
 | [PRD-0001](0001-static-design-exploration.md) | Static design exploration | draft | 2026-11-27 |
 | [PRD-0002](0002-studio-as-the-review-surface-between-person-and-agent.md) | Studio as the review surface between person and agent | approved | 2026-12-06 |
+| [PRD-0003](0003-public-design-workspace-explorer.md) | Public design workspace explorer | draft | 2026-12-08 |
