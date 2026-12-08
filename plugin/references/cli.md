@@ -573,7 +573,7 @@ Check a browser scene's text against a safe zone, the frame edges, its declared 
 | `--safe-zone preset` (required) | ebu-16x9, tiktok, reels, shorts, composite-9x16 (references/typography/rules.json), or none |  |
 | `--at t1,t2` | Sample at these times in seconds |  |
 | `--markers` | Sample at window.__scene.markers (seconds or { t, id, role }), e.g. just before each beat ends |  |
-| `--samples n` | Evenly spaced samples from 0 to the last frame | `8` |
+| `--samples n` | Evenly spaced samples from 0 to the last frame; not with --at or --markers | `8` |
 | `--min-inset px` | TYPO-INSET: rendered gap text must keep from each edge of its nearest data-vcr-role="container" (or regions(t) container) | `TYPO-INSET min_inset_px in references/typography/rules.json` |
 | `--report-insets` | Print all four measured text gaps per container at each sample, even when passing |  |
 | `--width n` | Viewport width in pixels; required with --safe-zone none | `the preset's canvas` |

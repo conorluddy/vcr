@@ -61,6 +61,13 @@ export function formatLintReport(report: LintReport, shouldReportInsets = false)
   return lines.join("\n");
 }
 
+/** --samples, --at and --markers each choose the sample times; combining --samples with another would silently drop it (#340). */
+export function checkLintSampleFlags(flags: { hasSamples: boolean; hasAt: boolean; hasMarkers: boolean }): Result<void> {
+  if (flags.hasAt && flags.hasMarkers) return fail("INVALID_ARGUMENT", "--at and --markers both choose the sample times; pass one. Add the extra times to window.__scene.markers, or list them all in --at.");
+  if (flags.hasSamples && (flags.hasAt || flags.hasMarkers)) return fail("INVALID_ARGUMENT", `--samples spaces samples evenly and cannot be combined with ${flags.hasAt ? "--at" : "--markers"}, which choose their own times; drop one.`);
+  return ok(undefined);
+}
+
 /** `--at 1.5,3` as seconds; undefined when absent, an error when any entry is not a non-negative number. */
 export function parseSampleTimes(value: string | undefined): Result<number[] | undefined> {
   if (value === undefined) return ok(undefined);

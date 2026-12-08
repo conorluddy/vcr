@@ -9,7 +9,7 @@ import { addStudioReference, parseReferenceRole } from "./studio-references.js";
 import { checkSessionId, DEFAULT_FEEDBACK_TIMEOUT_SECONDS, newRound, readFeedback, readyRound } from "./studio-rounds.js";
 import { buildCatalogIndex, formatToolStatusTable, writeCatalogIndex } from "./catalog.js";
 import { filterPillarRules, findPillarRule, formatPillarRule, formatPillarRuleList, loadPillarRules, loadPillars, readKnowledgeBaseSection, renderReferencesIndex, writeReferencesIndex } from "./references.js";
-import { DEFAULT_LINT_SAMPLES, formatLintReport, parseSampleTimes, runLint } from "./lint.js";
+import { checkLintSampleFlags, DEFAULT_LINT_SAMPLES, formatLintReport, parseSampleTimes, runLint } from "./lint.js";
 import { disclosureReport, formatDisclosureReport } from "./disclosure.js";
 import { formatDoctorTable, runDoctor } from "./doctor.js";
 import { assessReadiness, loadMachineRecord } from "./evidence.js";
@@ -366,6 +366,8 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
   if (command === "lint" && subcommand) {
     const safeZoneName = text(options["safe-zone"]);
     if (!safeZoneName) return failWith({ code: "INVALID_ARGUMENT", message: "lint needs --safe-zone <preset|none>; presets are in references/typography/rules.json" }, asJson, 2);
+    const sampleChoice = checkLintSampleFlags({ hasSamples: options["samples"] !== undefined, hasAt: options["at"] !== undefined, hasMarkers: options["markers"] === true });
+    if (!sampleChoice.ok) return failWith(sampleChoice.error, asJson, 2);
     const times = parseSampleTimes(text(options["at"]));
     if (!times.ok) return failWith(times.error, asJson, 2);
     const target = await lintTarget(roots, text(options["video"]), text(options["render"]));

@@ -397,7 +397,7 @@ export const COMMANDS: CommandSpec[] = [
       { name: "safe-zone", value: "preset", description: "ebu-16x9, tiktok, reels, shorts, composite-9x16 (references/typography/rules.json), or none", isRequired: true },
       { name: "at", value: "t1,t2", description: "Sample at these times in seconds" },
       { name: "markers", description: "Sample at window.__scene.markers (seconds or { t, id, role }), e.g. just before each beat ends" },
-      { name: "samples", value: "n", description: "Evenly spaced samples from 0 to the last frame", defaultValue: "8" },
+      { name: "samples", value: "n", description: "Evenly spaced samples from 0 to the last frame; not with --at or --markers", defaultValue: "8" },
       { name: "min-inset", value: "px", description: "TYPO-INSET: rendered gap text must keep from each edge of its nearest data-vcr-role=\"container\" (or regions(t) container)", defaultValue: "TYPO-INSET min_inset_px in references/typography/rules.json" },
       { name: "report-insets", description: "Print all four measured text gaps per container at each sample, even when passing" },
       { name: "width", value: "n", description: "Viewport width in pixels; required with --safe-zone none", defaultValue: "the preset's canvas" },
