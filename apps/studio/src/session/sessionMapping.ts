@@ -8,6 +8,7 @@ import type {
   VariantRecord,
 } from "@vcr/studio-session";
 import { asId, type CategoryId, type RoundId, type VariantId, type WorkspaceId } from "../domain/ids";
+import { safeZoneGuideFor } from "../domain/safeZones";
 import type {
   Brief,
   Category,
@@ -53,6 +54,7 @@ export function toBrief(brief: SessionBrief, maxVariantsDefault: number): Brief 
     requiredCopy: brief.required_copy,
     canvas: { widthPx: brief.canvas.width_px, heightPx: brief.canvas.height_px },
     maxVariants: brief.max_variants ?? maxVariantsDefault,
+    safeZone: safeZoneGuideFor(brief.safe_zone),
   };
 }
 

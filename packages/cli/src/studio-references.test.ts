@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { sha256OfFile, type InspirationItem } from "./inspiration-record.js";
-import { addStudioReference } from "./studio-references.js";
+import { addStudioReference, annotateStudioReference } from "./studio-references.js";
 import { ensureStudioSession, type StudioCommandContext } from "./studio-rounds.js";
 import { createFixtureWorkspace, harnessRoot } from "./test-workspace.js";
 import { validateStudioSession } from "./validate.js";
@@ -84,5 +84,23 @@ describe("vcr studio reference add", () => {
     expect(addStudioReference(context, "poster", { inspirationId: "orange-poster", role: "guide" })).toMatchObject({ ok: false, error: { code: "STUDIO_INSPIRATION_NOT_IMAGE" } });
     addInspirationItem(root, { file: { name: "gone.png", sha256: "0".repeat(64), bytes: 1, media_type: "image/png" } });
     expect(addStudioReference(context, "poster", { inspirationId: "orange-poster", role: "guide" })).toMatchObject({ ok: false, error: { code: "STUDIO_INSPIRATION_FILE_MISSING" } });
+  });
+});
+
+describe("vcr studio reference annotate", () => {
+  test("stores the person's words verbatim, once", () => {
+    const { context, image, session } = setup();
+    addStudioReference(context, "poster", { file: image("logo.png"), role: "fixed" });
+    const words = "  Keep it   exactly like this, 'quoted' ";
+    expect(annotateStudioReference(context, "poster", "logo", words)).toMatchObject({ ok: true, value: { json: { changed: true } } });
+    expect(JSON.parse(readFileSync(join(session, "references/references.json"), "utf8")).references[0].note).toBe(words);
+    expect(annotateStudioReference(context, "poster", "logo", words)).toMatchObject({ ok: true, value: { json: { changed: false } } });
+    expect(validateStudioSession(harnessRoot(), session)).toEqual([]);
+  });
+
+  test("an unknown reference id names the known ones", () => {
+    const { context, image } = setup();
+    addStudioReference(context, "poster", { file: image("logo.png"), role: "fixed" });
+    expect(annotateStudioReference(context, "poster", "nope", "x")).toMatchObject({ ok: false, error: { code: "STUDIO_REFERENCE_NOT_FOUND", message: expect.stringContaining("logo") } });
   });
 });

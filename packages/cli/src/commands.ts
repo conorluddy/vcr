@@ -73,6 +73,14 @@ export const COMMANDS: CommandSpec[] = [
     example: "vcr studio reference add --session poster-study --file logo.png --role fixed --note \"Do not redraw this\"",
   },
   {
+    name: "studio reference annotate", argumentsHint: "<reference-id>", summary: "Set the person's own words (verbatim) on a reference added without a note; the same note again writes nothing",
+    flags: [
+      { name: "session", value: "slug", description: "The studio session", isRequired: true },
+      { name: "note", value: "text", description: "The person's own words about it; never an agent observation", isRequired: true },
+    ],
+    example: "vcr studio reference annotate --session poster-study logo --note \"Do not redraw this\"",
+  },
+  {
     name: "studio round new", summary: "Create the next studio round folder in rendering; refused until the latest round is judged. Prints the path (--json: round, path, variants_path)",
     flags: [{ name: "session", value: "slug", description: "The studio session", isRequired: true }],
     example: "vcr studio round new --session poster-study --json",
@@ -86,13 +94,23 @@ export const COMMANDS: CommandSpec[] = [
     example: "vcr studio round ready --session poster-study --summary \"Tightened the grid\"",
   },
   {
-    name: "studio feedback", summary: "Print the latest judged round (judgments, person note, round summary) as JSON; --wait blocks until a ready round is judged",
+    name: "studio feedback", summary: "Print the latest judged round (judgments, person note, round summary) as JSON; --wait blocks until a ready round is judged. Exit 0 judged, 1 failure, 2 bad arguments, 3 --wait timed out (run it again)",
     flags: [
       { name: "session", value: "slug", description: "The studio session", isRequired: true },
       { name: "wait", description: "Block until the latest ready round is judged" },
-      { name: "timeout", value: "seconds", description: "With --wait: give up after this long with a retryable error", defaultValue: "600" },
+      { name: "timeout", value: "seconds", description: "With --wait: give up after this long with a retryable error and exit code 3", defaultValue: "600" },
     ],
     example: "vcr studio feedback --session poster-study --wait --timeout 900",
+  },
+  {
+    name: "studio pick", summary: "Record the variant the person chose as the video's look in its brief.md front matter (look:): path, image, tool, settings, round and judgment ids. Idempotent; picking another variant replaces it",
+    flags: [
+      { name: "session", value: "slug", description: "The studio session", isRequired: true },
+      { name: "round", value: "n", description: "The round the variant is in", isRequired: true },
+      { name: "variant", value: "id", description: "The variant id, e.g. v03", isRequired: true },
+      { name: "video", value: "project/video", description: "The video whose brief.md receives the look", isRequired: true },
+    ],
+    example: "vcr studio pick --session poster-study --round 2 --variant v03 --video demo/teaser",
   },
   { name: "workspace init", summary: "Make this directory (or --workspace) a VCR workspace; idempotent", flags: [], example: "vcr workspace init" },
   { name: "video init", argumentsHint: "<project>/<video>", summary: "Register a video: the project in vcr.json and project.json, plus its review/ directories; idempotent", flags: [], example: "vcr video init demo/teaser" },
@@ -343,6 +361,16 @@ export const COMMANDS: CommandSpec[] = [
     example: "vcr storage prune evidence --video demo/teaser --keep 3 --yes",
   },
   {
+    name: "storage discard",
+    argumentsHint: "<project>/<video>",
+    summary: "Remove a failed render's retained manifest after its output frames are gone; refuses approved, finding-cited and latest renders; --yes applies; repeating is safe",
+    flags: [
+      { name: "render", value: "id", description: "The render to discard", isRequired: true },
+      { name: "yes", description: "Apply the plan instead of printing it" },
+    ],
+    example: "vcr storage discard demo/teaser --render r-20261101T120000-aaaaaaa --yes",
+  },
+  {
     name: "setup capture",
     summary: "Plan (or with --yes, install) Playwright and Chromium into <VCR_HOME>/runtime",
     flags: [{ name: "yes", description: "Apply the plan instead of printing it" }],
@@ -360,6 +388,7 @@ export const COMMANDS: CommandSpec[] = [
       { name: "marker", value: "id1,id2", description: "Comma-separated IDs from window.__scene.markers" },
       { name: "neighbors", value: "n", description: "Include this many frames on each side of each selection", defaultValue: "0" },
       { name: "serve-root", value: "dir", description: "Ancestor directory to serve for shared assets", defaultValue: "<scene dir>" },
+      { name: "verify", description: "Recapture the frames in shuffled order and compare; exit 1 if any differ" },
     ],
     example: "vcr preview scene.html --width 1920 --height 1080 --fps 30 --at 10,18.25 --marker B03,B05 --neighbors 1",
   },
@@ -381,12 +410,14 @@ export const COMMANDS: CommandSpec[] = [
   {
     name: "lint",
     argumentsHint: "<scene.html|dir>",
-    summary: "Check a browser scene's text against a safe zone, the frame edges and overflowing boxes at sampled times; exit 1 on findings",
+    summary: "Check a browser scene's text against a safe zone, the frame edges, its declared containers' insets and overflowing boxes at sampled times; exit 1 on findings",
     flags: [
       { name: "safe-zone", value: "preset", description: "ebu-16x9, tiktok, reels, shorts, composite-9x16 (references/typography/rules.json), or none", isRequired: true },
       { name: "at", value: "t1,t2", description: "Sample at these times in seconds" },
       { name: "markers", description: "Sample at window.__scene.markers (seconds or { t, id, role }), e.g. just before each beat ends" },
-      { name: "samples", value: "n", description: "Evenly spaced samples from 0 to the last frame", defaultValue: "8" },
+      { name: "samples", value: "n", description: "Evenly spaced samples from 0 to the last frame; not with --at or --markers", defaultValue: "8" },
+      { name: "min-inset", value: "px", description: "TYPO-INSET: rendered gap text must keep from each edge of its nearest data-vcr-role=\"container\" (or regions(t) container)", defaultValue: "TYPO-INSET min_inset_px in references/typography/rules.json" },
+      { name: "report-insets", description: "Print all four measured text gaps per container at each sample, even when passing" },
       { name: "width", value: "n", description: "Viewport width in pixels; required with --safe-zone none", defaultValue: "the preset's canvas" },
       { name: "height", value: "n", description: "Viewport height in pixels; required with --safe-zone none", defaultValue: "the preset's canvas" },
       { name: "fps", value: "n", description: "Frames per second, for frame numbers and the last sample", defaultValue: "30, or the render's with --video" },

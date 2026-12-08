@@ -74,6 +74,8 @@ Make rendered state a pure function of `t` and any fixed seed. The harness seeks
 
 VCR capture evidence uses `page.screenshot`; it does not imply that Playwright's other screenshot options or CDP frame-control paths have equivalent determinism.
 
+For layout iteration, show stills with `vcr preview <scene.html> --width W --height H --fps F --marker <ids>` (or `--at <seconds>`); keep `capture --verify` for after the person approves the layout, or for motion review.
+
 ## Troubleshooting
 
 - A capture stalls when selecting `beginFrame`: use the default screenshot route. `HeadlessExperimental.beginFrame` is experimental and has hung on canvas/WebGL and in an audited DOM attempt.

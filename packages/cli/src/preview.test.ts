@@ -71,7 +71,7 @@ test("previews a nested scene with shared assets at the same pixels as full capt
       harness: workspace, workspace, machine: join(workspace, ".vcr"), machineSource: "VCR_HOME",
       isDevMode: true, isCodexSandbox: Boolean(process.env["CODEX_SANDBOX"]),
     };
-    const options = { ...delivery, sceneFile, serveRoot: workspace, times: [0.095], markerIds: ["B03"], neighbors: 1 };
+    const options = { ...delivery, sceneFile, serveRoot: workspace, times: [0.095], markerIds: ["B03"], neighbors: 1, verify: false };
 
     expect(await runPreview(roots, { ...options, markerIds: ["missing"] })).toMatchObject({ error: { code: "MARKER_NOT_FOUND" } });
     expect(existsSync(join(workspace, "output", "previews"))).toBe(false);
@@ -96,11 +96,21 @@ test("previews a nested scene with shared assets at the same pixels as full capt
     expect(existsSync(join(workspace, "review"))).toBe(false);
     expect(existsSync(join(outputDirectory, "manifest.json"))).toBe(false);
 
+    expect(preview.value.verification).toBeUndefined();
+    const verified = await runPreview(roots, { ...options, verify: true });
+    expect(verified).toMatchObject({ ok: true, value: { verification: { isDeterministic: true, mismatchedFrames: [] } } });
+
+    const driftingScene = join(dirname(sceneFile), "drifting.html");
+    writeFileSync(driftingScene, readFileSync(sceneFile, "utf8").replace("seek(t) {", "seek(t) { window.calls = (window.calls ?? 0) + 1; const calls = window.calls; box.style.opacity = String(1 / calls);").replace("requestAnimationFrame(() => box.style.transform", "requestAnimationFrame(() => box.style.transform"));
+    const drifting = await runPreview(roots, { ...options, sceneFile: driftingScene, verify: true });
+    expect(drifting).toMatchObject({ ok: true, value: { verification: { isDeterministic: false } } });
+    if (drifting.ok) expect(drifting.value.verification?.mismatchedFrames.length).toBeGreaterThan(0);
+
     const brokenScene = join(dirname(sceneFile), "broken.html");
     writeFileSync(brokenScene, readFileSync(sceneFile, "utf8").replace("seek(t) {", 'seek(t) { if (t > 0.05) throw Error("seek failed");'));
     const failed = await runPreview(roots, { ...options, sceneFile: brokenScene, times: [0, 0.095], markerIds: [], neighbors: 0 });
     expect(failed).toMatchObject({ error: { code: "PREVIEW_FAILED", message: expect.stringContaining("seek failed") } });
-    expect(readdirSync(join(workspace, "output", "previews"))).toEqual([basename(outputDirectory)]);
+    expect(readdirSync(join(workspace, "output", "previews"))).toContain(basename(outputDirectory));
   } finally {
     if (previousTemp === undefined) delete process.env["TMPDIR"];
     else process.env["TMPDIR"] = previousTemp;

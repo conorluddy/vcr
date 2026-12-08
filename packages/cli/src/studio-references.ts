@@ -65,6 +65,21 @@ export function addStudioReference(context: StudioCommandContext, session: strin
   return ok(result(session, entry, true));
 }
 
+/** Sets the person's words on a reference, verbatim. Idempotent: the same note again writes nothing. */
+export function annotateStudioReference(context: StudioCommandContext, session: string, referenceId: string, note: string): Result<CommandOutput> {
+  const directory = sessionDirectoryFor(context.workspaceRoot, session);
+  if (!existsSync(join(directory, SESSION_PATHS.brief))) return fail("STUDIO_BRIEF_MISSING", `No session ${session} in this workspace. Run \`vcr studio --session ${session} --input <brief>\` first.`);
+  const manifestPath = join(directory, SESSION_PATHS.referenceManifest);
+  const manifest = readJson<ReferenceManifest>(manifestPath);
+  if (!manifest) return fail("STUDIO_REFERENCES_UNREADABLE", `${manifestPath} is missing or not valid JSON; add a reference first with \`vcr studio reference add\`.`);
+  const entry = manifest.references.find((candidate) => candidate.id === referenceId);
+  if (!entry) return fail("STUDIO_REFERENCE_NOT_FOUND", `No reference "${referenceId}" in session ${session}. Known: ${manifest.references.map((candidate) => candidate.id).join(", ") || "none"}.`);
+  const updated: ReferenceEntry = { ...entry, note };
+  const isChanged = entry.note !== note;
+  if (isChanged) writeJson(manifestPath, { ...manifest, references: manifest.references.map((candidate) => (candidate.id === referenceId ? updated : candidate)) });
+  return ok({ json: { session, reference: updated, changed: isChanged }, text: `${isChanged ? "annotated" : "already says this"}: reference ${referenceId} in session ${session}` } as CommandOutput);
+}
+
 // === PRIVATE HELPERS ===
 
 interface ReferenceSource {

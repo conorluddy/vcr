@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { describe, expect, test } from "vitest";
 import { addFinding } from "./findings.js";
-import { applyPlan, planClear, planPruneEvidence, storageReport, DEFAULT_BUDGETS } from "./storage.js";
+import { applyPlan, planClear, planDiscardRender, planPruneEvidence, storageReport, DEFAULT_BUDGETS } from "./storage.js";
 import { writeApprovalDecision } from "./approvals.js";
 import { createFixtureWorkspace, fixtureManifest, writeJson, writeRetainedManifest } from "./test-workspace.js";
 
@@ -92,5 +92,30 @@ describe("vcr storage", () => {
     rmSync(join(videoDirectory, "review/findings/F-0001.json"));
     const afterFindingGone = planPruneEvidence(roots, "demo/teaser", 0);
     expect(afterFindingGone.ok && afterFindingGone.value.deletions.map((deletion) => relative(videoDirectory, deletion.path))).toEqual([`review/renders/${renderIds[0]}/evidence-0001.png`]);
+  });
+});
+
+describe("discarding a failed render", () => {
+  test("removes the retained manifest once frames are gone, and repeating is safe", () => {
+    const { roots, videoDirectory } = fullWorkspace();
+    const [, , failed] = renderIds;
+    expect(planDiscardRender(roots, "demo/teaser", failed!)).toMatchObject({ ok: false, error: { code: "RENDER_FRAMES_PRESENT" } });
+    rmSync(join(roots.workspace, "output/demo/teaser", failed!), { recursive: true });
+    // r3 is the latest retained render, and a failed render usually is: it must still be discardable.
+    const plan = planDiscardRender(roots, "demo/teaser", failed!);
+    if (!plan.ok) throw new Error(plan.error.message);
+    expect(plan.value.deletions.map((deletion) => relative(videoDirectory, deletion.path))).toEqual([`review/renders/${failed}`]);
+    applyPlan(plan.value);
+    expect(existsSync(join(videoDirectory, "review/renders", failed!))).toBe(false);
+    const again = planDiscardRender(roots, "demo/teaser", failed!);
+    expect(again).toMatchObject({ ok: true, value: { deletions: [] } });
+  });
+
+  test("never discards an approved or finding-cited render", () => {
+    const { roots } = fullWorkspace();
+    for (const protectedId of [renderIds[0]!, renderIds[1]!]) {
+      rmSync(join(roots.workspace, "output/demo/teaser", protectedId), { recursive: true });
+      expect(planDiscardRender(roots, "demo/teaser", protectedId)).toMatchObject({ ok: false, error: { code: "RENDER_PROTECTED" } });
+    }
   });
 });

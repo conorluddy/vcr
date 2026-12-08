@@ -5,11 +5,12 @@ import { applyCaptureSetup, formatCaptureSetupPlan, planCaptureSetup, runCapture
 import { parsePreviewOptions, runPreview } from "./preview.js";
 import { COMMANDS, findCommand, findCommandGroup, formatCommandHelp, formatGlobalUsage, GLOBAL_FLAGS } from "./commands.js";
 import { DEFAULT_STUDIO_PORT, launchStudio } from "./studio.js";
-import { addStudioReference, parseReferenceRole } from "./studio-references.js";
-import { checkSessionId, DEFAULT_FEEDBACK_TIMEOUT_SECONDS, newRound, readFeedback, readyRound } from "./studio-rounds.js";
+import { addStudioReference, annotateStudioReference, parseReferenceRole } from "./studio-references.js";
+import { pickStudioVariant } from "./studio-pick.js";
+import { checkSessionId, DEFAULT_FEEDBACK_TIMEOUT_SECONDS, FEEDBACK_TIMEOUT_EXIT_CODE, newRound, readFeedback, readyRound } from "./studio-rounds.js";
 import { buildCatalogIndex, formatToolStatusTable, writeCatalogIndex } from "./catalog.js";
 import { filterPillarRules, findPillarRule, formatPillarRule, formatPillarRuleList, loadPillarRules, loadPillars, readKnowledgeBaseSection, renderReferencesIndex, writeReferencesIndex } from "./references.js";
-import { DEFAULT_LINT_SAMPLES, formatLintReport, parseSampleTimes, runLint } from "./lint.js";
+import { checkLintSampleFlags, DEFAULT_LINT_SAMPLES, formatLintReport, parseSampleTimes, runLint } from "./lint.js";
 import { disclosureReport, formatDisclosureReport } from "./disclosure.js";
 import { formatDoctorTable, runDoctor } from "./doctor.js";
 import { assessReadiness, loadMachineRecord } from "./evidence.js";
@@ -34,7 +35,7 @@ import { stagingDirectoryFor, writeRender } from "./render-manifest.js";
 import { runFindingsCommand, runReviewDecision } from "./review-commands.js";
 import { runInspirationCommand } from "./inspiration-commands.js";
 import { briefStatus, formatBriefStatus } from "./status.js";
-import { applyPlan, formatPlan, formatStorageReport, loadBudgets, planClear, planPruneEvidence, storageReport } from "./storage.js";
+import { applyPlan, formatPlan, formatStorageReport, loadBudgets, planClear, planDiscardRender, planPruneEvidence, storageReport } from "./storage.js";
 import type { TerminalIo } from "./approvals.js";
 import { createInterface } from "node:readline/promises";
 
@@ -77,20 +78,42 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
       const timeout = options.timeout === undefined ? DEFAULT_FEEDBACK_TIMEOUT_SECONDS : Number(text(options.timeout));
       if (!Number.isFinite(timeout) || timeout <= 0) return failWith({ code: "INVALID_ARGUMENT", message: "--timeout must be a positive number of seconds." }, asJson, 2);
       outcome = await readFeedback(context, session.value, { wait: options.wait === true, timeoutSeconds: timeout });
-    } else outcome = target === "new" ? newRound(context, session.value) : readyRound(context, session.value, text(options.summary));
-    if (!outcome.ok) return failWith(outcome.error, asJson, outcome.error.code === "INVALID_ARGUMENT" ? 2 : 1);
+    } else outcome = target === "new" ? newRound(context, session.value) : await readyRound(context, session.value, text(options.summary));
+    if (!outcome.ok) return failWith(outcome.error, asJson, outcome.error.code === "INVALID_ARGUMENT" ? 2 : outcome.error.code === "STUDIO_FEEDBACK_TIMEOUT" ? FEEDBACK_TIMEOUT_EXIT_CODE : 1);
     print(asJson || subcommand === "feedback" ? outcome.value.json : outcome.value.text);
     return 0;
   }
 
-  if (command === "studio" && subcommand === "reference" && target === "add") {
+  if (command === "studio" && subcommand === "pick") {
     const workspace = requireWorkspace(roots);
     if (!workspace.ok) return failWith(workspace.error, asJson);
     const session = checkSessionId(text(options.session));
     if (!session.ok) return failWith(session.error, asJson, 2);
+    const variant = text(options.variant);
+    const videoId = text(options.video);
+    if (!variant || !videoId || options.round === undefined) return failWith({ code: "INVALID_ARGUMENT", message: "Usage: vcr studio pick --session <s> --round <n> --variant <id> --video <project>/<video>." }, asJson, 2);
+    const outcome = pickStudioVariant({ harnessRoot: repositoryRoot, workspaceRoot: workspace.value, now: new Date() }, { session: session.value, round: Number(text(options.round)), variant, videoId });
+    if (!outcome.ok) return failWith(outcome.error, asJson, outcome.error.code === "INVALID_ARGUMENT" ? 2 : 1);
+    print(asJson ? outcome.value.json : outcome.value.text);
+    return 0;
+  }
+
+  if (command === "studio" && subcommand === "reference" && (target === "add" || target === "annotate")) {
+    const workspace = requireWorkspace(roots);
+    if (!workspace.ok) return failWith(workspace.error, asJson);
+    const session = checkSessionId(text(options.session));
+    if (!session.ok) return failWith(session.error, asJson, 2);
+    const note = text(options.note);
+    if (target === "annotate") {
+      const referenceId = positional[3];
+      if (!referenceId || note === undefined) return failWith({ code: "INVALID_ARGUMENT", message: "Usage: vcr studio reference annotate --session <s> <reference-id> --note <text>." }, asJson, 2);
+      const annotated = annotateStudioReference({ harnessRoot: repositoryRoot, workspaceRoot: workspace.value, now: new Date() }, session.value, referenceId, note);
+      if (!annotated.ok) return failWith(annotated.error, asJson, 1);
+      print(asJson ? annotated.value.json : annotated.value.text);
+      return 0;
+    }
     const role = parseReferenceRole(text(options.role));
     if (!role.ok) return failWith(role.error, asJson, 2);
-    const note = text(options.note);
     const outcome = addStudioReference({ harnessRoot: repositoryRoot, workspaceRoot: workspace.value, now: new Date() }, session.value, { ...(text(options.file) ? { file: text(options.file)! } : {}), ...(text(options.inspiration) ? { inspirationId: text(options.inspiration)! } : {}), role: role.value, ...(note ? { note } : {}) });
     if (!outcome.ok) return failWith(outcome.error, asJson, outcome.error.code === "INVALID_ARGUMENT" ? 2 : 1);
     print(asJson ? outcome.value.json : outcome.value.text);
@@ -173,7 +196,11 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
       const videoId = text(options["video"]);
       if (!videoId || counts.keep === undefined) return failWith({ code: "INVALID_ARGUMENT", message: "storage prune evidence needs --video <project>/<video> and --keep <n>" }, asJson, 2);
       plan = planPruneEvidence(storageRoots, videoId, counts.keep);
-    } else return failWith({ code: "INVALID_ARGUMENT", message: "Use vcr storage, vcr storage clear <class> or vcr storage prune evidence." }, asJson, 2);
+    } else if (subcommand === "discard" && target) {
+      const renderId = text(options["render"]);
+      if (!renderId) return failWith({ code: "INVALID_ARGUMENT", message: "storage discard needs <project>/<video> and --render <id>" }, asJson, 2);
+      plan = planDiscardRender(storageRoots, target, renderId);
+    } else return failWith({ code: "INVALID_ARGUMENT", message: "Use vcr storage, vcr storage clear <class>, vcr storage prune evidence or vcr storage discard <project>/<video> --render <id>." }, asJson, 2);
     if (!plan.ok) return failWith(plan.error, asJson, plan.error.code === "INVALID_ARGUMENT" ? 2 : 1);
     const isApplying = options["yes"] === true;
     const result = isApplying ? applyPlan(plan.value) : plan.value;
@@ -312,7 +339,7 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
   }
 
   if (command === "preview") {
-    const unsupported = Object.keys(options).find((name) => !["json", "workspace", "width", "height", "fps", "at", "marker", "neighbors", "serve-root"].includes(name));
+    const unsupported = Object.keys(options).find((name) => !["json", "workspace", "width", "height", "fps", "at", "marker", "neighbors", "serve-root", "verify"].includes(name));
     if (unsupported || target) {
       const message = unsupported ? `preview does not accept --${unsupported}.` : "preview takes one scene.html.";
       return failWith({ code: "INVALID_ARGUMENT", message }, asJson, 2);
@@ -321,9 +348,10 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
     if (!previewOptions.ok) return failWith(previewOptions.error, asJson, 2);
     const preview = await runPreview(roots, previewOptions.value);
     if (!preview.ok) return failWith(preview.error, asJson);
-    const { contactSheet, frames } = preview.value;
-    print(asJson ? preview.value : `Previewed ${frames.length} ${frames.length === 1 ? "frame" : "frames"}: ${contactSheet}`);
-    return 0;
+    const { contactSheet, frames, verification } = preview.value;
+    const verdict = verification && !verification.isDeterministic ? `; NOT deterministic, frames differ: ${verification.mismatchedFrames.join(", ")}` : verification ? "; deterministic" : "";
+    print(asJson ? preview.value : `Previewed ${frames.length} ${frames.length === 1 ? "frame" : "frames"}: ${contactSheet}${verdict}`);
+    return verification && !verification.isDeterministic ? 1 : 0;
   }
 
   if (command === "capture" && subcommand) {
@@ -361,24 +389,26 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
   if (command === "lint" && subcommand) {
     const safeZoneName = text(options["safe-zone"]);
     if (!safeZoneName) return failWith({ code: "INVALID_ARGUMENT", message: "lint needs --safe-zone <preset|none>; presets are in references/typography/rules.json" }, asJson, 2);
+    const sampleChoice = checkLintSampleFlags({ hasSamples: options["samples"] !== undefined, hasAt: options["at"] !== undefined, hasMarkers: options["markers"] === true });
+    if (!sampleChoice.ok) return failWith(sampleChoice.error, asJson, 2);
     const times = parseSampleTimes(text(options["at"]));
     if (!times.ok) return failWith(times.error, asJson, 2);
     const target = await lintTarget(roots, text(options["video"]), text(options["render"]));
     if (!target.ok) return failWith(target.error, asJson);
-    const numbers = { width: optionalPositive(options["width"]), height: optionalPositive(options["height"]), samples: optionalPositive(options["samples"]) ?? DEFAULT_LINT_SAMPLES, fps: optionalPositive(options["fps"]) ?? target.value?.manifest.fps ?? 30 };
-    if (Object.values(numbers).some(Number.isNaN)) return failWith({ code: "INVALID_ARGUMENT", message: "lint's --width, --height, --samples and --fps must be positive numbers" }, asJson, 2);
+    const numbers = { width: optionalPositive(options["width"]), height: optionalPositive(options["height"]), samples: optionalPositive(options["samples"]) ?? DEFAULT_LINT_SAMPLES, minInsetPx: optionalNonNegative(options["min-inset"]), fps: optionalPositive(options["fps"]) ?? target.value?.manifest.fps ?? 30 };
+    if (Object.values(numbers).some(Number.isNaN)) return failWith({ code: "INVALID_ARGUMENT", message: "lint's --width, --height, --samples and --fps must be positive numbers, and --min-inset zero or more pixels" }, asJson, 2);
     const linted = await runLint(roots, { target: subcommand, safeZoneName, times: times.value, useMarkers: options["markers"] === true, ...numbers });
     if (!linted.ok) return failWith(linted.error, asJson);
     const { report, safeZone } = linted.value;
     if (!target.value) {
-      print(asJson ? report : formatLintReport(report));
+      print(asJson ? report : formatLintReport(report, options["report-insets"] === true));
       return report.findings.length > 0 ? 1 : 0;
     }
     const { workspace, video, manifest } = target.value;
     const filed = writeLintFindings(video.directory, workspace, report, manifest, safeZone, harnessVersion.value, new Date());
     writeReviewSummary(video.directory, video.videoId, readVideoReview(video.directory, workspace));
     const filedLine = `findings on ${video.videoId} ${manifest.render_id}: ${filed.created.length} new${filed.created.length > 0 ? ` (${filed.created.join(", ")})` : ""}, ${filed.unchanged.length} already filed${filed.skipped.length > 0 ? `, ${filed.skipped.length} skipped: ${filed.skipped.map((entry) => entry.reason).join("; ")}` : ""}`;
-    print(asJson ? { ...report, filed: { render_id: manifest.render_id, created: filed.created, unchanged: filed.unchanged, skipped: filed.skipped.map((entry) => ({ selector: entry.finding.selector, rule: entry.finding.rule, reason: entry.reason })) } } : `${formatLintReport(report)}\n${filedLine}`);
+    print(asJson ? { ...report, filed: { render_id: manifest.render_id, created: filed.created, unchanged: filed.unchanged, skipped: filed.skipped.map((entry) => ({ selector: entry.finding.selector, rule: entry.finding.rule, reason: entry.reason })) } } : `${formatLintReport(report, options["report-insets"] === true)}\n${filedLine}`);
     return report.findings.length > 0 ? 1 : 0;
   }
 
@@ -598,6 +628,13 @@ function formatRoots(roots: Roots, harnessVersion: string, models: AgentModels):
 
 function text(value: string | true | undefined): string | undefined {
   return typeof value === "string" ? value : undefined;
+}
+
+/** A numeric flag: undefined when absent, NaN when present but not zero or a positive number. */
+function optionalNonNegative(value: string | true | undefined): number | undefined {
+  if (value === undefined) return undefined;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : Number.NaN;
 }
 
 /** A numeric flag: undefined when absent, NaN when present but not a positive number. */

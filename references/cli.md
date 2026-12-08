@@ -64,6 +64,19 @@ Copy one image into the session's references/ with its sha256 and provenance; th
 vcr studio reference add --session poster-study --file logo.png --role fixed --note "Do not redraw this"
 ```
 
+## `vcr studio reference annotate <reference-id> --session slug --note text`
+
+Set the person's own words (verbatim) on a reference added without a note; the same note again writes nothing
+
+| Flag | Description | Default |
+| --- | --- | --- |
+| `--session slug` (required) | The studio session |  |
+| `--note text` (required) | The person's own words about it; never an agent observation |  |
+
+```sh
+vcr studio reference annotate --session poster-study logo --note "Do not redraw this"
+```
+
 ## `vcr studio round new --session slug`
 
 Create the next studio round folder in rendering; refused until the latest round is judged. Prints the path (--json: round, path, variants_path)
@@ -91,16 +104,31 @@ vcr studio round ready --session poster-study --summary "Tightened the grid"
 
 ## `vcr studio feedback --session slug [--wait] [--timeout seconds]`
 
-Print the latest judged round (judgments, person note, round summary) as JSON; --wait blocks until a ready round is judged
+Print the latest judged round (judgments, person note, round summary) as JSON; --wait blocks until a ready round is judged. Exit 0 judged, 1 failure, 2 bad arguments, 3 --wait timed out (run it again)
 
 | Flag | Description | Default |
 | --- | --- | --- |
 | `--session slug` (required) | The studio session |  |
 | `--wait` | Block until the latest ready round is judged |  |
-| `--timeout seconds` | With --wait: give up after this long with a retryable error | `600` |
+| `--timeout seconds` | With --wait: give up after this long with a retryable error and exit code 3 | `600` |
 
 ```sh
 vcr studio feedback --session poster-study --wait --timeout 900
+```
+
+## `vcr studio pick --session slug --round n --variant id --video project/video`
+
+Record the variant the person chose as the video's look in its brief.md front matter (look:): path, image, tool, settings, round and judgment ids. Idempotent; picking another variant replaces it
+
+| Flag | Description | Default |
+| --- | --- | --- |
+| `--session slug` (required) | The studio session |  |
+| `--round n` (required) | The round the variant is in |  |
+| `--variant id` (required) | The variant id, e.g. v03 |  |
+| `--video project/video` (required) | The video whose brief.md receives the look |  |
+
+```sh
+vcr studio pick --session poster-study --round 2 --variant v03 --video demo/teaser
 ```
 
 ## `vcr workspace init`
@@ -501,6 +529,19 @@ Reduce older retained revisions to manifest and contact sheet; keeps the latest,
 vcr storage prune evidence --video demo/teaser --keep 3 --yes
 ```
 
+## `vcr storage discard <project>/<video> --render id [--yes]`
+
+Remove a failed render's retained manifest after its output frames are gone; refuses approved, finding-cited and latest renders; --yes applies; repeating is safe
+
+| Flag | Description | Default |
+| --- | --- | --- |
+| `--render id` (required) | The render to discard |  |
+| `--yes` | Apply the plan instead of printing it |  |
+
+```sh
+vcr storage discard demo/teaser --render r-20261101T120000-aaaaaaa --yes
+```
+
 ## `vcr setup capture [--yes]`
 
 Plan (or with --yes, install) Playwright and Chromium into <VCR_HOME>/runtime
@@ -513,7 +554,7 @@ Plan (or with --yes, install) Playwright and Chromium into <VCR_HOME>/runtime
 vcr setup capture --yes
 ```
 
-## `vcr preview <scene.html> --width n --height n --fps n [--at t1,t2] [--marker id1,id2] [--neighbors n] [--serve-root dir]`
+## `vcr preview <scene.html> --width n --height n --fps n [--at t1,t2] [--marker id1,id2] [--neighbors n] [--serve-root dir] [--verify]`
 
 Capture selected frames from a browser scene and write a labelled contact sheet under output/previews/
 
@@ -526,6 +567,7 @@ Capture selected frames from a browser scene and write a labelled contact sheet 
 | `--marker id1,id2` | Comma-separated IDs from window.__scene.markers |  |
 | `--neighbors n` | Include this many frames on each side of each selection | `0` |
 | `--serve-root dir` | Ancestor directory to serve for shared assets | `<scene dir>` |
+| `--verify` | Recapture the frames in shuffled order and compare; exit 1 if any differ |  |
 
 ```sh
 vcr preview scene.html --width 1920 --height 1080 --fps 30 --at 10,18.25 --marker B03,B05 --neighbors 1
@@ -550,16 +592,18 @@ Capture a browser scene frame by frame; frames and report.json go to --out, or w
 vcr capture scene.html --width 1920 --height 1080 --fps 30 --verify
 ```
 
-## `vcr lint <scene.html|dir> --safe-zone preset [--at t1,t2] [--markers] [--samples n] [--width n] [--height n] [--fps n] [--video project/video] [--render id]`
+## `vcr lint <scene.html|dir> --safe-zone preset [--at t1,t2] [--markers] [--samples n] [--min-inset px] [--report-insets] [--width n] [--height n] [--fps n] [--video project/video] [--render id]`
 
-Check a browser scene's text against a safe zone, the frame edges and overflowing boxes at sampled times; exit 1 on findings
+Check a browser scene's text against a safe zone, the frame edges, its declared containers' insets and overflowing boxes at sampled times; exit 1 on findings
 
 | Flag | Description | Default |
 | --- | --- | --- |
 | `--safe-zone preset` (required) | ebu-16x9, tiktok, reels, shorts, composite-9x16 (references/typography/rules.json), or none |  |
 | `--at t1,t2` | Sample at these times in seconds |  |
 | `--markers` | Sample at window.__scene.markers (seconds or { t, id, role }), e.g. just before each beat ends |  |
-| `--samples n` | Evenly spaced samples from 0 to the last frame | `8` |
+| `--samples n` | Evenly spaced samples from 0 to the last frame; not with --at or --markers | `8` |
+| `--min-inset px` | TYPO-INSET: rendered gap text must keep from each edge of its nearest data-vcr-role="container" (or regions(t) container) | `TYPO-INSET min_inset_px in references/typography/rules.json` |
+| `--report-insets` | Print all four measured text gaps per container at each sample, even when passing |  |
 | `--width n` | Viewport width in pixels; required with --safe-zone none | `the preset's canvas` |
 | `--height n` | Viewport height in pixels; required with --safe-zone none | `the preset's canvas` |
 | `--fps n` | Frames per second, for frame numbers and the last sample | `30, or the render's with --video` |

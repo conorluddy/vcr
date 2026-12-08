@@ -6,7 +6,7 @@ import { createFixtureWorkspace, fixtureManifest, harnessRoot, writeRetainedMani
 
 const tiktok: SafeZone = { name: "tiktok", width: 1080, height: 1920, inset: { top: 160, right: 120, bottom: 400, left: 60 }, tier: "platform", source: "fixture", verified: true };
 const crossing: LintFinding = { scene: "scene.html", t: 1.5, selector: "#headline", text: "Big news", rule: "TYPO-SAFE", measured: 1010, limit: 960, problem: "text right edge at 1010 px crosses the tiktok safe edge at 960 px", verified: true };
-const report = (findings: LintFinding[]): LintReport => ({ scenes: ["scene.html"], samples: { "scene.html": [1.5] }, findings, unableToAssess: [] });
+const report = (findings: LintFinding[]): LintReport => ({ scenes: ["scene.html"], samples: { "scene.html": [1.5] }, findings, insets: [], unableToAssess: [] });
 
 describe("lint findings", () => {
   test("a safe-zone crossing becomes a measured, deterministic finding at t × fps", () => {

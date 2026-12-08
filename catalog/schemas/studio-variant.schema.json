@@ -14,6 +14,32 @@
     "settings": { "type": "object" },
     "seed": { "type": ["integer", "null"] },
     "responds_to": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "text_boxes": {
+      "type": "array",
+      "description": "Where the variant's text sits, in brief canvas pixels; checked against the brief's safe_zone. Alternative: a <id>.svg or <id>.html sidecar.",
+      "items": {
+        "type": "object",
+        "required": ["text", "x_px", "y_px", "width_px", "height_px"],
+        "properties": {
+          "text": { "type": "string" },
+          "x_px": { "type": "number" },
+          "y_px": { "type": "number" },
+          "width_px": { "type": "number", "minimum": 0 },
+          "height_px": { "type": "number", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "claims": {
+      "type": "array",
+      "description": "A source for each figure shown in the variant; invented figures are placeholders and must say so.",
+      "items": {
+        "type": "object",
+        "required": ["figure", "source"],
+        "properties": { "figure": { "type": "string", "minLength": 1 }, "source": { "type": "string", "minLength": 1 } },
+        "additionalProperties": false
+      }
+    },
     "created_at": { "type": "string", "format": "date-time" }
   },
   "additionalProperties": false

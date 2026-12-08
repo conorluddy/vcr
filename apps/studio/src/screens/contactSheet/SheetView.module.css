@@ -100,3 +100,8 @@
   font-size: var(--vcr-font-size-hint);
   color: var(--vcr-text-secondary);
 }
+
+/* The safe-zone overlay sits over the tile's frame, not its footer. */
+.tile {
+  position: relative;
+}

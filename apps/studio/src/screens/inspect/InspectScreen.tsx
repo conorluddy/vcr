@@ -1,5 +1,6 @@
 import { Button, Kbd, Segmented } from "@vcr/design-system";
 import { useRef, useState } from "react";
+import { SafeZoneToggle } from "../../components/SafeZoneOverlay";
 import { createId, type RegionId } from "../../domain/ids";
 import type { StudioError } from "../../domain/result";
 import type { RegionRect, RoundStatus } from "../../domain/studio.types";
@@ -189,6 +190,7 @@ function InspectReady({
       >
         Hide overlays
       </Button>
+      <SafeZoneToggle guide={brief.safeZone} />
       <Button variant="secondary" glyph="↓" onClick={() => navigate({ ...route, name: "export" })}>
         Export
       </Button>

@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
-import { findingsForSample, markerTimes, mergeFindings, safeRectangle, sampleTimes } from "./findings.js";
+import { containerInsets, findingsForSample, markerTimes, mergeFindings, safeRectangle, sampleTimes } from "./findings.js";
 import type { PageMeasurement, SafeZone } from "./lint.types.js";
 
 const rail: SafeZone = { name: "test-9x16", width: 1080, height: 1920, inset: { top: 288, right: 192, bottom: 672, left: 65 }, tier: "heuristic", source: "test", verified: false };
-const emptyPage: PageMeasurement = { zeroHeightRoot: null, overflows: [], texts: [], hasCanvas: false, sceneTextBounds: null, textBoundsError: null };
-const context = { scene: "scene.html", t: 1, width: 1080, height: 1920, safeZone: rail };
+const emptyPage: PageMeasurement = { zeroHeightRoot: null, overflows: [], texts: [], hasCanvas: false, sceneTextBounds: null, containers: [], textBoundsError: null };
+const context = { scene: "scene.html", t: 1, width: 1080, height: 1920, safeZone: rail, minInsetPx: 32 };
 const textAt = (left: number, right: number, top = 600, bottom = 680) => ({ selector: "#title", text: "Final call", rect: { left, top, right, bottom } });
 
 describe("sample times", () => {
@@ -63,5 +63,26 @@ describe("merging samples", () => {
     const early = findingsForSample({ ...emptyPage, texts: [textAt(640, 900)] }, { ...context, t: 0 });
     const late = findingsForSample({ ...emptyPage, texts: [textAt(640, 982)] }, { ...context, t: 2 });
     expect(mergeFindings([...early, ...late])).toMatchObject([{ t: 2, measured: 982 }]);
+  });
+});
+
+describe("text inset inside declared containers", () => {
+  const card = { selector: "#card", rect: { left: 100, top: 400, right: 900, bottom: 1000 } };
+  const header = { selector: "#card > h2", text: "Header", rect: { left: 150, top: 423, right: 700, bottom: 480 } };
+
+  test("text closer than the minimum to its container's top edge is a TYPO-INSET finding with the measured gap", () => {
+    const findings = findingsForSample({ ...emptyPage, texts: [header], containers: [card] }, { ...context, safeZone: null });
+    expect(findings).toEqual([expect.objectContaining({ rule: "TYPO-INSET", selector: "#card", measured: 23, limit: 32, text: "Header" })]);
+  });
+
+  test("insets report all four gaps per container, passing or not", () => {
+    expect(containerInsets({ ...emptyPage, texts: [header], containers: [card] }, "scene.html", 1)).toEqual([{ scene: "scene.html", t: 1, container: "#card", top: 23, right: 200, bottom: 520, left: 50 }]);
+  });
+
+  test("text is measured against the smallest container around it, and text outside every container is ignored", () => {
+    const inner = { selector: "#inner", rect: { left: 140, top: 410, right: 720, bottom: 500 } };
+    const outside = { selector: "#caption", text: "Caption", rect: { left: 10, top: 10, right: 90, bottom: 40 } };
+    const insets = containerInsets({ ...emptyPage, texts: [header, outside], containers: [card, inner] }, "scene.html", 1);
+    expect(insets.map((inset) => inset.container)).toEqual(["#inner"]);
   });
 });

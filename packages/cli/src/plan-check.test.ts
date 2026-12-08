@@ -55,6 +55,17 @@ describe("plan checks", () => {
     expect(rulesOf(sheet)).toEqual(["STORY-TEXT-READTIME B01"]);
   });
 
+  test("on-screen numbers without claims warn STORY-CLAIM-SOURCE; sourced numbers and ratios do not", () => {
+    const sheet = cleanSheet();
+    sheet.beats[1]!.on_screen_text = "CONFIDENCE 0.94";
+    expect(rulesOf(sheet)).toEqual(["STORY-CLAIM-SOURCE B02"]);
+    sheet.beats[1]!.claims = ["metrics.json#confidence"];
+    expect(rulesOf(sheet)).toEqual([]);
+    sheet.beats[1]!.claims = [];
+    sheet.beats[1]!.on_screen_text = "Shot in 9:16";
+    expect(rulesOf(sheet)).toEqual([]);
+  });
+
   test("a series mandatory in no beat is a STORY-MANDATORY-MAP blocker", () => {
     const sheet = cleanSheet();
     delete sheet.beats[2]!.mandatories;

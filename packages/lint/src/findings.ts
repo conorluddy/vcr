@@ -1,5 +1,5 @@
 // Pure half of lint: page measurements in, findings out. No browser, so it is unit-tested directly.
-import type { LintFinding, PageMeasurement, Rectangle, SafeZone } from "./lint.types.js";
+import type { ContainerInsets, DeclaredContainer, LintFinding, PageMeasurement, Rectangle, SafeZone } from "./lint.types.js";
 
 // === TYPES ===
 
@@ -9,6 +9,16 @@ interface SampleContext {
   width: number;
   height: number;
   safeZone: SafeZone | null;
+  minInsetPx?: number | undefined;
+}
+
+type Edge = "top" | "right" | "bottom" | "left";
+const EDGES: Edge[] = ["top", "right", "bottom", "left"];
+
+interface TextBox {
+  selector: string;
+  text: string;
+  rect: Rectangle;
 }
 
 /** Sub-pixel layout and antialiasing should not count as a crossing. */
@@ -51,7 +61,7 @@ export function findingsForSample(measurement: PageMeasurement, context: SampleC
   for (const overflow of measurement.overflows) {
     findings.push({ ...base, selector: overflow.selector, rule: "overflow", measured: overflow.scrollSize, limit: overflow.clientSize, problem: `content is ${round(overflow.scrollSize - overflow.clientSize)} px ${overflow.axis === "y" ? "taller" : "wider"} than its box; shorten the copy, enlarge the box or reduce the type size`, verified: true });
   }
-  const textBoxes = [...measurement.texts, ...(measurement.sceneTextBounds ?? []).map((bound) => ({ selector: `textBounds:${bound.label}`, text: bound.label, rect: bound.rect }))];
+  const textBoxes = textBoxesOf(measurement);
   const frame: Rectangle = { left: 0, top: 0, right: context.width, bottom: context.height };
   const safe = context.safeZone ? safeRectangle(context.safeZone, context.width, context.height) : null;
   for (const box of textBoxes) {
@@ -66,7 +76,16 @@ export function findingsForSample(measurement: PageMeasurement, context: SampleC
       findings.push({ ...base, selector: box.selector, text, rule: "TYPO-SAFE", measured: crossing.measured, limit: crossing.limit, problem: `text ${crossing.edge} edge at ${round(crossing.measured)} px crosses the ${context.safeZone.name} safe edge at ${round(crossing.limit)} px`, verified: context.safeZone.verified });
     }
   }
+  findings.push(...insetFindings(textBoxes, measurement.containers, context));
   return findings;
+}
+
+/** The smallest text gap to each edge of every declared container that holds text, at one sample. */
+export function containerInsets(measurement: PageMeasurement, scene: string, t: number): ContainerInsets[] {
+  return [...textsByContainer(textBoxesOf(measurement), measurement.containers)].map(([container, texts]) => {
+    const gaps = Object.fromEntries(EDGES.map((edge) => [edge, round(Math.min(...texts.map((text) => edgeGap(text.rect, container.rect, edge))))])) as Record<Edge, number>;
+    return { scene, t, container: container.selector, ...gaps };
+  });
 }
 
 /** One finding per scene, selector and rule across samples, keeping the sample where it was worst. */
@@ -81,6 +100,49 @@ export function mergeFindings(findings: LintFinding[]): LintFinding[] {
 }
 
 // === PRIVATE HELPERS ===
+
+function textBoxesOf(measurement: PageMeasurement): TextBox[] {
+  return [...measurement.texts, ...(measurement.sceneTextBounds ?? []).map((bound) => ({ selector: `textBounds:${bound.label}`, text: bound.label, rect: bound.rect }))];
+}
+
+/** TYPO-INSET: for each container, the edge where its text comes closest, when that gap is under the minimum. */
+function insetFindings(textBoxes: TextBox[], containers: DeclaredContainer[], context: SampleContext): LintFinding[] {
+  const findings: LintFinding[] = [];
+  if (context.minInsetPx === undefined) return findings;
+  for (const [container, texts] of textsByContainer(textBoxes, containers)) {
+    const closest = texts.flatMap((text) => EDGES.map((edge) => ({ text, edge, gap: edgeGap(text.rect, container.rect, edge) }))).reduce((left, right) => (right.gap < left.gap ? right : left));
+    if (closest.gap >= context.minInsetPx - EDGE_TOLERANCE_PX) continue;
+    const text = closest.text.text.trim().slice(0, TEXT_PREVIEW_CHARACTERS);
+    findings.push({ scene: context.scene, t: context.t, selector: container.selector, text, rule: "TYPO-INSET", measured: round(closest.gap), limit: context.minInsetPx, problem: `text sits ${round(closest.gap)} px from the container's ${closest.edge} edge (rendered, after transforms); keep at least ${context.minInsetPx} px. If the container is scaled, its padding scales too`, verified: true });
+  }
+  return findings;
+}
+
+/** Each text goes to the smallest container around its centre, so nested cards measure against the innermost. */
+function textsByContainer(textBoxes: TextBox[], containers: DeclaredContainer[]): Map<DeclaredContainer, TextBox[]> {
+  const grouped = new Map<DeclaredContainer, TextBox[]>();
+  for (const text of textBoxes) {
+    const centreX = (text.rect.left + text.rect.right) / 2;
+    const centreY = (text.rect.top + text.rect.bottom) / 2;
+    const holding = containers.filter(({ rect }) => centreX >= rect.left && centreX <= rect.right && centreY >= rect.top && centreY <= rect.bottom);
+    if (holding.length === 0) continue;
+    const nearest = holding.reduce((left, right) => (area(right.rect) < area(left.rect) ? right : left));
+    grouped.set(nearest, [...(grouped.get(nearest) ?? []), text]);
+  }
+  return grouped;
+}
+
+/** Distance from the text to the container edge, inward positive. */
+function edgeGap(text: Rectangle, container: Rectangle, edge: Edge): number {
+  if (edge === "top") return text.top - container.top;
+  if (edge === "bottom") return container.bottom - text.bottom;
+  if (edge === "left") return text.left - container.left;
+  return container.right - text.right;
+}
+
+function area(rect: Rectangle): number {
+  return (rect.right - rect.left) * (rect.bottom - rect.top);
+}
 
 /** The edge of `rect` that goes furthest outside `bounds`, or null when it stays inside. */
 function worstCrossing(rect: Rectangle, bounds: Rectangle): { edge: "left" | "top" | "right" | "bottom"; measured: number; limit: number } | null {

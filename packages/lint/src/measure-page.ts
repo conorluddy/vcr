@@ -5,7 +5,7 @@ import type { PageMeasurement, Rectangle } from "./lint.types.js";
 // === PUBLIC API ===
 
 /** Measures the page as it is now (after a seek has settled). See PageMeasurement for each field. */
-export function measurePage(input: { overflowTolerancePx: number }): PageMeasurement {
+export function measurePage(input: { overflowTolerancePx: number; t: number }): PageMeasurement {
   const NON_LAYOUT_TAGS = new Set(["SCRIPT", "STYLE", "TEMPLATE", "LINK", "META", "NOSCRIPT"]);
   const isShown = (element: Element): boolean => element.checkVisibility({ opacityProperty: true, visibilityProperty: true });
 
@@ -66,7 +66,24 @@ export function measurePage(input: { overflowTolerancePx: number }): PageMeasure
     texts.push({ selector: selectorOf(parent), text: node.textContent, rect });
   }
 
-  const scene = (window as unknown as { __scene?: { textBounds?: () => unknown } }).__scene;
+  // getBoundingClientRect is the rendered box, after transforms, so a scaled card's padding shrinks with it.
+  const containers: PageMeasurement["containers"] = [];
+  for (const element of document.querySelectorAll("[data-vcr-role~='container']")) {
+    if (!isShown(element)) continue;
+    const box = element.getBoundingClientRect();
+    containers.push({ selector: selectorOf(element), rect: { left: box.left, top: box.top, right: box.right, bottom: box.bottom } });
+  }
+
+  const scene = (window as unknown as { __scene?: { textBounds?: () => unknown; regions?: (t: number) => unknown } }).__scene;
+  const regions = typeof scene?.regions === "function" ? scene.regions(input.t) : null;
+  if (Array.isArray(regions)) {
+    for (const region of regions as Array<Record<string, unknown>>) {
+      if (region?.["role"] !== "container" || !["x", "y", "width", "height"].every((key) => Number.isFinite(region[key]))) continue;
+      const [x, y, width, height] = [region["x"], region["y"], region["width"], region["height"]] as number[];
+      containers.push({ selector: `regions:${String(region["id"] ?? containers.length)}`, rect: { left: x!, top: y!, right: x! + width!, bottom: y! + height! } });
+    }
+  }
+
   let sceneTextBounds: PageMeasurement["sceneTextBounds"] = null;
   let textBoundsError: string | null = null;
   if (typeof scene?.textBounds === "function") {
@@ -78,5 +95,5 @@ export function measurePage(input: { overflowTolerancePx: number }): PageMeasure
     } else textBoundsError = "window.__scene.textBounds() must return an array of { x, y, width, height, label? } in CSS pixels";
   }
 
-  return { zeroHeightRoot, overflows, texts, hasCanvas: document.querySelector("canvas") !== null, sceneTextBounds, textBoundsError };
+  return { zeroHeightRoot, overflows, texts, hasCanvas: document.querySelector("canvas") !== null, sceneTextBounds, containers, textBoundsError };
 }

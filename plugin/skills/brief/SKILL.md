@@ -69,6 +69,7 @@ A one-off video may have only `brief.md`. A series, or any project with more tha
 - One objective, one proposition. If the person gives two, ask which one wins, or propose two videos.
 - The brief states values, and pillar rules own the checks. Cite rule IDs and never restate their thresholds.
 - Keep the brief to what reviewers judge against. Put notes and history in the person's own documents; reference material goes in the workspace inspiration library and the brief cites it by id.
+- Never invent a figure for on-screen copy: use the person's data and list its source in the beat's `claims`, or mark the copy as placeholder (`STORY-CLAIM-SOURCE`).
 - Never invent a mandatory, a claim or a source. Ask, or leave it out and say so.
 - A video brief never contradicts its series brief. If the video needs something the series forbids, change the series brief first (a new version, with the person's approval), or record a declared break.
 - Never write a real client, brand or product name into the harness. Briefs live in the workspace.

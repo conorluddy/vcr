@@ -157,7 +157,7 @@ export function referencesIndexDiagnostics(harnessRoot: string): Diagnostic[] {
 
 export function formatPillarRule(rule: PillarRule): string {
   const where = rule.origin === "rules.json" ? `references/${rule.pillar}/rules.json` : `references/${rule.pillar}/ knowledge base rules table`;
-  const planChecks = new Set(["STORY-BEAT-SUM", "STORY-WORD-BUDGET", "STORY-TEXT-READTIME", "STORY-MANDATORY-MAP", "STORY-VO-AIR", "STORY-HOOK-WINDOW"]);
+  const planChecks = new Set(["STORY-BEAT-SUM", "STORY-WORD-BUDGET", "STORY-TEXT-READTIME", "STORY-CLAIM-SOURCE", "STORY-MANDATORY-MAP", "STORY-VO-AIR", "STORY-HOOK-WINDOW"]);
   const notes = [rule.isDraftId ? "draft ID, renamed when the pillar gets rules.json" : "", rule.verified === false ? "figure unverified at source" : ""].filter(Boolean);
   return [
     `${rule.id}  (${where}${notes.length > 0 ? `; ${notes.join("; ")}` : ""})`,

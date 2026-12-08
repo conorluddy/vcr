@@ -24,6 +24,6 @@ it.each(["capture", "lint"] as const)("returns %s readiness diagnostics through 
   vi.mocked(lintScenes).mockRejectedValue(new Error(message));
   const result = command === "capture"
     ? await runCapture(roots, { sceneFile, outputDirectory: join(root, "output"), width: 128, height: 128, fps: 30, verifyDeterminism: false })
-    : await runLint(roots, { target: sceneFile, safeZoneName: "none", width: 128, height: 128, times: undefined, useMarkers: false, samples: 1, fps: 30 });
+    : await runLint(roots, { target: sceneFile, safeZoneName: "none", width: 128, height: 128, times: undefined, useMarkers: false, samples: 1, fps: 30, minInsetPx: 32 });
   expect(result).toMatchObject({ ok: false, error: { code: command === "capture" ? "CAPTURE_FAILED" : "LINT_FAILED", message } });
 });

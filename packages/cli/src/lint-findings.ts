@@ -22,7 +22,8 @@ const SEVERITY_ORDER: Severity[] = ["note", "minor", "major", "blocker"];
 export function findingDraftFromLint(finding: LintFinding, manifest: RenderManifest, safeZone: SafeZone | null, rulesVersion: string): FindingDraft {
   const frame = Math.min(manifest.duration_frames - 1, Math.max(0, Math.round(finding.t * manifest.fps)));
   const isSafeZone = finding.rule === "TYPO-SAFE";
-  const tier = isSafeZone ? safeZone?.tier : undefined;
+  // TYPO-INSET's threshold is a heuristic default in rules.json (or the person's --min-inset).
+  const tier = isSafeZone ? safeZone?.tier : finding.rule === "TYPO-INSET" ? "heuristic" : undefined;
   return {
     render_id: manifest.render_id,
     frame,
@@ -31,7 +32,7 @@ export function findingDraftFromLint(finding: LintFinding, manifest: RenderManif
     author: { kind: "agent", name: "vcr-lint" },
     source: "cli",
     selector: finding.selector,
-    ...(isSafeZone ? { rule_id: "TYPO-SAFE" } : {}),
+    ...(finding.rule.startsWith("TYPO-") ? { rule_id: finding.rule } : {}),
     kind: "measured",
     severity_basis: tier === "standard" ? "standard_rule" : tier === "platform" ? "platform_rule" : tier === "heuristic" ? "heuristic_rule" : "measured_rule",
     confidence: { value: 1, basis: "deterministic" },
@@ -59,7 +60,7 @@ export function writeLintFindings(videoDirectory: string, workspaceRoot: string,
  */
 function severityFor(finding: LintFinding, tier: SafeZone["tier"] | undefined): Severity {
   let severity: Severity = finding.rule === "overflow" ? "major" : "blocker";
-  if (finding.rule === "TYPO-SAFE" && tier === "heuristic") severity = "minor";
+  if (finding.rule.startsWith("TYPO-") && tier === "heuristic") severity = "minor";
   if (!finding.verified) severity = lower(severity, "major");
   return severity;
 }

@@ -1,6 +1,7 @@
 import { RegionOutline } from "@vcr/design-system";
 import { type PointerEvent, type RefObject, useRef } from "react";
 import { ArtworkCanvas } from "../../components/ArtworkCanvas";
+import { SafeZoneOverlay } from "../../components/SafeZoneOverlay";
 import type { RegionId } from "../../domain/ids";
 import type { Artwork, Brief, Region, RegionRect } from "../../domain/studio.types";
 import styles from "./Inspect.module.css";
@@ -126,6 +127,7 @@ export function InspectCanvas(props: InspectCanvasProps) {
           ) : (
             <div className={styles.artworkMissing}>Not generated yet</div>
           )}
+          <SafeZoneOverlay guide={brief.safeZone} />
           {isOverlayHidden ? null : (
             <div className={styles.overlay} aria-hidden="true">
               {regions.map((region) => (
