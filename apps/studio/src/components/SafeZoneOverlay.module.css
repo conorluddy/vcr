@@ -1,0 +1,32 @@
+.artboardFrame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Matches the design-system tile frame: padding plus a 1px border, then the artwork's aspect ratio. */
+.tileFrame {
+  position: absolute;
+  top: calc(var(--vcr-tile-padding) + 1px);
+  left: calc(var(--vcr-tile-padding) + 1px);
+  right: calc(var(--vcr-tile-padding) + 1px);
+  aspect-ratio: var(--variant-aspect-ratio);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.zone {
+  position: absolute;
+  border: 1px dashed var(--vcr-bone);
+  box-shadow: 0 0 0 9999px rgb(0 0 0 / 0.25);
+}
+
+.label {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-family: var(--font-vcr-mono);
+  font-size: 10px;
+  color: var(--vcr-bone);
+}

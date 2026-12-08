@@ -37,6 +37,17 @@ export interface Brief {
   canvas: CanvasSize;
   /** Upper limit on variants per round; the agent picks how many. */
   maxVariants: number;
+  /** The brief's safe-zone preset as fractions of the canvas; absent when the brief sets none. */
+  safeZone?: SafeZoneGuide | undefined;
+}
+
+/** Insets as fractions of the canvas, so the overlay scales with any display size. */
+export interface SafeZoneGuide {
+  name: string;
+  topFraction: number;
+  rightFraction: number;
+  bottomFraction: number;
+  leftFraction: number;
 }
 
 export interface CanvasSize {

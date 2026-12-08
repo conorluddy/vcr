@@ -45,6 +45,8 @@ export interface SessionBrief {
   canvas: { width_px: number; height_px: number };
   /** Upper limit on variants per round; the agent chooses how many up to it. Defaults to DEFAULT_MAX_VARIANTS. */
   max_variants?: number;
+  /** Safe-zone preset ID from references/typography/rules.json `safe_zones`, or "none". Set whenever the brief names a platform. */
+  safe_zone?: string;
   created_at: string;
 }
 
@@ -131,7 +133,17 @@ export interface VariantRecord {
   seed: number | null;
   /** Judgment IDs from earlier rounds this variant acts on; empty for a fresh direction. */
   responds_to: string[];
+  /** Where the variant's text sits, in brief canvas pixels; lets `round ready` check it against the brief's safe zone. */
+  text_boxes?: VariantTextBox[];
   created_at: string;
+}
+
+export interface VariantTextBox {
+  text: string;
+  x_px: number;
+  y_px: number;
+  width_px: number;
+  height_px: number;
 }
 
 // === JUDGMENTS (PRD-0001 judgment model) ===

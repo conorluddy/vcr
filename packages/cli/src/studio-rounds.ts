@@ -1,8 +1,9 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, watch, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { emptyJudgments, markRoundReady, ROUND_DIRECTORY_PATTERN, roundDirectoryName, SESSION_ID_PATTERN, SESSION_PATHS, SESSION_SCHEMA_VERSION, startRound, type JudgmentsRecord, type RoundRecord, type SessionBrief, type SessionIssue } from "@vcr/studio-session";
+import { emptyJudgments, markRoundReady, ROUND_DIRECTORY_PATTERN, roundDirectoryName, SESSION_ID_PATTERN, SESSION_PATHS, SESSION_SCHEMA_VERSION, startRound, type JudgmentsRecord, type RoundRecord, type SessionBrief, type SessionIssue, type VariantRecord } from "@vcr/studio-session";
 import { fail, ok, type Result } from "./result.types.js";
 import type { CommandOutput } from "./review-commands.js";
+import { checkSafeZoneName, checkVariantSafeZones, describeSafeZoneCheck } from "./studio-safe-zone.js";
 import { validateStudioSession } from "./validate.js";
 
 // `vcr studio` session commands: create a session folder, open and close rounds, read the person's feedback.
@@ -46,6 +47,8 @@ export function ensureStudioSession(context: StudioCommandContext, session: stri
   const directory = sessionDirectoryFor(context.workspaceRoot, session);
   const briefPath = join(directory, SESSION_PATHS.brief);
   const requested = briefInput as Record<string, unknown>;
+  const safeZoneName = checkSafeZoneName(context.harnessRoot, requested.safe_zone);
+  if (!safeZoneName.ok) return safeZoneName;
   if (existsSync(briefPath)) {
     const existing = readJson<Record<string, unknown>>(briefPath);
     if (!existing) return fail("STUDIO_BRIEF_CONFLICT", `${briefPath} is not valid JSON; fix or remove it.`);
@@ -82,15 +85,16 @@ export function newRound(context: StudioCommandContext, session: string): Result
   return ok(output({ session, round: number, path: roundDirectory, variants_path: variants }, roundDirectory));
 }
 
-/** rendering → ready: counts variants, checks the session, writes round.json and an empty judgments.json. */
-export function readyRound(context: StudioCommandContext, session: string, summary: string | undefined): Result<CommandOutput> {
+/** rendering → ready: counts variants, checks the session and the brief's safe zone, writes round.json and an empty judgments.json. */
+export async function readyRound(context: StudioCommandContext, session: string, summary: string | undefined): Promise<Result<CommandOutput>> {
   if (!summary || summary.trim() === "") return fail("STUDIO_ROUND_SUMMARY", "Supply --summary <text>: what changed since the last round and why.");
   const found = loadSession(context, session);
   if (!found.ok) return found;
   const latest = found.value.rounds.at(-1);
   if (!latest) return fail("STUDIO_ROUND_MISSING", `Session ${session} has no rounds; run \`vcr studio round new --session ${session}\`.`);
   const roundDirectory = join(found.value.directory, SESSION_PATHS.rounds, roundDirectoryName(latest.round.number));
-  const variantCount = countVariants(join(roundDirectory, SESSION_PATHS.variants));
+  const variantsDirectory = join(roundDirectory, SESSION_PATHS.variants);
+  const variantCount = countVariants(variantsDirectory);
   const ready = markRoundReady(latest.round, { variantCount, summary, at: context.now.toISOString() });
   if (!ready.ok) return fail(ready.error.code, ready.error.message, ready.error.retryable);
   const roundPath = join(roundDirectory, SESSION_PATHS.roundFile);
@@ -103,7 +107,12 @@ export function readyRound(context: StudioCommandContext, session: string, summa
     rmSync(judgmentsPath, { force: true });
     return failWithIssues("STUDIO_ROUND_INVALID", `Round ${latest.round.number} is not ready`, issues);
   }
-  return ok(output({ session, round: latest.round.number, status: "ready", variant_count: variantCount }, `round ${latest.round.number} ready with ${variantCount} variants`));
+  // Reported, not refused: the person may still want to judge a variant that crosses the zone.
+  const safeZone = await checkVariantSafeZones(context.harnessRoot, found.value.brief, variantsDirectory, readVariants(variantsDirectory));
+  if (!safeZone.ok) return safeZone;
+  const summaryLine = `round ${latest.round.number} ready with ${variantCount} variants`;
+  const text = safeZone.value ? `${summaryLine}\n${describeSafeZoneCheck(safeZone.value)}` : summaryLine;
+  return ok(output({ session, round: latest.round.number, status: "ready", variant_count: variantCount, safe_zone: safeZone.value }, text));
 }
 
 /** The latest round's feedback; with `wait`, blocks until a ready round is judged. */
@@ -157,6 +166,11 @@ function loadSession(context: StudioCommandContext, session: string): Result<{ d
 
 function countVariants(variantsDirectory: string): number {
   return existsSync(variantsDirectory) ? readdirSync(variantsDirectory).filter((name) => name.endsWith(".json")).length : 0;
+}
+
+function readVariants(variantsDirectory: string): VariantRecord[] {
+  if (!existsSync(variantsDirectory)) return [];
+  return readdirSync(variantsDirectory).filter((name) => name.endsWith(".json")).sort().flatMap((name) => readJson<VariantRecord>(join(variantsDirectory, name)) ?? []);
 }
 
 function sameBrief(existing: Record<string, unknown>, requested: Record<string, unknown>): boolean {

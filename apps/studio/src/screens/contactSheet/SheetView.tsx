@@ -1,6 +1,7 @@
 import { Kbd, Segmented, VariantTile } from "@vcr/design-system";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ReferenceStrip } from "../../components/References";
+import { SafeZoneOverlay, SafeZoneToggle } from "../../components/SafeZoneOverlay";
 import type { RoundId } from "../../domain/ids";
 import type { Round, Variant } from "../../domain/studio.types";
 import type { Navigate } from "../../routing/useRoute";
@@ -51,6 +52,7 @@ export function SheetView({ data, navigate }: { data: SheetData; navigate: Navig
         <span className={styles.state} role="status" aria-live="polite">
           {describeRoundState(round.status, variants.length)}
         </span>
+        <SafeZoneToggle guide={data.round.inputs.brief.safeZone} />
         <Segmented
           aria-label="Filter variants"
           options={[
@@ -99,16 +101,19 @@ function SheetTile({
 }) {
   const { brief } = data.round.inputs;
   return (
-    <VariantTile
-      data-variant-number={variant.number}
-      variantId={formatVariantLabel(variant.number)}
-      state="done"
-      src={variant.artwork.imageUrl}
-      aspectRatio={`${brief.canvas.widthPx} / ${brief.canvas.heightPx}`}
-      markCount={data.markCountByVariant.get(variant.id) ?? 0}
-      isSelected={isOpened}
-      onOpen={onOpen}
-    />
+    <div className={styles.tile}>
+      <VariantTile
+        data-variant-number={variant.number}
+        variantId={formatVariantLabel(variant.number)}
+        state="done"
+        src={variant.artwork.imageUrl}
+        aspectRatio={`${brief.canvas.widthPx} / ${brief.canvas.heightPx}`}
+        markCount={data.markCountByVariant.get(variant.id) ?? 0}
+        isSelected={isOpened}
+        onOpen={onOpen}
+      />
+      <SafeZoneOverlay guide={brief.safeZone} inset="tile" />
+    </div>
   );
 }
 

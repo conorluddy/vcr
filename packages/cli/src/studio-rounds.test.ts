@@ -18,11 +18,11 @@ function fixtureWorkspace(): { root: string; context: StudioCommandContext } {
 }
 
 /** A round in rendering with one real variant copied from the fixture. */
-function addRenderedVariant(root: string, session: string, round: string): void {
+function addRenderedVariant(root: string, session: string, round: string, textBoxes?: unknown[]): void {
   const variants = join(root, "studio", session, "rounds", round, "variants");
   cpSync(join(FIXTURE_SESSION, "rounds/01/variants/v01.png"), join(variants, "v01.png"));
   const record = JSON.parse(readFileSync(join(FIXTURE_SESSION, "rounds/01/variants/v01.json"), "utf8"));
-  writeFileSync(join(variants, "v01.json"), JSON.stringify({ ...record, responds_to: [] }));
+  writeFileSync(join(variants, "v01.json"), JSON.stringify({ ...record, responds_to: [], ...(textBoxes ? { text_boxes: textBoxes } : {}) }));
 }
 
 describe("vcr studio --session --input", () => {
@@ -74,45 +74,70 @@ describe("vcr studio round new", () => {
   });
 });
 
-describe("vcr studio round ready", () => {
-  test("counts variants, writes an empty judgments file and marks the round ready", () => {
+describe("vcr studio round ready", async () => {
+  test("counts variants, writes an empty judgments file and marks the round ready", async () => {
     const { root } = createFixtureWorkspace();
     const context = contextFor(root);
     ensureStudioSession(context, "poster", BRIEF);
     newRound(context, "poster");
     addRenderedVariant(root, "poster", "01");
-    const result = readyRound(context, "poster", "First look.");
+    const result = await readyRound(context, "poster", "First look.");
     expect(result).toMatchObject({ ok: true, value: { json: { round: 1, variant_count: 1, status: "ready" } } });
     expect(JSON.parse(readFileSync(join(root, "studio/poster/rounds/01/judgments.json"), "utf8"))).toMatchObject({ round: 1, locked: false, judgments: [] });
   });
 
-  test("a round with no variants stays rendering", () => {
+  test("a round with no variants stays rendering", async () => {
     const { root } = createFixtureWorkspace();
     const context = contextFor(root);
     ensureStudioSession(context, "poster", BRIEF);
     newRound(context, "poster");
-    expect(readyRound(context, "poster", "Nothing.")).toMatchObject({ ok: false, error: { code: "STUDIO_ROUND_LIMIT" } });
+    expect(await readyRound(context, "poster", "Nothing.")).toMatchObject({ ok: false, error: { code: "STUDIO_ROUND_LIMIT" } });
     expect(JSON.parse(readFileSync(join(root, "studio/poster/rounds/01/round.json"), "utf8")).status).toBe("rendering");
   });
 
-  test("needs a summary", () => {
+  test("needs a summary", async () => {
     const { root } = createFixtureWorkspace();
     const context = contextFor(root);
     ensureStudioSession(context, "poster", BRIEF);
     newRound(context, "poster");
-    expect(readyRound(context, "poster", " ")).toMatchObject({ ok: false, error: { code: "STUDIO_ROUND_SUMMARY" } });
+    expect(await readyRound(context, "poster", " ")).toMatchObject({ ok: false, error: { code: "STUDIO_ROUND_SUMMARY" } });
   });
 
-  test("a variant record without its image is reported and the round is restored", () => {
+  test("a variant record without its image is reported and the round is restored", async () => {
     const { root } = createFixtureWorkspace();
     const context = contextFor(root);
     ensureStudioSession(context, "poster", BRIEF);
     newRound(context, "poster");
     addRenderedVariant(root, "poster", "01");
     rmSync(join(root, "studio/poster/rounds/01/variants/v01.png"));
-    const result = readyRound(context, "poster", "Broken.");
+    const result = await readyRound(context, "poster", "Broken.");
     expect(result).toMatchObject({ ok: false, error: { code: "STUDIO_ROUND_INVALID" } });
     expect(existsSync(join(root, "studio/poster/rounds/01/judgments.json"))).toBe(false);
+  });
+
+  test("a tiktok brief reports variant text that crosses the bottom safe edge at y = 1248", async () => {
+    const { root } = createFixtureWorkspace();
+    const context = contextFor(root);
+    ensureStudioSession(context, "social", { ...BRIEF, canvas: { width_px: 1080, height_px: 1920 }, safe_zone: "tiktok" });
+    newRound(context, "social");
+    addRenderedVariant(root, "social", "01", [{ text: "Swipe up", x_px: 100, y_px: 1200, width_px: 600, height_px: 120 }]);
+    const result = await readyRound(context, "social", "First look.");
+    expect(result).toMatchObject({ ok: true, value: { json: { status: "ready", safe_zone: { safe_zone: "tiktok", crossings: [{ variant: "v01", edge: "bottom", measured_px: 1320, limit_px: 1248 }], unchecked: [] } } } });
+  });
+
+  test("a variant with no text boxes or sidecar is listed as unchecked", async () => {
+    const { root } = createFixtureWorkspace();
+    const context = contextFor(root);
+    ensureStudioSession(context, "social", { ...BRIEF, canvas: { width_px: 1080, height_px: 1920 }, safe_zone: "tiktok" });
+    newRound(context, "social");
+    addRenderedVariant(root, "social", "01");
+    const result = await readyRound(context, "social", "First look.");
+    expect(result).toMatchObject({ ok: true, value: { json: { safe_zone: { crossings: [], unchecked: ["v01"] } } } });
+  });
+
+  test("an unknown safe-zone preset is refused when the session is created", () => {
+    const { root } = createFixtureWorkspace();
+    expect(ensureStudioSession(contextFor(root), "social", { ...BRIEF, safe_zone: "myspace" })).toMatchObject({ ok: false, error: { code: "UNKNOWN_SAFE_ZONE" } });
   });
 });
 
