@@ -1,7 +1,7 @@
 // Checks studio variant text against the brief's safe zone (TYPO-SAFE presets in references/typography/rules.json).
 // Variants are images, so text positions come from the variant JSON (`text_boxes`) or a sidecar <id>.svg/.html measured in Chromium.
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { lintScene, loadSafeZone, type Rectangle, type SafeZone } from "@vcr/lint";
 import type { SessionBrief, VariantRecord, VariantTextBox } from "@vcr/studio-session";
 import { fail, ok, type Result } from "./result.types.js";
@@ -96,7 +96,8 @@ async function measureSidecar(variant: string, sidecar: string, brief: SessionBr
   const source = readFileSync(sidecar, "utf8");
   const stub = `<script>window.__scene ??= { duration: 1, seek() {} };</script>`;
   const page = sidecar.endsWith(".svg") ? `<!doctype html><html><head>${stub}<style>body{margin:0}</style></head><body>${source.replace(/<\?xml[^>]*>/, "")}</body></html>` : `${stub}${source}`;
-  const wrapper = sidecar.replace(/\.(svg|html)$/, ".vcr-safe-zone-check.html");
+  // A dotfile beside the sidecar: hidden, obviously temporary, and relative assets still resolve.
+  const wrapper = join(dirname(sidecar), `.${basename(sidecar).replace(/\.(svg|html)$/, "")}.vcr-safe-zone-check.html`);
   writeFileSync(wrapper, page);
   try {
     const outcome = await lintScene({ sceneFile: wrapper, width: brief.canvas.width_px, height: brief.canvas.height_px, safeZone, samples: 1, fps: 1 }, sidecar);

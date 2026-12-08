@@ -1,4 +1,4 @@
-import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { ensureStudioSession, newRound, readFeedback, readyRound, type StudioCommandContext } from "./studio-rounds.js";
@@ -124,6 +124,19 @@ describe("vcr studio round ready", async () => {
     const result = await readyRound(context, "social", "First look.");
     expect(result).toMatchObject({ ok: true, value: { json: { status: "ready", safe_zone: { safe_zone: "tiktok", crossings: [{ variant: "v01", edge: "bottom", measured_px: 1320, limit_px: 1248 }], unchecked: [] } } } });
   });
+
+  test("an HTML sidecar is measured in Chromium and its temporary wrapper is removed", async () => {
+    const { root } = createFixtureWorkspace();
+    const context = contextFor(root);
+    ensureStudioSession(context, "social", { ...BRIEF, canvas: { width_px: 1080, height_px: 1920 }, safe_zone: "tiktok" });
+    newRound(context, "social");
+    addRenderedVariant(root, "social", "01");
+    const variants = join(root, "studio/social/rounds/01/variants");
+    writeFileSync(join(variants, "v01.html"), `<body style="margin:0"><p style="position:absolute;left:100px;top:1200px;width:600px;font:48px sans-serif">Swipe up</p></body>`);
+    const result = await readyRound(context, "social", "First look.");
+    expect(result).toMatchObject({ ok: true, value: { json: { safe_zone: { unchecked: [] } } } });
+    expect(readdirSync(variants).filter((name) => name.includes("vcr-safe-zone-check"))).toEqual([]);
+  }, 60_000);
 
   test("a variant with no text boxes or sidecar is listed as unchecked", async () => {
     const { root } = createFixtureWorkspace();
