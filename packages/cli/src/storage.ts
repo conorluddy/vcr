@@ -138,6 +138,22 @@ export function planPruneEvidence(roots: StorageRoots, videoId: string, keep: nu
   return ok(toPlan("evidence", paths));
 }
 
+/**
+ * Plans removing a failed render's retained directory (manifest and evidence) once its output frames are
+ * gone. Refuses while frames remain, or when the render is approved, latest-cited by a live finding.
+ * An already-discarded render yields an empty plan, so repeating the command is safe.
+ */
+export function planDiscardRender(roots: StorageRoots, videoId: string, renderId: string): Result<DeletionPlan> {
+  const video = resolveVideo(roots.workspace, videoId);
+  if (!video.ok) return video;
+  const retainedPath = join(video.value.directory, REVIEW_PATHS.renders, renderId);
+  if (!existsSync(retainedPath)) return ok(toPlan("evidence", []));
+  const framesPath = join(roots.workspace, "output", ...video.value.videoId.split("/"), renderId);
+  if (existsSync(framesPath)) return fail("RENDER_FRAMES_PRESENT", `${renderId} still has output frames in ${displayPath(framesPath, roots.workspace)}. Discard only removes the retained manifest of a render whose frames are gone; delete the frames first with \`vcr storage clear output --video ${videoId} --render ${renderId} --yes\`.`);
+  if (protectedRenderIds(readVideoReview(video.value.directory, roots.workspace)).has(renderId)) return fail("RENDER_PROTECTED", `${renderId} is approved, cited by an open or addressed finding, or the latest retained render, so its manifest is evidence. Resolve or close the findings that cite it first.`);
+  return ok(toPlan("evidence", [retainedPath]));
+}
+
 /** Deletes exactly the planned paths. Idempotent: a path already gone is skipped. */
 export function applyPlan(plan: DeletionPlan): DeletionPlan {
   const applied = plan.deletions.filter((deletion) => existsSync(deletion.path) || isSymbolicLink(deletion.path));

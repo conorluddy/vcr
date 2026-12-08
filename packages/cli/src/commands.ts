@@ -343,6 +343,16 @@ export const COMMANDS: CommandSpec[] = [
     example: "vcr storage prune evidence --video demo/teaser --keep 3 --yes",
   },
   {
+    name: "storage discard",
+    argumentsHint: "<project>/<video>",
+    summary: "Remove a failed render's retained manifest after its output frames are gone; refuses approved, finding-cited and latest renders; --yes applies; repeating is safe",
+    flags: [
+      { name: "render", value: "id", description: "The render to discard", isRequired: true },
+      { name: "yes", description: "Apply the plan instead of printing it" },
+    ],
+    example: "vcr storage discard demo/teaser --render r-20261101T120000-aaaaaaa --yes",
+  },
+  {
     name: "setup capture",
     summary: "Plan (or with --yes, install) Playwright and Chromium into <VCR_HOME>/runtime",
     flags: [{ name: "yes", description: "Apply the plan instead of printing it" }],

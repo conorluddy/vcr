@@ -34,7 +34,7 @@ import { stagingDirectoryFor, writeRender } from "./render-manifest.js";
 import { runFindingsCommand, runReviewDecision } from "./review-commands.js";
 import { runInspirationCommand } from "./inspiration-commands.js";
 import { briefStatus, formatBriefStatus } from "./status.js";
-import { applyPlan, formatPlan, formatStorageReport, loadBudgets, planClear, planPruneEvidence, storageReport } from "./storage.js";
+import { applyPlan, formatPlan, formatStorageReport, loadBudgets, planClear, planDiscardRender, planPruneEvidence, storageReport } from "./storage.js";
 import type { TerminalIo } from "./approvals.js";
 import { createInterface } from "node:readline/promises";
 
@@ -77,7 +77,7 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
       const timeout = options.timeout === undefined ? DEFAULT_FEEDBACK_TIMEOUT_SECONDS : Number(text(options.timeout));
       if (!Number.isFinite(timeout) || timeout <= 0) return failWith({ code: "INVALID_ARGUMENT", message: "--timeout must be a positive number of seconds." }, asJson, 2);
       outcome = await readFeedback(context, session.value, { wait: options.wait === true, timeoutSeconds: timeout });
-    } else outcome = target === "new" ? newRound(context, session.value) : readyRound(context, session.value, text(options.summary));
+    } else outcome = target === "new" ? newRound(context, session.value) : await readyRound(context, session.value, text(options.summary));
     if (!outcome.ok) return failWith(outcome.error, asJson, outcome.error.code === "INVALID_ARGUMENT" ? 2 : 1);
     print(asJson || subcommand === "feedback" ? outcome.value.json : outcome.value.text);
     return 0;
@@ -173,7 +173,11 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
       const videoId = text(options["video"]);
       if (!videoId || counts.keep === undefined) return failWith({ code: "INVALID_ARGUMENT", message: "storage prune evidence needs --video <project>/<video> and --keep <n>" }, asJson, 2);
       plan = planPruneEvidence(storageRoots, videoId, counts.keep);
-    } else return failWith({ code: "INVALID_ARGUMENT", message: "Use vcr storage, vcr storage clear <class> or vcr storage prune evidence." }, asJson, 2);
+    } else if (subcommand === "discard" && target) {
+      const renderId = text(options["render"]);
+      if (!renderId) return failWith({ code: "INVALID_ARGUMENT", message: "storage discard needs <project>/<video> and --render <id>" }, asJson, 2);
+      plan = planDiscardRender(storageRoots, target, renderId);
+    } else return failWith({ code: "INVALID_ARGUMENT", message: "Use vcr storage, vcr storage clear <class>, vcr storage prune evidence or vcr storage discard <project>/<video> --render <id>." }, asJson, 2);
     if (!plan.ok) return failWith(plan.error, asJson, plan.error.code === "INVALID_ARGUMENT" ? 2 : 1);
     const isApplying = options["yes"] === true;
     const result = isApplying ? applyPlan(plan.value) : plan.value;

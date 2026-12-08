@@ -501,6 +501,19 @@ Reduce older retained revisions to manifest and contact sheet; keeps the latest,
 vcr storage prune evidence --video demo/teaser --keep 3 --yes
 ```
 
+## `vcr storage discard <project>/<video> --render id [--yes]`
+
+Remove a failed render's retained manifest after its output frames are gone; refuses approved, finding-cited and latest renders; --yes applies; repeating is safe
+
+| Flag | Description | Default |
+| --- | --- | --- |
+| `--render id` (required) | The render to discard |  |
+| `--yes` | Apply the plan instead of printing it |  |
+
+```sh
+vcr storage discard demo/teaser --render r-20261101T120000-aaaaaaa --yes
+```
+
 ## `vcr setup capture [--yes]`
 
 Plan (or with --yes, install) Playwright and Chromium into <VCR_HOME>/runtime
