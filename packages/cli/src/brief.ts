@@ -44,7 +44,6 @@ export interface VideoBriefLook {
   path: string;
   image: string;
   tool: string;
-  settings: Record<string, unknown>;
   judgments: string[];
 }
 
@@ -58,6 +57,9 @@ export interface ParsedVideoBrief {
 export const SERIES_BRIEF_FILE = "brief.json";
 export const VIDEO_BRIEF_FILE = "brief.md";
 export const VIDEO_BRIEF_SECTIONS = ["Objective", "Audience and placement", "Content", "Constraints", "Review notes"] as const;
+/** Front matter between `---` lines: [1] the lines, [2] the body. Shared with `vcr studio pick`. */
+export const FRONT_MATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
+const FLOW_MAPPING_LINE = /^[a-z_]+:\s*\{/;
 const FLASH_STRICTNESS: FlashProfile[] = ["wcag", "broadcast", "strict"];
 
 /**
@@ -65,12 +67,13 @@ const FLASH_STRICTNESS: FlashProfile[] = ["wcag", "broadcast", "strict"];
  * `key: [a, b]`, `key: {json object}` (a YAML flow mapping), or `key:` followed by `- item` lines. Anything else is an error, not a guess.
  */
 export function parseVideoBrief(markdown: string): Result<ParsedVideoBrief> {
-  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(markdown);
+  const match = FRONT_MATTER.exec(markdown);
   if (!match) return fail("INVALID_BRIEF", "brief.md must start with front matter between --- lines (video_id, deliverables, optional series_brief, flash_profile, route, confirmed, inspiration, look).");
   const frontMatter: Record<string, unknown> = {};
   let listKey: string | undefined;
   for (const [index, rawLine] of match[1]!.split(/\r?\n/).entries()) {
-    const line = rawLine.replace(/\s+#.*$/, "");
+    // A `{json}` value may hold " #" inside a string, so only other lines carry trailing comments.
+    const line = FLOW_MAPPING_LINE.test(rawLine) ? rawLine : rawLine.replace(/\s+#.*$/, "");
     if (line.trim() === "" || line.trim().startsWith("#")) continue;
     const item = /^\s+-\s+(.+)$/.exec(line);
     if (item && listKey) {

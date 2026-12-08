@@ -24,7 +24,19 @@ describe("vcr studio pick", () => {
     const { briefPath, context } = workspace();
     expect(pickStudioVariant(context, PICK)).toMatchObject({ ok: true, value: { json: { changed: true } } });
     const parsed = parseVideoBrief(readFileSync(briefPath, "utf8"));
-    expect(parsed).toMatchObject({ ok: true, value: { frontMatter: { look: { session: "demo", round: 1, variant: "v02", path: "studio/demo/rounds/01/variants/v02.json", image: "studio/demo/rounds/01/variants/v02.png", tool: "svg", settings: { layout: "split" }, judgments: ["j-01"] } } } });
+    expect(parsed).toMatchObject({ ok: true, value: { frontMatter: { look: { session: "demo", round: 1, variant: "v02", path: "studio/demo/rounds/01/variants/v02.json", image: "studio/demo/rounds/01/variants/v02.png", tool: "svg", judgments: ["j-01"] } } } });
+  });
+
+  test("a # inside a variant string survives the pick and the parse, including CRLF briefs", () => {
+    const { root, briefPath, context } = workspace();
+    const recordPath = join(root, "studio/demo/rounds/01/variants/v02.json");
+    const record = JSON.parse(readFileSync(recordPath, "utf8"));
+    writeFileAtomic(recordPath, JSON.stringify({ ...record, tool: "svg #2 draft" }));
+    writeFileAtomic(briefPath, BRIEF.replace(/\n/g, "\r\n"));
+    expect(pickStudioVariant(context, PICK)).toMatchObject({ ok: true });
+    const text = readFileSync(briefPath, "utf8");
+    expect(text).not.toMatch(/[^\r]\n/);
+    expect(parseVideoBrief(text)).toMatchObject({ ok: true, value: { frontMatter: { look: { tool: "svg #2 draft" } } } });
   });
 
   test("picking the same variant again changes nothing; another variant replaces it", () => {

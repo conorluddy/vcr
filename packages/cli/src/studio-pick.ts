@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { roundDirectoryName, SESSION_PATHS, VARIANT_ID_PATTERN, type JudgmentsRecord, type VariantRecord } from "@vcr/studio-session";
-import { parseVideoBrief, VIDEO_BRIEF_FILE, type VideoBriefLook } from "./brief.js";
+import { FRONT_MATTER, parseVideoBrief, VIDEO_BRIEF_FILE, type VideoBriefLook } from "./brief.js";
 import { writeFileAtomic } from "./repository.js";
 import { fail, ok, type Result } from "./result.types.js";
 import type { CommandOutput } from "./review-commands.js";
@@ -56,17 +56,17 @@ function readLook(workspaceRoot: string, request: StudioPickRequest): Result<Vid
   const judgments = readJson<JudgmentsRecord>(join(workspaceRoot, roundRelative, SESSION_PATHS.judgmentsFile));
   const regionIds = new Set((judgments?.regions ?? []).filter((region) => region.variant_id === variant).map((region) => region.id));
   const judgmentIds = (judgments?.judgments ?? []).filter((judgment) => regionIds.has(judgment.region_id)).map((judgment) => judgment.id);
-  return ok({ session, round, variant, path: variantRelative, image: join(roundRelative, record.image), tool: record.tool, settings: record.settings, judgments: judgmentIds });
+  return ok({ session, round, variant, path: variantRelative, image: join(roundRelative, record.image), tool: record.tool, judgments: judgmentIds });
 }
 
-/** Replaces an existing `look:` line in the front matter, or appends one before the closing `---`. */
+/** Replaces an existing `look:` line in the front matter, or appends one before the closing `---`; keeps the file's line endings. */
 function replaceLookLine(markdown: string, line: string): string {
-  const end = markdown.indexOf("\n---", 3);
-  const frontMatter = markdown.slice(0, end);
-  const rest = markdown.slice(end);
-  const lines = frontMatter.split("\n");
+  const match = FRONT_MATTER.exec(markdown);
+  if (!match) return markdown;
+  const newline = markdown.includes("\r\n") ? "\r\n" : "\n";
+  const lines = match[1]!.split(/\r?\n/);
   const index = lines.findIndex((candidate) => /^look:/.test(candidate));
   if (index === -1) lines.push(line);
   else lines[index] = line;
-  return lines.join("\n") + rest;
+  return `---${newline}${lines.join(newline)}${newline}---${newline}${match[2]}`;
 }

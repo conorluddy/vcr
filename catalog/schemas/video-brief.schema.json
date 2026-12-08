@@ -56,7 +56,7 @@
     "look": {
       "type": "object",
       "description": "The studio variant the person picked as this video's look (ADR 0014), written by `vcr studio pick` as one JSON line. The variant is the scene's first frame.",
-      "required": ["session", "round", "variant", "path", "image", "tool", "settings", "judgments"],
+      "required": ["session", "round", "variant", "path", "image", "tool", "judgments"],
       "properties": {
         "session": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$" },
         "round": { "type": "integer", "minimum": 1 },
@@ -64,7 +64,6 @@
         "path": { "type": "string", "pattern": "^studio/", "description": "The variant record, relative to the workspace; must exist" },
         "image": { "type": "string", "description": "The variant image, relative to the workspace" },
         "tool": { "type": "string" },
-        "settings": { "type": "object", "description": "Copied from the variant record: what remakes it" },
         "judgments": { "type": "array", "uniqueItems": true, "items": { "type": "string" }, "description": "Judgment ids the person left on this variant" }
       },
       "additionalProperties": false
