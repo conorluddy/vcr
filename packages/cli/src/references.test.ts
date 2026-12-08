@@ -70,7 +70,7 @@ describe("reference pillars", () => {
     expect(referencesIndexDiagnostics(fixture).map((diagnostic) => diagnostic.message)).toEqual(["references index is stale"]);
     expect(writeReferencesIndex(fixture, false)).toEqual({ ok: true, value: { wasStale: true, staleFiles: [REFERENCES_INDEX_PATH] } });
     expect(readFileSync(join(fixture, REFERENCES_INDEX_PATH), "utf8")).toContain("**Motion direction** `MOTION-`");
-  });
+  }, 20_000); // builds the index twice over a copy of the harness; passed 6.5 s on a loaded CI runner
 });
 
 
