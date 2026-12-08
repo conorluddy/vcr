@@ -116,6 +116,21 @@ Print the latest judged round (judgments, person note, round summary) as JSON; -
 vcr studio feedback --session poster-study --wait --timeout 900
 ```
 
+## `vcr studio pick --session slug --round n --variant id --video project/video`
+
+Record the variant the person chose as the video's look in its brief.md front matter (look:): path, image, tool, settings, round and judgment ids. Idempotent; picking another variant replaces it
+
+| Flag | Description | Default |
+| --- | --- | --- |
+| `--session slug` (required) | The studio session |  |
+| `--round n` (required) | The round the variant is in |  |
+| `--variant id` (required) | The variant id, e.g. v03 |  |
+| `--video project/video` (required) | The video whose brief.md receives the look |  |
+
+```sh
+vcr studio pick --session poster-study --round 2 --variant v03 --video demo/teaser
+```
+
 ## `vcr workspace init`
 
 Make this directory (or --workspace) a VCR workspace; idempotent

@@ -6,6 +6,7 @@ import { parsePreviewOptions, runPreview } from "./preview.js";
 import { COMMANDS, findCommand, findCommandGroup, formatCommandHelp, formatGlobalUsage, GLOBAL_FLAGS } from "./commands.js";
 import { DEFAULT_STUDIO_PORT, launchStudio } from "./studio.js";
 import { addStudioReference, annotateStudioReference, parseReferenceRole } from "./studio-references.js";
+import { pickStudioVariant } from "./studio-pick.js";
 import { checkSessionId, DEFAULT_FEEDBACK_TIMEOUT_SECONDS, FEEDBACK_TIMEOUT_EXIT_CODE, newRound, readFeedback, readyRound } from "./studio-rounds.js";
 import { buildCatalogIndex, formatToolStatusTable, writeCatalogIndex } from "./catalog.js";
 import { filterPillarRules, findPillarRule, formatPillarRule, formatPillarRuleList, loadPillarRules, loadPillars, readKnowledgeBaseSection, renderReferencesIndex, writeReferencesIndex } from "./references.js";
@@ -80,6 +81,20 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
     } else outcome = target === "new" ? newRound(context, session.value) : await readyRound(context, session.value, text(options.summary));
     if (!outcome.ok) return failWith(outcome.error, asJson, outcome.error.code === "INVALID_ARGUMENT" ? 2 : outcome.error.code === "STUDIO_FEEDBACK_TIMEOUT" ? FEEDBACK_TIMEOUT_EXIT_CODE : 1);
     print(asJson || subcommand === "feedback" ? outcome.value.json : outcome.value.text);
+    return 0;
+  }
+
+  if (command === "studio" && subcommand === "pick") {
+    const workspace = requireWorkspace(roots);
+    if (!workspace.ok) return failWith(workspace.error, asJson);
+    const session = checkSessionId(text(options.session));
+    if (!session.ok) return failWith(session.error, asJson, 2);
+    const variant = text(options.variant);
+    const videoId = text(options.video);
+    if (!variant || !videoId || options.round === undefined) return failWith({ code: "INVALID_ARGUMENT", message: "Usage: vcr studio pick --session <s> --round <n> --variant <id> --video <project>/<video>." }, asJson, 2);
+    const outcome = pickStudioVariant({ harnessRoot: repositoryRoot, workspaceRoot: workspace.value, now: new Date() }, { session: session.value, round: Number(text(options.round)), variant, videoId });
+    if (!outcome.ok) return failWith(outcome.error, asJson, outcome.error.code === "INVALID_ARGUMENT" ? 2 : 1);
+    print(asJson ? outcome.value.json : outcome.value.text);
     return 0;
   }
 

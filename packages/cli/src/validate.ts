@@ -209,6 +209,8 @@ function checkWorkspaceDocuments(check: Check, checkDocument: CheckDocument, wor
     const briefPath = join(directory, VIDEO_BRIEF_FILE);
     const videoBrief = existsSync(briefPath) ? checkVideoBrief(checkDocument, briefPath, videoId, seriesBrief, relative(workspaceRoot, briefPath)) : undefined;
     if (videoBrief) diagnostics.push(...videoBrief.diagnostics, ...inspirationCitationDiagnostics(videoBrief.frontMatter?.inspiration ?? [], inspirationIds, relative(workspaceRoot, briefPath), "/inspiration"));
+    const look = videoBrief?.frontMatter?.look;
+    if (look && !existsSync(join(workspaceRoot, look.path))) diagnostics.push({ severity: "error", file: relative(workspaceRoot, briefPath), path: "/look/path", message: `the picked look ${look.path} does not exist`, suggestion: `Restore the studio session, or pick again with \`vcr studio pick --session <s> --round <n> --variant <id> --video ${videoId}\`.` });
     const beatsPath = join(directory, BEAT_SHEET_FILE);
     const beats = existsSync(beatsPath) ? (check(beatsPath, "beatSheet") as BeatSheet | undefined) : undefined;
     if (beats) diagnostics.push(...beatSheetDiagnostics(beats, videoId, videoBrief?.frontMatter?.deliverables.map(deliverableFps), relative(workspaceRoot, beatsPath)));

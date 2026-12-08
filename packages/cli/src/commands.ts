@@ -102,6 +102,16 @@ export const COMMANDS: CommandSpec[] = [
     ],
     example: "vcr studio feedback --session poster-study --wait --timeout 900",
   },
+  {
+    name: "studio pick", summary: "Record the variant the person chose as the video's look in its brief.md front matter (look:): path, image, tool, settings, round and judgment ids. Idempotent; picking another variant replaces it",
+    flags: [
+      { name: "session", value: "slug", description: "The studio session", isRequired: true },
+      { name: "round", value: "n", description: "The round the variant is in", isRequired: true },
+      { name: "variant", value: "id", description: "The variant id, e.g. v03", isRequired: true },
+      { name: "video", value: "project/video", description: "The video whose brief.md receives the look", isRequired: true },
+    ],
+    example: "vcr studio pick --session poster-study --round 2 --variant v03 --video demo/teaser",
+  },
   { name: "workspace init", summary: "Make this directory (or --workspace) a VCR workspace; idempotent", flags: [], example: "vcr workspace init" },
   { name: "video init", argumentsHint: "<project>/<video>", summary: "Register a video: the project in vcr.json and project.json, plus its review/ directories; idempotent", flags: [], example: "vcr video init demo/teaser" },
   { name: "validate", summary: "Validate the workspace (in the harness repository: everything)", flags: [], example: "vcr validate --json" },
