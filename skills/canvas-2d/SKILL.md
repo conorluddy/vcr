@@ -53,6 +53,8 @@ start();
 ## Seeded randomness
 The fixture uses mulberry32; any small seeded generator works as long as it is recreated per frame. See `createSeededRandom` in `examples/canvas2d-capture/scene.html`.
 
+For layout iteration, show stills with `vcr preview <scene.html> --width W --height H --fps F --marker <ids>` (or `--at <seconds>`); keep `capture --verify` for after the person approves the layout, or for motion review.
+
 ## Troubleshooting
 - `--verify` reports a shuffled mismatch: check for a PRNG or other state that survives between draws, then see [Determinism pitfalls](../start/references/determinism.md).
 - Text renders in a fallback face in early frames: `window.__scene` was exposed before the font loaded.

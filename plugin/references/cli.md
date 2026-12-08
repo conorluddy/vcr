@@ -513,7 +513,7 @@ Plan (or with --yes, install) Playwright and Chromium into <VCR_HOME>/runtime
 vcr setup capture --yes
 ```
 
-## `vcr preview <scene.html> --width n --height n --fps n [--at t1,t2] [--marker id1,id2] [--neighbors n] [--serve-root dir]`
+## `vcr preview <scene.html> --width n --height n --fps n [--at t1,t2] [--marker id1,id2] [--neighbors n] [--serve-root dir] [--verify]`
 
 Capture selected frames from a browser scene and write a labelled contact sheet under output/previews/
 
@@ -526,6 +526,7 @@ Capture selected frames from a browser scene and write a labelled contact sheet 
 | `--marker id1,id2` | Comma-separated IDs from window.__scene.markers |  |
 | `--neighbors n` | Include this many frames on each side of each selection | `0` |
 | `--serve-root dir` | Ancestor directory to serve for shared assets | `<scene dir>` |
+| `--verify` | Recapture the frames in shuffled order and compare; exit 1 if any differ |  |
 
 ```sh
 vcr preview scene.html --width 1920 --height 1080 --fps 30 --at 10,18.25 --marker B03,B05 --neighbors 1

@@ -419,7 +419,7 @@ A typographic agent starts with the brief, medium, language, viewing size and de
 **Where it lands in VCR**
 - PRD §13 names a `typography` workflow skill. Layer 5 owns captions, platform safe areas and text overflow; Layer 6 owns review.
 - The split in this document maps onto the PRD's review rules. Numeric rules become automatic checks (L6-02). Judgement — tone, hierarchy, expression — becomes findings for review (L6-03). Self-review never counts as approval.
-- Neither layer has started, so the checks below are a specification, not shipped behaviour. The exception is `vcr lint`, which implements `TYPO-SAFE`, text overflow and text leaving the frame for browser scenes, using the presets in [rules.json](rules.json).
+- Neither layer has started, so the checks below are a specification, not shipped behaviour. The exception is `vcr lint`, which implements `TYPO-SAFE`, `TYPO-INSET`, text overflow and text leaving the frame for browser scenes, using the presets in [rules.json](rules.json).
 
 **What to generate from this file**
 - **Workflow skill** (`skills/typography/`, about 1.5k tokens): the creation process (§12), the critique process (§11), the rules for breaking rules (§7) and the lint list, trimmed to the task's medium. It cites rule IDs instead of copying numbers.
@@ -458,6 +458,7 @@ These are proposed checks, not implemented validation. Select a profile by mediu
 | `TYPO-RUNT` | Last line of a heading or title | not a single word and not under ~15% of the measure | heuristic | all |
 | `TYPO-RESILIENCE` | 200% zoom and WCAG 1.4.12 overrides | no clipping or overflow | standard | web pages only, not fixed-size frames |
 | `TYPO-SAFE` | Text boxes against safe-area rectangles | 16:9: EBU graphics safe 5%; 9:16: composite 288 top, 672 bottom, 65 left, 192 right; Meta 14/35/6 | standard (EBU) / heuristic (composite) / platform (Meta, unverified) | video |
+| `TYPO-INSET` | Rendered gap between text and each edge of its declared container, after transforms | no edge under 32 px on a 1080-wide frame (`--min-inset`) | heuristic | video |
 | `TYPO-CAPTION-CPS` | Caption reading speed | ≤20 cps adult, ≤17 children | platform | Netflix English (USA) profile; other languages/deliveries need their own profile |
 | `TYPO-CAPTION-LINES` | Characters per line and line count | ≤42 per line; ≤2 lines landscape; ≤3 vertical | standard (Netflix) / heuristic (BBC vertical, unverified) | selected caption delivery profile; vertical allowance unverified |
 | `TYPO-CAPTION-DURATION` | Event duration and gap | 5/6 s to 7 s; gap ≥2 frames | standard (duration) / heuristic (gap; no longer on Netflix's current pages) | selected caption delivery profile |
