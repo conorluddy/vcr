@@ -64,6 +64,12 @@ export async function launchStudio(harness: string, options: { session: string |
   const build = ensureStudioBuild(harness, options.rebuild);
   if (!build.ok) return build;
   if (options.serve) {
+    // The serve branch never returns, so the session must exist before it starts.
+    if (input) {
+      if (!options.workspaceRoot) return fail("WORKSPACE_NOT_FOUND", "A session brief is stored in a workspace. Run `vcr workspace init`, or pass --workspace <dir>.");
+      const written = writeSessionFromInput(harness, options, input, session!, references, inspirations, role.value);
+      if (!written.ok) return written;
+    }
     try { await serveStudio(build.value, port, options.workspaceRoot ? { harnessRoot: harness, workspaceRoot: options.workspaceRoot } : undefined); } catch (error) { return fail("STUDIO_SERVE_FAILED", `Could not listen on port ${port}: ${error}`); }
     return new Promise<never>(() => undefined);
   }
@@ -80,15 +86,8 @@ export async function launchStudio(harness: string, options: { session: string |
     if (!(await waitForStudioServer(origin))) return fail("STUDIO_SERVE_FAILED", `The studio server did not start on port ${port}. Another program may hold it; try --port <number>.`, true);
   }
   if (input) {
-    let brief: unknown;
-    try { brief = JSON.parse(readFileSync(input, "utf8")); } catch (error) { return fail("INVALID_ARGUMENT", `Could not read the brief ${input}: ${error}`); }
-    const context = { harnessRoot: harness, workspaceRoot: options.workspaceRoot!, now: new Date() } satisfies StudioCommandContext;
-    const created = ensureStudioSession(context, session!, brief);
-    if (!created.ok) return created;
-    for (const request of [...references.map((file) => ({ file })), ...inspirations.map((inspirationId) => ({ inspirationId }))]) {
-      const added = addStudioReference(context, session!, { ...request, role: role.value });
-      if (!added.ok) return added;
-    }
+    const written = writeSessionFromInput(harness, options, input, session!, references, inspirations, role.value);
+    if (!written.ok) return written;
   }
   const url = session ? `${origin}/?session=${session}` : origin + "/";
   if (!urlOnly) {
@@ -116,4 +115,17 @@ async function waitForStudioServer(origin: string) {
     await new Promise((done) => setTimeout(done, 100));
   }
   return false;
+}
+
+function writeSessionFromInput(harness: string, options: { workspaceRoot?: string }, input: string, session: string, references: string[], inspirations: string[], role: Parameters<typeof addStudioReference>[2]["role"]) {
+  let brief: unknown;
+  try { brief = JSON.parse(readFileSync(input, "utf8")); } catch (error) { return fail("INVALID_ARGUMENT", `Could not read the brief ${input}: ${error}`); }
+  const context = { harnessRoot: harness, workspaceRoot: options.workspaceRoot!, now: new Date() } satisfies StudioCommandContext;
+  const created = ensureStudioSession(context, session, brief);
+  if (!created.ok) return created;
+  for (const request of [...references.map((file) => ({ file })), ...inspirations.map((inspirationId) => ({ inspirationId }))]) {
+    const added = addStudioReference(context, session, { ...request, role });
+    if (!added.ok) return added;
+  }
+  return ok(undefined);
 }
