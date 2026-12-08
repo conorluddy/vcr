@@ -250,3 +250,15 @@ input,select {background:var(--surface);color:var(--ink);border:1px solid var(--
 #graph-legend p {margin:0 0 .45rem}
 #graph-legend ul {display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0;margin:.8rem 0 0}
 #graph-legend li::before {content:"●";color:var(--swatch);margin-right:.4rem}
+
+.studio-step {margin-top:1rem}
+.studio-step > summary {padding:.6rem 0;font-weight:650}
+.studio-step[open] > summary {margin-bottom:1rem}
+.studio-feedback {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:center}
+.poster-image {position:relative}
+.poster-pin {position:absolute;left:47%;top:33%;display:grid;place-items:center;width:1.8rem;height:1.8rem;border:2px solid #fff;border-radius:50%;background:#24212b;color:#fff;font: .8rem var(--font-vcr-mono);box-shadow:0 2px 6px #0006}
+.poster-toggle {max-width:38rem;margin:1.5rem 0;padding:.75rem;border:1px solid var(--rule)}
+.poster-toggle label {display:inline-flex;align-items:center;gap:.3rem;margin:0 1rem .75rem 0}
+.poster-toggle .toggle-after,.poster-toggle:has(label:nth-of-type(2) input:checked) .toggle-before {display:none}
+.poster-toggle:has(label:nth-of-type(2) input:checked) .toggle-after {display:block}
+@media(max-width:720px){.studio-feedback{grid-template-columns:1fr}.comparison{grid-template-columns:repeat(2,minmax(0,1fr))}}

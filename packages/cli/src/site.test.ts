@@ -94,10 +94,10 @@ describe("vcr site build", () => {
     expect(graph.links.map(link => link.relation)).toEqual(expect.arrayContaining(["Uses in a route", "Draws on", "Lists as a pairing"]));
   });
 
-  test("the session links its recorded decision to a pair of revisions", () => {
+  test("the session links its recorded decision to a visible headline revision", () => {
     const landing = pages.get(join(outputDirectory, "index.html"))!;
-    expect(landing).toContain("Split is closest; the headline needs more weight.");
-    expect(landing).toContain("poster-02-v02.svg");
+    expect(landing).toContain("Keep the split layout. Make the event name readable from across the room.");
+    expect(landing).toContain("poster-02-v01.svg");
     expect(landing).toContain("network.html#tool-svg");
     expect(pages.get(join(outputDirectory, "library.html"))).toContain('id="skill-studio"');
   });

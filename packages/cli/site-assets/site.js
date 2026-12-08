@@ -88,15 +88,6 @@ if (filters) {
   apply();
 }
 
-const revision = document.querySelector("#revision");
-if (revision) {
-  const revisions = [...document.querySelectorAll(".comparison .print")].slice(1);
-  function compare() {
-    revisions.forEach((figure, index) => { figure.hidden = index !== Number(revision.value); });
-  }
-  revision.addEventListener("change", compare);
-  compare();
-}
 function revealEntry() {
   const entry = document.getElementById(location.hash.slice(1));
   if (entry instanceof HTMLDetailsElement) entry.open = true;

@@ -72,9 +72,13 @@ for (const round of ["01", "02"]) {
     const cy = split ? 200 : centered ? 95 : 252;
     const ribbons = Array.from({ length: 19 }, (_, j) =>
       `<ellipse cx="0" cy="0" rx="72" ry="123" transform="rotate(${j * 6})" />`).join("");
-    const lines = centered ? [words.slice(0, 2).join(" "), words.slice(2).join(" ")] : words;
-    const size = centered ? 70 : 83;
-    const text = lines.map((line, j) => `<text x="${centered ? 320 : 38}" y="${(centered ? 273 : 115) + j * size}" text-anchor="${centered ? "middle" : "start"}">${line}</text>`).join("");
+    const revised = round === "02";
+    const lines = centered || (split && !revised)
+      ? [words.slice(0, 2).join(" "), words.slice(2).join(" ")]
+      : words;
+    const size = revised ? 101 : split ? 55 : centered ? 70 : 83;
+    const baseline = revised ? 118 : split ? 180 : centered ? 273 : 115;
+    const text = lines.map((line, j) => `<text x="${centered ? 320 : 38}" y="${baseline + j * size}" text-anchor="${centered ? "middle" : "start"}">${line}</text>`).join("");
     write(`poster-${round}-${id}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400"><rect width="640" height="400" fill="${paper}"/>${split ? `<rect x="398" width="242" height="400" fill="${ink}"/>` : ""}<g transform="translate(${cx} ${cy}) scale(${centered ? .65 : 1})" stroke="${split ? paper : ink}" stroke-width="2.6" fill="none">${ribbons}</g><g font-family="Helvetica Neue,Arial,sans-serif" font-size="${size}" font-weight="${weight}" letter-spacing="-4" fill="${ink}" stroke="${ink}" stroke-width="${weight === 900 ? 2.1 : weight === 800 ? .65 : 0}">${text}</g></svg>`);
   }
 }

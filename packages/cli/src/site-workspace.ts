@@ -9,28 +9,38 @@ export function renderSession(root: string) {
   const fixture = join(root, "packages/studio-session/fixtures/demo-session");
   const read = (file: string) => JSON.parse(readFileSync(join(fixture, file), "utf8"));
   const brief = read("brief.json");
-  const first = read("rounds/01/round.json");
-  const second = read("rounds/02/round.json");
-  function poster(round: string, index: number) {
-    const id = "v" + String(index + 1).padStart(2, "0");
-    const { settings } = read(`rounds/${round}/variants/${id}.json`);
-    const caption = settings.headline_weight ? `Split · weight ${settings.headline_weight}` : settings.layout;
-    return `<figure class="print"><img src="assets/poster-${round}-${id}.svg" alt="${esc(brief.required_copy.join(" "))}, ${esc(caption)} layout"><figcaption>${esc(caption)}</figcaption></figure>`;
+  const headline = esc(brief.required_copy.join(" "));
+  const feedback = "Keep the split layout. Make the event name readable from across the room.";
+  function poster(asset: string, caption: string, note = false) {
+    return `<figure class="print"><div class="poster-image"><img src="assets/poster-${asset}.svg" alt="${headline}. ${caption}.">${note ? '<span class="poster-pin" aria-hidden="true">1</span>' : ""}</div><figcaption>${caption}</figcaption></figure>`;
   }
   return layout("VCR · Design workspace", "", "map", `
     <section class="cover"><div><h1>An experimental workspace for AI-augmented design</h1>
     <p class="lede">Give your agent a brief. Review its design directions in Studio. Choose what changes next.</p>
-    <a class="button" href="#brief">Explore the demo session ↓</a></div>
-    <div><p class="label">Studio demo / Poster study</p>${poster("02", 1)}</div></section>
-    <section id="brief"><p class="label">Recorded session · Brief</p><h2>${esc(brief.title)}</h2><p>${esc(brief.direction)}</p>
-    <p>Required copy · “${esc(brief.required_copy.join(" "))}”</p><a href="library.html#skill-studio">How the Studio skill runs a round</a></section>
-    <section><h2>Three directions</h2><div class="prints">${Array.from({ length: first.variant_count }, (_, i) => poster("01", i)).join("")}</div>
-    <details open><summary>Read the designer’s feedback</summary><blockquote>${esc(first.person_note)}</blockquote>
-    <a href="library.html#pillar-typography">Explore the typography guidance</a></details></section>
-    <section><h2>Which weight would you keep?</h2><p>${esc(second.summary)}</p>
-    <label>Compare the original with <select id="revision"><option value="0">Weight 800</option><option value="1">Weight 900</option></select></label>
-    <div class="prints comparison">${poster("01", 1)}${Array.from({ length: second.variant_count }, (_, i) => poster("02", i)).join("")}</div>
-    <p><a href="tools/svg.html">SVG tool record</a> · <a href="network.html#tool-svg">See SVG’s connections</a></p></section>
+    <a class="button" href="#brief">Explore the Studio demo ↓</a></div>
+    <div><p class="label">Studio demo / Poster study</p>${poster("01-v02", "First-round proposal")}</div></section>
+    <section id="brief"><p class="label">Illustrative Studio replay</p><h2>The brief</h2>
+    <blockquote>Design a poster for an open studio night. The event name should be readable across the room.</blockquote>
+    <a href="library.html#skill-studio">How the Studio skill runs a round</a></section>
+    <section><h2>Round 1 · Three proposals</h2><div class="prints proposals">${poster("01-v01", "Stacked")}${poster("01-v02", "Split")}${poster("01-v03", "Centred")}</div>
+    <details class="studio-step"><summary>See what the designer chose</summary>
+      <div class="studio-feedback">${poster("01-v02", "Selected layout · Split", true)}
+        <div><p class="label">1 · Headline feedback</p><blockquote>${feedback}</blockquote>
+        <a href="library.html#pillar-typography">Explore the typography guidance</a></div>
+      </div>
+      <details class="studio-step"><summary>Reveal the next round</summary>
+        <h3>Round 2 · A headline you can read from farther away</h3>
+        <p>The revision keeps the split and palette. The event name now fills the left panel, with one word per line.</p>
+        <div class="prints comparison">${poster("01-v02", "Before · Small, two-line headline")}${poster("02-v01", "After · Large, three-line headline")}</div>
+        <fieldset class="poster-toggle"><legend>Compare in place</legend>
+          <label><input type="radio" name="poster-view" checked> Before</label>
+          <label><input type="radio" name="poster-view"> After</label>
+          <div class="toggle-before">${poster("01-v02", "Before")}</div>
+          <div class="toggle-after">${poster("02-v01", "After")}</div>
+        </fieldset>
+        <p><a href="tools/svg.html">SVG tool record</a> · <a href="network.html#tool-svg">See SVG’s connections</a></p>
+      </details>
+    </details></section>
     <section><h2>Start your own session</h2><p>In a VCR-enabled Claude Code or Codex workspace, ask your agent:</p><blockquote>Start a Studio session. Show me three poster directions and wait for my feedback.</blockquote></section>`);
 }
 
