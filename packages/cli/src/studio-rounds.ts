@@ -97,6 +97,9 @@ export async function readyRound(context: StudioCommandContext, session: string,
   const variantCount = countVariants(variantsDirectory);
   const ready = markRoundReady(latest.round, { variantCount, summary, at: context.now.toISOString() });
   if (!ready.ok) return fail(ready.error.code, ready.error.message, ready.error.retryable);
+  // Measured before any write, so a measuring failure leaves the round untouched. Reported, not refused: the person may still want to judge a variant that crosses the zone.
+  const safeZone = await checkVariantSafeZones(context.harnessRoot, found.value.brief, variantsDirectory, readVariants(variantsDirectory));
+  if (!safeZone.ok) return safeZone;
   const roundPath = join(roundDirectory, SESSION_PATHS.roundFile);
   const judgmentsPath = join(roundDirectory, SESSION_PATHS.judgmentsFile);
   writeJson(roundPath, ready.value);
@@ -107,18 +110,15 @@ export async function readyRound(context: StudioCommandContext, session: string,
     rmSync(judgmentsPath, { force: true });
     return failWithIssues("STUDIO_ROUND_INVALID", `Round ${latest.round.number} is not ready`, issues);
   }
-  // Reported, not refused: the person may still want to judge a variant that crosses the zone.
-  const safeZone = await checkVariantSafeZones(context.harnessRoot, found.value.brief, variantsDirectory, readVariants(variantsDirectory));
-  if (!safeZone.ok) return safeZone;
   const summaryLine = `round ${latest.round.number} ready with ${variantCount} variants`;
   const text = safeZone.value ? `${summaryLine}\n${describeSafeZoneCheck(safeZone.value)}` : summaryLine;
   return ok(output({ session, round: latest.round.number, status: "ready", variant_count: variantCount, safe_zone: safeZone.value }, text));
 }
 
-/** The latest round's feedback; with `wait`, blocks until a ready round is judged. */
 /** Exit code of `studio feedback --wait` when nobody has judged yet: not a failure, just run it again (0 ok, 1 failed, 2 bad arguments). */
 export const FEEDBACK_TIMEOUT_EXIT_CODE = 3;
 
+/** The latest round's feedback; with `wait`, blocks until a ready round is judged. */
 export async function readFeedback(context: StudioCommandContext, session: string, options: { wait: boolean; timeoutSeconds: number }): Promise<Result<CommandOutput>> {
   const read = (): Result<StudioFeedback | "pending"> => {
     const found = loadSession(context, session);

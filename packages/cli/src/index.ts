@@ -630,13 +630,14 @@ function text(value: string | true | undefined): string | undefined {
   return typeof value === "string" ? value : undefined;
 }
 
-/** A numeric flag: undefined when absent, NaN when present but not a positive number. */
+/** A numeric flag: undefined when absent, NaN when present but not zero or a positive number. */
 function optionalNonNegative(value: string | true | undefined): number | undefined {
   if (value === undefined) return undefined;
   const parsed = Number(value);
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : Number.NaN;
 }
 
+/** A numeric flag: undefined when absent, NaN when present but not a positive number. */
 function optionalPositive(value: string | true | undefined): number | undefined {
   if (value === undefined) return undefined;
   const parsed = Number(value);

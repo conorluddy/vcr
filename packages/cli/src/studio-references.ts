@@ -75,8 +75,9 @@ export function annotateStudioReference(context: StudioCommandContext, session: 
   const entry = manifest.references.find((candidate) => candidate.id === referenceId);
   if (!entry) return fail("STUDIO_REFERENCE_NOT_FOUND", `No reference "${referenceId}" in session ${session}. Known: ${manifest.references.map((candidate) => candidate.id).join(", ") || "none"}.`);
   const updated: ReferenceEntry = { ...entry, note };
-  if (entry.note !== note) writeJson(manifestPath, { ...manifest, references: manifest.references.map((candidate) => (candidate.id === referenceId ? updated : candidate)) });
-  return ok({ json: { session, reference: updated, changed: entry.note !== note }, text: `${entry.note !== note ? "annotated" : "already says this"}: reference ${referenceId} in session ${session}` } as CommandOutput);
+  const isChanged = entry.note !== note;
+  if (isChanged) writeJson(manifestPath, { ...manifest, references: manifest.references.map((candidate) => (candidate.id === referenceId ? updated : candidate)) });
+  return ok({ json: { session, reference: updated, changed: isChanged }, text: `${isChanged ? "annotated" : "already says this"}: reference ${referenceId} in session ${session}` } as CommandOutput);
 }
 
 // === PRIVATE HELPERS ===
