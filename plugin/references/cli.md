@@ -64,6 +64,19 @@ Copy one image into the session's references/ with its sha256 and provenance; th
 vcr studio reference add --session poster-study --file logo.png --role fixed --note "Do not redraw this"
 ```
 
+## `vcr studio reference annotate <reference-id> --session slug --note text`
+
+Set the person's own words (verbatim) on a reference added without a note; the same note again writes nothing
+
+| Flag | Description | Default |
+| --- | --- | --- |
+| `--session slug` (required) | The studio session |  |
+| `--note text` (required) | The person's own words about it; never an agent observation |  |
+
+```sh
+vcr studio reference annotate --session poster-study logo --note "Do not redraw this"
+```
+
 ## `vcr studio round new --session slug`
 
 Create the next studio round folder in rendering; refused until the latest round is judged. Prints the path (--json: round, path, variants_path)
@@ -91,13 +104,13 @@ vcr studio round ready --session poster-study --summary "Tightened the grid"
 
 ## `vcr studio feedback --session slug [--wait] [--timeout seconds]`
 
-Print the latest judged round (judgments, person note, round summary) as JSON; --wait blocks until a ready round is judged
+Print the latest judged round (judgments, person note, round summary) as JSON; --wait blocks until a ready round is judged. Exit 0 judged, 1 failure, 2 bad arguments, 3 --wait timed out (run it again)
 
 | Flag | Description | Default |
 | --- | --- | --- |
 | `--session slug` (required) | The studio session |  |
 | `--wait` | Block until the latest ready round is judged |  |
-| `--timeout seconds` | With --wait: give up after this long with a retryable error | `600` |
+| `--timeout seconds` | With --wait: give up after this long with a retryable error and exit code 3 | `600` |
 
 ```sh
 vcr studio feedback --session poster-study --wait --timeout 900

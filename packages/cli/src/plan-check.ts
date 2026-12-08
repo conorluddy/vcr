@@ -109,6 +109,7 @@ export function checkPlan(sheet: BeatSheet, seriesBrief: SeriesBrief | undefined
     ...wordBudgetFindings(sheet, thresholds.narrationMaxWpm, finding),
     ...readTimeFindings(sheet, thresholds.readTime, finding),
     ...mandatoryMapFindings(sheet, seriesBrief, finding),
+    ...claimSourceFindings(sheet, finding),
     ...voAirFindings(sheet, finding),
     ...hookWindowFindings(sheet, thresholds, finding),
   ];
@@ -173,6 +174,14 @@ function readTimeFindings(sheet: BeatSheet, model: ReadTimeModel, finding: MakeF
     const required = Math.max(model.min_hold_s, model.per_word_s * words + model.base_s);
     if (beat.duration_s >= required) return [];
     return [finding("STORY-TEXT-READTIME", "major", `${beat.id}: ${words} words on screen for ${beat.duration_s} s; TYPO-HOLD needs ${required.toFixed(2)} s.`, { metric: "beat_duration_s", value: beat.duration_s, threshold: Number(required.toFixed(3)) }, beat.id)];
+  });
+}
+
+function claimSourceFindings(sheet: BeatSheet, finding: MakeFinding): PlanFinding[] {
+  return sheet.beats.flatMap((beat) => {
+    const hasFigure = beat.on_screen_text !== null && /\d/.test(beat.on_screen_text.replace(/\d+:\d+/g, ""));
+    if (!hasFigure || (beat.claims ?? []).length > 0) return [];
+    return [finding("STORY-CLAIM-SOURCE", "major", `${beat.id}: on-screen text "${beat.on_screen_text}" carries a number but the beat has no claims. Cite its source in claims, use the person's data, or mark the copy as placeholder.`, { metric: "claims", value: 0, threshold: 1 }, beat.id)];
   });
 }
 

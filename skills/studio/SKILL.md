@@ -18,7 +18,7 @@ Not for video or motion (use `start`). Needs stills only: if the brief wants ani
 5. **Render.** For each variant write `<variants_path>/<id>.png` at exactly the brief canvas size, then `<id>.json` beside it: `schema_version` "1.0.0", `id` (matches the file stem), `number` (1-based, unique, contiguous), `image` (`variants/<id>.png`), `tool` (catalogue id), `settings` (whatever remakes it: fonts, palette, layout parameters), `seed` (or null), `responds_to` (judgment ids this variant acts on; `[]` for a fresh direction), `created_at`, and with a `safe_zone`, `text_boxes` (`text`, `x_px`, `y_px`, `width_px`, `height_px` in canvas pixels) or a `<id>.svg`/`<id>.html` sidecar so its text can be checked; `round ready` lists crossings and any variant it could not check. Required copy verbatim in every variant. The person sees each land as you write it.
 6. **Check, then ready.** Look at every variant at full size, not a contact sheet: thumbnails hide overlapping labels, clipped text and type colliding with shapes. Check each line of required copy is present and legible, nothing overlaps unintentionally, and nothing is clipped at the edges. Re-render what fails. Then run `vcr studio round ready --session <slug> --summary "<what changed since last round, why, and why this many variants>"`. It validates the round; fix what it reports and rerun.
 7. **Hand over.** Tell the person the studio URL (`vcr studio --session <slug> --print-url`) and to judge, then press **Send to agent**. Do not guess at their taste while waiting.
-8. **Wait.** `vcr studio feedback --session <slug> --wait --timeout 900 --json`. On the retryable timeout error, tell the person you are still waiting and run it again. It returns the round summary, `person_note`, regions (rects in image pixels, `element_label`) and judgments (`rating` 0-5, `note`, `category` name and guidance).
+8. **Wait.** `vcr studio feedback --session <slug> --wait --timeout 900 --json`. On the timeout (exit code 3, retryable error; 1 is a real failure), tell the person you are still waiting and run it again. It returns the round summary, `person_note`, regions (rects in image pixels, `element_label`) and judgments (`rating` 0-5, `note`, `category` name and guidance).
 9. **Next round.** Back to step 4. Stop when the person says they are done; then name the variant they chose, with its round and id, and leave the folder as it is.
 
 ## Turning judgments into a round
@@ -30,6 +30,7 @@ Not for video or motion (use `start`). Needs stills only: if the brief wants ani
 - **`person_note`:** applies to the whole round and outranks your reading of the ratings.
 - Conflicting judgments (same trait liked in one place, disliked in another): resolve by region, and say so in the summary.
 - Never invent a judgment id; use only ids in `judgments.json`.
+- Never invent figures on a variant. Use the person's data and list each in the variant's `claims` (`{figure, source}`), or mark the copy as placeholder.
 
 ## Round size
 
@@ -50,4 +51,4 @@ A variant record: `{"schema_version":"1.0.0","id":"v01","number":1,"image":"vari
 
 ## References
 
-Whatever the person has added is in `references/references.json`; read it and the files before choosing a look. Add more with `vcr studio reference add --session <s> (--file <image> | --inspiration <item-id>) [--role fixed|guide] [--note "<their words>"]` (at creation: `vcr studio --session <s> --input brief.json --reference <image> --inspiration <item-id> --role fixed`; repeats are no-ops), and ask the person for a missing one rather than inventing a source.
+Whatever the person has added is in `references/references.json`; read it and the files before choosing a look. Add more with `vcr studio reference add --session <s> (--file <image> | --inspiration <item-id>) [--role fixed|guide] [--note "<their words>"]` (at creation: `vcr studio --session <s> --input brief.json --reference <image> --inspiration <item-id> --role fixed`; repeats are no-ops). If the person describes a reference afterwards, store their words verbatim with `vcr studio reference annotate --session <s> <reference-id> --note "<their words>"`. Ask the person for a missing one rather than inventing a source.

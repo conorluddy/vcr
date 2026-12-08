@@ -21,6 +21,7 @@ Run `vcr plan check --video <project>/<video> --json` (exit 1 on a blocker or ma
 - `STORY-BEAT-SUM`: beat durations against the brief's duration.
 - `STORY-WORD-BUDGET`: voice-over words against voice-over runtime.
 - `STORY-TEXT-READTIME`: on-screen text against its beat length.
+- `STORY-CLAIM-SOURCE`: on-screen numbers with no `claims` entry.
 - `STORY-MANDATORY-MAP`: each brief mandatory placed in a beat.
 - `STORY-VO-AIR`: beats with no voice-over.
 - `STORY-HOOK-WINDOW`: when the proposition beat starts.

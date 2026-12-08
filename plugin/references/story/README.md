@@ -38,6 +38,7 @@ The KB recommends a **VCR beat sheet JSON** (§4.2) as the source of truth for a
    | --- | --- |
    | `STORY-HOOK-WINDOW` | `PACE-HOOK-*` |
    | `STORY-TEXT-READTIME` | `TYPO-HOLD` |
+   | `STORY-CLAIM-SOURCE` | `claims` on the beat (numbers on screen) |
    | `STORY-BEAT-DENSITY` | `PACE-BEAT-*` |
    | `STORY-WORD-BUDGET` | `SOUND-NARRATION-WPM` |
    | `STORY-MUTED-LEGIBLE` | `PACE-SOUND-01` |

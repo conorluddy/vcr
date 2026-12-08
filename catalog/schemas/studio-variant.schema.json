@@ -30,6 +30,16 @@
         "additionalProperties": false
       }
     },
+    "claims": {
+      "type": "array",
+      "description": "A source for each figure shown in the variant; invented figures are placeholders and must say so.",
+      "items": {
+        "type": "object",
+        "required": ["figure", "source"],
+        "properties": { "figure": { "type": "string", "minLength": 1 }, "source": { "type": "string", "minLength": 1 } },
+        "additionalProperties": false
+      }
+    },
     "created_at": { "type": "string", "format": "date-time" }
   },
   "additionalProperties": false
