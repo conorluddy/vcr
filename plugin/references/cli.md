@@ -564,9 +564,9 @@ Capture a browser scene frame by frame; frames and report.json go to --out, or w
 vcr capture scene.html --width 1920 --height 1080 --fps 30 --verify
 ```
 
-## `vcr lint <scene.html|dir> --safe-zone preset [--at t1,t2] [--markers] [--samples n] [--width n] [--height n] [--fps n] [--video project/video] [--render id]`
+## `vcr lint <scene.html|dir> --safe-zone preset [--at t1,t2] [--markers] [--samples n] [--min-inset px] [--report-insets] [--width n] [--height n] [--fps n] [--video project/video] [--render id]`
 
-Check a browser scene's text against a safe zone, the frame edges and overflowing boxes at sampled times; exit 1 on findings
+Check a browser scene's text against a safe zone, the frame edges, its declared containers' insets and overflowing boxes at sampled times; exit 1 on findings
 
 | Flag | Description | Default |
 | --- | --- | --- |
@@ -574,6 +574,8 @@ Check a browser scene's text against a safe zone, the frame edges and overflowin
 | `--at t1,t2` | Sample at these times in seconds |  |
 | `--markers` | Sample at window.__scene.markers (seconds or { t, id, role }), e.g. just before each beat ends |  |
 | `--samples n` | Evenly spaced samples from 0 to the last frame | `8` |
+| `--min-inset px` | TYPO-INSET: rendered gap text must keep from each edge of its nearest data-vcr-role="container" (or regions(t) container) | `TYPO-INSET min_inset_px in references/typography/rules.json` |
+| `--report-insets` | Print all four measured text gaps per container at each sample, even when passing |  |
 | `--width n` | Viewport width in pixels; required with --safe-zone none | `the preset's canvas` |
 | `--height n` | Viewport height in pixels; required with --safe-zone none | `the preset's canvas` |
 | `--fps n` | Frames per second, for frame numbers and the last sample | `30, or the render's with --video` |

@@ -217,6 +217,7 @@ Existing commands keep their behaviour. `catalog build` and `doctor --record` ar
 - Examples become runnable outside the repository through `vcr example create <id>`, which scaffolds into the workspace (parent §14). They are no longer run in place against the pnpm workspace.
 - Marketplaces: `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` at the repository root, both with source `./plugin`. Precedent: `ios-simulator-skill`, installed from one repository into both hosts today.
 - The repository stays private. "Public later" means a licence plus either flipping visibility or splitting `plugin/` into its own repository, since clones currently carry `projects/` media.
+- Every version bump adds an entry to the root `CHANGELOG.md` (copied into `plugin/` by the build), even if it is "no functional changes".
 - One semver version for harness, catalogue and plugin. `vcr.json` pins `harness_version`; the CLI warns on a major mismatch (L1-05).
 
 ### 6.9 Prior art

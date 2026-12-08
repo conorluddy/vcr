@@ -62,6 +62,7 @@ export function buildPlugin(harnessRoot: string, outputDirectory = join(harnessR
   const bundled = bundleCli(harnessRoot, join(outputDirectory, "cli/vcr.mjs"));
   if (!bundled.ok) return bundled;
   for (const file of LICENSE_FILES) cpSync(join(harnessRoot, file), join(outputDirectory, file));
+  if (existsSync(join(harnessRoot, "CHANGELOG.md"))) cpSync(join(harnessRoot, "CHANGELOG.md"), join(outputDirectory, "CHANGELOG.md"));
   for (const entry of CATALOG_ENTRIES) cpSync(join(harnessRoot, "catalog", entry), join(outputDirectory, "catalog", entry), { recursive: true });
   // Distribution data stays equivalent to the readable source catalogue without its indentation cost.
   for (const file of listFiles(join(outputDirectory, "catalog")).filter((file) => file.endsWith(".json"))) {
