@@ -1,6 +1,6 @@
 ---
 name: rough-js
-description: Use Rough.js to add hand-sketched Canvas or SVG shapes to a browser scene. Load when the sketch appearance matters and you do not need a scene graph or animation system.
+description: Use Rough.js to add hand-sketched Canvas or SVG shapes to a browser scene. Load when the sketch appearance matters and you do not need a scene graph or animation system; for scene objects use Konva or Two.js, to animate SVG output use Anime.js.
 ---
 
 # Rough.js
@@ -21,12 +21,12 @@ The fixture used 4.6.6. Check availability with `vcr doctor`.
 ## Smoke test
 After `vcr example create roughjs-capture`, change to the destination it prints and run:
 ```sh
-./run.sh
+examples/roughjs-capture/run.sh
 # expect: roughjs-capture: OK
 ```
 Validated on macOS arm64 with Node 22.19.0, Rough.js 4.6.6, Playwright 1.64.1, and Chromium 156.0.8078.4 (2026-11-11). The fixture checks 90 1280×720 frames, shuffled/sequential equality, and alpha range 0–1 at frame 45.
 
-## Main API map
+## Capability map
 These are the documented entry points; only the Canvas calls marked **fixture-tested** were exercised by VCR evidence.
 
 | Area | Main surface | Status here |
@@ -37,6 +37,10 @@ These are the documented entry points; only the Canvas calls marked **fixture-te
 | Shape options | Per-shape options include `stroke`, `strokeWidth`, `fill`, `fillStyle`, `roughness`, `bowing`; pattern controls include `hachureGap` | Fixture uses stroke/fill, `fillStyle: 'hachure'` and `'solid'`, `roughness`, `bowing`, `strokeWidth`, `hachureGap` |
 
 The tested scene creates `const sketch = rough.canvas(canvas)`, then calls `sketch.rectangle(...)`, `sketch.ellipse(...)`, and `sketch.path(...)` after clearing and redrawing the canvas from `t`. It supplies `seed: 7` for deterministic hachure jitter. Dots, cross-hatch, zigzag, and dashed fills are untested; the fixture notes these use unseeded `Math.random` in the bundled build, so avoid them in seekable captures unless determinism is independently established.
+
+## Techniques and rules
+- `hand-drawn-sketch`, route `rough-canvas`: tested here (`vcr techniques info hand-drawn-sketch`). Seed every drawing (`FX-SEED-DECLARED`) and take time only from the scene's `t`, never the wall clock (`FX-NO-WALLCLOCK`).
+- `line-boil`, route `rough-seeded`: untested. The fixture holds one fixed seed; for boil, derive the seed from stepped time and hold it between steps (`FX-BOIL-STEPPED`). Read each rule with `vcr rules info <ID>`; thresholds belong to the rule, not this guide.
 
 ## Troubleshooting
 - If shuffled capture differs from sequential capture, check for unseeded randomness and ensure the canvas is cleared and redrawn wholly from the supplied time on every seek.
