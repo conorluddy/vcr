@@ -18383,7 +18383,7 @@
         "mannequin-js-pose-capture",
         "bvh-mocap-playback"
       ],
-      "documentation_status": "skill-verified",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
         "status": "validated",
@@ -18412,7 +18412,8 @@
       "checked_at": "2026-10-26",
       "source": "specifications/vcr-prd.md#appendix-a",
       "notes": [
-        "2026-11-04: Evidence scope (capability-graph G0 audit, specifications/spikes/capability-graph-g0.md): three-capture configures a transparent clear colour; run.sh prints frame 30's alpha min/max but neither asserts nor retains it. The run did not log the three version; the committed lockfile resolves 0.186.1 for ^0.186.1."
+        "2026-11-04: Evidence scope (capability-graph G0 audit, specifications/spikes/capability-graph-g0.md): three-capture configures a transparent clear colour; run.sh prints frame 30's alpha min/max but neither asserts nor retains it. The run did not log the three version; the committed lockfile resolves 0.186.1 for ^0.186.1.",
+        "2026-12-14: documentation_status set to skill-written: no recorded verification of the guide exists. The guide was last revised for coverage in #283; restore skill-verified only with a recorded verification."
       ]
     },
     {
