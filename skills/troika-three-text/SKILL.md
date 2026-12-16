@@ -40,7 +40,7 @@ examples/troika-three-text-sync/run.sh
 
 The script exits with that line only if its output matches the committed `expected/summary.json`: 8 glyphs, 32 glyph-bound and 32 caret values, and a repeated 640x360 PNG with the recorded SHA-256 `eb52d454b08412850ff2f85f7f7f5591443e4b2b49b479c520f86acc50d68058`. The hash is for this macOS arm64 and SwiftShader setup only.
 
-It waits for `Text.sync()`, checks eight glyphs and 32-value glyph/caret arrays, verifies nonempty bounds, and compares repeated PNG hashes. It runs on the recorded macOS arm64 setup with Chromium 156.0.8078.4 and SwiftShader.
+The fixture waits for `Text.sync()`, checks the glyph and caret arrays, verifies nonempty bounds, and compares repeated PNG hashes, on Chromium 156.0.8078.4 and SwiftShader.
 
 ## Sync and render
 
@@ -51,8 +51,8 @@ Call `sync(callback)` after changing text or layout properties before reading `t
 The technique record [`kinetic-type-stagger`](../../catalog/techniques/kinetic-type-stagger.json) lists a `troika-meshes` route that uses this tool. Nothing here has staggered glyphs: documentation only, no fixture.
 
 - Evidenced: after `sync()`, `textRenderInfo.glyphBounds` holds one rectangle per glyph (4 floats each; 8 glyphs gave 32 values), so per-glyph positions are readable from the laid-out text.
-- Untested: addressing a single glyph, or a word, as its own mesh, and driving its entrance from `t`. If the scene needs that, the technique's other routes (`waapi-seek` with `web-animations-api`, `anime-timeline` with `anime-js`) have fixtures for staggered DOM elements; use Troika only when the text must live in the 3D scene.
-- Rules: onset offsets quantise to frame boundaries (`TYPO-STAGGER-QUANT`) and stay even (`MOTION-CHOR-001`); look both up with `vcr rules info <ID>` rather than copying values. Keep the face local and shipped with the project (`TYPO-FONT-SHIP`) and confirm it loaded before the scene reports ready (`TYPO-FONT-READY`).
+- Untested: addressing a single glyph, or a word, as its own mesh, and driving its entrance from `t`. If the scene needs that, the technique's `waapi-seek` route (`web-animations-api`) has a fixture that staggers seven words of one line as DOM elements, and its `anime-timeline` route (`anime-js`) staggers dots, not text. Use Troika only when the text must live in the 3D scene.
+- Rules: onset offsets quantise to frame boundaries (`TYPO-STAGGER-QUANT`) and stay even (`MOTION-CHOR-001`, a provisional candidate rule); look both up with `vcr rules info <ID>` rather than copying values. Keep the face local and shipped with the project (`TYPO-FONT-SHIP`) and confirm it loaded before the scene reports ready (`TYPO-FONT-READY`).
 
 ## Troubleshooting
 
