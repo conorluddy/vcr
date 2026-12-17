@@ -1,6 +1,6 @@
 # VCR tool scout
 
-Body of the "VCR tool scout" claude.ai routine (nightly, 03:00 Europe/Dublin). The routine prompt only points here; edit this file through a PR to change what the scout does.
+Body of the "VCR tool scout" claude.ai routine (nightly, 03:00 Europe/Dublin; triage follows at 04:46). The routine prompt only points here; edit this file through a PR to change what the scout does.
 
 Weekly discovery scan for the VCR tooling catalogue (GitHub repo conorluddy/vcr). Goal: surface lesser-known, genuinely useful open-source repos and free CLI tools (think build123d-style long-tail finds) and open ONE pull request that adds them to the catalogue inbox. You are running unattended: make reasonable calls, don't ask questions. Never push to main directly; your inbox file lands by merging your own green PR (step 6). Never touch anything outside `prospects/inbox/`.
 

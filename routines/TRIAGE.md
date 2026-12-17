@@ -1,6 +1,6 @@
 # VCR lead triage
 
-Body of the "VCR lead triage" claude.ai routine (daily, 05:00 Europe/Dublin, after the scout). The routine prompt only points here; edit this file through a PR to change what it does.
+Body of the "VCR lead triage" claude.ai routine (daily, 04:46 Europe/Dublin, after the scout). The routine prompt only points here; edit this file through a PR to change what it does.
 
 Daily pass over the discovery inbox for the VCR tooling catalogue (GitHub repo conorluddy/vcr). The scout ([SCOUT.md](SCOUT.md)) adds leads to `prospects/inbox/`; this routine works them off. Goal: take the oldest untriaged leads, decide **assess**, **defer** or **retire** for each, write a `candidate` record with a documentation assessment for each **assess**, open one pull request, review it, fix what the review finds and merge it. You are running unattended: make reasonable calls, don't ask questions. Never push to main directly; changes land only by merging your own green PR (step 6).
 
