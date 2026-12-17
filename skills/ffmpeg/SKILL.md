@@ -1,6 +1,6 @@
 ---
 name: ffmpeg
-description: Encode, mux, filter, probe and assemble media with FFmpeg and ffprobe, including image sequences to video and alpha-preserving ProRes 4444. Use for any encode, mux, probe or filtergraph task; it is the delivery path for every renderer in VCR.
+description: Encode, mux, filter, probe and assemble media with FFmpeg and ffprobe, including image sequences to video and alpha-preserving ProRes 4444. Use for any encode, mux, probe or filtergraph task; it is the delivery path for every renderer in VCR. Not for high-quality GIF (use gifski), still-image drawing or compositing (use imagemagick) or shot detection (use pyscenedetect).
 ---
 
 # FFmpeg and ffprobe
@@ -84,6 +84,17 @@ ffmpeg -y -i in.mp4 -vf fps=30 frames/frame-%04d.png                            
 - `-framerate` on the input sets the sequence clock; `-r` on the output resamples. Use only `-framerate` for sequences.
 - Gaps break `%04d`; use `-pattern_type glob -i 'frames/*.png'` only when gaps are intended.
 - Durations round to the container timebase. Record the ffprobe duration; do not assume frames / fps.
+
+## Techniques
+Documentation-only: the fixture covers none of these. Each is a route in `catalog/techniques/` that ends in an FFmpeg step; the technique record owns the look and its craft rules (`vcr techniques info <id> --full`), this guide only the command.
+```text
+# duotone: grey, then map black and white to two colours (curves points are 0..1 per channel)
+ffmpeg -y -i in.mp4 -vf "format=gray,format=rgb24,curves=r='0/0.07 1/0.95':g='0/0.08 1/0.78':b='0/0.16 1/0.30'" -c:v libx264 -pix_fmt yuv420p out.mp4
+# film-grain: seeded noise as the last pass, so every render of the same input matches
+ffmpeg -y -i in.mp4 -vf "noise=alls=12:allf=t:all_seed=7" -c:v libx264 -pix_fmt yuv420p out.mp4
+```
+- `device-framing`: the frames-cli step hands over a recording; encode it with the Encode lines above.
+- `noise` flags per the filter docs: `t` varies the noise per frame, `u` makes it uniform rather than gaussian; with the seed set, repeat renders of the same input should match (untested here, check by hashing decoded frames, not the container).
 
 ## Troubleshooting
 - `height not divisible by 2`: see Encode.
