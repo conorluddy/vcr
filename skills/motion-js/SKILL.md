@@ -1,11 +1,11 @@
 ---
 name: motion-js
-description: Use Motion's React or JavaScript APIs for DOM animation in a browser scene. Load for imperative controls, motion values or component animation; the VCR recipe here covers stopped DOM controls seeked by explicit time.
+description: Use Motion's React or JavaScript APIs for DOM animation in a browser scene. Load for imperative controls, motion values or component animation; the VCR recipe here covers stopped DOM controls seeked by explicit time. Not for native SVG or low-level tweening (use anime-js or web-animations-api) or for springs as a settled recipe (use react-spring).
 ---
 
 # Motion for React and JavaScript
 
-Motion is a JavaScript and React animation library (`motion`, imported as `motion/react` for React). Its documented surface includes React components, imperative `animate()` controls, motion values, keyframes and springs, layout transitions, scroll-linked animation, gestures, presence, and SVG animation. Use the API map below to find documentation; it describes upstream capabilities, not validated VCR support.
+Motion is a JavaScript and React animation library (`motion`, imported as `motion/react` for React). Its documented surface includes React components, imperative `animate()` controls, motion values, keyframes and springs, layout transitions, scroll-linked animation, gestures, presence, and SVG animation. Use the API map below to find documentation; it describes upstream capabilities, not validated VCR support. The tested area is the imperative `animate()` / motion value row on a DOM `motion.div`; every other row is documented but untested.
 
 `vcr` means `pnpm vcr` in this repository and `node <plugin-root>/cli/vcr.mjs` in an installed plugin (the plugin root is two directories above this skill).
 
@@ -14,13 +14,7 @@ Motion is a JavaScript and React animation library (`motion`, imported as `motio
 - The VCR example uses stopped imperative controls for three DOM elements. For native SVG animation or low-level tweening, see Anime.js or the Web Animations API guides.
 - Motion remains the renderer's native API; VCR supplies capture, not a Motion adapter or shared timeline.
 
-## Validated VCR route
-
-Validated on macOS arm64 with Motion 14.12.0, React 19.3.1 and Playwright 1.64.1 (`examples/motion-capture`, 2026-11-12). The fixture renders three DOM `motion.div` elements whose styles use motion values. It seeks stopped `animate()` controls by assigning `.time = t`. `stop()` is necessary: a paused control otherwise keeps its frameloop active. This route produced 90 distinct transparent 1280×720 frames at 30 fps; shuffled seeks matched sequential hashes, frame 45 alpha ranged 0–1, and an idle probe saw zero rAF and `performance.now()` calls for 500 ms after seeks. Run `vcr example create motion-capture` and use the destination it prints; there run `./run.sh`. One run printed `motion-capture: OK (19.92 fps)`; measured fps varies by machine.
-
-This evidence covers that DOM route only. Layout/layoutId, presence, gestures, scroll, springs and `useSpring`, WAAPI acceleration, SSR optimized appear, React `initial`/`animate` props, random stagger, `motion/mini`, Three.js and vgpu entry points, other browsers/OSes, and motion quality beyond the inspected contact sheet are untested. No adapter is implemented.
-
-## API capability map
+## Capability map
 
 Upstream docs currently identify version 14.12.0. These links document Motion's API areas; they do not expand the VCR validation above.
 
@@ -44,14 +38,28 @@ The example also pins its VCR capture dependencies. `vcr doctor` reports machine
 
 ## Smoke test
 
-```text
-vcr example create motion-capture
-# In the destination path printed by the command:
-./run.sh
+Run from the repository root (`vcr example create motion-capture` copies the fixture elsewhere; run its `./run.sh` there):
+
+```sh
+examples/motion-capture/run.sh
+# expect: motion-capture: OK (<fps> fps); 90 distinct 1280x720 alpha frames at 30 fps, shuffled hashes equal sequential, frame 45 alpha 0 to 1
 ```
 
-`# expect:` sample output: `motion-capture: OK (19.92 fps)`. The fixture diffs its frame count, dimensions, frame diversity, shuffled-vs-sequential hashes and alpha range against its committed summary; the reported fps varies by machine.
+Only `<fps>` varies by machine (one run printed `19.92`). The script diffs frame count, dimensions, frame diversity, shuffled-vs-sequential hashes and alpha range against `expected/summary.json`.
 
+## Validated VCR route
+
+Validated on macOS arm64 with Motion 14.12.0, React 19.3.1 and Playwright 1.64.1 (`examples/motion-capture`, 2026-11-12). The fixture renders three DOM `motion.div` elements whose styles use motion values. It seeks stopped `animate()` controls by assigning `.time = t`. `stop()` is necessary: a paused control otherwise keeps its frameloop active. This route produced 90 distinct transparent 1280×720 frames at 30 fps; shuffled seeks matched sequential hashes, frame 45 alpha ranged 0–1, and an idle probe saw zero rAF and `performance.now()` calls for 500 ms after seeks. The fixture is `examples/motion-capture`; see Smoke test to run it.
+
+This evidence covers that DOM route only. Layout/layoutId, presence, gestures, scroll, springs and `useSpring`, WAAPI acceleration, SSR optimized appear, React `initial`/`animate` props, random stagger, `motion/mini`, Three.js and vgpu entry points, other browsers/OSes, and motion quality beyond the inspected contact sheet are untested. No adapter is implemented.
+
+## Motion rules
+
+Pillar rules (read each with `vcr rules info <ID>`; thresholds live there):
+
+- `MOTION-EASE-003`: the fixture's on-screen moves all use `easeInOut`; check any other curve against the rule.
+- `MOTION-SPR-001`: springs must be closed-form in `t`. The fixture's shuffled-equals-sequential hashes show that for tween controls only; springs and `useSpring` are untested, so run the same seek-repeat check before using them.
+- `MOTION-PROC-001`: judge motion from rendered frames at delivery fps, not from stills; the fixture's contact sheet inspection is the only review recorded.
 
 ## Troubleshooting
 - If capture hangs after a seek, stop the animation control after setting its time; the fixture found a paused control can keep its frame loop active.
