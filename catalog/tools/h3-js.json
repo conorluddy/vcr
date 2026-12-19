@@ -1,0 +1,60 @@
+{
+  "id": "h3-js",
+  "name": "h3-js",
+  "category": "A11. Maps and geodata",
+  "tier": "candidate",
+  "role": "H3 hexagonal cell ids",
+  "official_url": "https://github.com/uber/h3-js",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "geospatial",
+    "math-utilities"
+  ],
+  "notes": [
+    "2026-12-19: GitHub API was unreachable; tag v4.5.0 confirmed with git ls-remote."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-15-discovery.md",
+  "summary": "JavaScript build of Uber's H3 hexagonal global grid for Node and the browser: lat/lon to cell, cell to boundary, polygon fill, rings and resolution changes. Pure functions, so hex aggregations are repeatable inputs for deck-gl H3 layers or a three-globe scene.",
+  "use_when": [
+    "Aggregate points into hexagons on the globe for a deck-gl H3 layer or three-globe hex map",
+    "Need stable multi-resolution cells rather than d3 screen-space hexbins"
+  ],
+  "avoid_when": [
+    "Hexbins in screen space for a flat chart: use d3",
+    "Need exact equal-area cells: H3 cells vary in area and include twelve pentagons"
+  ],
+  "pairs_with": [
+    "deck-gl",
+    "three-globe",
+    "maplibre-native",
+    "mapshaper"
+  ],
+  "license": "Apache-2.0",
+  "install": {
+    "macos": "pnpm add h3-js (Python equivalent: uv pip install h3)",
+    "check_command": "node -e \"console.log(require('h3-js').latLngToCell(53.35,-6.26,7))\""
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "4.5.0 (npm); Python h3 4.5.1 (PyPI)",
+    "last_release": "2026-07-01 (npm 4.5.0)",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "Apache-2.0, npm 4.5.0 (2026-07-01), published since 2018, with a Python sibling released 2026-11-18. Produces the cell ids that deck-gl H3 layers consume and nothing catalogued generates.",
+    "sources": [
+      "https://registry.npmjs.org/h3-js",
+      "https://pypi.org/pypi/h3/json",
+      "https://raw.githubusercontent.com/uber/h3-js/master/LICENSE",
+      "https://github.com/uber/h3-js"
+    ]
+  }
+}

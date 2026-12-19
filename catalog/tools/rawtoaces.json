@@ -1,0 +1,58 @@
+{
+  "id": "rawtoaces",
+  "name": "rawtoaces",
+  "category": "A6. Image processing and colour",
+  "tier": "candidate",
+  "role": "Camera RAW to ACES",
+  "official_url": "https://github.com/AcademySoftwareFoundation/rawtoaces",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "raw-processing",
+    "colour-management"
+  ],
+  "notes": [
+    "2026-12-19: cameras without spectral data fall back to metadata matrices; byte-identical output across versions unverified."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-18-discovery.md",
+  "summary": "Academy Software Foundation CLI (with C++ and Python APIs) that converts camera RAW to ACES2065-1 image data in ACES container files, using measured camera spectral sensitivities where available and metadata matrices otherwise. The scene-linear ingest step for photographed plates and textures.",
+  "use_when": [
+    "Bring camera RAW plates or textures into an ACES pipeline before opencolorio",
+    "Need scene-linear output rather than a display-referred develop"
+  ],
+  "avoid_when": [
+    "Need a display-referred develop: use rawtherapee-cli",
+    "Pixels are already decoded: transform with opencolorio or openimageio-oiiotool"
+  ],
+  "pairs_with": [
+    "opencolorio",
+    "openexr",
+    "openimageio-oiiotool"
+  ],
+  "license": "Apache-2.0 (LICENSE, Homebrew formula)",
+  "install": {
+    "macos": "brew install rawtoaces (arm64 bottles; the formula bundles rawtoaces-data)",
+    "check_command": "rawtoaces --list-cameras"
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "2.3.0 (git tag v2.3.0, Homebrew)",
+    "last_release": "unverified",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "Apache-2.0 ASWF project; tag v2.3.0 with a Homebrew core formula whose test runs `rawtoaces --list-cameras`. Fills scene-linear RAW ingest ahead of opencolorio, where rawtherapee-cli is display-referred. Only useful with camera RAW input.",
+    "sources": [
+      "https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/r/rawtoaces.rb",
+      "https://raw.githubusercontent.com/AcademySoftwareFoundation/rawtoaces/HEAD/LICENSE",
+      "https://github.com/AcademySoftwareFoundation/rawtoaces"
+    ]
+  }
+}

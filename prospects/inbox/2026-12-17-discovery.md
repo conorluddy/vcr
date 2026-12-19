@@ -13,7 +13,8 @@ Summary line: 6 leads (0 in new categories).
 ## Leads
 
 ### Celesta (`celesta`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT OR Apache-2.0, tag v0.12.1, npm @celesta.studio/react first published 2026-12-13, 37 stars; the headless CLI is documented for Linux x64 only. Revisit when a release ships a headless export CLI for macOS arm64.
 - URL: https://github.com/celesta-studio/Celesta
 - Role: video written as React components (`useCurrentFrame()`, `interpolate`, `Sequence`) and drawn by a native Rust renderer on wgpu, with no headless browser. Exports MP4, transparent MOV or WebM, GIF and stills; ships a desktop app, a headless CLI and an MCP server.
 - Category: A5. Video, capture and delivery
@@ -27,7 +28,8 @@ Summary line: 6 leads (0 in new categories).
 - Found via: GitHub topic search `programmatic-video`, README, npm
 
 ### spessasynth_core (`spessasynth-core`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0, npm 4.4.16 (2026-12-07), 160 releases since 2024; README has a Node offline MIDI-to-WAV example with `audioToWav`. A SoundFont render with no native install, and the same engine for in-browser audio, where `fluidsynth` is native only.
 - URL: https://github.com/spessasus/spessasynth_core
 - Role: TypeScript library that reads and writes MIDI and SF2/SF3/DLS sound banks and synthesises MIDI offline to sample buffers, with `audioToWav` to write the WAV. The README carries a Node MIDI-to-WAV example. Includes reverb, chorus, delay and GS/XG effects.
 - Category: A9. Audio, music and speech
@@ -41,7 +43,8 @@ Summary line: 6 leads (0 in new categories).
 - Found via: GitHub topic search `soundfont`, README, npm
 
 ### OpenTimestamps client (`opentimestamps-client`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  LGPL-3.0-or-later (PyPI), 0.8.0 (2026-10-27), long-running project; `ots stamp/verify` CLI. Adds an independent existence-time proof for delivery masters that `c2patool` and `exiftool` do not give. Needs network; verify needs Bitcoin Core.
 - URL: https://github.com/opentimestamps/opentimestamps-client
 - Role: Python CLI (`ots`) that creates a detached `.ots` proof that a file existed by a given time, anchored to the Bitcoin blockchain through public calendar servers, and later upgrades, inspects and verifies that proof (`ots stamp`, `upgrade`, `info`, `verify`).
 - Category: A12. Captions, accessibility and provenance
@@ -55,7 +58,8 @@ Summary line: 6 leads (0 in new categories).
 - Found via: GitHub topic search `opentimestamps`, README, PyPI
 
 ### Let's Seal (`sealbot`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Apache-2.0, but npm sealbot 0.1.0 (2026-07-23) is the only release and sealing goes through a hosted service with an API key; `c2patool` plus the opentimestamps-client lead cover the parts locally. Revisit when sealbot publishes a release after 0.1.0 with a documented local sealing route.
 - URL: https://github.com/letsseal/letsseal
 - Role: `sealbot` CLI, REST API and self-hostable engine that seals a file in its native format: a C2PA manifest for images, video and audio, PAdES for PDF, a detached CMS signature for anything else. Each seal also gets an OpenTimestamps anchor and a transparency-log entry. `sealbot verify` checks a seal offline.
 - Category: A12. Captions, accessibility and provenance
@@ -69,7 +73,8 @@ Summary line: 6 leads (0 in new categories).
 - Found via: GitHub topic searches `opentimestamps` and `digital-signature`, README, npm
 
 ### EasyFrameCommand (`easy-frame`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  MIT, but no release or tag, 39 stars, macOS SwiftUI only and design changes need Swift edits. `open-assets` (assessed 2026-12-19) renders the same localised store set cross-platform from HTML templates.
 - URL: https://github.com/alschmut/EasyFrameCommand
 - Role: Swift command-line tool that turns raw App Store screenshots into framed marketing images for every locale and device from one `EasyFrame.json` (localised titles, gradient or mesh backgrounds), with the layout defined in a SwiftUI view. Device frames come from fastlane's `frameit-frames`.
 - Category: A5. Video, capture and delivery (app preview and device capture)
@@ -83,7 +88,8 @@ Summary line: 6 leads (0 in new categories).
 - Found via: GitHub topic search `fastlane`, README
 
 ### LatentScore (`latentscore`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  Apache-2.0 code, but PyPI 0.1.8 (2026-05-28), 46 stars, a torch install, model and mood-map terms unread; scout rejected it on 2026-12-11. `isobar` (assessed 2026-12-19) plus `fluidsynth` give an explicit, repeatable bed.
 - URL: https://github.com/prabal-rje/latentscore
 - Role: Python SDK and CLI that turns a text prompt into calm ambient music on the CPU. A text-embedding model picks a 34-field synth configuration from a map of 14,035 moods, and a procedural synthesiser renders it to WAV (`ls.render("morning coffee shop", duration=10.0).save("output.wav")`). A configuration can also be passed directly.
 - Category: A9. Audio, music and speech
