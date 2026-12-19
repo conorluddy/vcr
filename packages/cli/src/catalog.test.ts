@@ -35,16 +35,18 @@ describe("candidate and lead indexes", () => {
       tool("card-b", { category: "A10. Other" }),
       tool("card-a"),
       tool("routable", { tier: "catalogued" }),
+      tool("blocked", { validation: { status: "blocked", evidence: [{ date: "2026-12-19" }] } }),
     ],
   };
 
   test("a candidate with neither evidence nor a guide is card-only", () => {
-    expect(index.resources.map((entry) => [entry.id, isCardOnlyCandidate(entry)])).toEqual([["guided", false], ["proven", false], ["card-b", true], ["card-a", true], ["routable", false]]);
+    expect(index.resources.map((entry) => [entry.id, isCardOnlyCandidate(entry)])).toEqual([["guided", false], ["proven", false], ["card-b", true], ["card-a", true], ["routable", false], ["blocked", false]]);
   });
 
   test("CANDIDATES.md keeps proven or guided candidates and LEADS.md takes the rest, by category", () => {
     const candidates = renderCandidatesIndex(index, "/nonexistent");
-    expect(candidates).toContain("## candidate (2)");
+    expect(candidates).toContain("## candidate (3)");
+    expect(candidates).toContain("`blocked`");
     expect(candidates).toContain("`guided`");
     expect(candidates).not.toContain("`card-a`");
     const leads = renderLeadsIndex(index, "/nonexistent");
