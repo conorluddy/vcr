@@ -1,0 +1,61 @@
+{
+  "id": "cobe",
+  "name": "COBE",
+  "category": "A11. Maps and geodata",
+  "tier": "candidate",
+  "role": "Dotted WebGL globe with arcs",
+  "official_url": "https://github.com/shuding/cobe",
+  "repository_url": "https://github.com/shuding/cobe",
+  "automation_route": "browser-platform-api",
+  "capabilities": [
+    "geospatial",
+    "3d-rendering"
+  ],
+  "notes": [
+    "2026-12-19: Documentation assessed only; nothing installed or run.",
+    "2026-12-19: The README drives motion from onRender, called on every animation frame; setting phi, theta, flatten and arc progress from a seeked time and forcing a frame for capture is unverified.",
+    "2026-12-19: Lead said 2.1.0 (2026-12-02); npm latest is 2.2.1 (2026-12-15).",
+    "2026-12-19: Land is a fixed dot sample (mapSamples), not real geodata; DOM-bound markers need DOM capture, not canvas readback."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-07-discovery.md",
+  "summary": "Zero-dependency WebGL globe of about 6 KB that draws a dotted land map, markers and arcs from plain parameters, with arc progress and a 0 to 1 flatten from globe to flat map. Seeking a frame from a requested time is unverified, and the land is a stylised dot sample, not cartography.",
+  "use_when": [
+    "Dotted 'where in the world' globe with arcs from one call, no Three.js scene to build",
+    "Animate a globe unrolling to a flat map with flatten"
+  ],
+  "avoid_when": [
+    "Globe as one layer of a larger Three.js scene, or real data layers: use three-globe",
+    "Real cartography, tiles or coastlines: use maplibre-native"
+  ],
+  "pairs_with": [
+    "three-globe",
+    "playwright"
+  ],
+  "license": "MIT (GitHub and npm)",
+  "install": {
+    "macos": "pnpm add cobe",
+    "check_command": "node -e \"import('cobe').then(()=>console.log('ok'))\""
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "2.2.1 (npm)",
+    "last_release": "2026-12-15",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, 6.1k stars, pushed 2026-12-15. A one-call explainer globe with arcs and a flat-map transition fills the dot-globe look that three-globe needs a full scene for. Deterministic seeking from onRender is unverified.",
+    "sources": [
+      "https://github.com/shuding/cobe",
+      "https://raw.githubusercontent.com/shuding/cobe/main/README.md",
+      "https://registry.npmjs.org/cobe"
+    ]
+  }
+}

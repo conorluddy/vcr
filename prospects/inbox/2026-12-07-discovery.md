@@ -15,7 +15,8 @@ First W50 run. No `discovery/` PR was open. Every name below was grepped (case-i
 ## Leads
 
 ### OXVG (`oxvg`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, crates.io 0.0.10 (2026-11-26); same job as validated svgo, SVGO plugin parity and output stability undocumented at 0.0.x. Revisit when OXVG reaches 0.1 or later with documented SVGO-config parity.
 - URL: https://github.com/noahbald/oxvg
 - Role: Rust SVG toolchain with an SVGO-style optimiser, a linter and transformation "actions", usable as a CLI, from Node (`@oxvg/napi`), as Wasm or as a Rust crate.
 - Category: A4. Vector, typography, diagrams and stills
@@ -29,7 +30,8 @@ First W50 run. No `discovery/` PR was open. Every name below was grepped (case-i
 - Found via: zero-hit check around seed `svgo`, GitHub repository search, crates.io, Homebrew API
 
 ### COBE (`cobe`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, npm 2.2.1 (2026-12-15), 6.1k stars, pushed 2026-12-15. One-call dot globe with arcs, arc progress and globe-to-flat transition via update(); three-globe needs a full Three.js scene. Seeking from onRender is unverified.
 - URL: https://github.com/shuding/cobe
 - Role: zero-dependency WebGL globe of about 6 KB: dotted land map, markers, arcs between locations, a 0–1 `flatten` setting from globe to flat map, and DOM elements bound to markers.
 - Category: A11. Maps and geodata
@@ -43,7 +45,8 @@ First W50 run. No `discovery/` PR was open. Every name below was grepped (case-i
 - Found via: zero-hit check around seed `three-globe`, GitHub repository search, npm
 
 ### Fidget (`fidget`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MPL-2.0, crates.io 0.5.1 (2026-09-27). Library first; the CLI is a demo with no documented install, and validated fogleman-sdf already covers SDF meshing. Revisit when Fidget publishes a supported CLI or Python package.
 - URL: https://github.com/mkeeter/fidget
 - Role: Rust library for fast implicit-surface (SDF) evaluation with a JIT for aarch64 and x86_64: 2D bitmap rendering, 3D heightmap and normal rendering, and meshing with Manifold Dual Contouring. Scripting through Rhai in the demos; Python bindings exist as a third-party project (`alexneufeld/fidgetpy`).
 - Category: A7. Native applications and procedural tools
@@ -57,7 +60,8 @@ First W50 run. No `discovery/` PR was open. Every name below was grepped (case-i
 - Found via: zero-hit check around seed `fogleman-sdf`, GitHub repository search, crates.io, README
 
 ### Caire (`caire`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, Go proxy v1.6.1 (2026-11-24), 10.9k stars. Headless CLI with -preview=false; face- and text-protected seam carving changes a still's aspect ratio where imagemagick and libvips can only crop or scale.
 - URL: https://github.com/esimov/caire
 - Role: Go CLI and library for content-aware image resizing (seam carving), shrinking or enlarging in either direction, with optional face detection (Pigo, embedded) and, from v1.6.0, text detection to protect those regions, plus protective and removal masks.
 - Category: A6. Image processing and colour
@@ -71,7 +75,8 @@ First W50 run. No `discovery/` PR was open. Every name below was grepped (case-i
 - Found via: zero-hit check (localisation and adaptation, lower-priority area), GitHub repository search, Go proxy, Homebrew API, README
 
 ### Basemapkit (`basemapkit`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, npm 0.5.3 (2026-11-11), 83 stars, single maintainer; whether its styles render the same in maplibre-native or chiitiler is undocumented. Revisit when it reaches 1.0 or documents MapLibre Native support.
 - URL: https://github.com/jonathanlurie/basemapkit
 - Role: TypeScript library that generates MapLibre GL styles for the Protomaps planet schema (`getStyle("avenue", { pmtiles, sprite, … })`), with named styles and variants (night, bright, vintage, black-and-white, blueprint, terrain and others) and colour and language options.
 - Category: A11. Maps and geodata
@@ -85,7 +90,8 @@ First W50 run. No `discovery/` PR was open. Every name below was grepped (case-i
 - Found via: GitHub topic search (`pmtiles`), npm, README
 
 ### Lets-Plot (`lets-plot`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, PyPI 4.11.0 (2026-06-30). Static SVG charts only; validated vl-convert already gives deterministic static chart SVG, so it is a second API for the same job. Revisit when a brief needs a Python ggplot route that vl-convert cannot express.
 - URL: https://github.com/JetBrains/lets-plot
 - Role: JetBrains' grammar-of-graphics plotting library (ggplot2 API) for Python and Kotlin, with `ggsave` export to SVG, HTML and raster.
 - Category: A4. Vector, typography, diagrams and stills
@@ -99,7 +105,8 @@ First W50 run. No `discovery/` PR was open. Every name below was grepped (case-i
 - Found via: zero-hit check (data-visualization topic), GitHub repository search, PyPI
 
 ### termsvg (`termsvg`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  GPL-3.0 CLI, Go proxy v0.13.0 (2026-11-09), 397 stars. Animated SVG uses CSS animation, so frames need a seeked browser; validated agg and vhs already turn casts into video. Revisit when a brief needs vector terminal output.
 - URL: https://github.com/MrMarble/termsvg
 - Role: Go CLI that records a terminal session (`termsvg rec`), replays it (`termsvg play`) and exports an asciicast (v2 and v3) to animated SVG, with GIF and WebM export in recent releases (`termsvg export -i file.cast -o out.svg`).
 - Category: A5. Video, capture and delivery
@@ -113,7 +120,8 @@ First W50 run. No `discovery/` PR was open. Every name below was grepped (case-i
 - Found via: zero-hit check (terminal-recording topic), GitHub repository search, Go proxy, Homebrew API, README
 
 ### gnuplot (`gnuplot`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Copyright file allows modified source to be distributed only as patches, not OSI-approved; the free-software gate needs a maintainer ruling. Release date unverified (gnuplot.info unreachable). Revisit when a maintainer rules on the gnuplot licence.
 - URL: http://www.gnuplot.info/
 - Role: long-standing command-line plotting program with a script language and many output terminals (SVG, PNG via cairo, PDF, and others).
 - Category: A4. Vector, typography, diagrams and stills
@@ -127,7 +135,8 @@ First W50 run. No `discovery/` PR was open. Every name below was grepped (case-i
 - Found via: zero-hit check (data-visualization topic), Homebrew API
 
 ### xmp-toolkit-rs (`xmp-toolkit-rs`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  Rust library only, no CLI (crates.io xmp_toolkit 2.0.0, 2026-12-14); VCR has no Rust export code and exiftool and exiv2 already write XMP rights and credit fields from the shell.
 - URL: https://github.com/adobe/xmp-toolkit-rs
 - Role: Adobe's Rust bindings to the XMP Toolkit SDK: parse, inspect, modify and embed XMP metadata in many file formats.
 - Category: A12. Captions, accessibility and provenance
@@ -141,7 +150,8 @@ First W50 run. No `discovery/` PR was open. Every name below was grepped (case-i
 - Found via: zero-hit check (provenance gap: xmp), GitHub repository search, crates.io, README
 
 ### svgdx (`svgdx`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, crates.io 0.34.1 (2026-11-14), 24 stars, single maintainer, format still moving; binary name unverified. Revisit when svgdx reaches 1.0 or a brief needs hand-placed SVG with connectors that d2 and pikchr cannot lay out.
 - URL: https://github.com/codedstructure/svgdx
 - Role: diagrams-as-code format that extends SVG with relative positioning, connectors and reuse, plus a Rust library and CLI that compile it to plain SVG.
 - Category: A4. Vector, typography, diagrams and stills

@@ -1,0 +1,63 @@
+{
+  "id": "thi-ng-umbrella",
+  "name": "thi.ng/umbrella",
+  "category": "A1. Creative coding and 2D",
+  "tier": "candidate",
+  "role": "DOM-free geometry to SVG",
+  "official_url": "https://github.com/thi-ng/umbrella",
+  "repository_url": "https://github.com/thi-ng/umbrella",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "generative-2d",
+    "vector-authoring",
+    "math-utilities"
+  ],
+  "notes": [
+    "2026-12-19: Documentation assessed only; nothing installed or run.",
+    "2026-12-19: Scoped to @thi.ng/geom, @thi.ng/hiccup-svg and @thi.ng/color; the monorepo has about 215 independently versioned packages, and the rest are not assessed.",
+    "2026-12-19: Lead said @thi.ng/geom 8.3.39 (2026-12-07); npm latest is 8.3.41 (2026-12-16).",
+    "2026-12-19: Randomness goes through @thi.ng/random with explicit seeds; per-package determinism is unverified."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-08-discovery.md",
+  "summary": "TypeScript monorepo whose geom, hiccup-svg and color packages give pure-function 2D geometry (shapes, sampling, offsets, clipping), colour and SVG serialisation in Node with no DOM. A frame can be a function of t that returns SVG text for resvg, or plotter paths for vpype.",
+  "use_when": [
+    "Frame as a pure function of t returning SVG text in Node, no browser or canvas",
+    "Shape sampling, offsets and clipping plus palettes in one dependency-light TypeScript stack"
+  ],
+  "avoid_when": [
+    "Polygon booleans only: use clipper2",
+    "Data-bound charts and scales: use d3"
+  ],
+  "pairs_with": [
+    "resvg",
+    "vpype",
+    "svg"
+  ],
+  "license": "Apache-2.0 (GitHub and npm)",
+  "install": {
+    "macos": "pnpm add @thi.ng/geom @thi.ng/hiccup-svg @thi.ng/color",
+    "check_command": "node -e \"import('@thi.ng/geom').then(()=>console.log('ok'))\""
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "@thi.ng/geom 8.3.41, @thi.ng/hiccup-svg 5.6.26 (npm)",
+    "last_release": "2026-12-16",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "Apache-2.0, 3.8k stars, pushed 2026-12-16. DOM-free geometry and SVG serialisation suits seekable SVG frames rendered by resvg; paper-js and two-js are scene libraries. Record scoped to three packages.",
+    "sources": [
+      "https://github.com/thi-ng/umbrella",
+      "https://registry.npmjs.org/@thi.ng/geom",
+      "https://registry.npmjs.org/@thi.ng/hiccup-svg"
+    ]
+  }
+}
