@@ -1,0 +1,58 @@
+{
+  "id": "prettymapp",
+  "name": "prettymapp",
+  "category": "A11. Maps and geodata",
+  "tier": "candidate",
+  "role": "Styled OSM poster maps",
+  "official_url": "https://github.com/chrieke/prettymapp",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "geospatial",
+    "2d-rendering"
+  ],
+  "notes": [
+    "2026-12-19: output changes as OSM changes; cache fetched geometries to pin a frame. Stills only."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-09-discovery.md",
+  "summary": "Python package that fetches OpenStreetMap geometries for a place or radius and plots a print-style poster map with matplotlib, with four preset styles and editable layer colours. It is the shortest route to a stylised map title card.",
+  "use_when": [
+    "Map title card or establishing still in a few lines of Python, over a full mapnik style",
+    "Poster look with editable layer palette rather than a tile basemap from osm-static-maps"
+  ],
+  "avoid_when": [
+    "Animated or tiled maps: use maplibre-native or deck-gl",
+    "Exact, pinned geometry without live Overpass fetches: use mapshaper on a saved GeoJSON"
+  ],
+  "pairs_with": [
+    "osm-static-maps",
+    "mapshaper",
+    "resvg"
+  ],
+  "license": "MIT (code); OpenStreetMap data ODbL, attribution required",
+  "install": {
+    "macos": "uv pip install prettymapp in a venv (Python 3.11+)",
+    "check_command": "python -c \"import prettymapp\""
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "0.7.0 (PyPI)",
+    "last_release": "2026-07-08",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, 0.7.0 on PyPI, 2856 stars. Fills the stylised map still job; fetches live OSM data, so geometries must be cached to pin a frame.",
+    "sources": [
+      "https://github.com/chrieke/prettymapp",
+      "https://raw.githubusercontent.com/chrieke/prettymapp/main/README.md",
+      "https://pypi.org/pypi/prettymapp/json"
+    ]
+  }
+}
