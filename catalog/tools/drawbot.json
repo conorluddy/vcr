@@ -1,0 +1,59 @@
+{
+  "id": "drawbot",
+  "name": "DrawBot",
+  "category": "A4. Vector, typography, diagrams and stills",
+  "tier": "candidate",
+  "role": "macOS Python type drawing",
+  "official_url": "https://github.com/typemytype/drawbot",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "typography",
+    "2d-rendering",
+    "generative-2d"
+  ],
+  "notes": [
+    "2026-12-19: triaged from documentation only; nothing installed or run.",
+    "2026-12-19: lead said the licence was unverified; license.txt is a BSD licence with two conditions. Homebrew cask version 3.132 from the lead was not checked (formulae.brew.sh unreachable)."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-11-28-discovery.md",
+  "summary": "macOS Python drawing module (and app) on CoreText and CoreGraphics, with per-run OpenType features and variable-font axes, exporting PDF, SVG, PNG, GIF and MP4 from a multi-page script. Its strength is variable-font animation: one page per frame, axis values as a function of the frame.",
+  "use_when": [
+    "Animate variable-font axes or OpenType features frame by frame from Python",
+    "Typographic stills or sequences where CoreText shaping is wanted over drawsvg or generativepy"
+  ],
+  "avoid_when": [
+    "Cross-platform or Linux rendering: macOS only; use drawsvg or generativepy",
+    "Shaping inspection without drawing: use harfbuzz or fonttools"
+  ],
+  "pairs_with": [
+    "fonttools",
+    "ffmpeg-ffprobe",
+    "harfbuzz"
+  ],
+  "license": "BSD-2-Clause-style (license.txt in the repository; GitHub reports NOASSERTION)",
+  "install": {
+    "macos": "pip install git+https://github.com/typemytype/drawbot in a Python 3.11+ venv (pin a commit); macOS only"
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "repository master (no PyPI release); app via Homebrew cask, version unverified",
+    "last_release": "unknown",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "license.txt is a two-clause BSD licence and the repository was pushed 2026-12-08. The module installs from git only and needs PyObjC and CoreText, so output can shift with macOS versions; encode PNG pages with ffmpeg.",
+    "sources": [
+      "https://github.com/typemytype/drawbot",
+      "https://raw.githubusercontent.com/typemytype/drawbot/master/license.txt",
+      "https://raw.githubusercontent.com/typemytype/drawbot/master/README.md"
+    ]
+  }
+}

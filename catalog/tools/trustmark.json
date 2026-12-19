@@ -1,0 +1,57 @@
+{
+  "id": "trustmark",
+  "name": "TrustMark",
+  "category": "A12. Captions, accessibility and provenance",
+  "tier": "candidate",
+  "role": "Invisible image watermark",
+  "official_url": "https://github.com/adobe/trustmark",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "image-processing"
+  ],
+  "notes": [
+    "2026-12-19: triaged from documentation only; nothing installed or run.",
+    "2026-12-19: GitHub reports NOASSERTION; the LICENSE file is MIT with an Adobe notice. Model files download from S3 at first use (moved April 2026); pin them by hash. No CLI is documented."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-11-29-discovery.md",
+  "summary": "Adobe's Python library that hides and recovers a 100-bit payload in image pixels with BCH error correction, at any resolution, on CPU. It survives metadata stripping, so it can point back to a C2PA manifest after upload removes it.",
+  "use_when": [
+    "Mark a poster, thumbnail or still with an ID that survives metadata stripping",
+    "Link a still to its C2PA manifest alongside c2patool"
+  ],
+  "avoid_when": [
+    "Writing or reading manifests: use c2patool or c2pa-ts",
+    "Video watermarking: robustness to frame-by-frame re-encode is unverified"
+  ],
+  "pairs_with": [
+    "c2patool",
+    "c2pa-ts"
+  ],
+  "license": "MIT (LICENSE; README says it covers code and downloaded model files)",
+  "install": {
+    "macos": "pip install trustmark in a venv (pulls PyTorch; models download on first use)"
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "0.9.2 (PyPI)",
+    "last_release": "2026-09-08",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT for code and models per the LICENSE and README, PyPI 0.9.2 released 2026-09-08, repository pushed 2026-11-11, and CPU use is shown. No catalogued tool puts provenance in the pixels.",
+    "sources": [
+      "https://github.com/adobe/trustmark",
+      "https://raw.githubusercontent.com/adobe/trustmark/main/LICENSE",
+      "https://raw.githubusercontent.com/adobe/trustmark/main/README.md",
+      "https://pypi.org/pypi/trustmark/json"
+    ]
+  }
+}
