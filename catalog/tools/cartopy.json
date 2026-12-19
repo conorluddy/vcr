@@ -1,0 +1,58 @@
+{
+  "id": "cartopy",
+  "name": "Cartopy",
+  "category": "A11. Maps and geodata",
+  "tier": "candidate",
+  "role": "Projected maps in Matplotlib",
+  "official_url": "https://github.com/SciTools/cartopy",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "geospatial",
+    "data-visualisation"
+  ],
+  "notes": [
+    "2026-12-19: triage confirmed Cartopy 0.26.0 (2026-09-17) on PyPI, BSD-3-Clause, Python >= 3.11, with a macOS arm64 wheel. Assessed alongside the pygmt lead, which was deferred.",
+    "2026-12-19: unverified: Natural Earth data download and caching path, and whether PNG or SVG output is byte-stable across runs with pinned fonts and versions."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-02-discovery.md",
+  "summary": "Python library that adds map projections, reprojection and Natural Earth coastlines and borders to Matplotlib, writing PNG, SVG or PDF one figure per call. Its strength is sharing axes, fonts and style with a Matplotlib chart, from a wheel with no system library.",
+  "use_when": [
+    "Draw a projected map frame (graticule, coastlines, great circles) from Python, over mapnik when no tile style is needed",
+    "Map and chart must share one Matplotlib figure and style"
+  ],
+  "avoid_when": [
+    "Need styled vector-tile cartography: use maplibre-native or mapnik",
+    "Need to reproject or clip data only: use gdal"
+  ],
+  "pairs_with": [
+    "gdal",
+    "mapshaper",
+    "elevation-eio"
+  ],
+  "license": "BSD-3-Clause; Natural Earth data public domain (per lead, not checked)",
+  "install": {
+    "macos": "uv pip install cartopy in a venv (Python >= 3.11; arm64 wheel on PyPI)",
+    "check_command": "python -c \"import cartopy; print(cartopy.__version__)\""
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "0.26.0 (PyPI)",
+    "last_release": "2026-09-17",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "BSD-3-Clause, 0.26.0 released 2026-09-17 with a macOS arm64 wheel. Fills the projected-map gap next to mapnik and maplibre-native without a system library. Kept as a candidate; determinism and data caching unverified.",
+    "sources": [
+      "https://github.com/SciTools/cartopy",
+      "https://pypi.org/pypi/cartopy/json"
+    ]
+  }
+}
