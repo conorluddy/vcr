@@ -102,6 +102,7 @@ export function validateRepository(repositoryRoot: string): ValidationReport {
   if (validToolRecords) diagnostics.push(...indexFreshnessDiagnostics(repositoryRoot));
   diagnostics.push(...budgetDiagnostics(repositoryRoot, "catalog/INDEX.md", BUDGET_BYTES.indexMarkdown));
   diagnostics.push(...budgetDiagnostics(repositoryRoot, "catalog/CANDIDATES.md", BUDGET_BYTES.indexMarkdown));
+  diagnostics.push(...budgetDiagnostics(repositoryRoot, "catalog/LEADS.md", BUDGET_BYTES.indexMarkdown));
   diagnostics.push(...techniquesIndexDiagnostics(repositoryRoot), ...budgetDiagnostics(repositoryRoot, TECHNIQUES_INDEX_PATH, BUDGET_BYTES.indexMarkdown));
 
   const typographyRulesPath = join(repositoryRoot, TYPOGRAPHY_RULES_PATH);

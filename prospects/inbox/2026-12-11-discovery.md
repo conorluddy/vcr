@@ -43,8 +43,8 @@ Summary line: 8 leads (0 in new categories).
 - Found via: GitHub topic search `color-contrast`, README, PyPI
 
 ### etiket (`etiket`) — worth cataloguing
-- [x] triage: assess
-  MIT, 1.1.0 (npm 2026-11-10), 498 stars; zero-dependency library and `etiket` CLI that encode QR, Data Matrix, PDF417, Aztec and 1D barcodes to SVG or PNG. No catalogued tool encodes a scannable code for an end card.
+- [x] triage: defer
+  MIT, npm 1.1.0. Same job as bwip-js (QR and barcodes to SVG, assessed from the 2026-11-28 digest), which is older and covers more symbologies. Revisit when bwip-js fails its fixture or a job needs etiket's styled QR output.
 - URL: https://github.com/productdevbook/etiket (docs: https://etiket.productdevbook.com)
 - Role: zero-dependency TypeScript library and `etiket` CLI that generate QR codes (including styled dots, Wi-Fi and contact payloads), Data Matrix, PDF417, Aztec, 1D and postal barcodes as SVG or PNG.
 - Category: A4. Vector, typography, diagrams and stills

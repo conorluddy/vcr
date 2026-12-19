@@ -84,7 +84,7 @@ pnpm vcr status                    # roots: harness, workspace, machine; "dev" m
 pnpm vcr tools list --tier core    # or any command: pnpm vcr <command> --help
 pnpm vcr tools status              # catalogue-wide progress and coverage
 pnpm doctor                        # probe local tools; writes ~/.vcr/environment/ and environment/<hostname>.json
-pnpm vcr catalog build             # regenerate tools.json, INDEX.md, CANDIDATES.md and generated tables
+pnpm vcr catalog build             # regenerate tools.json, INDEX.md, CANDIDATES.md, LEADS.md and generated tables
 pnpm vcr plugin build              # regenerate plugin/ and references/cli.md; commit the result
 pnpm validate && pnpm test && pnpm typecheck
 ```
@@ -106,7 +106,7 @@ pnpm validate && pnpm test && pnpm typecheck
 
 ## Repository map
 
-- `catalog/`: tool records (`tools/`, `retired/`), the generated `tools.json`, `INDEX.md` and `CANDIDATES.md`, the capability vocabulary, and every JSON Schema (`schemas/`: briefs, beat sheet, findings, manifests, approvals and more).
+- `catalog/`: tool records (`tools/`, `retired/`), the generated `tools.json`, `INDEX.md`, `CANDIDATES.md` and `LEADS.md`, the capability vocabulary, and every JSON Schema (`schemas/`: briefs, beat sheet, findings, manifests, approvals and more).
 - `references/`: the creative pillars. Start at `INDEX.md`; each pillar has a README, a knowledge base and rules. `cli.md` is generated.
 - `skills/`: toolkit guides (`web-animations-api`, `three-js`, …) and workflow skills (`start`, `init`, `brief`, `inspiration`, `ingest`, `evidence`, `guide`, `typography` and the other pillar workflows). `agents/`: reviewer, research and analyst agents.
 - `packages/`:

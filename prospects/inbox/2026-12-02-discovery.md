@@ -75,7 +75,8 @@ This is the third W49 run. PR #301 (the 2026-12-01 digest, branch `discovery/202
 - Found via: zero-hit check (vector and typesetting)
 
 ### osmium-tool (`osmium-tool`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Repeat of 2026-11-29 lead. Needs a local .osm.pbf extract; osmnx fetches one city's features directly. Revisit when a map job needs a region or offline extract that Overpass cannot serve.
 - URL: https://github.com/osmcode/osmium-tool (site: https://osmcode.org/osmium-tool/)
 - Role: a command-line tool for OpenStreetMap data files. It cuts a bounding box or polygon out of a `.osm.pbf` extract, filters by tag and exports the result as GeoJSON.
 - Category: A11. Maps and geodata

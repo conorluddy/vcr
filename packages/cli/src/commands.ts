@@ -446,7 +446,7 @@ export const COMMANDS: CommandSpec[] = [
   },
   {
     name: "catalog build",
-    summary: "Regenerate catalog/tools.json, INDEX.md, CANDIDATES.md, TECHNIQUES.md and the typography KB §14 table",
+    summary: "Regenerate catalog/tools.json, INDEX.md, CANDIDATES.md, LEADS.md, TECHNIQUES.md and the typography KB §14 table",
     flags: [{ name: "check", description: "Report stale files and exit 1 instead of rewriting" }],
     example: "vcr catalog build --check",
     isMaintainerOnly: true,
