@@ -15,7 +15,8 @@ This is the sixth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was st
 ## Leads
 
 ### ColorVideoVDP (`colorvideovdp`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT (LICENSE), PyPI cvvdp 0.5.7 (2026-08-02), pushed 2026-12-19. Colour and HDR (PQ/HLG) perceptual metric with display models; vmaf is SDR luma only and dssim/odiff are stills.
 - URL: https://github.com/gfxdisp/ColorVideoVDP
 - Role: full-reference perceptual quality metric for images and video, SDR and HDR, in any colour space. The `cvvdp` CLI scores a test file against a reference in JOD units (10 means no visible difference), using a named display model (`standard_fhd`, `standard_4k`, `standard_hdr_pq`, `standard_hdr_hlg` and others). It can also write heatmaps (`--heatmap`) and a distogram over time (`--distogram`).
 - Category: A5. Video, capture and delivery
@@ -28,7 +29,8 @@ This is the sixth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was st
 - Found via: candidate list checked against the inbox, then verified with a GitHub repository search (`repo:` qualifier) and PyPI
 
 ### AXe (`axe-simulator`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  GPL-3.0-only (LICENSE, tap formula v2.3.0), pushed 2026-12-13. Scripted simulator input plus record-video in one CLI, which baguette lacks. Private Apple APIs; record as captures, not seeked renders.
 - URL: https://github.com/cameroncooke/AXe
 - Role: CLI that drives iOS Simulators through Apple's private accessibility APIs: `tap`, `swipe`, `type`, `gesture` and `batch` for input, `screenshot`, `record-video` and `stream-video` for capture, `describe-ui` for the accessibility tree, and `settings` for appearance, text size and the status bar.
 - Category: A5. Video, capture and delivery (app-preview and device capture gap)
@@ -41,7 +43,8 @@ This is the sixth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was st
 - Found via: candidate list (app-preview gap), verified with a GitHub repository search and the README
 
 ### NVIDIA FLIP (`nvidia-flip`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  BSD-3-Clause (repository LICENSE), PyPI flip-evaluator 1.7 (2025-11-07), pushed 2026-12-09. Perceptual error maps for LDR and HDR EXR renders, between odiff's pixel masks and dssim's single score.
 - URL: https://github.com/NVlabs/flip
 - Role: image-difference metric and error-map visualiser for rendered images, with LDR-FLIP for PNG and HDR-FLIP for EXR. `flip -r reference.png -t test.png` writes a per-pixel error map and summary statistics.
 - Category: A6. Image processing and colour
@@ -54,7 +57,8 @@ This is the sixth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was st
 - Found via: candidate list, verified with a GitHub repository search, the README and PyPI
 
 ### MuseScore CLI (`musescore-cli`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  GPL-3.0 unconfirmed (GitHub NOASSERTION); mscore lives in a GUI app bundle, headless macOS runs unverified; verovio plus fluidsynth already cover engraving and playback. Revisit when the roadmap names a score-following or notation-with-audio job.
 - URL: https://github.com/musescore/MuseScore (CLI docs: https://handbook.musescore.org/appendix/command-line-usage)
 - Role: the headless `mscore` command converts `.mscz` or MusicXML scores to PDF, SVG and PNG (`-r` for DPI, `-T` to trim), MIDI and MusicXML, and renders audio to WAV, MP3, FLAC or OGG with MuseScore's synthesiser. `-j job.json` runs batch conversions.
 - Category: A9. Audio, music and speech (music notation engraving)
@@ -67,7 +71,8 @@ This is the sixth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was st
 - Found via: candidate list (neighbour of `verovio` in the notation set)
 
 ### screenshot-glb (`screenshot-glb`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  GLB to PNG thumbnail via a headless browser viewer; f3d already renders GLB stills natively and three-js plus playwright give the browser look with control. GitHub reports no licence (npm says MIT); README unread.
 - URL: https://github.com/Shopify/screenshot-glb
 - Role: Node CLI from Shopify that renders a GLB model to a PNG or JPEG screenshot, for product and asset thumbnails.
 - Category: A10. 3D assets and interchange
@@ -80,7 +85,8 @@ This is the sixth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was st
 - Found via: candidate list, verified with a GitHub repository search and the npm registry
 
 ### grav1synth (`grav1synth`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT (GitHub, crates.io), crates 0.2.0 (2026-02-28), pushed 2026-11-30. Only route to inspect, apply or strip AV1 film grain tables on an existing encode; svt-av1 and ab-av1 cannot edit them.
 - URL: https://github.com/rust-av/grav1synth
 - Role: reads, writes and removes AV1 film grain synthesis tables. `inspect` dumps an encode's grain table, `apply` adds grain from a table or an `--iso` value, `diff` estimates a table from a source and its denoised copy, and `remove` strips synthesised grain.
 - Category: A5. Video, capture and delivery
@@ -93,7 +99,8 @@ This is the sixth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was st
 - Found via: GitHub topic sweep `film-grain`, which found nothing relevant, followed by a candidate-list check
 
 ### Argent (`argent`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  Source is Apache-2.0 but the README says the simulator-server, ax-service and native-devtools-ios binaries are proprietary, no redistribution or reverse-engineering. Fails the free-software gate; telemetry on by default.
 - URL: https://github.com/software-mansion/argent
 - Role: MCP server, CLI and skills from Software Mansion that let coding agents drive iOS simulators and devices, Android emulators, TVs, Electron and Mac apps. It handles taps, swipes and typing, records and replays action sequences, compares screenshots against baselines, and profiles apps.
 - Category: A5. Video, capture and delivery (app-preview and device capture gap)
@@ -106,7 +113,8 @@ This is the sixth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was st
 - Found via: GitHub topic sweep `ios-simulator` (stars 30–5000, pushed after 2025-09-01)
 
 ### Nine41 (`nine41`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  Wraps xcrun simctl status_bar for all booted simulators; AXe (assessed 2026-12-19) and simctl already set the status bar. Last push 2026-06-22, no release formula. Adds nothing a capture step needs.
 - URL: https://github.com/jessesquires/Nine41
 - Role: Swift package that applies Apple's marketing status bar (9:41, full signal and battery, no carrier) to every booted iOS simulator at once.
 - Category: A5. Video, capture and delivery (app-preview and device capture gap)
@@ -119,7 +127,8 @@ This is the sixth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was st
 - Found via: GitHub topic sweep `ios-simulator`
 
 ### mobile-mcp (`mobile-mcp`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Apache-2.0, npm 1.0.23 (2026-12-17). Model-driven device control, not a scripted take; video capture unverified; AXe covers iOS input and scrcpy Android capture. Revisit when the roadmap names an Android app-preview job needing scripted input.
 - URL: https://github.com/mobile-next/mobile-mcp
 - Role: MCP server that lets agents drive iOS simulators, Android emulators and real devices, using the accessibility tree or screenshots for taps, swipes and app launches.
 - Category: A5. Video, capture and delivery (app-preview and device capture gap)
@@ -132,7 +141,8 @@ This is the sixth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was st
 - Found via: candidate list (app-preview gap)
 
 ### Mandelbulber2 (`mandelbulber2`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  GPL-3.0 (GitHub), pushed 2026-12-19, but release version, macOS arm64 build and headless CLI flags are unverified (releases API blocked, no Homebrew formula). Revisit when a macOS arm64 release with documented --nogui rendering is confirmed.
 - URL: https://github.com/buddhi1980/mandelbulber2
 - Role: ray-marching renderer for 3D fractals (Mandelbulb, Mandelbox, hybrids), with keyframe animation and a command-line mode for headless rendering.
 - Category: A3. 3D rendering, shaders and effects
@@ -145,7 +155,8 @@ This is the sixth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was st
 - Found via: candidate list (generative and fractal neighbours)
 
 ### Kaleido (`kaleido`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, PyPI 1.5.2 (2026-11-18). Static export for Plotly figures via local Chrome; Plotly is not catalogued and vl-convert covers chart stills without a browser. Revisit when a production needs existing Plotly figures.
 - URL: https://github.com/plotly/Kaleido
 - Role: Plotly's static export engine, which writes Plotly figures to PNG, SVG and PDF from Python (`fig.write_image`). Kaleido 1.x drives a local Chrome.
 - Category: A4. Vector, typography, diagrams and stills
