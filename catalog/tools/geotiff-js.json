@@ -1,0 +1,57 @@
+{
+  "id": "geotiff-js",
+  "name": "geotiff.js",
+  "category": "A11. Maps and geodata",
+  "tier": "candidate",
+  "role": "GeoTIFF bands to typed arrays",
+  "official_url": "https://github.com/geotiffjs/geotiff.js",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "geospatial"
+  ],
+  "notes": [
+    "2026-12-19: worker-pool readRasters equivalence with single-threaded reads is unverified; leave the pool out of any fixture. A 3.1.0-beta.0 tag exists in the repository; npm latest is 3.0.5."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-12-discovery.md",
+  "summary": "Pure-JavaScript TIFF and GeoTIFF reader for Node and the browser, including Cloud Optimized GeoTIFF over HTTP ranges. It returns raster bands as typed arrays with the GeoTIFF metadata, so a scene can build terrain, hillshade or contours from a DEM in-process.",
+  "use_when": [
+    "Read DEM heights from an elevation-eio or gdal GeoTIFF inside a three-js or deck-gl scene",
+    "Skip a GDAL round trip to PNG or JSON when the scene only needs the band values"
+  ],
+  "avoid_when": [
+    "Reprojection, clipping or format conversion: use gdal",
+    "Fetching elevation for a lat/lon box: use elevation-eio first"
+  ],
+  "pairs_with": [
+    "elevation-eio",
+    "gdal",
+    "three-js",
+    "deck-gl"
+  ],
+  "license": "MIT",
+  "install": {
+    "macos": "pnpm add geotiff",
+    "check_command": "node -e \"require.resolve('geotiff')\""
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "3.0.5 (npm geotiff); 3.1.0-beta.0 tag in the repository",
+    "last_release": "2026-03-11",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, repository pushed 2026-12-15, 3.0.5 on npm. Fills the in-process read step between catalogued GeoTIFF producers and JS scenes; read-only, so gdal keeps transforms.",
+    "sources": [
+      "https://github.com/geotiffjs/geotiff.js",
+      "https://registry.npmjs.org/geotiff"
+    ]
+  }
+}

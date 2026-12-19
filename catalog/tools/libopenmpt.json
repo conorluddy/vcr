@@ -1,0 +1,56 @@
+{
+  "id": "libopenmpt",
+  "name": "libopenmpt / openmpt123",
+  "category": "A9. Audio, music and speech",
+  "tier": "candidate",
+  "role": "Tracker modules to WAV",
+  "official_url": "https://lib.openmpt.org/libopenmpt/",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "audio"
+  ],
+  "notes": [
+    "2026-12-19: lib.openmpt.org and formulae.brew.sh were unreachable from this session; version and licence come from the GitHub mirror. Render determinism needs pinned interpolation, stereo separation and sample rate (unverified). Module licences are separate."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-14-discovery.md",
+  "summary": "Reference playback library for tracker modules (MOD, S3M, XM, IT and more) with the openmpt123 CLI, whose --render mode writes each module to a PCM file offline. C and C++ APIs plus a JS/WASM build.",
+  "use_when": [
+    "Render a supplied chiptune or demoscene module to WAV for a soundtrack",
+    "Openly licensed game music that ships only as tracker modules"
+  ],
+  "avoid_when": [
+    "MIDI with SoundFonts: use fluidsynth",
+    "Scored synthesis from code: use csound or supercollider"
+  ],
+  "pairs_with": [
+    "fluidsynth",
+    "sox",
+    "ffmpeg-normalize"
+  ],
+  "license": "BSD-3-Clause",
+  "install": {
+    "macos": "brew install libopenmpt (whether the formula ships openmpt123 is unverified)",
+    "check_command": "openmpt123 --version"
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "libopenmpt 0.8.10 (git tag libopenmpt-0.8.10)",
+    "last_release": "2026-10-31",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "BSD-3-Clause, tag libopenmpt-0.8.10 dated 2026-10-31, repository pushed 2026-12-19. openmpt123 source documents --render to PCM files; nothing catalogued plays tracker modules.",
+    "sources": [
+      "https://github.com/OpenMPT/openmpt",
+      "https://github.com/OpenMPT/openmpt/blob/master/openmpt123/openmpt123.cpp"
+    ]
+  }
+}

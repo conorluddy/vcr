@@ -1,0 +1,56 @@
+{
+  "id": "elkjs",
+  "name": "elkjs",
+  "category": "A4. Vector, typography, diagrams and stills",
+  "tier": "candidate",
+  "role": "Graph layout coordinates, ports",
+  "official_url": "https://github.com/kieler/elkjs",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "diagram-generation"
+  ],
+  "notes": [
+    "2026-12-19: layout stability between runs and versions is unverified; a layout that shifts when one node is added would make animated transitions jump. The Node worker path needs the separate web-worker package."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-13-discovery.md",
+  "summary": "Eclipse Layout Kernel compiled to JavaScript: takes a JSON graph of nodes, ports and edges and returns positions and edge routes, leaving drawing to the caller. Handles ports and nested nodes, which DOT layouts do poorly.",
+  "use_when": [
+    "Animated diagrams where a scene draws and moves the nodes itself from layout coordinates",
+    "Graphs with ports or nested groups that graphviz lays out poorly"
+  ],
+  "avoid_when": [
+    "A finished diagram image: graphviz, d2 or mermaid-cli draw it in one step",
+    "Small DAGs only: a lighter layered layout may do"
+  ],
+  "pairs_with": [
+    "d3",
+    "svg",
+    "graphviz"
+  ],
+  "license": "EPL-2.0 OR GPL-3.0-or-later",
+  "install": {
+    "macos": "pnpm add elkjs",
+    "check_command": "node -e \"require.resolve('elkjs')\""
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "0.12.2 (npm; git tag 0.12.2)",
+    "last_release": "2026-11-25",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "EPL-2.0 OR GPL-3.0-or-later (npm metadata and LICENSE.md), 0.12.2 released 2026-11-25. Coordinates-only layout fills a gap next to catalogued draw-in-one-step diagram tools.",
+    "sources": [
+      "https://github.com/kieler/elkjs",
+      "https://registry.npmjs.org/elkjs"
+    ]
+  }
+}
