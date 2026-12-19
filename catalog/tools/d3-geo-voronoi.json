@@ -1,0 +1,56 @@
+{
+  "id": "d3-geo-voronoi",
+  "name": "d3-geo-voronoi",
+  "category": "A11. Maps and geodata",
+  "tier": "candidate",
+  "role": "Spherical Voronoi and Delaunay",
+  "official_url": "https://github.com/Fil/d3-geo-voronoi",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "geospatial",
+    "data-visualisation"
+  ],
+  "notes": [
+    "2026-12-19: maintenance is active on commits only; the last npm release is 2024-05-17."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-12-discovery.md",
+  "summary": "D3 module for Voronoi cells, Delaunay triangulation, contours and nearest-point search on the sphere, returned as GeoJSON for any d3-geo projection. Unlike planar d3-delaunay, cells stay correct across the antimeridian and poles.",
+  "use_when": [
+    "Catchment or nearest-city cells on a globe or world map, drawn with d3 projections",
+    "Tessellating points for a three-globe scene where planar Voronoi breaks at the poles"
+  ],
+  "avoid_when": [
+    "Flat, local maps: d3-delaunay inside d3 is planar and enough",
+    "Drawing the globe itself: use three-globe or d3-geo"
+  ],
+  "pairs_with": [
+    "d3",
+    "three-globe"
+  ],
+  "license": "ISC",
+  "install": {
+    "macos": "pnpm add d3-geo-voronoi",
+    "check_command": "node -e \"require.resolve('d3-geo-voronoi')\""
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "2.1.0 (npm)",
+    "last_release": "2024-05-17",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "ISC, by a d3 maintainer, pure function of its input. Last npm release 2024-05-17 but commits continue (2026-12-05), so active on commits only. No catalogued spherical tessellation.",
+    "sources": [
+      "https://github.com/Fil/d3-geo-voronoi",
+      "https://registry.npmjs.org/d3-geo-voronoi"
+    ]
+  }
+}
