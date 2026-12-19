@@ -15,7 +15,8 @@ This is the fifth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was st
 ## Leads
 
 ### PSE Test Media (`pse-test-media`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  BSD-3-Clause, last commit 2026-12-08, peer-reviewed HCII 2025 method. Known-answer flash clips that iris-pse-detection has no other source for.
 - URL: https://github.com/traceRERC/pse-test-media
 - Role: Python scripts plus pattern files (spatial PNGs, time-and-colour CSVs, combined JSON) that generate benchmark videos for photosensitive-epilepsy (PSE) hazard checkers. The cases cover luminance flashes, red flashes, flash counts and flashing area, each built to pass or to fail a named threshold.
 - Category: A12. Captions, accessibility and provenance
@@ -28,7 +29,8 @@ This is the fifth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was st
 - Found via: GitHub repository search for "seizure flash video" in descriptions and READMEs (the `photosensitivity` and `flash-detection` topic sweeps in earlier runs found nothing in the 50–3000 star band)
 
 ### vengi voxconvert (`vengi`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 0.7.1 (2026-11-29), commits to 2026-12-18, documented headless voxconvert CLI with a macOS dmg. No catalogued tool reads voxel formats.
 - URL: https://github.com/vengi-voxel/vengi (docs: https://vengi-voxel.github.io/vengi/)
 - Role: voxel tool suite whose `vengi-voxconvert` CLI converts between voxel formats (MagicaVoxel `.vox`, Qubicle, Minecraft and others) and meshes (glTF, OBJ, STL, PLY). It can also voxelize meshes, swap or reduce palettes, crop, split models and run Lua scripts. The `vengi-thumbnailer` CLI renders a thumbnail image of a voxel file.
 - Category: A10. 3D assets and interchange
@@ -41,7 +43,8 @@ This is the fifth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was st
 - Found via: GitHub topic search (`voxel`)
 
 ### hmterrain / HeightMapTo3dTerrain (`hmterrain`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, v2.0.0 tag, 25 stars, single maintainer, not on crates.io; blender and trimesh can mesh a DEM already. Revisit when the roadmap names a terrain fly-over job.
 - URL: https://github.com/shanto462/HeightMapTo3dTerrain
 - Role: Rust CLI and library that turns a grayscale heightmap (8-bit, 16-bit or float PNG, TIFF and others) into a terrain mesh. It writes glTF/GLB, OBJ, STL or PLY with normals and UVs. The mesh is adaptive with a guaranteed maximum error (`--max-error`) or a full grid, and it can add a closed solid base.
 - Category: A11. Maps and geodata
@@ -54,7 +57,8 @@ This is the fifth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was st
 - Found via: GitHub topic search (`terrain` + `cli`)
 
 ### lyric-align (`lyric-align`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 0.4.2 (2026-10-17), 26 stars; whisperx and echogarden cover speech alignment and no lyric-video job exists yet. Revisit when a lyric or karaoke video job appears in the roadmap.
 - URL: https://github.com/ijuinryukichi/lyric-align (PyPI: https://pypi.org/project/lyric-align/)
 - Role: places known lyric lines on an audio timeline by fuzzy-matching characters against ASR word timings, then writes line- or character-level LRC, SRT, ASS or JSON. Built for sung vocals and rap and for languages without spaces (Japanese, Chinese).
 - Category: A9. Audio, music and speech
@@ -67,7 +71,8 @@ This is the fifth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was st
 - Found via: GitHub topic search (`lyrics` + `subtitles`)
 
 ### Tscaps (`tscaps`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  AGPL-3.0 passes the gate, but it is an interactive browser editor with no documented headless or batch export route; hyperframes, revideo and libass cover captioned renders.
 - URL: https://github.com/francozanardi/tscaps (site: https://tscaps.io/local)
 - Role: browser short-form video editor anchored on the transcript. It does animated captions (50+ HTML/CSS templates), b-roll, transitions and reframing, and decodes and encodes with WebCodecs, with no FFmpeg and no server. An MCP server (`@tscaps/mcp`) and an agent skill let a coding agent drive the editor.
 - Category: A5. Video, capture and delivery
@@ -80,7 +85,8 @@ This is the fifth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was st
 - Found via: Show HN (past week, Algolia search for "video")
 
 ### UltraSinger (`ultrasinger`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT code, 0.0.14.dev1, not on PyPI; chains Demucs, WhisperX and SwiftF0 weights with GPU defaults, and the README limits use to CC songs. Revisit when a karaoke job is on the roadmap and a PyPI release exists.
 - URL: https://github.com/rakuri255/UltraSinger
 - Role: Python CLI that turns a song into an UltraStar `.txt` karaoke file (and MIDI), with timed syllables and pitched notes. It chains Demucs vocal separation, WhisperX transcription and alignment, and SwiftF0 pitch detection.
 - Category: A9. Audio, music and speech

@@ -15,7 +15,8 @@ This is the second W49 run. `discovery/2026-W49` (PR #299, the 2026-11-30 digest
 ## Leads
 
 ### ManimGX (`manimgx`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Wheel licence is MIT plus GPL and CC-BY-SA bundled parts; 0.1.1 (2026-10-07), last commit 2026-10-23; determinism on wgpu unverified; manim-community covers the job. Revisit when a 0.2 release ships with a CPU or PNG-sequence route.
 - URL: https://github.com/academa-labs/manimgx (docs: https://manimgx.academa.ai)
 - Role: renders Manim Community Edition–style Python scenes (2D and 3D, LaTeX or Typst maths) to MP4 with a Rust and wgpu engine. `manimgx inspect` writes storyboards and 2D layout checks at chosen times, and `self.say()` syncs animation to speech.
 - Category: A7. Native applications and procedural tools (beside `manim-community`)
@@ -29,7 +30,8 @@ This is the second W49 run. `discovery/2026-W49` (PR #299, the 2026-11-30 digest
 - Found via: GitHub keyword search (photosensitive OR epilepsy video, an unrelated hit) leading to a zero-hit check
 
 ### Rev2D (`rev2d`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, but 0.1.0 not on npm, no tags, 53 stars, last commit 2026-10-06; the byte-identical claim is unreproduced. Revisit when Rev2D publishes a tagged npm release.
 - URL: https://github.com/RevStudio/Rev2D
 - Role: Live2D/Spine-style 2D rigging and animation (bones, warp deformers, IK, physics, layered animations) in a single `*.r2d.json` file. A headless renderer in pure TypeScript writes PNGs, PNG sequences, GIFs and contact sheets. It has a 35-command CLI with `--json` output and an MCP server.
 - Category: A2. Animation and authored assets
@@ -43,7 +45,8 @@ This is the second W49 run. `discovery/2026-W49` (PR #299, the 2026-11-30 digest
 - Found via: GitHub keyword search ("deterministic render cli") leading to a zero-hit check
 
 ### appshots (`appshots`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  MIT, npm 1.2.1 (2026-02-27); stills-only device framing that frames-cli already covers; App Store size checks are marketing, not a VCR video job. Frame artwork licence unverified.
 - URL: https://github.com/albertnahas/appshots
 - Role: a CLI that puts screenshots into device frames (26 presets) with backgrounds, shadows and headline text, captures pages through Playwright and checks the results against App Store size rules.
 - Category: A5. Video, capture and delivery (gap area: app-preview and device capture)
@@ -57,7 +60,8 @@ This is the second W49 run. `discovery/2026-W49` (PR #299, the 2026-11-30 digest
 - Found via: GitHub keyword search ("device frame screenshot cli")
 
 ### LeClap / ffmpeg-video-composer (`leclap`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, @leclap/cli moved from 0.6.0 to 0.11.1 in eight weeks, 36 stars; VCR composes in-house (ADR 0001) and drives ffmpeg-ffprobe directly. Revisit when LeClap reaches 1.0 and a JSON-template edit job appears.
 - URL: https://github.com/heristop/leclap (docs: https://leclap.dev)
 - Role: compiles a JSON video template (footage, titles, LUTs, speed ramps, freeze frames, music) into an FFmpeg command and renders locally, from a CLI, an MCP server, Node or the browser (FFmpeg WASM).
 - Category: A5. Video, capture and delivery
@@ -71,7 +75,8 @@ This is the second W49 run. `discovery/2026-W49` (PR #299, the 2026-11-30 digest
 - Found via: GitHub keyword search ("deterministic render cli")
 
 ### c2pa-node and c2pa-web (`c2pa-node`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, official CAI monorepo, npm 0.12.5 (2026-12-18), prebuilt macOS arm64 binaries per README. Signs manifests in-process from Node, which c2pa-ts cannot.
 - URL: https://github.com/contentauth/c2pa-js
 - Role: the official Content Authenticity Initiative JavaScript libraries. `@contentauth/c2pa-node` reads, validates and signs C2PA manifests in Node (native bindings to c2pa-rs), and `@contentauth/c2pa-web` reads them in the browser.
 - Category: A12. Captions, accessibility and provenance
@@ -85,7 +90,8 @@ This is the second W49 run. `discovery/2026-W49` (PR #299, the 2026-11-30 digest
 - Found via: GitHub keyword search (c2pa) leading to a zero-hit check
 
 ### SwiftF0 (`swift-f0`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT with model.onnx in the repository, PyPI 0.3.0 (2026-09-25), ONNX Runtime only. aubio's fixture missed two low tones, so a learned pitch tracker has a job.
 - URL: https://github.com/lars76/swift-f0
 - Role: a CNN pitch (F0) detector with ONNX Runtime and numpy as its only hard dependencies. It writes pitch, confidence and voicing for every 16 ms frame, plus CSV, MIDI and note segmentation. The README reports 180× real time on one CPU core and the best F1 among 19 trackers in the author's own benchmark.
 - Category: A9. Audio, music and speech
@@ -99,7 +105,8 @@ This is the second W49 run. `discovery/2026-W49` (PR #299, the 2026-11-30 digest
 - Found via: GitHub topic search (audio-analysis)
 
 ### live-panel (`live-panel`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, no tags, packaged as an agent skill driving Chrome over a DevTools pipe; one animated look, closer to a technique than a tool. Revisit when it ships a tagged release that runs on Playwright's Chromium.
 - URL: https://github.com/ythx-101/live-panel-skill
 - Role: renders one JSON config (or an Excalidraw file) as an animated architecture diagram, either a terminal-style "live panel" or a pastel infographic, to an H.264 MP4 or a self-contained looping HTML page. Packets flow along the wires, logs scroll and counters tick.
 - Category: A4. Vector, typography, diagrams and stills
@@ -113,7 +120,8 @@ This is the second W49 run. `discovery/2026-W49` (PR #299, the 2026-11-30 digest
 - Found via: GitHub topic search (motion-graphics)
 
 ### CasTTY (`castty`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  No tags, no Homebrew formula, build from source; live microphone capture with no headless route. vhs scripts the session and sox or ffmpeg-ffprobe handle a separate narration track.
 - URL: https://github.com/dhobsd/castty
 - Role: records a terminal session to asciicast v1/v2/v3 with microphone narration captured alongside (MP3, WAV, FLAC, Opus or M4A). `castty edit` cuts and scrubs recordings.
 - Category: A5. Video, capture and delivery
@@ -127,7 +135,8 @@ This is the second W49 run. `discovery/2026-W49` (PR #299, the 2026-11-30 digest
 - Found via: GitHub topic search (terminal-recording)
 
 ### video-watch-skill (`video-watch`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  MIT, no tags, 32 stars, single maintainer; adds little over claude-real-video and pyscenedetect plus imagemagick montage. A similar skill was rejected on 2026-11-21.
 - URL: https://github.com/CFITCorporation/video-watch-skill
 - Role: a Python CLI (`vw.py`) that turns videos, GIFs and screen recordings into timestamped contact sheets for a vision model. It runs FFmpeg scene, freeze and silence detection over every frame and sends a capped number of frames to the model. Optional `asr` and `ocr` subcommands are included.
 - Category: A5. Video, capture and delivery (lower-priority area: agent-facing visual review)

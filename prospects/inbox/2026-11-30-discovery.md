@@ -15,7 +15,8 @@ This is the first W49 run. No `discovery/` PR is open; the W48 digests are merge
 ## Leads
 
 ### Beat This! (`beat-this`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT code and weights (README), PyPI 1.1.0 2026-04-14, CLI writes beats and downbeats. Fills the downbeat gap in aubio and librosa and the essentia beat-tick failure.
 - URL: https://github.com/CPJKU/beat_this
 - Role: neural beat and downbeat tracker (ISMIR 2024) with a `beat_this` CLI that writes a `.beats` TSV (Sonic Visualiser format) for a file or a whole directory, and a Python `File2Beats` API.
 - Category: A9. Audio, music and speech
@@ -29,7 +30,8 @@ This is the first W49 run. No `discovery/` PR is open; the W48 digests are merge
 - Found via: GitHub topic search (beat-tracking) leading to a zero-hit check
 
 ### freestiler (`freestiler`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT AND ISC, 0.3.0 (2026-10-02), 158 stars; tippecanoe already builds PMTiles from GeoJSON and no Python-only tiling job exists yet. Revisit when freestiler reaches 1.0 or a map scene needs in-process tiling from Python.
 - URL: https://github.com/walkerke/freestiler (docs: https://walker-data.com/freestiler)
 - Role: writes a single `.pmtiles` vector tileset in-process from an sf object, a file on disk or a DuckDB SQL query, from Python or R, with a Rust tiling engine and nothing else to install.
 - Category: A11. Maps and geodata
@@ -43,7 +45,8 @@ This is the first W49 run. No `discovery/` PR is open; the W48 digests are merge
 - Found via: zero-hit check (maps and PMTiles gap) after the pmtiles topic sweep
 
 ### Argos Translate (`argos-translate`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Code MIT or CC0, 1.11.0 (2026-02-02), active. The argospm index carries no licence field, so model package terms are unverified. Revisit when the licence of the en-de, en-fr and en-ja packages is confirmed from their metadata.
 - URL: https://github.com/argosopentech/argos-translate
 - Role: offline neural machine translation (OpenNMT/CTranslate2) as a Python library and the `argos-translate` CLI. It installs per-language `.argosmodel` packages and pivots through an intermediate language when no direct pair is installed.
 - Category: A4. Vector, typography, diagrams and stills (next to `pseudo-localization`)
@@ -57,7 +60,8 @@ This is the first W49 run. No `discovery/` PR is open; the W48 digests are merge
 - Found via: zero-hit check (localisation gap)
 
 ### svgpathtools (`svgpathtools`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, PyPI 1.8.0 (2026-09-05), commits to 2026-10-07. Arc length and inverse arc length for Python scenes, which drawsvg lacks; svg-path-commander is JS only.
 - URL: https://github.com/mathandy/svgpathtools
 - Role: Python library for SVG path and Bézier geometry: parse paths, evaluate `point(T)`, arc length and inverse arc length, intersections, offsets and splitting, and write SVG back out.
 - Category: A4. Vector, typography, diagrams and stills
@@ -71,7 +75,8 @@ This is the first W49 run. No `discovery/` PR is open; the W48 digests are merge
 - Found via: zero-hit check (vector geometry)
 
 ### Assimp (`assimp`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  BSD-3-Clause, v6.0.6 tagged 2026-11-09, in homebrew-core, assimp export and info verbs in source. No catalogued tool converts FBX or DAE to glTF from a CLI.
 - URL: https://github.com/assimp/assimp
 - Role: Open Asset Import Library, which loads 40+ 3D formats (FBX, OBJ, DAE, 3DS, PLY and more). Its `assimp` command-line tool exports to glTF/GLB and other formats (`assimp export in.fbx out.glb`) and reports what a file contains (`assimp info`).
 - Category: A10. 3D assets and interchange
@@ -85,7 +90,8 @@ This is the first W49 run. No `discovery/` PR is open; the W48 digests are merge
 - Found via: zero-hit check after the fbx topic sweep
 
 ### MapToPoster (`maptoposter`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, one tag (v0.2), last commit 2026-03-01; fetches live OSM data at run time, so output drifts, and osm-static-maps covers map stills. Revisit when a location title-card job is on the roadmap.
 - URL: https://github.com/originalankur/maptoposter
 - Role: Python CLI that renders a minimalist city map poster from OpenStreetMap data (`create_map_poster.py --city … --country … --distance … --width …`), with named themes such as blueprint, japanese_ink and neon_cyberpunk.
 - Category: A11. Maps and geodata
@@ -99,7 +105,8 @@ This is the first W49 run. No `discovery/` PR is open; the W48 digests are merge
 - Found via: GitHub topic search (map-poster) leading to a zero-hit check
 
 ### pymobiledevice3 (`pymobiledevice3`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  GPL-3.0-or-later, 11.78.1 (2026-12-18), active, but needs a paired physical iPhone in developer mode and capture is not frame-controlled; baguette covers the Simulator. Revisit when the roadmap names physical-device capture.
 - URL: https://github.com/doronz88/pymobiledevice3
 - Role: pure-Python implementation of the iOS device protocols. It gives access to developer services without Xcode, including screenshots, location simulation and DDI mounting, over a tunnel that needs no root on iOS 17+, on macOS, Linux and Windows.
 - Category: A5. Video, capture and delivery
@@ -113,7 +120,8 @@ This is the first W49 run. No `discovery/` PR is open; the W48 digests are merge
 - Found via: zero-hit check (device capture gap)
 
 ### mrv2 (`mrv2`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  BSD-3-Clause, v1.8.9, active, but a GUI review player with no documented headless or batch route; omakase-player covers browser review for VCR's review pages.
 - URL: https://github.com/ggarra13/mrv2
 - Role: open-source, frame-accurate review player for VFX and animation (built on tlRender). It handles EXR, OTIO and `.otioz` bundles and annotations with PDF export, and has an embedded Python 3 API and plugin system. Signed and notarised macOS arm64 builds are available.
 - Category: A5. Video, capture and delivery
@@ -127,7 +135,8 @@ This is the first W49 run. No `discovery/` PR is open; the W48 digests are merge
 - Found via: zero-hit check (review-player gap)
 
 ### SimulatorCamera (`simulatorcamera`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, v1.1.0, 70 stars, single maintainer; setup needs a System Settings approval and an injection library, so it is not headless. Revisit when an app-preview job needs a camera feed and a scripted install is documented.
 - URL: https://github.com/dautovri/SimulatorCamera
 - Role: a CMIOExtension virtual camera that feeds the Mac webcam, a looping MP4/MOV/HEVC file or a generated QR code into the iOS Simulator's `AVCaptureDevice`, scripted with the `simcamctl` CLI (`simcamctl set-source --qr "TOKEN"`).
 - Category: A5. Video, capture and delivery
@@ -140,7 +149,8 @@ This is the first W49 run. No `discovery/` PR is open; the W48 digests are merge
 - Found via: GitHub topic search (simulator + ios)
 
 ### realcolor (`realcolor`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 0.4.0 (2026-10-31), 28 stars, simulation model undocumented; works on Python chart objects only, not frames. Revisit when it reaches 1.0 or a Python chart-to-video job appears in the roadmap.
 - URL: https://github.com/y-sunflower/realcolor
 - Role: Python package that renders a matplotlib, seaborn, plotnine or plotly figure as seen with deuteranopia, protanopia and tritanopia, plus a desaturated version, in one call (`simulate_colorblindness(fig)`).
 - Category: A12. Captions, accessibility and provenance
@@ -154,7 +164,8 @@ This is the first W49 run. No `discovery/` PR is open; the W48 digests are merge
 - Found via: GitHub topic search (colorblindness)
 
 ### Svgbob (`svgbob`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0, 0.7.6 (2025-01-27), commits to 2026-03-12, homebrew-core arm64 bottles. Exact-layout ASCII to SVG, unlike the layout languages d2, pikchr and mermaid-cli.
 - URL: https://github.com/ivanceras/svgbob
 - Role: Rust CLI and library that converts ASCII-art diagrams into clean SVG (`svgbob_cli in.bob -o out.svg`).
 - Category: A4. Vector, typography, diagrams and stills
