@@ -1,0 +1,57 @@
+{
+  "id": "etiket",
+  "name": "etiket",
+  "category": "A4. Vector, typography, diagrams and stills",
+  "tier": "candidate",
+  "role": "QR and barcode to SVG",
+  "official_url": "https://github.com/productdevbook/etiket",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "vector-authoring"
+  ],
+  "notes": [
+    "2026-12-19: scan reliability of styled dot shapes at video resolution and after platform re-encode is unverified; use error correction H and test with a phone."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-11-discovery.md",
+  "summary": "Zero-dependency TypeScript library and etiket CLI that encode QR codes (styled dots, Wi-Fi and contact payloads), Data Matrix, PDF417, Aztec, 1D and postal barcodes to SVG or PNG. The SVG string drops into an svg, satori or browser scene.",
+  "use_when": [
+    "Scannable QR on an end card or lower third; nothing else catalogued encodes one",
+    "Barcode or QR as vector SVG to animate or rasterise with resvg"
+  ],
+  "avoid_when": [
+    "Placing or styling an existing code only: use svg or satori",
+    "Print GS1 conformance: not checked"
+  ],
+  "pairs_with": [
+    "svg",
+    "resvg",
+    "satori"
+  ],
+  "license": "MIT",
+  "install": {
+    "macos": "pnpm add etiket (CLI via npx etiket)",
+    "check_command": "npx etiket list"
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "1.1.0 (npm)",
+    "last_release": "2026-11-10",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, 1.1.0 on npm, 498 stars, push 2026-12-17. Fills the scannable-code gap with a CLI and a library returning SVG.",
+    "sources": [
+      "https://github.com/productdevbook/etiket",
+      "https://raw.githubusercontent.com/productdevbook/etiket/main/README.md",
+      "https://registry.npmjs.org/etiket"
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "hdrify",
+  "name": "HDRify",
+  "category": "A6. Image processing and colour",
+  "tier": "candidate",
+  "role": "Pure-JS EXR, HDR and gain maps",
+  "official_url": "https://github.com/bhouston/hdrify",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "image-processing",
+    "colour-management"
+  ],
+  "notes": [
+    "2026-12-19: README lists JPEG XL as well; which directions are supported was not checked."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-10-discovery.md",
+  "summary": "Pure-JavaScript library and hdrify CLI that read and write OpenEXR, Radiance HDR and gain-map JPEG (Ultra HDR), with resize, colour-space conversion and ACES, AgX, Khronos Neutral and Reinhard tone mapping. No native bindings, so it runs in Node or a browser.",
+  "use_when": [
+    "Read a render's EXR or HDR inside a Node scene, which sharp cannot",
+    "Tone-map EXR to an SDR still or gain-map JPEG with no native install"
+  ],
+  "avoid_when": [
+    "Production EXR work across many channels and layers: use openimageio-oiiotool or openexr",
+    "Reference Ultra HDR encoding: use libultrahdr"
+  ],
+  "pairs_with": [
+    "openexr",
+    "openimageio-oiiotool",
+    "libultrahdr",
+    "sharp"
+  ],
+  "license": "MIT",
+  "install": {
+    "macos": "pnpm add hdrify; CLI: pnpm add -g hdrify-cli",
+    "check_command": "hdrify --help"
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "2.2.0 (npm hdrify and hdrify-cli)",
+    "last_release": "2026-11-10",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, 2.2.0 on npm, small (46 stars) but recent. Gives in-process EXR and gain-map access in Node; output should be checked against oiiotool before delivery use.",
+    "sources": [
+      "https://github.com/bhouston/hdrify",
+      "https://raw.githubusercontent.com/bhouston/hdrify/main/README.md",
+      "https://registry.npmjs.org/hdrify",
+      "https://registry.npmjs.org/hdrify-cli"
+    ]
+  }
+}

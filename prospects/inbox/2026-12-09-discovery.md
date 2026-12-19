@@ -15,7 +15,8 @@ Third W50 run. The 2026-12-07 (#327) and 2026-12-08 (#336) digests have merged a
 ## Leads
 
 ### Intel Open Image Denoise (`open-image-denoise`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0 code and weights (oidn-weights repo); 2.5.1 in Homebrew, push 2026-12-04; oidnDenoise CLI denoises PFM beauty with albedo/normal AOVs. No catalogued tool removes Monte Carlo noise from mitsuba-3, pov-ray or Blender renders.
 - URL: https://github.com/RenderKit/oidn (site: https://openimagedenoise.github.io)
 - Role: denoiser for path-traced renders; the `oidnDenoise` CLI and the C API take a noisy beauty pass plus optional albedo and normal AOVs and return a clean image, so a render can stop at far fewer samples.
 - Category: A3. 3D rendering, shaders and effects
@@ -29,7 +30,8 @@ Third W50 run. The 2026-12-07 (#327) and 2026-12-08 (#336) digests have merged a
 - Found via: zero-hit check around seeds `mitsuba-3` and `pov-ray`, GitHub repository search, Homebrew formula source, `CMakeLists.txt`
 
 ### Makie.jl (`makie`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 0.24.17, active, but it brings the Julia runtime and long first-run compile into a catalogue with no Julia tools; d3, vizzu, vl-convert, manim-community and pyvista cover charts and 3D plots. Revisit when the roadmap names a scientific-plot animation job those tools cannot do.
 - URL: https://github.com/MakieOrg/Makie.jl
 - Role: Julia plotting and data-visualisation system whose `record(fig, "out.mp4", frames) do i … end` writes animations frame by frame from observables; CairoMakie renders headless vector or raster output, GLMakie adds 3D.
 - Category: A4. Vector, typography, diagrams and stills
@@ -43,7 +45,8 @@ Third W50 run. The 2026-12-07 (#327) and 2026-12-08 (#336) digests have merged a
 - Found via: zero-hit check around seed `vizzu`/data-visualisation, GitHub repository search, Julia General registry
 
 ### FFglitch (`ffglitch`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Core fork (ramiropolla/ffglitch-core) carries FFmpeg's LGPL-2.1+ LICENSE.md, but it is absent from GitHub search and binaries come only from ffglitch.org, which this run could not reach. Revisit when a verifiable release channel (GitHub release or Homebrew) with a stated licence exists.
 - URL: https://ffglitch.org (source: https://github.com/ramiropolla/ffglitch-core, branch `ffedit-0.10`)
 - Role: bitstream-level glitch tools built on FFmpeg; `ffedit` exports and re-applies codec data (motion vectors, quantised DCT coefficients) as JSON, and JavaScript scripts edit them, giving scripted datamosh and motion-vector effects.
 - Category: A6. Image processing and colour
@@ -57,7 +60,8 @@ Third W50 run. The 2026-12-07 (#327) and 2026-12-08 (#336) digests have merged a
 - Found via: zero-hit check around the `datamosh` topic from earlier runs, GitHub repository search, ffglitch.org
 
 ### prettymapp (`prettymapp`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 0.7.0 on PyPI (2026-07-08), 2856 stars; Python API turns a place or radius into a styled OSM poster map via matplotlib. Fills the print-style map title card job that osm-static-maps, maplibre-native and mapnik need a full style for.
 - URL: https://github.com/chrieke/prettymapp
 - Role: Python package (and Streamlit app) that downloads OpenStreetMap geometries for an area and plots a styled poster-like map with matplotlib, with four preset styles and editable layer colours.
 - Category: A11. Maps and geodata
@@ -71,7 +75,8 @@ Third W50 run. The 2026-12-07 (#327) and 2026-12-08 (#336) digests have merged a
 - Found via: GitHub topic search `cartography`, PyPI, README
 
 ### Devbox (`devbox`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Apache-2.0 and active, but it pins environments through Nix rather than producing media, so it is workspace tooling, not a catalogue tool, and Nix is a large macOS change. Revisit when the roadmap names toolchain pinning for renders as a job.
 - URL: https://github.com/jetify-com/devbox
 - Role: CLI that pins a project's tool versions in `devbox.json` (backed by Nix packages and a lockfile) and runs commands inside that shell, so render tools such as FFmpeg, ImageMagick or Inkscape resolve to the same build on every machine.
 - Category: A7. Native applications and procedural tools
@@ -85,7 +90,8 @@ Third W50 run. The 2026-12-07 (#327) and 2026-12-08 (#336) digests have merged a
 - Found via: zero-hit check for the lower-priority environment-pinning area, GitHub repository search
 
 ### Mosaic (`mosaic-video`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  MIT but 22 stars and no readable release; evenly spaced contact sheets are an ffmpeg tile/drawtext filter, and claude-real-video and pyscenedetect cover agent review frames. Adds nothing over ffmpeg-ffprobe.
 - URL: https://github.com/mosaicvideo/mosaic
 - Role: desktop app plus `mosaic-cli` that runs FFmpeg to make timestamped contact sheets, evenly spaced screenshots, animated previews and animated contact sheets for a folder of videos.
 - Category: A5. Video, capture and delivery
@@ -99,7 +105,8 @@ Third W50 run. The 2026-12-07 (#327) and 2026-12-08 (#336) digests have merged a
 - Found via: GitHub repository search `video contact sheet cli`, README
 
 ### Exempi (`exempi`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  BSD-3-Clause, 2.6.6 in Homebrew, but it reads and writes XMP that exiftool and exiv2 already handle; a second-implementation cross-check is not a VCR job today. Adds nothing over exiftool.
 - URL: https://libopenraw.freedesktop.org/exempi/
 - Role: C library and `exempi` CLI over Adobe's XMP Toolkit for reading, writing and dumping XMP packets in media files.
 - Category: A12. Captions, accessibility and provenance
@@ -113,7 +120,8 @@ Third W50 run. The 2026-12-07 (#327) and 2026-12-08 (#336) digests have merged a
 - Found via: zero-hit check around seed `exiftool`, Homebrew formula API
 
 ### Gaseous Giganticus (`gaseous-giganticus`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  GPL-2.0, 138 stars, push 2026-11-01, but no tagged release, a make-from-source build untested on macOS arm64, and seed control unverified. Revisit when a tagged release or Homebrew formula exists and a space-scene brief needs planet textures.
 - URL: https://github.com/smcameron/gaseous-giganticus
 - Role: CLI that simulates particle flow over a noise field on a sphere to produce six cubemap faces of a gas-giant planet texture from one small colour-gradient PNG.
 - Category: A3. 3D rendering, shaders and effects
