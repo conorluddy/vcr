@@ -13,7 +13,8 @@ Summary line: 6 leads (0 in new categories).
 ## Leads
 
 ### JASSUB (`jassub`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT wrapper; npm 2.5.38 (2026-11-16) declares LGPL-2.1-or-later and other free licences for the WASM build, which pass the gate. `manualRender({mediaTime})` gives a browser route for ASS that `libass` (native) and `imscjs` (TTML) lack.
 - URL: https://github.com/ThaUnknown/jassub
 - Role: libass compiled to WASM, running in a web worker and drawing ASS/SSA subtitles to a canvas through WebGL (falling back to WebGL1 or Canvas 2D). It can follow a `<video>` element, or be used with a canvas alone, where the caller sets the time with `manualRender({ mediaTime, width, height, ... })`.
 - Category: A12. Captions, accessibility and provenance
@@ -27,7 +28,8 @@ Summary line: 6 leads (0 in new categories).
 - Found via: npm keyword search `libass` (neighbours of seed `libass`), README
 
 ### FrameProof (`frameproof`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, PyPI 0.9.2 (2026-12-16), 33 stars, about two weeks of releases; aimed at screen recordings, and its installer writes skills into every agent environment. Revisit when plugin PRD P3 review pages start and need frame-citation checks.
 - URL: https://github.com/edvardgrishin27/frameproof
 - Role: Python CLI and MCP server that indexes a local video (or YouTube, Loom and similar) for an agent: extracts a frame at each clear change on screen and at least every 15 seconds, reports gaps with no frame, makes speech and on-screen text (OCR) searchable, and `frameproof verify` checks the `[mm:ss / fNNNN]` frame citations in an agent's answer against the index without calling a model.
 - Category: A5. Video, capture and delivery (agent-facing visual review)
@@ -41,7 +43,8 @@ Summary line: 6 leads (0 in new categories).
 - Found via: GitHub topic search `keyframes`, English README, PyPI
 
 ### SheenBidi (`sheenbidi`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  Apache-2.0 C library with no CLI or official Python/Node binding, so no agent-drivable route without writing a native wrapper; browser layout, libraqm and the `harfbuzz` stack already cover RTL captions.
 - URL: https://github.com/Tehreer/SheenBidi
 - Role: C implementation of the Unicode Bidirectional Algorithm (UAX #9): splits mixed left-to-right and right-to-left text into paragraphs, levels and visual runs, from UTF-8, UTF-16 or UTF-32.
 - Category: A4. Vector, typography, diagrams and stills
@@ -55,7 +58,8 @@ Summary line: 6 leads (0 in new categories).
 - Found via: GitHub topic search `bidi`, README, Homebrew formula API
 
 ### WebSR (`websr`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT code, npm 0.2.0 (2026-12-18), but the bundled model weights' licence is unstated and `real-esrgan` remains unproven for the same job. Revisit when the websr repository states a free licence for its weights.
 - URL: https://github.com/sb2702/websr
 - Role: browser library that upscales video frames or images with small CNN and Real-ESRGAN-style models on WebGPU compute shaders, with a WebGL2 sibling package (`@websr/webgl`) for the same models.
 - Category: A6. Image processing and colour
@@ -69,7 +73,8 @@ Summary line: 6 leads (0 in new categories).
 - Found via: GitHub topic search `video-upscaling`, README, npm
 
 ### glb-diff (`glb-diff`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Apache-2.0, a single npm release 0.1.0 (2026-09-11) inside the fast-moving three.ws monorepo; float-noise handling and output format are undocumented. Revisit when @three-ws/glb-diff publishes a second release.
 - URL: https://github.com/nirholas/three.ws (npm `@three-ws/glb-diff`)
 - Role: structural diff of two glTF/GLB files (geometry, materials, textures, skeletons, animations) with rename and move detection, as a library and a CI-oriented CLI.
 - Category: A10. 3D assets and interchange
@@ -83,7 +88,8 @@ Summary line: 6 leads (0 in new categories).
 - Found via: npm keyword search `gltf-transform` (neighbours of seed `gltf-transform`)
 
 ### go-ios (`go-ios`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, npm 1.3.2 (2026-08-11), mature; but physical-device capture is not seekable, `baguette` covers simulator frames, and the pymobiledevice3 lead (2026-11-30) covers the same job. Revisit when the pymobiledevice3 lead is decided and a roadmap job needs physical-device capture.
 - URL: https://github.com/danielpaulus/go-ios
 - Role: cross-platform Go CLI for physical iOS devices over USB: `ios screenshot` captures a still or streams MJPEG, plus app install and launch, developer image mounting and WebDriverAgent setup, without Xcode on Linux and Windows.
 - Category: A5. Video, capture and delivery (app-preview and device capture gap)

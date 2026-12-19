@@ -13,7 +13,8 @@ Summary line: 8 leads (0 in new categories).
 ## Leads
 
 ### Open Assets (`open-assets`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT (LICENSE, npm), npm 0.7.2 (2026-12-18), 16 releases since 2026-03; `open-assets render` batches store screenshots, icons and OG images per size and locale. Lays out the store set that `frames-cli` and `satori` do one image at a time.
 - URL: https://github.com/Parra-Inc/open-assets
 - Role: Node CLI that renders App Store and Play Store screenshots, app icons, OG images and favicons from HTML/CSS/SVG templates listed in an `assets.json`. One template renders to every store size and every locale (`{{placeholder}}` strings, RTL layout), and `assets.lock` checksums the sources so only changed templates re-render (`open-assets render`, `check`, `validate`).
 - Category: A5. Video, capture and delivery (app preview and device capture)
@@ -27,7 +28,8 @@ Summary line: 8 leads (0 in new categories).
 - Found via: GitHub topic search `html-to-image`, README, package.json
 
 ### rawtoaces (`rawtoaces`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0, ASWF project, tag v2.3.0 and Homebrew core formula with arm64 bottles; CLI converts camera RAW to ACES2065-1. The scene-linear ingest step ahead of `opencolorio` and `openexr`; `rawtherapee-cli` is display-referred.
 - URL: https://github.com/AcademySoftwareFoundation/rawtoaces
 - Role: Academy Software Foundation command-line tool (with C++ and Python APIs) that converts camera RAW files to ACES AP0 image data in ACES container files (SMPTE ST 2065-1 and ST 2065-4), using measured camera spectral sensitivities when available and the file's metadata matrices otherwise.
 - Category: A6. Image processing and colour
@@ -41,7 +43,8 @@ Summary line: 8 leads (0 in new categories).
 - Found via: GitHub topic search `color-management`, README, Homebrew formula API
 
 ### isobar (`isobar`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, PyPI 0.2.1 (2025-08-08), repository active; `MidiFileOutputDevice` with `MAX_CLOCK_RATE` writes a MIDI file without real-time waiting (example 31). Generates pattern-based material that `mido` and `pretty-midi` only write.
 - URL: https://github.com/ideoforms/isobar
 - Role: Python library for algorithmic composition. Patterns (series, scales and degrees, Euclidean rhythms, L-systems, Markov chains, random walks) are scheduled on a Timeline and sent to an output device: live MIDI, OSC or a MIDI file (the repository has `31.ex-midifile-write.py` and a FluidSynth example).
 - Category: A9. Audio, music and speech
@@ -55,7 +58,8 @@ Summary line: 8 leads (0 in new categories).
 - Found via: GitHub topic search `algorithmic-composition`, README, PyPI
 
 ### DepthFlow (`depthflow`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  AGPL-3.0 (pyproject), PyPI 1.0.1 (2026-08-25), 1.6k stars; `depthflow` CLI renders still-plus-depth parallax video through FFmpeg. Nothing catalogued animates a still with a `depth-anything-v2` map. Headless macOS and model terms unverified.
 - URL: https://github.com/BrokenSource/DepthFlow
 - Role: Python CLI and library that turns one still image plus a depth map into a 3D parallax video, drawn by a ray-marching GLSL shader and piped to FFmpeg. The README claims seamless loops and rendering at any resolution and frame rate.
 - Category: A6. Image processing and colour
@@ -69,7 +73,8 @@ Summary line: 8 leads (0 in new categories).
 - Found via: GitHub topic search `shadertoy`, README, PyPI
 
 ### jsColorEngine (`jscolorengine`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MPL-2.0, npm 1.7.3 (2026-11-28), single maintainer, 45 stars; ICC conversion of single colours has no named VCR job, and `libvips`/`imagemagick` do whole-file ICC. Revisit when a roadmap item needs ICC profile conversion inside a browser or Node scene.
 - URL: https://github.com/glennwilton/jsColorEngine
 - Role: ICC colour management engine in JavaScript with optional inlined WASM and no dependencies. Loads ICC v2 and v4 profiles (RGB, CMYK, Lab, N-channel, DeviceLink), applies all four rendering intents with black-point compensation to single colours or image buffers, and can bake a transform to a JSON LUT. The README reports results within 1 LSB of Little CMS 2.20.
 - Category: A6. Image processing and colour
@@ -83,7 +88,8 @@ Summary line: 8 leads (0 in new categories).
 - Found via: GitHub topic search `color-management`, README, npm
 
 ### Little CMS (`little-cms`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT community edition, lcms2 2.20 tag, Homebrew `little-cms2` installs the utilities (its test runs jpgicc); already inside `libvips` and `imagemagick`, and no VCR job needs direct ICC CLI conversion. Revisit when a roadmap item needs ICC brand-colour conversion.
 - URL: https://github.com/mm2/Little-CMS
 - Role: the reference open-source ICC colour management engine (ICC 4.4, v2 and v4 profiles, DeviceLink and named-colour profiles) as a C library, with command-line utilities in the repository's `utils/` folder for converting single colours and JPEG or TIFF files between profiles.
 - Category: A6. Image processing and colour
@@ -97,7 +103,8 @@ Summary line: 8 leads (0 in new categories).
 - Found via: GitHub topic search `color-management`, README, Homebrew formula API
 
 ### versor (`versor`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  ISC, npm 1.0.1 (2026-11-26), about a dozen maths functions that draw nothing; it adds no route over `d3` and belongs as a note in the d3 guide for globe rotations, not a record.
 - URL: https://github.com/d3/versor
 - Role: small TypeScript module from the D3 organisation for quaternion rotations of a globe: `versor.interpolate(rotation0, rotation1)` returns a function of `t` that takes a `d3-geo` projection from one `[λ, φ, γ]` rotation to another along the shortest path (the "world tour" technique).
 - Category: A11. Maps and geodata
@@ -111,7 +118,8 @@ Summary line: 8 leads (0 in new categories).
 - Found via: GitHub topic search `d3-geo`, README, npm
 
 ### Sprite Fusion Sprite Normals (`sprite-normals`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT (LICENSE), but no git tag, not on crates.io, install only via cargo from git; pixel-art only and the relief is guessed. Revisit when spritefusion-sprite-normals has a tagged release or a published crate.
 - URL: https://github.com/Hugo-Dz/spritefusion-sprite-normals
 - Role: Rust CLI (and WASM library) that estimates a normal map from a pixel-art sprite's silhouette and painted shading. Takes PNG sprites, sheets (`--frame-size 32x32`), GIF or APNG; animated inputs give a normal atlas, a colour atlas and a `frames.json` with layout and timing.
 - Category: A6. Image processing and colour

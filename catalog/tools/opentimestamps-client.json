@@ -1,0 +1,56 @@
+{
+  "id": "opentimestamps-client",
+  "name": "OpenTimestamps client",
+  "category": "A12. Captions, accessibility and provenance",
+  "tier": "candidate",
+  "role": "Blockchain timestamp proofs",
+  "official_url": "https://github.com/opentimestamps/opentimestamps-client",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "media-inspection"
+  ],
+  "notes": [
+    "2026-12-19: verification without a local Bitcoin Core node relies on the calendar servers; any re-encode needs a new stamp."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-17-discovery.md",
+  "summary": "Python CLI (`ots`) that writes a detached .ots proof that a file's exact bytes existed by a given time, anchored to Bitcoin through public calendar servers, and later upgrades, inspects and verifies it. An existence-time sidecar for a delivery master, independent of who signed it.",
+  "use_when": [
+    "Add an independent proof of when a delivery master existed, alongside a C2PA manifest",
+    "Need a time proof without a signing certificate"
+  ],
+  "avoid_when": [
+    "Need who made a file and how: use c2patool",
+    "Need offline or deterministic output: stamping calls remote calendars and upgrades change the file"
+  ],
+  "pairs_with": [
+    "c2patool",
+    "exiftool"
+  ],
+  "license": "LGPL-3.0-or-later (PyPI metadata, LICENSE)",
+  "install": {
+    "macos": "uv tool install opentimestamps-client (Python 3.11+)",
+    "check_command": "ots --version"
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "0.8.0 (PyPI)",
+    "last_release": "2026-10-27",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "LGPL-3.0-or-later, PyPI 0.8.0 (2026-10-27). Gives existence-time proofs c2patool and exiftool do not. Stamping needs network and hours to confirm; the README says verification needs a local Bitcoin Core node.",
+    "sources": [
+      "https://pypi.org/pypi/opentimestamps-client/json",
+      "https://raw.githubusercontent.com/opentimestamps/opentimestamps-client/HEAD/README.md",
+      "https://raw.githubusercontent.com/opentimestamps/opentimestamps-client/HEAD/LICENSE"
+    ]
+  }
+}
