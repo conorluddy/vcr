@@ -1,0 +1,60 @@
+{
+  "id": "assimp",
+  "name": "Assimp",
+  "category": "A10. 3D assets and interchange",
+  "tier": "candidate",
+  "role": "Legacy 3D formats to glTF",
+  "official_url": "https://github.com/assimp/assimp",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "3d-asset-processing",
+    "model-loading"
+  ],
+  "notes": [
+    "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
+    "2026-12-19: CLI verbs (export, info, listexport, extract) confirmed in tools/assimp_cmd source; how well materials, skinning and animation survive conversion varies by format and is unverified."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-11-30-discovery.md",
+  "summary": "Open Asset Import Library with an assimp CLI that imports 40+ formats (FBX, OBJ, DAE, 3DS, PLY) and exports glTF/GLB and others (assimp export in.fbx out.glb), plus info, listexport and extract verbs. It is the brew route from stock-asset formats to glTF without Blender.",
+  "use_when": [
+    "Convert FBX, DAE or 3DS stock assets to GLB headlessly, over opening Blender",
+    "Report what an unfamiliar 3D file contains before choosing a converter"
+  ],
+  "avoid_when": [
+    "Input is already glTF and needs optimising: gltf-transform",
+    "Rigs or materials must survive exactly: check with blender",
+    "Mesh edits or measurement in Python: trimesh"
+  ],
+  "pairs_with": [
+    "gltf-transform",
+    "f3d",
+    "three-js"
+  ],
+  "license": "BSD-3-Clause, bundled code under CC-PDDC, MIT, BSL-1.0, Unlicense and Zlib (Homebrew licence field)",
+  "install": {
+    "macos": "brew install assimp",
+    "check_command": "assimp version"
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "6.0.6 (git tag, Homebrew stable)",
+    "last_release": "2026-11-09",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "BSD-3-Clause, tag v6.0.6 dated 2026-11-09 and in homebrew-core, last commit 2026-12-19. No catalogued tool imports FBX or DAE to glTF from a CLI.",
+    "sources": [
+      "https://github.com/assimp/assimp",
+      "https://raw.githubusercontent.com/Homebrew/homebrew-core/main/Formula/a/assimp.rb",
+      "https://github.com/assimp/assimp/blob/master/tools/assimp_cmd/code/Main.cpp"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "svgbob",
+  "name": "Svgbob",
+  "category": "A4. Vector, typography, diagrams and stills",
+  "tier": "candidate",
+  "role": "ASCII art to SVG",
+  "official_url": "https://github.com/ivanceras/svgbob",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "diagram-generation",
+    "vector-authoring"
+  ],
+  "notes": [
+    "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
+    "2026-12-19: Lead gave cargo install svgbob_cli; homebrew-core also packages it. Output determinism and styling beyond CSS are unverified."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-11-30-discovery.md",
+  "summary": "Rust CLI and library that converts ASCII-art diagrams into SVG, keeping the author's exact character layout (svgbob in.bob -o out.svg). Suits terminal-flavoured explainer graphics an agent sketches as plain text.",
+  "use_when": [
+    "Keep a hand-drawn text layout exactly, over d2 or mermaid-cli which lay out for you",
+    "Turn an ASCII sketch from docs or a README into a clean SVG still"
+  ],
+  "avoid_when": [
+    "Want automatic layout from a graph description: d2 or graphviz",
+    "Need placement by direction and distance: pikchr"
+  ],
+  "pairs_with": [
+    "resvg",
+    "svgo",
+    "d2"
+  ],
+  "license": "Apache-2.0",
+  "install": {
+    "macos": "brew install svgbob (installs svgbob_cli with an svgbob symlink)",
+    "check_command": "svgbob --version"
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "0.7.6 (crates.io, homebrew-core)",
+    "last_release": "2025-01-27",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "Apache-2.0, 0.7.6 released 2025-01-27, last commit 2026-03-12, in homebrew-core with arm64 bottles. Its exact-layout ASCII route is unlike the layout languages already catalogued.",
+    "sources": [
+      "https://github.com/ivanceras/svgbob",
+      "https://crates.io/api/v1/crates/svgbob_cli",
+      "https://raw.githubusercontent.com/Homebrew/homebrew-core/main/Formula/s/svgbob.rb"
+    ]
+  }
+}
