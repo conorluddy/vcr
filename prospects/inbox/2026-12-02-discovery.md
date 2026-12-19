@@ -15,7 +15,8 @@ This is the third W49 run. PR #301 (the 2026-12-01 digest, branch `discovery/202
 ## Leads
 
 ### MediaConch (`mediaconch`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  BSD-2-Clause (LICENSE); 25.04 (2025-05-05) added JSON reports. Turns a delivery spec into a per-rule pass or fail, which mediainfo and ffprobe do not. Record written; install route unverified.
 - URL: https://github.com/MediaArea/MediaConch_SourceCode (site: https://mediaarea.net/MediaConch/)
 - Role: checks a media file against a written policy (an XML list of rules such as codec, frame rate, dimensions, colour primaries or audio layout) and reports pass or fail for each rule. It also checks Matroska, FFV1 and LPCM files against their specifications.
 - Category: A5. Video, capture and delivery
@@ -29,7 +30,8 @@ This is the third W49 run. PR #301 (the 2026-12-01 digest, branch `discovery/202
 - Found via: zero-hit check (delivery inspection)
 
 ### PyGMT (`pygmt`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  BSD-3-Clause, 0.19.0 (2026-07-07), but needs a system GMT whose pip pairing with Homebrew is unverified and fetches data from a GMT server. Cartopy (assessed) covers projected maps from a wheel. Revisit when Cartopy's fixture shows a shaded-relief gap it cannot fill.
 - URL: https://github.com/GenericMappingTools/pygmt (docs: https://www.pygmt.org)
 - Role: a Python interface to the Generic Mapping Tools. It draws publication-style maps (coastlines, shaded relief, contours, great-circle lines, many projections) to PNG, PDF or SVG without a browser.
 - Category: A11. Maps and geodata
@@ -43,7 +45,8 @@ This is the third W49 run. PR #301 (the 2026-12-01 digest, branch `discovery/202
 - Found via: zero-hit check (maps gap)
 
 ### ffmpeg-quality-metrics (`ffmpeg-quality-metrics`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, PyPI 3.14.2 (2026-12-16, newer than the lead's 3.13.0). Per-frame PSNR, SSIM and VMAF JSON with input scaling and offset in one command; vmaf alone gives VMAF only. Record written.
 - URL: https://github.com/slhck/ffmpeg-quality-metrics
 - Role: runs FFmpeg's PSNR, SSIM, VIF, MSAD and VMAF filters on a distorted file against its reference and writes per-frame values and global statistics as JSON or CSV. It scales the distorted file to the reference and can trim a time offset.
 - Category: A5. Video, capture and delivery
@@ -57,7 +60,8 @@ This is the third W49 run. PR #301 (the 2026-12-01 digest, branch `discovery/202
 - Found via: zero-hit check (delivery quality)
 
 ### dvisvgm (`dvisvgm`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  GPL-3.0-or-later (COPYING), separate command. DVI input needs a full TeX install; mathjax and typst cover maths and inkscape converts PDF and EPS to SVG. Revisit when a brief supplies existing LaTeX or TikZ artwork to animate.
 - URL: https://github.com/mgieseki/dvisvgm (site: https://dvisvgm.de)
 - Role: converts DVI, EPS and PDF files to SVG, with fonts turned into paths on request. It is the usual last step from LaTeX to SVG.
 - Category: A4. Vector, typography, diagrams and stills
@@ -85,7 +89,8 @@ This is the third W49 run. PR #301 (the 2026-12-01 digest, branch `discovery/202
 - Found via: GitHub topic search (openstreetmap) leading to a zero-hit check
 
 ### Cartopy (`cartopy`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  BSD-3-Clause, 0.26.0 (2026-09-17) with a macOS arm64 wheel. Projected map frames inside Matplotlib, a gap next to mapnik and maplibre-native. Assessed with pygmt, which is deferred. Record written.
 - URL: https://github.com/SciTools/cartopy (docs: https://scitools.org.uk/cartopy)
 - Role: map projections and geographic drawing for Matplotlib. It reprojects points, lines, polygons and images and draws coastlines and borders from Natural Earth data.
 - Category: A11. Maps and geodata
@@ -99,7 +104,8 @@ This is the third W49 run. PR #301 (the 2026-12-01 digest, branch `discovery/202
 - Found via: zero-hit check (maps gap)
 
 ### jsfxr (`jsfxr`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Unlicense (UNLICENSE file; npm has no licence field), 1.4.1 (2026-05-05). Sample-free UI sound effects from stored parameters in Node. Noise synthesis uses Math.random, noted in the record. Record written.
 - URL: https://github.com/chr15m/jsfxr (app: https://sfxr.me)
 - Role: a JavaScript port of the sfxr sound-effect generator. It turns a small JSON parameter set, or a preset such as `pickupCoin`, `click` or `blipSelect`, into a WAV buffer in Node or the browser.
 - Category: A9. Audio, music and speech
@@ -113,7 +119,8 @@ This is the third W49 run. PR #301 (the 2026-12-01 digest, branch `discovery/202
 - Found via: zero-hit check (sound design)
 
 ### qcli (`qcli`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  GPL-3.0 (License.html), preservation-focused. The per-frame signal numbers come from FFmpeg's signalstats, which ffmpeg-ffprobe already reaches; the gain is a report format and the QCTools GUI viewer, neither a VCR job.
 - URL: https://github.com/bavc/qctools
 - Role: the command-line part of QCTools. It runs FFmpeg's signal analysis filters over a video and writes a per-frame report (`.qctools.xml.gz`) of luma and chroma ranges, saturation, temporal outliers and audio levels.
 - Category: A5. Video, capture and delivery
@@ -127,7 +134,8 @@ This is the third W49 run. PR #301 (the 2026-12-01 digest, branch `discovery/202
 - Found via: zero-hit check (delivery inspection)
 
 ### picosvg (`picosvg`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0 (repository LICENSE), 0.23.0 (2026-08-14); skia-pathops has an arm64 wheel. Turns strokes and clips into filled paths, which svgo and svg-path-commander do not, before morphing. Record written.
 - URL: https://github.com/googlefonts/picosvg
 - Role: rewrites an SVG into a minimal form: only `<defs>` with gradients, then `<g>` and `<path>`, absolute coordinates, no shorthand commands, with strokes and clip paths converted to filled paths (through Skia path operations) and `<use>` references expanded.
 - Category: A4. Vector, typography, diagrams and stills
