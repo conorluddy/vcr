@@ -1,0 +1,53 @@
+{
+  "id": "met-open-access-api",
+  "name": "The Met Collection API",
+  "category": "A13. Reference data and asset sources",
+  "tier": "candidate",
+  "role": "CC0 museum artwork source",
+  "official_url": "https://metmuseum.github.io/",
+  "automation_route": "remote-api",
+  "capabilities": [
+    "image-processing"
+  ],
+  "notes": [
+    "2026-12-19: collectionapi.metmuseum.org and metmuseum.github.io were not reachable from this session, so the API shape, the 80 requests per second limit and the image policy page are from the lead and unverified. Keep the record JSON with each downloaded image."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-06-discovery.md",
+  "summary": "Keyless JSON API for The Metropolitan Museum of Art's collection, plus a CC0 CSV dump on GitHub; each object record carries isPublicDomain and image links. It gives museum-grade public-domain artwork with a per-record licence flag, unlike Openverse's mixed sources.",
+  "use_when": [
+    "Public-domain artwork or photographs for collage, editorial or history pieces",
+    "A per-object licence flag to keep with the downloaded image as provenance"
+  ],
+  "avoid_when": [
+    "Broad search across many openly licensed sources: use openverse-api",
+    "Materials or textures: use ambientcg-api"
+  ],
+  "pairs_with": [
+    "openverse-api",
+    "sharp",
+    "imagemagick"
+  ],
+  "license": "Dataset CC0-1.0 (openaccess repository); images CC0 only where the object is marked public domain",
+  "install": {},
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "no versioned API; dump repository pushed 2026-12-14",
+    "last_release": "unknown",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "Dataset waived under CC0 per the official openaccess README; repository pushed 2026-12-14. Adds a single-institution public-domain source with a licence flag per record.",
+    "sources": [
+      "https://github.com/metmuseum/openaccess",
+      "https://raw.githubusercontent.com/metmuseum/openaccess/master/README.md"
+    ]
+  }
+}

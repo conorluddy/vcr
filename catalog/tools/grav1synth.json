@@ -1,0 +1,58 @@
+{
+  "id": "grav1synth",
+  "name": "grav1synth",
+  "category": "A5. Video, capture and delivery",
+  "tier": "candidate",
+  "role": "AV1 film grain table editor",
+  "official_url": "https://github.com/rust-av/grav1synth",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "video-encoding",
+    "media-inspection"
+  ],
+  "notes": [
+    "2026-12-19: README documents a --replace flag that may postdate crates.io 0.2.0; prefer a pinned git revision if it is needed. macOS arm64 build untested. Grain is synthesised by the decoder, so check playback with a dav1d-based decoder."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-05-discovery.md",
+  "summary": "Rust CLI that inspects, applies, removes and estimates AV1 film grain synthesis tables on an existing encode: inspect dumps a table, apply adds grain from a table or an ISO strength, diff estimates one from a source and its denoised copy. It lets a deliberate grain look ship as signalled grain instead of encoded noise.",
+  "use_when": [
+    "Add or confirm signalled film grain on an AV1 delivery file after encoding",
+    "Estimate a grain table from a source and denoised copy before an svt-av1 encode"
+  ],
+  "avoid_when": [
+    "Encoding AV1 itself: use svt-av1 or ab-av1",
+    "Non-AV1 deliveries: grain must be rendered into the pixels with ffmpeg-ffprobe"
+  ],
+  "pairs_with": [
+    "svt-av1",
+    "ab-av1",
+    "ffmpeg-ffprobe"
+  ],
+  "license": "MIT (GitHub licence detection, crates.io)",
+  "install": {
+    "macos": "cargo install grav1synth (needs FFmpeg headers: brew install ffmpeg)",
+    "check_command": "grav1synth --version"
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "0.2.0 (crates.io)",
+    "last_release": "2026-02-28",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, crates.io 0.2.0 (2026-02-28), repository pushed 2026-11-30. No catalogued tool edits grain parameters on an existing AV1 stream. Young (96 stars) and AV1 only.",
+    "sources": [
+      "https://github.com/rust-av/grav1synth",
+      "https://raw.githubusercontent.com/rust-av/grav1synth/main/README.md",
+      "https://crates.io/api/v1/crates/grav1synth"
+    ]
+  }
+}

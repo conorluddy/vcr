@@ -1,0 +1,57 @@
+{
+  "id": "fontkit",
+  "name": "fontkit",
+  "category": "A4. Vector, typography, diagrams and stills",
+  "tier": "candidate",
+  "role": "Font inspection and layout in JS",
+  "official_url": "https://github.com/foliojs/fontkit",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "font-processing"
+  ],
+  "notes": [
+    "2026-12-19: lead said 3.0.0 (2026-11-11); npm now has 3.1.1 (2026-12-15) and 3.x is an ES module package. What changed from 2.x is unverified."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-06-discovery.md",
+  "summary": "Node and browser font engine that reads TTF, OTF, WOFF, WOFF2, TTC and DFONT, exposes cmap and metrics, does OpenType and AAT layout, instances variable fonts and extracts glyph paths. The adaptation knowledge base already names it for checking locale coverage from cmap tables.",
+  "use_when": [
+    "Check a font's cmap covers each locale's strings from Node",
+    "Instance a variable font or read AAT features where opentype-js lacks support"
+  ],
+  "avoid_when": [
+    "Complex-script shaping: use harfbuzzjs or harfbuzz",
+    "Subsetting or table edits from the shell: use fonttools"
+  ],
+  "pairs_with": [
+    "opentype-js",
+    "fonttools",
+    "pseudo-localization"
+  ],
+  "license": "MIT (npm, GitHub)",
+  "install": {
+    "macos": "pnpm add fontkit",
+    "check_command": "node -e \"console.log(require('fontkit/package.json').version)\""
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "3.1.1 (npm)",
+    "last_release": "2026-12-15",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, npm 3.1.1 (2026-12-15), pushed 2026-12-18. Named in the adaptation knowledge base for cmap coverage; adds WOFF2, AAT and variable instancing over opentype-js.",
+    "sources": [
+      "https://github.com/foliojs/fontkit",
+      "https://raw.githubusercontent.com/foliojs/fontkit/master/README.md",
+      "https://registry.npmjs.org/fontkit"
+    ]
+  }
+}

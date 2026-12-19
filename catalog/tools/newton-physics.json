@@ -1,0 +1,57 @@
+{
+  "id": "newton-physics",
+  "name": "Newton",
+  "category": "A8. Physics and simulation",
+  "tier": "candidate",
+  "role": "Cloth, soft-body and MPM bakes",
+  "official_url": "https://github.com/newton-physics/newton",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "physics-simulation"
+  ],
+  "notes": [
+    "2026-12-19: lead said 1.8.0 (2026-11-11); PyPI now has 1.9.0 (2026-12-10) and requires Python 3.11+. CPU speed for cloth or MPM and run-to-run repeatability are unverified; the project targets robotics."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-06-discovery.md",
+  "summary": "Python physics engine on NVIDIA Warp that runs several solvers on one scene description: VBD and Style3D cloth and soft bodies, implicit MPM for sand and snow, XPBD, MuJoCo rigid bodies, with OpenUSD import and a recording example. It covers deformable simulation that the catalogued rigid-body and fluid tools do not.",
+  "use_when": [
+    "Bake cloth, cable, soft-body or granular motion per frame for a 3D scene",
+    "Couple rigid bodies with deformables in one Python simulation"
+  ],
+  "avoid_when": [
+    "Rigid bodies only: use rapier or box2d",
+    "Liquids: use splishsplash; custom kernels without solvers: use nvidia-warp"
+  ],
+  "pairs_with": [
+    "nvidia-warp",
+    "openusd",
+    "blender"
+  ],
+  "license": "Apache-2.0 (code), CC-BY-4.0 (docs); bundled third-party licences in newton/licenses",
+  "install": {
+    "macos": "uv pip install \"newton[examples]\" (Python 3.11+; macOS runs on CPU)",
+    "check_command": "python -c \"import newton; print(newton.__version__)\""
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "1.9.0 (PyPI)",
+    "last_release": "2026-12-10",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "Apache-2.0, PyPI 1.9.0 (2026-12-10), 6k stars, Linux Foundation project. Only lead with cloth, soft-body and MPM solvers; macOS is CPU only, so production-size speed is unknown.",
+    "sources": [
+      "https://github.com/newton-physics/newton",
+      "https://raw.githubusercontent.com/newton-physics/newton/main/README.md",
+      "https://pypi.org/pypi/newton/json"
+    ]
+  }
+}
