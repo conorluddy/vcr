@@ -15,7 +15,8 @@ This is the sixth W48 run. The earlier W48 digests (2026-11-23 to 2026-11-27) ar
 ## Leads
 
 ### BudouX (`budoux`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0; npm and PyPI 0.11.0 released 2026-12-17; pushed 2026-12-17. No catalogued tool picks CJK or Thai line breaks; hyphenopoly and palt-typesetting do other jobs.
 - URL: https://github.com/google/budoux
 - Role: a small machine-learned line-break segmenter for Japanese, Simplified and Traditional Chinese and Thai. It splits a sentence into phrases so that on-screen text wraps between phrases and not inside a word. JS, Python and Java libraries plus a CLI.
 - Category: A4. Vector, typography, diagrams and stills.
@@ -29,7 +30,8 @@ This is the sixth W48 run. The earlier W48 digests (2026-11-23 to 2026-11-27) ar
 - Found via: localisation of on-screen text (lower-priority gap), absence check.
 
 ### DrawBot (`drawbot`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  license.txt is a two-clause BSD licence (GitHub says NOASSERTION); pushed 2026-12-08. macOS Python module with CoreText shaping and variable-font axes per run; no catalogued Python route animates variable fonts. Installs from git only.
 - URL: https://github.com/typemytype/drawbot (site https://www.drawbot.com)
 - Role: a macOS Python drawing environment from the type-design community, usable as a plain module with no app (`import drawBot`). It draws with CoreText and CoreGraphics, so variable-font axes and OpenType features are set per text run, and it exports PDF, SVG, PNG, animated GIF and MP4 from a multi-page script.
 - Category: A4. Vector, typography, diagrams and stills.
@@ -43,7 +45,8 @@ This is the sixth W48 run. The earlier W48 digests (2026-11-23 to 2026-11-27) ar
 - Found via: typography area, absence check.
 
 ### Leonardo (`leonardo-contrast-colors`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0; npm 1.1.0 released 2026-02-18; pushed 2026-07-08. Solves for colours from target contrast ratios, which color-js and colour-science only measure; fits the accessibility pillar.
 - URL: https://github.com/adobe/leonardo
 - Role: Adobe's library that generates colour scales from key colours and a list of target contrast ratios against a background, so each swatch in a palette meets a stated WCAG ratio by construction.
 - Category: A6. Image processing and colour.
@@ -57,7 +60,8 @@ This is the sixth W48 run. The earlier W48 digests (2026-11-23 to 2026-11-27) ar
 - Found via: accessibility gap (wcag contrast), absence check.
 
 ### ocrs (`ocrs`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Code Apache-2.0/MIT, ocrs-cli 0.14.0 (2026-11-08). Model weights download from Hugging Face; their licence is unstated in ocrs-models (NOASSERTION, CC-BY-SA training data) and HF was unreachable. Revisit when the model licence is confirmed free.
 - URL: https://github.com/robertknight/ocrs
 - Role: a Rust OCR library and CLI that reads text from an image and writes plain text, JSON with layout information, or an annotated PNG showing detected words and lines.
 - Category: A12. Captions, accessibility and provenance.
@@ -71,7 +75,8 @@ This is the sixth W48 run. The earlier W48 digests (2026-11-23 to 2026-11-27) ar
 - Found via: `ocr` topic search (agent-facing visual review, lower-priority gap).
 
 ### Maestro (`maestro`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0; pushed 2026-12-18; README documents the CLI installer and Java 17+; CHANGELOG at 2.14.0. Nothing catalogued drives an app for capture; baguette and scrcpy only record.
 - URL: https://github.com/mobile-dev-inc/Maestro
 - Role: a UI automation tool for iOS simulators and Android devices that runs a YAML flow (launch, tap, type, scroll, assert) from the command line.
 - Category: A5. Video, capture and delivery.
@@ -85,7 +90,8 @@ This is the sixth W48 run. The earlier W48 digests (2026-11-23 to 2026-11-27) ar
 - Found via: app-preview gap, absence check.
 
 ### Observable Plot (`observable-plot`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  ISC; npm 0.6.19 (2026-11-05). Still charts overlap vl-convert and per-frame redraws overlap d3; Plot has no animation model. Revisit when a 1.0 ships or a chart job names something d3 and vl-convert cannot do.
 - URL: https://github.com/observablehq/plot
 - Role: a concise grammar-of-graphics charting library by the D3 team. One `Plot.plot({marks: [...]})` call returns an SVG element; with a DOM shim such as jsdom it runs in Node.
 - Category: A1. Creative coding and 2D.
@@ -99,7 +105,8 @@ This is the sixth W48 run. The earlier W48 digests (2026-11-23 to 2026-11-27) ar
 - Found via: data-visualization area, absence check.
 
 ### ModernGL (`moderngl`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT; PyPI 5.13.0 (2026-10-07) with arm64 wheels. macOS caps OpenGL at 4.1 (deprecated) and headless context is unverified; glslviewer and pygfx cover shader output. Revisit when a Python pipeline job needs a GLSL pass glslviewer cannot run.
 - URL: https://github.com/moderngl/moderngl
 - Role: a Python wrapper over OpenGL core profile with a standalone (windowless) context, so a GLSL shader renders to a framebuffer and reads back to bytes or NumPy with a few lines.
 - Category: A3. 3D rendering, shaders and effects.
@@ -113,7 +120,8 @@ This is the sixth W48 run. The earlier W48 digests (2026-11-23 to 2026-11-27) ar
 - Found via: shaders area, absence check.
 
 ### OSMnx (`osmnx`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT; PyPI 2.2.0 released 2026-11-18; pushed 2026-12-13. No catalogued tool fetches OSM vector features for a place or computes street routes; gdal, mapshaper and tippecanoe convert data already on disk.
 - URL: https://github.com/gboeing/osmnx
 - Role: a Python package that downloads street networks, building footprints and other OpenStreetMap features for a place name, point or polygon and returns them as graphs or GeoDataFrames, ready to save as GeoJSON or plot as a figure-ground map.
 - Category: A11. Maps and geodata.
@@ -127,7 +135,8 @@ This is the sixth W48 run. The earlier W48 digests (2026-11-23 to 2026-11-27) ar
 - Found via: maps gap (openstreetmap), absence check.
 
 ### PyAV (`pyav`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  BSD-3-Clause; PyPI av 19.1.0 released 2026-12-12 with macOS arm64 wheels; pushed 2026-12-19. Python counterpart of the catalogued node-av; typed-ffmpeg only builds command lines.
 - URL: https://github.com/PyAV-Org/PyAV
 - Role: Python bindings to FFmpeg's libraries. Decodes and encodes in-process, giving frames as NumPy arrays or PIL images with exact timestamps, and ships wheels with FFmpeg built in.
 - Category: A5. Video, capture and delivery.
@@ -141,7 +150,8 @@ This is the sixth W48 run. The earlier W48 digests (2026-11-23 to 2026-11-27) ar
 - Found via: video-processing area, neighbour of `node-av` and `typed-ffmpeg`.
 
 ### skia-python (`skia-python`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  BSD-3-Clause; PyPI 144.1 (2026-10-20); 337 stars. Skia is catalogued for Node (skia-canvas, canvaskit-skia) and Python 2D goes through generativepy or drawsvg. Revisit when the roadmap names a Python 2D raster job those cannot do.
 - URL: https://github.com/skia-python/skia-python
 - Role: Python bindings to Skia. A CPU raster surface draws paths, gradients, text and image filters and writes PNG, with no browser and no GPU.
 - Category: A1. Creative coding and 2D.
@@ -155,7 +165,8 @@ This is the sixth W48 run. The earlier W48 digests (2026-11-23 to 2026-11-27) ar
 - Found via: 2D drawing area, neighbour of `canvaskit-skia` and `skia-canvas`.
 
 ### DiceBear (`dicebear`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT code, per-style licences (several CC BY 4.0); @dicebear/core moved 11.0.0 to 11.2.1 in three weeks, and seed-to-image mapping may change across majors. Revisit when a mock-UI scene in an example or brief needs placeholder people.
 - URL: https://github.com/dicebear/dicebear
 - Role: an avatar library that turns a seed string into an SVG avatar in one of about thirty styles, the same seed always giving the same picture. JS library, CLI and HTTP API.
 - Category: A13. Reference data and asset sources.
@@ -169,7 +180,8 @@ This is the sixth W48 run. The earlier W48 digests (2026-11-23 to 2026-11-27) ar
 - Found via: asset-source area, absence check.
 
 ### bwip-js (`bwip-js`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT per LICENSE (GitHub says NOASSERTION); npm 4.11.4 released 2026-08-19. No catalogued tool makes a QR code; end-card links are a common job, and SVG output rasterises through resvg.
 - URL: https://github.com/metafloor/bwip-js
 - Role: a JavaScript barcode writer covering over 100 symbologies, QR Code included, that outputs SVG or PNG from Node, the browser or its CLI.
 - Category: A4. Vector, typography, diagrams and stills.

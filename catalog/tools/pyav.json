@@ -1,0 +1,59 @@
+{
+  "id": "pyav",
+  "name": "PyAV",
+  "category": "A5. Video, capture and delivery",
+  "tier": "candidate",
+  "role": "In-process FFmpeg for Python",
+  "official_url": "https://github.com/PyAV-Org/PyAV",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "video-encoding",
+    "media-inspection",
+    "audio"
+  ],
+  "notes": [
+    "2026-12-19: triaged from documentation only; nothing installed or run.",
+    "2026-12-19: lead said 19.0.2 (2026-10-21); PyPI now shows 19.1.0 (2026-12-12). The wheel's FFmpeg differs from Homebrew's, so encoder availability can differ; the bundled FFmpeg licence (LGPL or GPL) is unverified."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-11-28-discovery.md",
+  "summary": "Python bindings to FFmpeg's libraries that decode and encode in-process, giving frames as NumPy arrays with exact timestamps; wheels bundle their own FFmpeg. It is the Python counterpart of node-av, avoiding shell-outs and pipes.",
+  "use_when": [
+    "A Python step needs frame N of a clip, or writes frames straight to an encoder",
+    "Read stream timestamps and packets from Python without parsing ffprobe output"
+  ],
+  "avoid_when": [
+    "Command-line encodes and filter graphs: use ffmpeg-ffprobe or typed-ffmpeg",
+    "Node pipelines: use node-av"
+  ],
+  "pairs_with": [
+    "ffmpeg-ffprobe",
+    "typed-ffmpeg",
+    "node-av"
+  ],
+  "license": "BSD-3-Clause (bindings); bundled FFmpeg in wheels has its own licence, unverified",
+  "install": {
+    "macos": "pip install av in a Python 3.12+ venv (macOS arm64 wheels on PyPI)",
+    "check_command": "python -c \"import av; print(av.__version__)\""
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "19.1.0 (PyPI)",
+    "last_release": "2026-12-12",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "BSD-3-Clause bindings, PyPI 19.1.0 released 2026-12-12 with macOS arm64 wheels, repository pushed 2026-12-19. The catalogue has an in-process route for Node only.",
+    "sources": [
+      "https://github.com/PyAV-Org/PyAV",
+      "https://pypi.org/pypi/av/json"
+    ]
+  }
+}

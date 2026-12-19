@@ -1,0 +1,59 @@
+{
+  "id": "maestro",
+  "name": "Maestro",
+  "category": "A5. Video, capture and delivery",
+  "tier": "candidate",
+  "role": "Scripted mobile UI flows",
+  "official_url": "https://github.com/mobile-dev-inc/Maestro",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "capture"
+  ],
+  "notes": [
+    "2026-12-19: triaged from documentation only; nothing installed or run.",
+    "2026-12-19: lead said the CLI install and version were unverified; README gives a curl installer and Java 17+, CHANGELOG tops at 2.14.0 with no date. The installer runs a remote script; read it before use.",
+    "2026-12-19: whether it records video itself was not checked."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-11-28-discovery.md",
+  "summary": "CLI that drives iOS simulators and Android devices through a flat YAML flow (launch, tap, type, scroll, assert) via the accessibility layer; it also ships an MCP server. It makes an app-preview take repeatable by replaying the same steps while another tool records.",
+  "use_when": [
+    "Replay the same taps and scrolls for every app-preview take while baguette or scrcpy records",
+    "Drive an app to a known state before a simulator screenshot"
+  ],
+  "avoid_when": [
+    "Screen recording itself: use baguette (iOS) or scrcpy (Android)",
+    "Frame-identical takes: simulator timing varies between runs"
+  ],
+  "pairs_with": [
+    "baguette",
+    "scrcpy",
+    "frames-cli"
+  ],
+  "license": "Apache-2.0 (CLI; Maestro Studio and cloud are separate products)",
+  "install": {
+    "macos": "curl -fsSL https://get.maestro.mobile.dev | bash (per README); needs Java 17+, Xcode and an iOS runtime",
+    "check_command": "maestro --version"
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "2.14.0 (CHANGELOG.md)",
+    "last_release": "unknown",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "Apache-2.0, repository pushed 2026-12-18, README documents the CLI install and a Java 17 requirement. Nothing catalogued drives an app for capture; baguette and scrcpy only record.",
+    "sources": [
+      "https://github.com/mobile-dev-inc/Maestro",
+      "https://raw.githubusercontent.com/mobile-dev-inc/Maestro/main/README.md",
+      "https://raw.githubusercontent.com/mobile-dev-inc/Maestro/main/CHANGELOG.md"
+    ]
+  }
+}
