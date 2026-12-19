@@ -10,7 +10,7 @@ staged=$(git diff --cached --name-only --diff-filter=ACMRD)
 if grep -qE '^(catalog/tools/|catalog/techniques/|catalog/capabilities/|README\.md$)' <<<"$staged"; then
   echo "pre-commit: vcr catalog build"
   pnpm -s vcr catalog build >/dev/null
-  git add catalog/tools.json catalog/INDEX.md catalog/CANDIDATES.md catalog/TECHNIQUES.md README.md
+  git add catalog/tools.json catalog/INDEX.md catalog/CANDIDATES.md catalog/LEADS.md catalog/TECHNIQUES.md README.md
 fi
 
 # Runs after catalog build, because plugin/ copies the catalogue.

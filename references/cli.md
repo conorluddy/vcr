@@ -652,7 +652,7 @@ vcr doctor
 
 ## `vcr catalog build [--check]`
 
-Regenerate catalog/tools.json, INDEX.md, CANDIDATES.md, TECHNIQUES.md and the typography KB §14 table Harness repository only.
+Regenerate catalog/tools.json, INDEX.md, CANDIDATES.md, LEADS.md, TECHNIQUES.md and the typography KB §14 table Harness repository only.
 
 | Flag | Description | Default |
 | --- | --- | --- |

@@ -1,0 +1,55 @@
+{
+  "id": "sfx-kit",
+  "name": "SFX Kit",
+  "category": "A13. Reference data and asset sources",
+  "tier": "candidate",
+  "role": "CC0 sound effects with sync points",
+  "official_url": "https://github.com/wyzowl/sfx-kit",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "audio"
+  ],
+  "notes": [
+    "2026-12-19: an asset pack with no executable; pin a commit. README says every sound was synthesised by code written with an AI model and reviewed by a person. Matched loudness and true-peak figures are stated, not measured."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-13-discovery.md",
+  "summary": "A pack of 320 synthesised sound effects (whooshes, impacts, UI clicks, stings) as 48 kHz 24-bit WAVs, with sounds.json and a JSON Schema giving each sound its uses, length, sync point and level. Placement is one rule: start the file at the moment minus its sync offset.",
+  "use_when": [
+    "Whooshes, pops and UI clicks for a cut, chosen by metadata rather than by ear",
+    "Placing effects on beats: each sound carries a sync point and ducking advice"
+  ],
+  "avoid_when": [
+    "A bespoke or tuned effect: synthesise with csound or supercollider",
+    "Loudness claims taken as fact: measure with ffmpeg-normalize or sox first"
+  ],
+  "pairs_with": [
+    "sox",
+    "ffmpeg-normalize"
+  ],
+  "license": "CC0-1.0 (sounds and data)",
+  "install": {
+    "macos": "git clone https://github.com/wyzowl/sfx-kit and pin a commit (about 67 MB of WAVs per the README)",
+    "check_command": "test -f sfx-kit/sounds.json"
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "v1.0.0 (git tag)",
+    "last_release": "2026-10-19",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "CC0-1.0 for sounds and data per LICENSE and README; v1.0.0 tagged 2026-10-19. No catalogued sound-effect source; the per-sound sync point suits the sound-design pillar.",
+    "sources": [
+      "https://github.com/wyzowl/sfx-kit",
+      "https://github.com/wyzowl/sfx-kit/blob/main/README.md"
+    ]
+  }
+}

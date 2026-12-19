@@ -15,7 +15,8 @@ This is the seventh W48 run. The earlier W48 digests are merged and no `discover
 ## Leads
 
 ### Takumi (`takumi`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT OR Apache-2.0 on npm; takumi-js and @takumi-rs/core 2.23.2 released 2026-12-12; pushed 2026-12-19. Raster, SVG and @keyframes animation from one tree without a browser, past satori plus resvg.
 - URL: https://github.com/kane50613/takumi (docs: https://takumi.kane.tw)
 - Role: Rust layout engine that renders JSX, HTML and CSS to PNG, JPEG, WebP, SVG, PDF or a paint tree without a headless browser. It also renders CSS `@keyframes` or timed scenes to animated WebP, APNG, GIF or a frame sequence (`renderAnimation({ fps, scenes })`).
 - Category: A4. Vector, typography, diagrams and stills
@@ -29,7 +30,8 @@ This is the seventh W48 run. The earlier W48 digests are merged and no `discover
 - Found via: zero-hit check of satori alternatives
 
 ### TrustMark (`trustmark`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  LICENSE is MIT, README says it covers code and model files; PyPI 0.9.2 (2026-09-08); pushed 2026-11-11; CPU shown. No catalogued tool watermarks pixels; complements c2patool after metadata is stripped.
 - URL: https://github.com/adobe/trustmark
 - Role: invisible watermark for images of any resolution, from Adobe. It encodes and decodes a 100-bit payload with configurable BCH error correction, and can remove the watermark. It also has an example of declaring the watermark in a C2PA manifest, as a durable link back to the manifest after metadata is stripped.
 - Category: A12. Captions, accessibility and provenance
@@ -43,7 +45,8 @@ This is the seventh W48 run. The earlier W48 digests are merged and no `discover
 - Found via: GitHub topic `watermarking`; zero-hit check of provenance tools
 
 ### Shaka Packager (`shaka-packager`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  BSD-3-Clause, pushed 2026-11-04, but it adds nothing over the catalogued gpac (MP4Box), which already packages DASH and HLS from VCR masters; streaming ladders are outside VCR's usual delivery.
 - URL: https://github.com/shaka-project/shaka-packager
 - Role: CLI that packages encoded media into DASH and HLS (CMAF, fMP4, TS, WebM), with multiple renditions, subtitle tracks (WebVTT, TTML) and optional encryption. A companion `mpd_generator` builds manifests.
 - Category: A5. Video, capture and delivery
@@ -57,7 +60,8 @@ This is the seventh W48 run. The earlier W48 digests are merged and no `discover
 - Found via: zero-hit check of delivery and packaging tools
 
 ### Mapterhorn (`mapterhorn`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Code BSD-3-Clause; terrain data licences are listed only at mapterhorn.com/attribution, which was unreachable, and no versioned release exists. Revisit when the per-source data terms are read and a terrain map scene is planned.
 - URL: https://github.com/mapterhorn/mapterhorn (site: https://mapterhorn.com)
 - Role: public global terrain tiles, built from 151 open elevation sources. Served as Terrarium-encoded 512 px WebP at `https://tiles.mapterhorn.com/{z}/{x}/{y}.webp`, a drop-in replacement for the AWS/Tilezen elevation tiles. The repo holds the build pipelines and source catalogue, and per-source tarballs are downloadable.
 - Category: A13. Reference data and asset sources
@@ -71,7 +75,8 @@ This is the seventh W48 run. The earlier W48 digests are merged and no `discover
 - Found via: GitHub search `topic:terrain-tiles` (empty) → zero-hit check of terrain sources
 
 ### fastlane frameit (`fastlane-frameit`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  fastlane is MIT, but frameit downloads device frames from fastlane/frameit-frames and Apple Design Resources with unstated terms; frames-cli already frames stills. Revisit when the frame images' licence is confirmed free for redistribution.
 - URL: https://docs.fastlane.tools/actions/frameit/ (repo: https://github.com/fastlane/fastlane)
 - Role: puts device frames around iOS, macOS and Android screenshots. A `Framefile.json` sets a background, padding and localised title and keyword text, per screenshot by filename filter.
 - Category: A5. Video, capture and delivery
@@ -85,7 +90,8 @@ This is the seventh W48 run. The earlier W48 digests are merged and no `discover
 - Found via: zero-hit check of app-preview and device-frame tools
 
 ### osmium-tool (`osmium-tool`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  GPL-3.0 CLI, Homebrew 1.19.1, pushed 2026-12-13. Needs a local .osm.pbf extract; osmnx (assessed 2026-11-28) fetches one city's features directly. Revisit when a map job needs a region or offline extract that Overpass cannot serve.
 - URL: https://github.com/osmcode/osmium-tool (docs: https://osmcode.org/osmium-tool/)
 - Role: fast CLI for OpenStreetMap data. It extracts a bounding box or polygon from a planet or regional `.osm.pbf`, filters by tag, converts to GeoJSON or OPL, and merges or applies change files.
 - Category: A11. Maps and geodata
@@ -99,7 +105,8 @@ This is the seventh W48 run. The earlier W48 digests are merged and no `discover
 - Found via: zero-hit check of OSM tooling
 
 ### c2pa-python (`c2pa-python`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT OR Apache-2.0; PyPI 0.39.2 (2026-12-18), pre-1.0 with fast minor bumps; 113 stars. c2patool already signs from any pipeline as a CLI. Revisit when a 1.0 ships or a Python step cannot shell out to c2patool.
 - URL: https://github.com/contentauth/c2pa-python
 - Role: official Python binding for `c2pa-rs`. It reads, validates, builds and signs C2PA manifests from a Python pipeline.
 - Category: A12. Captions, accessibility and provenance
@@ -113,7 +120,8 @@ This is the seventh W48 run. The earlier W48 digests are merged and no `discover
 - Found via: zero-hit check of provenance tools
 
 ### pixelmatch (`pixelmatch`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  ISC; npm 8.0.0 (2026-10-06). odiff already gives pixel diffs with anti-aliasing tolerance for VCR checks; pixelmatch's edge is running in a browser. Revisit when the P3 review pages need an in-browser frame diff.
 - URL: https://github.com/mapbox/pixelmatch
 - Role: small pixel-level image comparison library with anti-aliasing detection. It writes a diff image and returns the mismatched pixel count, and a `pixelmatch` CLI is included.
 - Category: A6. Image processing and colour
@@ -127,7 +135,8 @@ This is the seventh W48 run. The earlier W48 digests are merged and no `discover
 - Found via: GitHub topic `image-diff`; zero-hit check
 
 ### ezdxf (`ezdxf`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT; PyPI 1.4.5 (2026-10-16); pushed 2026-12-19. Plausible DXF-to-SVG import, but no brief, example or roadmap item brings client DXF yet. Revisit when a brief supplies DXF or CAD drawings as input.
 - URL: https://github.com/mozman/ezdxf
 - Role: Python library to read, write and render DXF. Its drawing add-on exports SVG, PDF or PNG from DXF, and it includes an `ezdxf draw` CLI.
 - Category: A4. Vector, typography, diagrams and stills
@@ -141,7 +150,8 @@ This is the seventh W48 run. The earlier W48 digests are merged and no `discover
 - Found via: GitHub topic `dxf`; zero-hit check
 
 ### pycaption (`pycaption`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Apache-2.0; PyPI 2.3.17 (2026-11-17). ttconv already covers SCC, TTML and SRT and pysubs2 covers WebVTT; the addition is SAMI. Revisit when a delivery spec asks for SAMI or ttconv's SCC output fails a check.
 - URL: https://github.com/pbs/pycaption
 - Role: PBS's Python library to read and write caption formats: SCC (CEA-608), DFXP/TTML, SAMI, SRT and WebVTT, with positioning and styling carried across where the formats allow.
 - Category: A12. Captions, accessibility and provenance
@@ -155,7 +165,8 @@ This is the seventh W48 run. The earlier W48 digests are merged and no `discover
 - Found via: zero-hit check of caption tooling
 
 ### Tectonic (`tectonic`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT; crates.io 0.17.0 (2026-07-27); pushed 2026-08-01; fetches its package bundle over the network on first use. mathjax and typst cover current needs. Revisit when a brief brings LaTeX or TikZ source to render.
 - URL: https://github.com/tectonic-typesetting/tectonic
 - Role: self-contained TeX/LaTeX engine (XeTeX-based) that downloads only the packages a document needs. It compiles to PDF in one command with no TeX Live install.
 - Category: A4. Vector, typography, diagrams and stills
@@ -169,7 +180,8 @@ This is the seventh W48 run. The earlier W48 digests are merged and no `discover
 - Found via: zero-hit check of typesetting engines
 
 ### Video Seal (`videoseal`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT code and models per README; PyPI 1.0.1 dates from 2025-07-21; docs pin torch 2.4.0 with CUDA 12.1 and do not document CPU or MPS. Revisit when CPU or Apple-silicon inference is documented.
 - URL: https://github.com/facebookresearch/videoseal
 - Role: Meta's neural invisible watermarking for video and images, with audio and video embedding from one video file (`inference_av.py`). Newer PixelSeal and ChunkySeal models were added in December 2025.
 - Category: A12. Captions, accessibility and provenance

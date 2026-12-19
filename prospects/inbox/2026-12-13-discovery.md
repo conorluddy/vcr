@@ -13,7 +13,8 @@ Summary line: 10 leads (0 in new categories).
 ## Leads
 
 ### Tegaki (`tegaki`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, npm 1.1.0 (2026-10-11), 3.4k stars. Repo docs give a controlled time mode seekable in seconds plus a fixed seed; nothing catalogued writes text along pen strokes.
 - URL: https://github.com/gkurt/tegaki (docs: https://tegaki.ink/)
 - Role: turns text set in a font into stroke-by-stroke handwriting animation. It ships a CLI (`npx tegaki "Hello" --mode once -o hello.svg`) that writes a self-drawing SVG, and a renderer for React, Svelte, Vue, Solid, Astro, web components and plain JS (`tegaki/core`).
 - Category: A4. Vector, typography, diagrams and stills
@@ -27,7 +28,8 @@ Summary line: 10 leads (0 in new categories).
 - Found via: GitHub topic search `text-animation` and `handwriting`, README, API docs, npm registry
 
 ### SFX Kit (`sfx-kit`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  CC0-1.0 for sounds and data (LICENSE, README), v1.0.0 tagged 2026-10-19, sounds.json with schema and sync points. No catalogued sound-effect source.
 - URL: https://github.com/wyzowl/sfx-kit (mirror: https://huggingface.co/datasets/wyzowl/sfx-kit)
 - Role: a pack of 320 synthesised sound effects for video, animation and interfaces (whooshes, risers, impacts, pops, UI clicks, typing, notifications, logo stings, data count-ups), as 48 kHz 24-bit WAVs. `sounds.json` (with a JSON Schema) records for every sound what it suits and what to avoid, its length, its sync point, the length of moment it fits, its level and how far to duck it under voiceover.
 - Category: A13. Reference data and asset sources
@@ -41,7 +43,8 @@ Summary line: 10 leads (0 in new categories).
 - Found via: GitHub topic search `sound-effects`, README
 
 ### MaterialX (`materialx`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0 ASF project, PyPI 1.39.6 (2026-12-03) with macOS arm64 wheels, pushed 2026-12-14. Nothing catalogued reads or validates .mtlx; feature set of the wheel unverified.
 - URL: https://github.com/AcademySoftwareFoundation/MaterialX (site: https://materialx.org/)
 - Role: the Academy Software Foundation's open standard and reference library for describing materials and look-development graphs in `.mtlx` documents, with Python bindings.
 - Category: A10. 3D assets and interchange
@@ -55,7 +58,8 @@ Summary line: 10 leads (0 in new categories).
 - Found via: GitHub topic search `materialx`, PyPI registry
 
 ### chirp (`chirp`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 42 stars, single author, no tag or npm package (npm chirp is unrelated); build repeatability unverified. Revisit when a tagged release or npm package appears.
 - URL: https://github.com/uilianks/chirp
 - Role: Node CLI that builds sound effects and chiptune music from a small JavaScript DSL file (`tone`, `noise`, envelopes, filters, patterns, songs). `chirp build` writes a WAV per sound (OGG through ffmpeg) and audio-sprite banks with JSON offsets. Every build also writes a waveform and spectrogram PNG, and `chirp info` prints peak, RMS, clipping and pitch over time.
 - Category: A9. Audio, music and speech
@@ -69,7 +73,8 @@ Summary line: 10 leads (0 in new categories).
 - Found via: GitHub topic search `chiptune` and `sound-effects`, README, npm registry
 
 ### handanim (`handanim`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, PyPI 1.1.0, 63 stars; jitter seeding and frame seeking unverified, voice extra pulls model weights and remote APIs. Revisit when the docs show a seed option and per-frame render.
 - URL: https://github.com/subroy13/handanim
 - Role: Python library for whiteboard-style animation. Text, LaTeX maths, flowcharts, tables, charts and SVGs are sketched progressively with hand-drawn jitter and hatched fills, on a timeline of `SketchAnimation(start_time, duration)` events, and rendered to MP4. It also has an eraser, page-turn transitions, camera moves and a LaTeX Beamer/TikZ export.
 - Category: A2. Animation and authored assets
@@ -83,7 +88,8 @@ Summary line: 10 leads (0 in new categories).
 - Found via: GitHub topic search `handwriting`, README, PyPI registry
 
 ### elkjs (`elkjs`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  EPL-2.0 OR GPL-3.0-or-later (npm, LICENSE.md), 0.12.2 on 2026-11-25, 2.9k stars. Returns layout coordinates with ports; catalogued diagram tools only draw finished images.
 - URL: https://github.com/kieler/elkjs
 - Role: the Eclipse Layout Kernel's graph layout algorithms compiled to JavaScript. It takes a JSON graph of nodes, ports and edges and returns positions and edge routes; drawing is left to the caller. Runs in Node or the browser, with or without a worker.
 - Category: A4. Vector, typography, diagrams and stills
@@ -97,7 +103,8 @@ Summary line: 10 leads (0 in new categories).
 - Found via: GitHub topic search `graph-layout`, README, npm registry
 
 ### d3-cloud (`d3-cloud`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  BSD-3-Clause, 2.0.1 on 2026-11-27, 3.9k stars. Word-cloud positions for a scene; .random(fn) is documented for seeded, repeatable layouts. Only vl-convert has one, inside a full spec.
 - URL: https://github.com/jasondavies/d3-cloud
 - Role: word-cloud layout. It places words by size and rotation without overlap using sprite masks, and returns positions for the caller to draw with canvas or SVG.
 - Category: A4. Vector, typography, diagrams and stills
@@ -111,7 +118,8 @@ Summary line: 10 leads (0 in new categories).
 - Found via: GitHub topic search `wordcloud`, README, npm registry
 
 ### d3-dag (`d3-dag`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, npm 2.0.0 (2026-11-23), weeks old; DAG-only overlap with elkjs, assessed the same day. Revisit when elkjs proves too heavy for a DAG scene in a fixture.
 - URL: https://github.com/erikbrinkman/d3-dag
 - Role: TypeScript layout algorithms for directed acyclic graphs (Sugiyama layered layout with optimal crossing minimisation, Zherebko, Grid), with a dagre-compatible API. Returns coordinates only.
 - Category: A4. Vector, typography, diagrams and stills
@@ -125,7 +133,8 @@ Summary line: 10 leads (0 in new categories).
 - Found via: GitHub topic search `graph-layout`, README, npm registry
 
 ### popgrid (`popgrid`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT code, pre-1.0, 69 stars; Natural Earth and GDP data terms unverified, output is a Matplotlib figure with block coordinates unconfirmed. Revisit when 1.0 exposes block coordinates and data terms are stated.
 - URL: https://github.com/databites-tech/popgrid
 - Role: Python package that draws block cartograms of a country's regions, where each block is an equal share (0.1%) of national land area, population or GDP. `.plot()` returns a Matplotlib figure.
 - Category: A11. Maps and geodata
@@ -139,7 +148,8 @@ Summary line: 10 leads (0 in new categories).
 - Found via: GitHub topic search `cartogram`, README, PyPI registry
 
 ### OmniShotCut (`omnishotcut`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT code, no release or PyPI package; weights on Hugging Face with unverified terms (host unreachable here), CUDA-first quick start. pyscenedetect covers cuts. Revisit when weight licence and a CPU or MPS run are documented.
 - URL: https://github.com/UVA-Computer-Vision-Lab/OmniShotCut
 - Role: transformer model for shot-boundary detection. It returns `[start_frame, end_frame]` ranges per shot and, in its default mode, labels gradual transitions (dissolve, fade, wipe) as well as hard cuts. Takes a video path, a NumPy array or a tensor.
 - Category: A5. Video, capture and delivery

@@ -15,7 +15,8 @@ This is the sixth W49 run. PR #301 (`discovery/2026-W49-20261201`) was still ope
 ## Leads
 
 ### Koubou (`koubou`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Code MIT, PyPI 0.22.1 (2026-12-14), but the provenance and terms of its 100+ device-frame images are unverified and Apple bezels carry Apple's terms. Revisit when the repository documents the frame assets' licence.
 - URL: https://github.com/bitomule/Koubou
 - Role: CLI (`kou`) that turns a YAML config into App Store–style screenshots: device frame, background, text, with an HTML-template mode rendered in Playwright Chromium.
 - Category: A5. Video, capture and delivery
@@ -29,7 +30,8 @@ This is the sixth W49 run. PR #301 (`discovery/2026-W49-20261201`) was still ope
 - Found via: zero-hit check (app-preview, device-frames), GitHub repository search
 
 ### harfbuzzjs (`harfbuzzjs`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT (npm), 1.6.4 (2026-10-22), pushed 2026-12-16, official HarfBuzz org. In-process complex-script shaping for Node and browser scenes; catalogued harfbuzz is the native CLI and opentype-js layout is limited.
 - URL: https://github.com/harfbuzz/harfbuzzjs
 - Role: official WebAssembly build of the HarfBuzz shaping engine for Node and the browser. It loads a font, shapes a buffer, and returns glyph ids, advances and offsets, plus glyph outlines.
 - Category: A4. Vector, typography, diagrams and stills
@@ -43,7 +45,8 @@ This is the sixth W49 run. PR #301 (`discovery/2026-W49-20261201`) was still ope
 - Found via: zero-hit check (text shaping, localisation of on-screen text), GitHub repository search
 
 ### Newton (`newton-physics`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0, PyPI 1.9.0 (2026-12-10), 6k stars. VBD and Style3D cloth, soft bodies and MPM in one Python API; rapier, box2d and splishsplash do not cover deformables. macOS is CPU only.
 - URL: https://github.com/newton-physics/newton
 - Role: Linux Foundation physics engine built on NVIDIA Warp, with MuJoCo Warp as its main backend. Its examples cover rigid bodies, cloth, soft bodies, cables (VBD) and MPM granular material, plus recording and replay, and OpenUSD in and out.
 - Category: A8. Physics and simulation
@@ -57,7 +60,8 @@ This is the sixth W49 run. PR #301 (`discovery/2026-W49-20261201`) was still ope
 - Found via: zero-hit check (soft-body, cloth-simulation), GitHub repository search
 
 ### maplibre-contour (`maplibre-contour`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  BSD-3-Clause (npm), 0.2.0 (2026-11-22). Runs as a maplibre-gl-js protocol in a browser; maplibre-gl-js is not catalogued and gdal_contour covers offline contours. Revisit when it is shown working with maplibre-native or chiitiler.
 - URL: https://github.com/onthegomap/maplibre-contour
 - Role: computes contour lines on the fly from raster-DEM tiles (Terrarium or Mapbox RGB) and serves them as a vector-tile protocol (`dem-contour://…`) in maplibre-gl-js, with thresholds per zoom and labelled index lines.
 - Category: A11. Maps and geodata
@@ -71,7 +75,8 @@ This is the sixth W49 run. PR #301 (`discovery/2026-W49-20261201`) was still ope
 - Found via: zero-hit check (map animation, vector tiles), GitHub repository search
 
 ### pixi (`pixi`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  BSD-3-Clause, 8k stars, Homebrew 0.86.0. Environment infrastructure, not a render tool; it may belong in vcr doctor guidance rather than the catalogue. Revisit when the roadmap or an ADR names a conda-forge environment-pinning step.
 - URL: https://github.com/prefix-dev/pixi
 - Role: Rust package and environment manager over conda-forge and PyPI. It writes a per-project lockfile (`pixi.lock`) for macOS arm64, Linux and Windows, and runs tasks inside that environment.
 - Category: A7. Native applications and procedural tools (nearest existing category; this is infrastructure)
@@ -85,7 +90,8 @@ This is the sixth W49 run. PR #301 (`discovery/2026-W49-20261201`) was still ope
 - Found via: zero-hit check (lower-priority area: environment pinning), GitHub repository search
 
 ### CesiumJS (`cesiumjs`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0, npm 1.148.1 (2026-12-02), 16k stars. Terrain, 3D Tiles and a settable scene clock for geo fly-throughs that three-globe and deck-gl lack. Cesium ion data needs a token; offline needs self-hosted tiles.
 - URL: https://github.com/CesiumGS/cesium
 - Role: WebGL virtual globe and map engine with 3D Tiles, terrain, time-dynamic CZML entities and a scene clock.
 - Category: A11. Maps and geodata
@@ -99,7 +105,8 @@ This is the sixth W49 run. PR #301 (`discovery/2026-W49-20261201`) was still ope
 - Found via: zero-hit check (globe, map animation), GitHub repository search
 
 ### OpenVDB tools (`openvdb`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Apache-2.0, Homebrew 14.0.0, active ASWF project, but only vdb_print is confirmed in the bottle and no catalogued VCR workflow writes or checks VDB caches yet. Revisit when a catalogued simulation or Blender job hands off a VDB cache.
 - URL: https://github.com/AcademySoftwareFoundation/openvdb
 - Role: the ASWF sparse volume format and library for smoke, fire, fog and level sets, with command-line tools; the Homebrew test runs `vdb_print -m`.
 - Category: A10. 3D assets and interchange
@@ -113,7 +120,8 @@ This is the sixth W49 run. PR #301 (`discovery/2026-W49-20261201`) was still ope
 - Found via: zero-hit check (simulation output, bakeable caches), GitHub repository search
 
 ### fontkit (`fontkit`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, npm 3.1.1 (2026-12-15), pushed 2026-12-18. Named in the adaptation knowledge base for cmap locale checks; adds WOFF2, AAT and variable-font instancing over opentype-js in Node.
 - URL: https://github.com/foliojs/fontkit
 - Role: JS font engine for Node and the browser. It reads TrueType, OpenType, WOFF, WOFF2, TTC and DFONT; does OpenType and AAT layout and variable-font instancing; and returns glyph paths and metrics.
 - Category: A4. Vector, typography, diagrams and stills
@@ -127,7 +135,8 @@ This is the sixth W49 run. PR #301 (`discovery/2026-W49-20261201`) was still ope
 - Found via: zero-hit check (typesetting, font tools)
 
 ### The Met Collection API (`met-open-access-api`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Dataset CC0-1.0 per the official openaccess README, pushed 2026-12-14; public-domain flag per object. Single-institution CC0 artwork source beside openverse-api. API host unreachable here, shape unverified.
 - URL: https://metmuseum.github.io/ (data dump: https://github.com/metmuseum/openaccess)
 - Role: keyless JSON API for The Metropolitan Museum of Art's collection. Each object record carries `isPublicDomain` and links to full-resolution images. A CSV dump of the whole collection is also kept on GitHub.
 - Category: A13. Reference data and asset sources
@@ -141,7 +150,8 @@ This is the sixth W49 run. PR #301 (`discovery/2026-W49-20261201`) was still ope
 - Found via: zero-hit check (lower-priority area: openly licensed asset APIs)
 
 ### racing-bars (`racing-bars`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, npm 0.5.1 (2026-06-25), 133 stars. Driven by D3 transitions on wall-clock time; programmatic seek to a time is undocumented, and d3 or vizzu can build a seekable race. Revisit when a release documents seeking to an arbitrary time.
 - URL: https://github.com/hatemhosny/racing-bars
 - Role: JS bar-chart-race library on D3, with date counter, titles, data transforms (cumulative sums, gap filling), loop and play/pause/skip controls, and React, Vue and Svelte wrappers.
 - Category: A4. Vector, typography, diagrams and stills (data visualisation)
@@ -155,7 +165,8 @@ This is the sixth W49 run. PR #301 (`discovery/2026-W49-20261201`) was still ope
 - Found via: GitHub keyword search ("bar chart race")
 
 ### textstat (`textstat`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, PyPI 0.7.13 (2026-02-18), 1.4k stars, pushed 2026-10-26. Measured reading level and reading time for narration and on-screen copy, which caption-checker does not give; English-tuned.
 - URL: https://github.com/textstat/textstat
 - Role: Python readability statistics (Flesch reading ease, grade levels, syllable counts, reading time) with language settings for several languages.
 - Category: A12. Captions, accessibility and provenance
@@ -169,7 +180,8 @@ This is the sixth W49 run. PR #301 (`discovery/2026-W49-20261201`) was still ope
 - Found via: zero-hit check (accessibility, caption standards)
 
 ### ZzFX (`zzfx`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, npm 1.4.0 (2026-10-01). Overlaps the untriaged 2026-12-02 jsfxr lead for parameter-array UI sounds; randomness uses Math.random unless set to 0. Revisit when the jsfxr lead is decided, so only one procedural SFX tool is catalogued.
 - URL: https://github.com/KilledByAPixel/ZzFX
 - Role: tiny JS procedural sound-effect synthesiser. A short array of parameters makes one sound, and samples can be built without playing them and saved as WAV.
 - Category: A9. Audio, music and speech

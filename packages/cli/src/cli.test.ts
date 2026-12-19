@@ -9,7 +9,7 @@ import { createFixtureWorkspace } from "./test-workspace.js";
 
 const execFileAsync = promisify(execFile);
 const root = harnessRoot();
-const runCli = (...args: string[]) => execFileAsync(process.execPath, ["--import", "tsx", join(root, "packages/cli/src/index.ts"), ...args], { cwd: root });
+const runCli = (...args: string[]) => execFileAsync(process.execPath, ["--import", "tsx", join(root, "packages/cli/src/index.ts"), ...args], { cwd: root, maxBuffer: 16 * 1024 * 1024 });
 
 describe("vcr CLI", () => {
   test.each([

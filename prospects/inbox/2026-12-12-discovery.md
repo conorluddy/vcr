@@ -13,7 +13,8 @@ Summary line: 7 leads (0 in new categories).
 ## Leads
 
 ### geotiff.js (`geotiff-js`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT (LICENSE), npm geotiff 3.0.5, repo pushed 2026-12-15. Reads DEM bands into typed arrays inside a JS scene; elevation-eio and gdal only produce files.
 - URL: https://github.com/geotiffjs/geotiff.js (docs: https://geotiffjs.github.io/)
 - Role: pure-JavaScript reader for TIFF and GeoTIFF (including Cloud Optimized GeoTIFF over HTTP range requests). It returns raster bands as typed arrays plus the GeoTIFF metadata, in Node or the browser.
 - Category: A11. Maps and geodata
@@ -27,7 +28,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic search `geotiff`, README, npm registry
 
 ### Triangle (`triangle`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, v2.0.1 tagged, brew formula per lead. polygon.go seeds sampling from time.Now() with no seed flag, so runs differ; vtracer is the deterministic trace route. Revisit when a release adds a seed option.
 - URL: https://github.com/esimov/triangle
 - Role: Go CLI and library that turns a photo into low-poly Delaunay art. It runs Sobel edge detection, samples points along edges and fills the triangles with sampled colour. Output is PNG, JPEG, BMP or SVG, from a file, a folder, a URL or stdin.
 - Category: A6. Image processing and colour
@@ -41,7 +43,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic search `delaunay`, README, source (`polygon.go`, `seed.go`), Homebrew formula API, Go module proxy
 
 ### three-low-poly (`three-low-poly`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  ISC, npm 1.2.7, 64 stars, one maintainer; seeding is shown on some factories only. No roadmap job needs procedural stylised props. Revisit when a roadmap item needs procedural 3D props or the README documents seeds for every factory.
 - URL: https://github.com/jasonsturges/three-low-poly (gallery: https://jasonsturges.com/three-low-poly/)
 - Role: parametric `BufferGeometry` subclasses (stars, gems, rocks, plants, buildings) and scatter "factory" helpers for flat-shaded low-poly Three.js scenes. The factories take a `seed`.
 - Category: A3. 3D rendering, shaders and effects
@@ -55,7 +58,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic search `low-poly`, README, npm registry
 
 ### Img2Num (`img2num`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, pre-1.0, npm 0.4.2 and PyPI 0.3.1 disagree, 128 stars; K-means seeding undocumented. vtracer covers flat-colour tracing. Revisit when a 1.0 release documents a seed or deterministic K-means.
 - URL: https://github.com/Ryan-Millard/Img2Num (docs: https://img2num.dev/)
 - Role: C++ library that vectorises natural photos (not only flat art) into layered SVG. It quantises colours with K-means to a chosen K, traces contours and groups the paths by colour. It has bindings for Python (NumPy in, SVG string out), JavaScript (WASM, browser and Node) and C.
 - Category: A4. Vector, typography, diagrams and stills
@@ -69,7 +73,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic search `image-to-svg`, README, npm and PyPI registries
 
 ### CDT / PythonCDT (`cdt`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MPL-2.0, PythonCDT 2.1.1 with macOS arm64 wheels, active. Low-level triangulation with no VCR workflow yet. Revisit when a text-to-mesh or polygon-fill job appears in the roadmap.
 - URL: https://github.com/artem-ogre/CDT (Python bindings: https://github.com/artem-ogre/PythonCDT)
 - Role: header-only C++ library, with a Python wheel, for constrained and conforming Delaunay triangulation. It forces given edges into the mesh, removes holes, and resolves overlapping or intersecting constraint edges.
 - Category: A4. Vector, typography, diagrams and stills
@@ -83,7 +88,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic search `delaunay`, README, PyPI registry
 
 ### d3-geo-voronoi (`d3-geo-voronoi`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  ISC, npm 2.1.0 (2024-05-17), commits to 2026-12-05 by a d3 maintainer; pure function. Spherical cells d3-delaunay and three-globe lack.
 - URL: https://github.com/Fil/d3-geo-voronoi
 - Role: Voronoi diagrams, Delaunay triangulation, contours (`geoContour`) and nearest-point search on the sphere, returned as GeoJSON that d3-geo projections draw.
 - Category: A11. Maps and geodata
@@ -97,7 +103,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic search `voronoi`, README, npm registry
 
 ### dem2mesh (`dem2mesh`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  GPL-3.0, tag v1.0.1, last push 2026-08-05. No Homebrew formula; macOS CMake build against GDAL and OpenMP is unverified. Revisit when a macOS build or formula is documented.
 - URL: https://github.com/OpenDroneMap/dem2mesh
 - Role: C++ CLI from OpenDroneMap that turns a GDAL-readable DEM into a 2.5D PLY mesh, with a target vertex count and tiling for large rasters.
 - Category: A11. Maps and geodata

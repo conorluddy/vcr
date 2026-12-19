@@ -1,0 +1,58 @@
+{
+  "id": "nvidia-flip",
+  "name": "NVIDIA FLIP",
+  "category": "A6. Image processing and colour",
+  "tier": "candidate",
+  "role": "Perceptual render difference maps",
+  "official_url": "https://github.com/NVlabs/flip",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "image-processing"
+  ],
+  "notes": [
+    "2026-12-19: macOS arm64 wheels, CLI output names and flags are unverified. HDR-FLIP picks exposures automatically unless pinned; record them in evidence."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-05-discovery.md",
+  "summary": "Python CLI and library (also C++/CUDA) that compares a test render with a reference and writes a per-pixel error map and summary statistics: LDR-FLIP for PNG, HDR-FLIP for EXR. It models what a viewer flipping between renders would notice, so it suits render regression where pixel-exact diffs are too strict.",
+  "use_when": [
+    "Regression-check renderer or shader output where noise makes odiff too strict",
+    "Compare HDR EXR renders directly with a visible error map"
+  ],
+  "avoid_when": [
+    "Pixel-exact mask of changed pixels: use odiff",
+    "One structural score for stills: use dssim"
+  ],
+  "pairs_with": [
+    "odiff",
+    "dssim",
+    "openexr",
+    "mitsuba-3"
+  ],
+  "license": "BSD-3-Clause (repository LICENSE; GitHub reports NOASSERTION)",
+  "install": {
+    "macos": "uv pip install flip-evaluator (Python 3.8+)",
+    "check_command": "flip -h"
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "1.7 (PyPI flip-evaluator)",
+    "last_release": "2025-11-07",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "BSD-3-Clause, PyPI 1.7 (2025-11-07), repository pushed 2026-12-09. Adds a perceptual, HDR-capable error map that dssim and odiff lack.",
+    "sources": [
+      "https://github.com/NVlabs/flip",
+      "https://raw.githubusercontent.com/NVlabs/flip/main/LICENSE",
+      "https://pypi.org/pypi/flip-evaluator/json"
+    ]
+  }
+}

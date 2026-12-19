@@ -13,7 +13,8 @@ Summary line: 8 leads (0 in new categories).
 ## Leads
 
 ### plinkfx (`plinkfx`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Code MIT, sounds and renders CC0-1.0 (LICENSE, LICENSE-SOUNDS in npm 0.3.0, 2026-11-15); `plinkfx render` writes levelled 48 kHz WAVs with hash-tested determinism. No catalogued source of ready UI and impact sounds; sox and csound need patches from scratch.
 - URL: https://github.com/maximilianfeix/plinkfx
 - Role: sound effects defined as small parameter recipes (about 300 in the catalogue: UI clicks, pickups, hits, explosions, footsteps), rendered offline to 48 kHz mono WAV or OGG by a `plinkfx` CLI, with a Web Audio player for browsers.
 - Category: A9. Audio, music and speech
@@ -27,7 +28,8 @@ Summary line: 8 leads (0 in new categories).
 - Found via: GitHub topic search `procedural-audio`, README, LICENSE, npm registry
 
 ### ColorAide (`coloraide`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  MIT, 8.17.3 (PyPI 2026-12-18), but it works on colour values only; color-js covers CSS colour work in Node and colour-science covers Python colour science including Machado 2009 CVD matrices. Adds nothing over color-js and colour-science.
 - URL: https://github.com/facelessuser/coloraide (docs: https://facelessuser.github.io/coloraide)
 - Role: pure-Python colour library covering CSS and many non-CSS colour spaces, with conversion, interpolation, colour distance, blending, gamut mapping, filters, correlated colour temperature and colour vision deficiency simulation.
 - Category: A6. Image processing and colour (also serves the accessibility gap: colour vision deficiency simulation and contrast)
@@ -41,7 +43,8 @@ Summary line: 8 leads (0 in new categories).
 - Found via: GitHub topic search `color-contrast`, README, PyPI
 
 ### etiket (`etiket`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, npm 1.1.0. Same job as bwip-js (QR and barcodes to SVG, assessed from the 2026-11-28 digest), which is older and covers more symbologies. Revisit when bwip-js fails its fixture or a job needs etiket's styled QR output.
 - URL: https://github.com/productdevbook/etiket (docs: https://etiket.productdevbook.com)
 - Role: zero-dependency TypeScript library and `etiket` CLI that generate QR codes (including styled dots, Wi-Fi and contact payloads), Data Matrix, PDF417, Aztec, 1D and postal barcodes as SVG or PNG.
 - Category: A4. Vector, typography, diagrams and stills
@@ -55,7 +58,8 @@ Summary line: 8 leads (0 in new categories).
 - Found via: GitHub topic search `qrcode` + `svg`, README, npm registry
 
 ### kuva (`kuva`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  MIT, 0.6.0 (crates.io 2026-10-15), static charts only; vl-convert already goes headless from a declarative spec to SVG/PNG and d3 covers bespoke forms, and VCR needs animatable charts. Adds nothing over vl-convert.
 - URL: https://github.com/Psy-Fer/kuva (docs: https://psy-fer.github.io/kuva/)
 - Role: Rust plotting library and `kuva` CLI with 64 plot types (scatter, box, ridgeline, volcano, Sankey and others) that reads TSV, CSV or Parquet from a file or stdin and writes SVG, with optional PNG and PDF backends.
 - Category: A4. Vector, typography, diagrams and stills
@@ -69,7 +73,8 @@ Summary line: 8 leads (0 in new categories).
 - Found via: crates.io reverse dependencies of `usvg` (seed `resvg`), README, crates.io
 
 ### Merman (`merman`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT OR Apache-2.0, 0.13.0 (crates.io 2026-12-19), active, but it duplicates mermaid-rs-renderer (browser-free) and mermaid-cli (reference); parity claims are its own. Revisit when mermaid-rs-renderer fails a diagram family a brief needs.
 - URL: https://github.com/Latias94/merman
 - Role: headless Rust implementation of Mermaid (parse, layout, render) as a library and `merman-cli`, targeting Mermaid 12.4.1 syntax and SVG structure, with PNG, JPEG and PDF export.
 - Category: A4. Vector, typography, diagrams and stills
@@ -83,7 +88,8 @@ Summary line: 8 leads (0 in new categories).
 - Found via: crates.io reverse dependencies of `rustybuzz` (seed `harfbuzz`), README, crates.io
 
 ### REBOUND (`rebound`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  GPL-3.0 (GitHub; README says v3 or later, PyPI says -only), 5.2.5 on PyPI 2026-12-17 with arm64 wheels; `sim.integrate(t)` to an exact time bakes orbits per frame. No catalogued physics tool integrates gravity; rapier, pymunk and nvidia-warp are contact or custom solvers.
 - URL: https://github.com/hannorein/rebound (docs: https://rebound.hanno-rein.de/)
 - Role: N-body gravity integrator in C with a Python module: symplectic and adaptive integrators, collisions and granular dynamics, for orbits, rings and gravitating particle clouds.
 - Category: A8. Physics and simulation (simulation beyond rigid bodies gap)
@@ -97,7 +103,8 @@ Summary line: 8 leads (0 in new categories).
 - Found via: GitHub topic search `n-body`, README, PyPI
 
 ### recast-navigation-js (`recast-navigation-js`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 0.44.0 (npm 2026-10-30), 458 stars; WASM Recast/Detour navmesh, path queries and crowd steering with a Three.js helper and a fixed-stepping example. First route to crowd motion; rapier and jolt-physics-js move bodies, not goal-seeking agents.
 - URL: https://github.com/isaac-mason/recast-navigation-js
 - Role: WebAssembly port of Recast and Detour: builds a navigation mesh from scene geometry, answers path queries and steps a crowd of agents with avoidance; ships a Three.js helper package.
 - Category: A8. Physics and simulation (simulation beyond rigid bodies gap: crowds)
@@ -111,7 +118,8 @@ Summary line: 8 leads (0 in new categories).
 - Found via: GitHub topic search `crowd-simulation`, README, npm registry
 
 ### spaudiopy (`spaudiopy`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, but last release 0.2.0 (PyPI 2025-05-11), a research toolkit whose HRTF source and macOS PortAudio wheel are unverified. Revisit when a release after 0.2.0 ships or the roadmap names a binaural or Ambisonic mix job.
 - URL: https://github.com/chris-hld/spaudiopy (docs: https://spaudiopy.readthedocs.io/)
 - Role: Python package for spatial audio: spherical harmonics (Ambisonics) encoding and decoding, loudspeaker decoders such as VBAP and AllRAD, and binaural rendering of those decoders.
 - Category: A9. Audio, music and speech

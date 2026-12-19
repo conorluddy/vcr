@@ -15,7 +15,8 @@ This is the fourth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was s
 ## Leads
 
 ### Draftwright (`draftwright`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  AGPL-3.0-only, 0.6.1 (2026-11-19) with an arm64 wheel, but the Rust rewrite is two months old with alpha tags, and no blueprint scene is on the roadmap. Revisit when it tags a 1.0 release.
 - URL: https://github.com/pzfreo/draftwright (site: https://draftwright.io)
 - Role: turns a STEP model into a dimensioned engineering drawing (chosen views, sections, dimensions, title block on a standard sheet) as SVG, PDF or editable DXF, from one command.
 - Category: A7. Native applications and procedural tools
@@ -29,7 +30,8 @@ This is the fourth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was s
 - Found via: GitHub topic search (cad, Python), then the successor notice in the Python repository's README
 
 ### OpenSKP (`openskp`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 1.11.0 (2026-12-16; lead said 1.7.0), reverse-engineered .skp reader with fidelity on real files unverified. No VCR brief supplies SketchUp files. Revisit when a production needs a .skp model as a GLB.
 - URL: https://github.com/iamahsanmehmood/openskp (site: https://openskp.com)
 - Role: reads, writes and converts SketchUp `.skp` files without SketchUp or its SDK; exports GLB, OBJ, STL, PLY, DXF, IFC4 and JSON metadata.
 - Category: A10. 3D assets and interchange
@@ -43,7 +45,8 @@ This is the fourth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was s
 - Found via: GitHub topic search (cad, Python)
 
 ### HeadTTS (`headtts`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Code MIT (LICENSE), npm 1.4.0 (2026-11-28). The timestamped Kokoro ONNX weights' licence could not be checked (huggingface.co blocked), and the route is a long-running server. Revisit when the model card's licence is confirmed.
 - URL: https://github.com/met4citizen/HeadTTS
 - Role: Kokoro text to speech that returns word timestamps and visemes with the audio, in the browser (WebGPU or WASM) or from a local Node.js WebSocket/REST server.
 - Category: A9. Audio, music and speech
@@ -57,7 +60,8 @@ This is the fourth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was s
 - Found via: GitHub topic search (lip-sync)
 
 ### Overtone captions (`overtone-captions`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 0.1.0 (2026-10-29) is the only release; the package depends on the OpenAI and Anthropic SDKs for transcribe, and recut is unverified offline. Revisit when a second release ships with recut documented as dependency-free.
 - URL: https://github.com/lonthq/overtone-captions (site: https://overtone.lont.ai)
 - Role: stores each spoken word once with its time and speaker, then cuts caption lines separately for each picture shape (16:9 and 9:16 by default); a CLI recuts existing SRT files, validates, burns in and exports WebVTT or SRT per cut.
 - Category: A12. Captions, accessibility and provenance
@@ -71,7 +75,8 @@ This is the fourth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was s
 - Found via: GitHub topic search (webvtt)
 
 ### OpenVector (`openvector`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  AGPL-3.0-only, 0.2.1 (2026-12-14), seven weeks old. VCR scenes consume SVG, which vtracer (validated) and potrace already trace; its extra DXF, EPS and AI exports have no VCR job.
 - URL: https://github.com/Microck/openvector (site: https://openvector.app)
 - Role: traces PNG, JPEG, BMP, GIF and TIFF images to vectors from a CLI or Node API, with SVG, PDF, EPS, AI, DXF and EMF export and a batch mode.
 - Category: A4. Vector, typography, diagrams and stills
@@ -85,7 +90,8 @@ This is the fourth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was s
 - Found via: GitHub topic search (svg + cli)
 
 ### Free Texture Packer (`free-tex-packer`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, CLI 0.4.1 (2026-11-24, 26 stars); core depends on tinify (TinyPNG) and wraps maxrects-packer, which with sharp already builds sheets. Revisit when a production needs a PixiJS or engine atlas file.
 - URL: https://github.com/odrick/free-tex-packer (core: https://github.com/odrick/free-tex-packer-core, CLI: https://github.com/odrick/free-tex-packer-cli)
 - Role: packs a folder of images into sprite sheets with rotation, trimming and multipacking, and writes the atlas description for PixiJS, Phaser, Godot, cocos2d, CSS, JSON or XML.
 - Category: A6. Image processing and colour
@@ -99,7 +105,8 @@ This is the fourth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was s
 - Found via: GitHub topic search (texture-packer)
 
 ### excalidraw-cli (`excalidraw-cli`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, npm 1.7.0 (2026-12-05); independent CLI, render route uses jsdom and resvg-js, seed stability unverified. d2 --sketch already gives hand-drawn laid-out diagrams. Revisit when a brief asks for diagrams a person edits in Excalidraw.
 - URL: https://github.com/swiftlysingh/excalidraw-cli
 - Role: writes editable Excalidraw diagrams from a short text DSL or JSON and exports them to PNG or SVG, with dark mode, background, scale and padding options.
 - Category: A4. Vector, typography, diagrams and stills
@@ -113,7 +120,8 @@ This is the fourth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was s
 - Found via: GitHub topic search (svg + cli)
 
 ### markvis (`markvis`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  MIT, 2.2.1 (2026-10-22). Static SVG charts from a text block; vl-convert (validated) already renders hand-written chart specs to SVG and d3 covers custom charts. Also rejected in the 2026-11-15 digest.
 - URL: https://github.com/geekplux/markvis (site: https://markvis.js.org)
 - Role: draws charts from a small text block (type, title, x, y, series and comma-separated rows) as plain SVG with no dependencies; `markvis bake` writes the picture next to a Markdown file and `markvis check` validates every block.
 - Category: A4. Vector, typography, diagrams and stills
@@ -127,7 +135,8 @@ This is the fourth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was s
 - Found via: GitHub topic search (svg + cli)
 
 ### mesh2cad (`mesh2cad`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 0.43.0 (2026-12-11; lead said 0.35.0), about ten weeks old and limited to simple mechanical parts. No VCR job turns a found mesh into a parametric script. Revisit when a roadmap item needs editing a supplied mesh as CAD.
 - URL: https://github.com/emirmrkaljevic/mesh2cad
 - Role: converts an STL, OBJ or PLY mesh of a simple mechanical part into a STEP solid plus a parametric CadQuery, OpenSCAD or FreeCAD script with named dimensions.
 - Category: A7. Native applications and procedural tools
@@ -141,7 +150,8 @@ This is the fourth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was s
 - Found via: GitHub topic search (cad, Python)
 
 ### NURBS-Python (`geomdl`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 5.5.1 (2026-11-15) after a 2021 to 2025 gap. svg-path-commander, bezier-easing and build123d cover the curve and surface jobs VCR has. Revisit when a scene needs NURBS motion paths or surfaces they cannot express.
 - URL: https://github.com/orbingol/NURBS-Python (docs: https://nurbs-python.readthedocs.io)
 - Role: pure-Python B-spline and NURBS curves, surfaces and volumes: evaluation, derivatives, knot insertion and removal, degree elevation, and fitting by interpolation or least squares.
 - Category: A7. Native applications and procedural tools
@@ -155,7 +165,8 @@ This is the fourth W49 run. PR #301 (branch `discovery/2026-W49-20261201`) was s
 - Found via: GitHub topic search (cad, Python)
 
 ### hubble.gl (`hubble-gl`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, but the last npm release 1.4.0 is 2025-02-07 and the README calls it experimental; deck-gl with playwright capture is validated. Revisit when a new npm release supports the current deck.gl major.
 - URL: https://github.com/visgl/hubble.gl (site: https://hubble.gl)
 - Role: maps keyframed parameters to a deck.gl or kepler.gl visualisation and encodes the result to MP4, PNG or GIF in the browser.
 - Category: A11. Maps and geodata

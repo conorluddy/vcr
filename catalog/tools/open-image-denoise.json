@@ -1,0 +1,62 @@
+{
+  "id": "open-image-denoise",
+  "name": "Intel Open Image Denoise",
+  "category": "A3. 3D rendering, shaders and effects",
+  "tier": "candidate",
+  "role": "Path-traced render denoiser",
+  "official_url": "https://github.com/RenderKit/oidn",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "ray-tracing",
+    "image-processing"
+  ],
+  "notes": [
+    "2026-12-19: release date not read; GitHub releases API was not reachable from this run. The Homebrew formula does not set OIDN_APPS, so the CMake default (ON) should install oidnDenoise; not checked on a machine.",
+    "2026-12-19: per-frame denoising may flicker across a sequence and CPU and GPU devices may differ bit for bit; temporal stability is not claimed upstream."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-09-discovery.md",
+  "summary": "C/C++ library and oidnDenoise CLI that remove Monte Carlo noise from a ray-traced beauty pass, optionally guided by albedo and normal AOVs, so a render can stop at far fewer samples. The CLI reads and writes little-endian PFM unless rebuilt with OpenImageIO.",
+  "use_when": [
+    "Clean a low-sample mitsuba-3, pov-ray or Blender frame before compositing",
+    "Denoise with albedo and normal AOVs, which g-mic and imagemagick cannot use"
+  ],
+  "avoid_when": [
+    "Photographic or compression noise: use g-mic or imagemagick",
+    "Blender renders already denoised inside Cycles: use blender"
+  ],
+  "pairs_with": [
+    "mitsuba-3",
+    "pov-ray",
+    "blender",
+    "openimageio-oiiotool"
+  ],
+  "license": "Apache-2.0 (code and trained weights, RenderKit/oidn-weights)",
+  "install": {
+    "macos": "brew install open-image-denoise (formula builds with OIDN_APPS on by default; Metal device off, CPU only)",
+    "check_command": "oidnDenoise -h"
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "2.5.1 (Homebrew formula source URL)",
+    "last_release": "unknown",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "Apache-2.0 code and weights, active (push 2026-12-04), CLI plus C API. No catalogued tool denoises path-traced renders with AOV guides.",
+    "sources": [
+      "https://github.com/RenderKit/oidn",
+      "https://raw.githubusercontent.com/RenderKit/oidn/master/README.md",
+      "https://raw.githubusercontent.com/RenderKit/oidn/master/CMakeLists.txt",
+      "https://github.com/RenderKit/oidn-weights",
+      "https://raw.githubusercontent.com/Homebrew/homebrew-core/master/Formula/o/open-image-denoise.rb"
+    ]
+  }
+}

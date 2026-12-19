@@ -1,0 +1,60 @@
+{
+  "id": "fontspector",
+  "name": "Fontspector",
+  "category": "A4. Vector, typography, diagrams and stills",
+  "tier": "candidate",
+  "role": "Font QA checks",
+  "official_url": "https://github.com/fonttools/fontspector",
+  "repository_url": "https://github.com/fonttools/fontspector",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "font-processing",
+    "typography"
+  ],
+  "notes": [
+    "2026-12-19: Documentation assessed only; nothing installed or run.",
+    "2026-12-19: The install guide documents aarch64-apple-darwin release binaries (unsigned, Gatekeeper prompt) and cargo-binstall; cargo install builds from source and needs protobuf.",
+    "2026-12-19: Many checks target font distribution; which subset matters for a VCR font-acceptance step is not yet chosen."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-08-discovery.md",
+  "summary": "Rust CLI successor to fontbakery that checks font files against OpenType, Universal and Google Fonts profiles and writes reports. It judges a font before a scene uses it, which fonttools and harfbuzz do not; many checks matter only to font producers, so a VCR subset is needed.",
+  "use_when": [
+    "Check a supplied or pinned font for missing glyphs, metrics and naming before a scene uses it"
+  ],
+  "avoid_when": [
+    "Subset or instance a font: use fonttools",
+    "Check shaping of a specific string: use harfbuzz"
+  ],
+  "pairs_with": [
+    "fonttools",
+    "harfbuzz",
+    "fontsource"
+  ],
+  "license": "Apache-2.0 (GitHub and crates.io)",
+  "install": {
+    "macos": "cargo binstall fontspector (or the aarch64-apple-darwin release binary)",
+    "check_command": "fontspector --version"
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "1.9.3 (crates.io)",
+    "last_release": "2026-12-04",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "Apache-2.0, fonttools organisation, pushed 2026-12-18, documented macOS arm64 binaries. A font QA CLI fills the typography pillar's font-acceptance step that no catalogued tool covers.",
+    "sources": [
+      "https://github.com/fonttools/fontspector",
+      "https://raw.githubusercontent.com/fonttools/fontspector/main/INSTALLATION.md",
+      "https://crates.io/crates/fontspector"
+    ]
+  }
+}

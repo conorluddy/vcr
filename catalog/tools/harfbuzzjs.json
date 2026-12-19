@@ -1,0 +1,60 @@
+{
+  "id": "harfbuzzjs",
+  "name": "harfbuzzjs",
+  "category": "A4. Vector, typography, diagrams and stills",
+  "tier": "candidate",
+  "role": "In-process HarfBuzz shaping (WASM)",
+  "official_url": "https://github.com/harfbuzz/harfbuzzjs",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "font-processing",
+    "text-rendering",
+    "typography"
+  ],
+  "notes": [
+    "2026-12-19: shaping determinism for a pinned font and wasm build is expected but unverified."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-06-discovery.md",
+  "summary": "Official WebAssembly build of HarfBuzz for Node and the browser: load a font, shape a buffer, read glyph ids, advances, offsets and outlines. It gives correct complex-script shaping inside a canvas, SVG or WebGL scene without spawning hb-shape.",
+  "use_when": [
+    "Shape Arabic, Indic or mark-heavy text inside a Node or browser scene",
+    "Glyph positions for localised titles where opentype-js layout falls short"
+  ],
+  "avoid_when": [
+    "Shaping check or shaped-text still from the shell: use harfbuzz",
+    "Line breaking, bidi or font fallback: harfbuzzjs leaves those to the caller"
+  ],
+  "pairs_with": [
+    "harfbuzz",
+    "opentype-js",
+    "pseudo-localization",
+    "skia-canvas"
+  ],
+  "license": "MIT (npm); upstream HarfBuzz Old MIT",
+  "install": {
+    "macos": "pnpm add harfbuzzjs",
+    "check_command": "node -e \"console.log(require('harfbuzzjs/package.json').version)\""
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "1.6.4 (npm)",
+    "last_release": "2026-10-22",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, npm 1.6.4 (2026-10-22), pushed 2026-12-16, maintained under the HarfBuzz org. Adds in-process shaping that the catalogued native harfbuzz utilities and opentype-js do not give.",
+    "sources": [
+      "https://github.com/harfbuzz/harfbuzzjs",
+      "https://raw.githubusercontent.com/harfbuzz/harfbuzzjs/main/README.md",
+      "https://registry.npmjs.org/harfbuzzjs"
+    ]
+  }
+}

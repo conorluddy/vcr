@@ -1,0 +1,57 @@
+{
+  "id": "pse-test-media",
+  "name": "PSE Test Media",
+  "category": "A12. Captions, accessibility and provenance",
+  "tier": "candidate",
+  "role": "Known-answer flash test clips",
+  "official_url": "https://github.com/traceRERC/pse-test-media",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "video-encoding"
+  ],
+  "notes": [
+    "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
+    "2026-12-19: Failing clips flash by design; generate and check them headlessly and never open them in a review page without a warning.",
+    "2026-12-19: Output codec comes from OpenCV VideoWriter (video_config.json), so frame values depend on the OpenCV build. No tags exist on the repository."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-04-discovery.md",
+  "summary": "Trace R&D Center scripts and pattern files (PNG areas, CSV timings, JSON cases) that generate benchmark videos for photosensitive-epilepsy checkers, each case built to pass or fail a named flash threshold. Gives iris-pse-detection a known-answer fixture set.",
+  "use_when": [
+    "Check that iris-pse-detection flags failing clips and passes safe ones",
+    "Need peer-reviewed flash cases (luminance, red, count, area) as fixtures"
+  ],
+  "avoid_when": [
+    "Screening a real render for flash risk: iris-pse-detection",
+    "Need byte-stable clips: re-encode the output with ffmpeg first"
+  ],
+  "pairs_with": [
+    "iris-pse-detection",
+    "ffmpeg-ffprobe"
+  ],
+  "license": "BSD-3-Clause",
+  "install": {
+    "macos": "git clone, then uv pip install opencv-python numpy Pillow in a venv",
+    "check_command": "python -c \"import cv2, numpy, PIL\""
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "no tagged release; HEAD of main",
+    "last_release": "none tagged",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "BSD-3-Clause, last commit 2026-12-08, method published at HCII 2025. Supplies the known-answer media that the catalogued iris-pse-detection checker has no other source for.",
+    "sources": [
+      "https://github.com/traceRERC/pse-test-media",
+      "https://raw.githubusercontent.com/traceRERC/pse-test-media/main/README.md"
+    ]
+  }
+}

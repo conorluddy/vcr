@@ -13,7 +13,8 @@ Summary line: 7 leads (0 in new categories).
 ## Leads
 
 ### HDRify (`hdrify`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, hdrify and hdrify-cli 2.2.0 on npm (2026-11-10); pure-JS EXR, Radiance HDR and gain-map JPEG read/write with tone mapping, no native build. Gives Node scenes in-process EXR access that sharp lacks; openexr and oiiotool need native installs.
 - URL: https://github.com/bhouston/hdrify
 - Role: pure-JavaScript library and `hdrify` CLI that read and write OpenEXR, Radiance HDR and JPEG gain-map (Ultra HDR) images, with resize, colour-space conversion and ACES, AgX, Khronos Neutral and Reinhard tone mapping.
 - Category: A6. Image processing and colour
@@ -27,7 +28,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic search `hdr`, README, npm registry
 
 ### TabRetake (`tabretake`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, now 0.7.1 (npm 2026-12-16, up from 0.5.11 in two weeks); records a live app in real time, so frames are not seeked or reproducible, like demoted mediarecorder. Revisit when it reaches 1.0 or documents a deterministic render-from-timeline mode.
 - URL: https://github.com/gnawbit/tabretake
 - Role: CLI that records a web app walkthrough as an editable JSON story, replays it with Playwright and renders a 16:9 GIF/MP4 and a 9:16 MP4 with click zooms, cursor ripples and captions.
 - Category: A5. Video, capture and delivery (app-preview and device capture gap)
@@ -41,7 +43,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic search `screen-recording`, README, npm registry
 
 ### TypeGPU Kit (`typegpu-kit`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, now 0.2.0 (npm 2026-12-17); 2026-12-03 digest deferred it at 0.1.1. Still 0.x, and seeking to an arbitrary time and running under dawn-node-webgpu are undocumented. Revisit when a 1.0 release ships or time-seeking is documented.
 - URL: https://github.com/software-mansion/typegpu-kit
 - Role: set of WebGPU modules built on TypeGPU for lit 3D scenes, post-processing (bloom, finishing), particles, text, glTF models and simulations, where the caller owns the frame loop and pass order.
 - Category: A3. 3D rendering, shaders and effects
@@ -55,7 +58,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic searches `wgsl` and `webgpu` + `simulation`, README, npm registry
 
 ### GSS, GPU Style Sheets (`gss-lang`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Apache-2.0 but 0.0.8 (npm 2026-11-18), 144 stars; rejected as early on 2026-11-18. Explicit time control for frame capture and seeded random() are undocumented. Revisit when a 0.1+ release documents setting scene time.
 - URL: https://github.com/LukyVj/GSS
 - Role: CSS-like language for 3D scenes (selectors, cascade, `@keyframes`, materials) that compiles to one raymarched shader for WebGL2 and WebGPU.
 - Category: A3. 3D rendering, shaders and effects
@@ -69,7 +73,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic search `wgsl`, README, npm registry
 
 ### go-staticmaps (`go-staticmaps`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  MIT, active, but no tagged release, raster tiles fetched live from public servers, and its py-staticmaps sibling was rejected 2026-11-28. osm-static-maps and chiitiler already render marker and path stills. Adds nothing over osm-static-maps.
 - URL: https://github.com/flopp/go-staticmaps
 - Role: Go library and `create-static-map` CLI that render a PNG map from raster tiles with markers, image markers, paths (including GPX tracks), areas and circles drawn on top.
 - Category: A11. Maps and geodata
@@ -83,7 +88,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic search `openstreetmap` + `render`, README, Go module proxy
 
 ### photoc (`photoc`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  MIT, 138 stars, JPEG and Sony ARW only; metadata and stripping are exiftool/exiv2, contact sheets are imagemagick montage, and the blur score is a hint by its own README. Adds nothing over exiftool plus imagemagick.
 - URL: https://github.com/ahmetomerv/photoc
 - Role: CLI for a folder of JPEG and Sony ARW photos: metadata as JSON, blur detection, exact-duplicate finding, paged contact sheets, and copies with GPS or private fields removed.
 - Category: A6. Image processing and colour
@@ -97,7 +103,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic search `exif` + `cli`, README
 
 ### FormFrame (`formframe`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  AGPL-3.0 (GitHub), single author, 208 stars; only a Windows binary is shipped and the macOS arm64 build and bit-identical render claim are unverified. blender-background covers headless 3D. Revisit when a macOS release binary or tagged release exists.
 - URL: https://github.com/sungkue/FormFrame
 - Role: headless 3D CLI in Rust with a JSON interface for procedural modelling, rigged-character inspection and PBR or ink-wash renders to stills and MP4 through FFmpeg.
 - Category: A7. Native applications and procedural tools

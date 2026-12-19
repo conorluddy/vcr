@@ -15,7 +15,8 @@ Second W50 run. The first W50 digest (2026-12-07) merged as #327, so this run go
 ## Leads
 
 ### thi.ng/umbrella (`thi-ng-umbrella`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0, @thi.ng/geom 8.3.41 and hiccup-svg 5.6.26 on npm (2026-12-16), 3.8k stars. DOM-free Node geometry, colour and SVG serialisation, so a frame can be SVG text from t for resvg or vpype. Record scoped to geom, hiccup-svg and color.
 - URL: https://github.com/thi-ng/umbrella
 - Role: monorepo of ~215 small TypeScript packages for computational design: `@thi.ng/geom` (2D/3D shapes, sampling, offsets, clipping), `@thi.ng/hiccup-svg` (data-to-SVG), `@thi.ng/color` and `@thi.ng/color-palettes`, `@thi.ng/pixel` (typed raster buffers), `@thi.ng/axidraw` (declarative AxiDraw controller), `@thi.ng/dsp-io-wav`.
 - Category: A1. Creative coding and 2D
@@ -29,7 +30,8 @@ Second W50 run. The first W50 digest (2026-12-07) merged as #327, so this run go
 - Found via: zero-hit check around seeds `vpype` and `fonttools`, GitHub repository search, npm, README
 
 ### fontspector (`fontspector`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0, crates.io 1.9.3 (2026-12-04); install guide documents aarch64-apple-darwin release binaries. fonttools edits fonts but does not judge them; a font QA check fits the typography pillar's font-acceptance step.
 - URL: https://github.com/fonttools/fontspector
 - Role: font QA CLI, a Rust port and successor of fontbakery, with built-in OpenType, Universal and Google Fonts profiles.
 - Category: A4. Vector, typography, diagrams and stills
@@ -43,7 +45,8 @@ Second W50 run. The first W50 digest (2026-12-07) merged as #327, so this run go
 - Found via: zero-hit check around seed `fonttools`, GitHub repository search, crates.io, README
 
 ### audio-separator (`audio-separator`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Code MIT, PyPI 0.49.1 (2026-12-01), but the UVR-family weights it downloads carry their own, often unstated or non-commercial terms; validated demucs covers separation. Revisit when a named model with a free licence is confirmed in its model list.
 - URL: https://github.com/nomadkaraoke/python-audio-separator
 - Role: Python CLI and library that splits a mix into stems (vocals, instrumental, drums and so on) with a large set of pretrained UVR-family models (MDX-Net, VR, Demucs, MDXC/Roformer), PTH or ONNX.
 - Category: A9. Audio, music and speech
@@ -57,7 +60,8 @@ Second W50 run. The first W50 digest (2026-12-07) merged as #327, so this run go
 - Found via: zero-hit check around seed `demucs`, GitHub repository search, PyPI, README
 
 ### markmap (`markmap`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 13.4k stars; README now documents `markmap notes.md --svg` or `--png` from Node (@markmap/cli 1.1.2, 2026-12-01). Draws a tree mind map from a Markdown outline, a look mermaid-cli and d2 do not give.
 - URL: https://github.com/markmap/markmap
 - Role: turns a Markdown outline into an interactive SVG mind map; `markmap-cli` writes a self-contained HTML page, and `markmap-lib` plus `markmap-view` render it in a page.
 - Category: A4. Vector, typography, diagrams and stills
@@ -71,7 +75,8 @@ Second W50 run. The first W50 digest (2026-12-07) merged as #327, so this run go
 - Found via: zero-hit check of diagram tools around seed `d2`, GitHub repository search, npm
 
 ### BestSource (`bestsource`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, but release version unverified, no Homebrew formula, and the README build needs an FFmpeg master build plus meson. Revisit when a tagged release builds against released FFmpeg on macOS or a Homebrew formula appears.
 - URL: https://github.com/vapoursynth/bestsource
 - Role: library and VapourSynth source plugin wrapping FFmpeg for always frame- and sample-accurate access to video and audio, with an index cache.
 - Category: A5. Video, capture and delivery
@@ -85,7 +90,8 @@ Second W50 run. The first W50 digest (2026-12-07) merged as #327, so this run go
 - Found via: zero-hit check around seed `vapoursynth`, GitHub repository search, README
 
 ### darktable-cli (`darktable-cli`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  GPL-3.0, active (pushed 2026-12-19), but validated rawtherapee-cli already does headless raw development, and the CLI path inside the cask is unverified. Revisit when a brief needs XMP-sidecar raw edits rawtherapee-cli cannot do.
 - URL: https://github.com/darktable-org/darktable
 - Role: raw photo developer whose `darktable-cli` applies an XMP sidecar edit to a raw or image file and exports it, headless.
 - Category: A6. Image processing and colour
@@ -99,7 +105,8 @@ Second W50 run. The first W50 digest (2026-12-07) merged as #327, so this run go
 - Found via: zero-hit check around seed `rawtherapee-cli`, GitHub repository search, Homebrew API
 
 ### BlenderGIS (`blendergis`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  GPL-3.0, last push 2025-12-20, no tagged release found; headless use and Blender 5.x support are undocumented. Revisit when a release states Blender 5.x support and a background-mode import.
 - URL: https://github.com/domlysz/BlenderGIS
 - Role: Blender add-on that imports Shapefile, GeoTIFF DEM, raster and OpenStreetMap data, fetches SRTM elevation and web basemaps, and georeferences the scene.
 - Category: A11. Maps and geodata
@@ -113,7 +120,8 @@ Second W50 run. The first W50 digest (2026-12-07) merged as #327, so this run go
 - Found via: GitHub repository search for maps gap, zero-hit check around seed `elevation-eio`
 
 ### Cmajor (`cmajor`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Dual GPL-3.0-or-later/commercial (LICENSE.md), version unverified; offline render-to-WAV is unverified, and csound and supercollider already render DSP offline. Revisit when its CLI documents an offline render and a brief needs one patch for browser and mix.
 - URL: https://github.com/cmajor-lang/cmajor
 - Role: C-like language for audio DSP with a JIT, command-line tools, and export to C++, CLAP/VST plug-ins and WebAssembly.
 - Category: A9. Audio, music and speech
@@ -126,7 +134,8 @@ Second W50 run. The first W50 digest (2026-12-07) merged as #327, so this run go
 - Found via: zero-hit check around seed `csound`, GitHub repository search, LICENSE.md, README
 
 ### hayro (`hayro`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Apache-2.0 OR MIT, crates.io 0.10.0 (2026-12-07); library crates only (hayro, hayro-svg), no CLI, and typst already renders PNG and SVG directly. Revisit when hayro publishes a CLI or a brief supplies PDF pages as frames.
 - URL: https://github.com/LaurenzV/hayro
 - Role: pure-Rust crates for parsing, interpreting and rendering PDF pages to raster or SVG.
 - Category: A4. Vector, typography, diagrams and stills
@@ -140,7 +149,8 @@ Second W50 run. The first W50 digest (2026-12-07) merged as #327, so this run go
 - Found via: zero-hit check around seed `plutobook`, GitHub repository search, crates.io, README
 
 ### SolveSpace (`solvespace`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  GPL-3.0, active (pushed 2026-12-17); authoring is GUI-only and whether the cask ships solvespace-cli is unverified; build123d and openscad cover code-first CAD. Revisit when a brief supplies a .slvs model to export.
 - URL: https://github.com/solvespace/solvespace
 - Role: parametric 2D/3D constraint-based CAD with a `solvespace-cli` that exports views, meshes and thumbnails from a saved model.
 - Category: A10. 3D assets and interchange

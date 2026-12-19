@@ -13,7 +13,8 @@ Summary line: 11 leads (0 in new categories).
 ## Leads
 
 ### Iris (`iris-recorder`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, v0.1.0, 104 stars, unnotarised binary; real-time ScreenCaptureKit capture, not seekable. No app-preview job in the roadmap. Revisit when an app-preview capture job is on the roadmap or a 0.2 release lands.
 - URL: https://github.com/Dylan-Nihilo/iris
 - Role: macOS command-line screen recorder that renders the polished screencast directly: backdrop, rounded corners, a pointer drawn at render time, automatic zoom on each action, captions and shortcut badges, with still stretches cut. An agent declares where it is about to act (`iris mark --kind click --x 640 --y 412 --caption "…"`), so zoom works when nothing touches the real mouse (Playwright, CDP, accessibility actions). `iris run -- your-script` records and renders a whole script; every command returns JSON.
 - Category: A5. Video, capture and delivery
@@ -27,7 +28,8 @@ Summary line: 11 leads (0 in new categories).
 - Found via: GitHub topic search `screencapturekit`, README, Homebrew tap formula
 
 ### libopenmpt / openmpt123 (`libopenmpt`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  BSD-3-Clause, tag libopenmpt-0.8.10 (2026-10-31), pushed 2026-12-19. openmpt123 source documents --render to PCM files; nothing catalogued plays tracker modules.
 - URL: https://lib.openmpt.org/libopenmpt/ (mirror: https://github.com/OpenMPT/openmpt)
 - Role: the reference playback library for tracker modules (MOD, S3M, XM, IT and many more), with the `openmpt123` command-line player that can render a module to a WAV/FLAC file offline. Library API in C and C++, plus a JS/WASM build.
 - Category: A9. Audio, music and speech
@@ -41,7 +43,8 @@ Summary line: 11 leads (0 in new categories).
 - Found via: GitHub topic search `libopenmpt` (after `tracker-music`), lib.openmpt.org, formulae.brew.sh
 
 ### shaders-tone-map (`shaders-tone-map`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, glsl-tone-map 3.0.0 and wgsl-tone-map 2.0.0 on npm 2026-12-10. Renderer-independent tone-mapping curves for webgl, webgpu and glslify; catalogued ones are tied to Three.js.
 - URL: https://github.com/dmnsgn/shaders-tone-map
 - Role: fourteen tone-mapping operators (ACES fits, AgX, Khronos PBR Neutral, GT7, Lottes, Reinhard variants, Uchimura, Uncharted 2 and others) as one-to-one GLSL and WGSL ports, shipped as ES module strings and plain shader files. HDR versions of AgX and GT7 take a display peak.
 - Category: A3. 3D rendering, shaders and effects
@@ -55,7 +58,8 @@ Summary line: 11 leads (0 in new categories).
 - Found via: GitHub topic search `aces`, README, npm registry
 
 ### wkframes (`wkframes`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Apache-2.0, no tag or release, 102 stars, Swift build from source; live-screen capture, not a virtual clock. Revisit when a tagged release exists and an app-preview job is on the roadmap.
 - URL: https://github.com/william19307/wkframes
 - Role: macOS CLI that opens a page in the system WKWebView, in a window configured like a native app's (size, dark mode, window background, transparent title bar or web view, injected scripts), runs a JavaScript scenario and records every changed frame the window server shows (up to 120 fps) as PNGs plus per-frame JSON. `probe.check(...)` turns observations into PASS/FAIL lines and an exit status.
 - Category: A5. Video, capture and delivery
@@ -69,7 +73,8 @@ Summary line: 11 leads (0 in new categories).
 - Found via: GitHub topic search `screencapturekit`, README
 
 ### CeTZ (`cetz`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  LGPL-3.0 (passes the gate), tag v0.5.3 (2026-10-19), 1.9k stars. Programmatic drawing inside the catalogued typst route, no TeX needed.
 - URL: https://github.com/cetz-package/cetz (manual: https://cetz-package.github.io/docs)
 - Role: drawing library for Typst with a TikZ- and Processing-inspired API (paths, shapes, transforms, tree layout, 3D projection), compiled with the `typst` CLI to SVG/PNG/PDF. Companion packages `cetz-plot` and `cetz-venn`; `fletcher` (MIT, 1173 stars) builds arrow diagrams on top.
 - Category: A4. Vector, typography, diagrams and stills
@@ -83,7 +88,8 @@ Summary line: 11 leads (0 in new categories).
 - Found via: neighbours of seed `typst` (GitHub topic search `typst`), README
 
 ### Lilaq (`lilaq`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, tag v0.7.0 (lead said 0.6.0), active. Static charts overlap vl-convert and d3; no typst chart-card job yet. Revisit when a roadmap item needs charts typeset in typst.
 - URL: https://github.com/lilaq-project/lilaq (docs: https://lilaq.org)
 - Role: plotting library for Typst: line, scatter, bar, box, quiver, stem, colormesh, contour, colour bars, twin axes, compiled with the `typst` CLI to SVG/PNG/PDF.
 - Category: A4. Vector, typography, diagrams and stills
@@ -97,7 +103,8 @@ Summary line: 11 leads (0 in new categories).
 - Found via: neighbours of seed `typst` (GitHub topic search `typst`), README
 
 ### mago 3DTiler (`mago-3d-tiler`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MPL-2.0, v1.18.1, active; needs JDK 25 or Docker. Nothing catalogued renders 3D Tiles yet. Revisit when a 3D Tiles renderer is catalogued.
 - URL: https://github.com/Gaia3D/mago-3d-tiler
 - Role: command-line OGC 3D Tiles generator. Converts 3DS, OBJ, FBX, DAE, glTF/GLB, CityGML and IFC meshes, LAS/LAZ point clouds and extruded 2D data (SHP, GeoJSON, GeoPackage) into 3D Tiles, with CRS conversion via Proj4, Draco mesh and KTX2 texture compression.
 - Category: A11. Maps and geodata
@@ -111,7 +118,8 @@ Summary line: 11 leads (0 in new categories).
 - Found via: GitHub topic search `3d-tiles`, README, Docker Hub tags
 
 ### dettato (`dettato`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Apache-2.0 code (LICENSE), PyPI 2.0.1; weights licence stated only in README, Hugging Face model cards unreachable here; chain not scored end to end. Revisit when the weights licence is confirmed on the model card.
 - URL: https://github.com/kobimusic/dettato (model cards: https://huggingface.co/kobimusic/dettato)
 - Role: multi-instrument audio-to-MIDI transcriber: `dettato song.mp3 -o out/` writes a MIDI file with one track per instrument plus drums, and a JSON sidecar. Four small models (about 28M parameters in total).
 - Category: A9. Audio, music and speech
@@ -125,7 +133,8 @@ Summary line: 11 leads (0 in new categories).
 - Found via: GitHub topic search `audio-to-midi`, README, PyPI
 
 ### OpenDefocus (`opendefocus`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  EUPL-1.2, 0.4.1 on crates.io and PyPI (2026-12-14), 37 stars, no CLI, needs wgpu GPU; Apple Silicon unverified. Revisit when a 1.0 release or documented macOS Metal run appears.
 - URL: https://github.com/opendefocus/opendefocus (guide: https://opendefocus.github.io/opendefocus/)
 - Role: lens-accurate depth-of-field on the GPU: blur by circle of confusion from a depth pass or camera settings (focal length, f-stop, filmback), custom bokeh shapes, catseye, barndoors, astigmatism, axial aberration, eclipsed bokeh. Keeps HDR and premultiplied alpha. Ships as a Rust crate, a PyPI package and OFX plugins for Natron and Resolve.
 - Category: A3. 3D rendering, shaders and effects
@@ -139,7 +148,8 @@ Summary line: 11 leads (0 in new categories).
 - Found via: GitHub topic search `openfx`, README, crates.io, PyPI
 
 ### manim-web (`manim-web`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, npm 0.42.0, 535 stars. README shows a scrub player and an npm render script from a checkout, but seeking a scene to an exact time is undocumented; manim-community covers the look. Revisit when frame-exact seek is documented.
 - URL: https://github.com/maloyan/manim-web (docs: https://maloyan.github.io/manim-web/)
 - Role: TypeScript port of the ManimCE API that runs in the browser (claims 429 of 429 feasible ManimCE 0.22.0 public symbols), with extra molecular, chemistry, biology and geo modules (globe, choropleth, flow arcs), a scrub player and GIF/MP4/WebM export "in the browser or from the command line".
 - Category: A1. Creative coding and 2D
@@ -153,7 +163,8 @@ Summary line: 11 leads (0 in new categories).
 - Found via: neighbours of seed `manim-community` (GitHub search `manim in:name`), README, npm
 
 ### maestro-runner (`maestro-runner`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Apache-2.0, npm 1.1.31, active. A UI test runner, not a recorder; no app-preview job in the roadmap. Revisit when an app-preview capture job is on the roadmap.
 - URL: https://github.com/devicelab-dev/maestro-runner
 - Role: single-binary (Go, no JVM) runner for Maestro YAML UI flows on iOS simulators and real devices, Android emulators and devices, and desktop Chrome; `doctor` and `devices` subcommands, parallel runs, JS scripting.
 - Category: A5. Video, capture and delivery

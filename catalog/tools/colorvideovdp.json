@@ -1,0 +1,58 @@
+{
+  "id": "colorvideovdp",
+  "name": "ColorVideoVDP",
+  "category": "A5. Video, capture and delivery",
+  "tier": "candidate",
+  "role": "HDR-aware perceptual video metric",
+  "official_url": "https://github.com/gfxdisp/ColorVideoVDP",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "media-inspection",
+    "colour-management"
+  ],
+  "notes": [
+    "2026-12-19: README says MPS on a Mac needs torch>=2.1.0; CPU and MPS speed on video and run-to-run score stability are unverified. Pin one named display model in any evidence."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-05-discovery.md",
+  "summary": "Python CLI (cvvdp) on PyTorch that scores a test image or video against a reference in JOD units under a named display model, SDR or HDR (PQ, HLG), with optional heatmaps and distograms. Unlike vmaf it models colour and the display, so it can judge HDR masters and colour treatments.",
+  "use_when": [
+    "Judge an HDR or colour-graded encode against its master: vmaf is SDR luma only",
+    "Compare a treatment against a reference under a pinned display model, with a heatmap"
+  ],
+  "avoid_when": [
+    "SDR streaming ladder or CRF search: use vmaf or ab-av1",
+    "Single stills where speed matters: use dssim or odiff"
+  ],
+  "pairs_with": [
+    "vmaf",
+    "ffmpeg-ffprobe",
+    "dovi-tool"
+  ],
+  "license": "MIT (GitHub licence file); PyTorch dependency, checked separately",
+  "install": {
+    "macos": "uv pip install cvvdp in a venv with PyTorch; needs ffmpeg",
+    "check_command": "cvvdp --help"
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "0.5.7 (PyPI)",
+    "last_release": "2026-08-02",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, PyPI 0.5.7 (2026-08-02), repository pushed 2026-12-19. Only catalogued-lead metric covering colour and HDR with a display model; vmaf, dssim and odiff do not.",
+    "sources": [
+      "https://github.com/gfxdisp/ColorVideoVDP",
+      "https://raw.githubusercontent.com/gfxdisp/ColorVideoVDP/main/LICENSE",
+      "https://pypi.org/pypi/cvvdp/json"
+    ]
+  }
+}

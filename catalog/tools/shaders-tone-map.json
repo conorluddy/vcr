@@ -1,0 +1,59 @@
+{
+  "id": "shaders-tone-map",
+  "name": "shaders-tone-map",
+  "category": "A3. 3D rendering, shaders and effects",
+  "tier": "candidate",
+  "role": "GLSL and WGSL tone mappers",
+  "official_url": "https://github.com/dmnsgn/shaders-tone-map",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "shaders",
+    "colour-management"
+  ],
+  "notes": [
+    "2026-12-19: GPU float precision varies by device; the unreal operator has gamma 2.2 baked in per the lead (README not re-read)."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-14-discovery.md",
+  "summary": "Fourteen tone-mapping operators (ACES fits, AgX, Khronos PBR Neutral, GT7, Reinhard, Uchimura and others) as matching GLSL and WGSL ports, shipped as npm ES module strings. Gives the same curve in raw webgl and webgpu shaders when a scene mixes renderers.",
+  "use_when": [
+    "The same AgX or PBR Neutral curve in raw webgl, regl, webgpu or typegpu shaders",
+    "Tone mapping in glslviewer or glslify pipelines outside Three.js"
+  ],
+  "avoid_when": [
+    "A Three.js scene: its built-in tone mapping or postprocessing already covers it",
+    "Config-driven colour pipelines: use opencolorio"
+  ],
+  "pairs_with": [
+    "glslify",
+    "webgl",
+    "webgpu",
+    "glslviewer"
+  ],
+  "license": "MIT",
+  "install": {
+    "macos": "pnpm add glsl-tone-map or pnpm add wgsl-tone-map",
+    "check_command": "node -e \"require.resolve('glsl-tone-map')\""
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "glsl-tone-map 3.0.0, wgsl-tone-map 2.0.0 (npm)",
+    "last_release": "2026-12-10",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, both packages released 2026-12-10. Pure shader functions; nothing catalogued offers renderer-independent tone-mapping curves.",
+    "sources": [
+      "https://github.com/dmnsgn/shaders-tone-map",
+      "https://registry.npmjs.org/glsl-tone-map",
+      "https://registry.npmjs.org/wgsl-tone-map"
+    ]
+  }
+}

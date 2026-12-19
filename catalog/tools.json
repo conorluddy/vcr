@@ -377,6 +377,66 @@
       "skill": "skills/ardour/SKILL.md"
     },
     {
+      "id": "assimp",
+      "name": "Assimp",
+      "category": "A10. 3D assets and interchange",
+      "tier": "candidate",
+      "role": "Legacy 3D formats to glTF",
+      "official_url": "https://github.com/assimp/assimp",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "3d-asset-processing",
+        "model-loading"
+      ],
+      "notes": [
+        "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
+        "2026-12-19: CLI verbs (export, info, listexport, extract) confirmed in tools/assimp_cmd source; how well materials, skinning and animation survive conversion varies by format and is unverified."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-11-30-discovery.md",
+      "summary": "Open Asset Import Library with an assimp CLI that imports 40+ formats (FBX, OBJ, DAE, 3DS, PLY) and exports glTF/GLB and others (assimp export in.fbx out.glb), plus info, listexport and extract verbs. It is the brew route from stock-asset formats to glTF without Blender.",
+      "use_when": [
+        "Convert FBX, DAE or 3DS stock assets to GLB headlessly, over opening Blender",
+        "Report what an unfamiliar 3D file contains before choosing a converter"
+      ],
+      "avoid_when": [
+        "Input is already glTF and needs optimising: gltf-transform",
+        "Rigs or materials must survive exactly: check with blender",
+        "Mesh edits or measurement in Python: trimesh"
+      ],
+      "pairs_with": [
+        "gltf-transform",
+        "f3d",
+        "three-js"
+      ],
+      "license": "BSD-3-Clause, bundled code under CC-PDDC, MIT, BSL-1.0, Unlicense and Zlib (Homebrew licence field)",
+      "install": {
+        "macos": "brew install assimp",
+        "check_command": "assimp version"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "6.0.6 (git tag, Homebrew stable)",
+        "last_release": "2026-11-09",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "BSD-3-Clause, tag v6.0.6 dated 2026-11-09 and in homebrew-core, last commit 2026-12-19. No catalogued tool imports FBX or DAE to glTF from a CLI.",
+        "sources": [
+          "https://github.com/assimp/assimp",
+          "https://raw.githubusercontent.com/Homebrew/homebrew-core/main/Formula/a/assimp.rb",
+          "https://github.com/assimp/assimp/blob/master/tools/assimp_cmd/code/Main.cpp"
+        ]
+      }
+    },
+    {
       "id": "aubio",
       "name": "aubio",
       "category": "A9. Audio, music and speech",
@@ -740,6 +800,63 @@
       "skill": "skills/aval/SKILL.md"
     },
     {
+      "id": "axe-simulator",
+      "name": "AXe",
+      "category": "A5. Video, capture and delivery",
+      "tier": "candidate",
+      "role": "Scripted iOS Simulator input and capture",
+      "official_url": "https://github.com/cameroncooke/AXe",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "capture"
+      ],
+      "notes": [
+        "2026-12-19: lead had no version; the tap formula pins v2.3.0. Release date unverified (GitHub releases API blocked). Recordings follow the simulator clock, so treat takes as captures, not seeked renders. The `axe agent` subcommand needs a third-party API key and is out of scope."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-05-discovery.md",
+      "summary": "macOS CLI that drives iOS Simulators through accessibility and HID APIs: tap, swipe, type, gesture and batch input, screenshot, record-video and stream-video capture, describe-ui, and device settings, with JSON results. It lets an app-preview take be replayed step by step and recorded in one tool.",
+      "use_when": [
+        "Replay scripted taps and swipes in a simulator while recording an app-preview take",
+        "Set appearance, text size or reduce-motion before capture (axe settings, Xcode 27)"
+      ],
+      "avoid_when": [
+        "Boot a simulator and grab one still or clip with no input: use baguette",
+        "Android devices: use scrcpy"
+      ],
+      "pairs_with": [
+        "baguette",
+        "frames-cli",
+        "ffmpeg-ffprobe"
+      ],
+      "license": "GPL-3.0-only for current releases (LICENSE, Homebrew formula); v2.0.4 and earlier MIT; commercial licence offered",
+      "install": {
+        "macos": "brew install cameroncooke/axe/axe (third-party tap; macOS Sonoma or later)",
+        "check_command": "axe --version"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "2.3.0 (Homebrew tap formula)",
+        "last_release": "unknown",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "GPL-3.0-only, tap formula at v2.3.0, pushed 2026-12-13. Adds scripted input to simulator capture, which baguette lacks. Relies on private Apple APIs, so Xcode updates can break it.",
+        "sources": [
+          "https://github.com/cameroncooke/AXe",
+          "https://raw.githubusercontent.com/cameroncooke/AXe/main/LICENSE",
+          "https://raw.githubusercontent.com/cameroncooke/homebrew-axe/main/Formula/axe.rb"
+        ]
+      }
+    },
+    {
       "id": "babylon-js",
       "name": "Babylon.js",
       "category": "A3. 3D rendering, shaders and effects",
@@ -877,6 +994,66 @@
         "sources": [
           "https://github.com/tddworks/baguette",
           "https://github.com/tddworks/baguette/releases"
+        ]
+      }
+    },
+    {
+      "id": "beat-this",
+      "name": "Beat This!",
+      "category": "A9. Audio, music and speech",
+      "tier": "candidate",
+      "role": "Beats and downbeats",
+      "official_url": "https://github.com/CPJKU/beat_this",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "audio"
+      ],
+      "notes": [
+        "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
+        "2026-12-19: Lead said the checkpoint licence was unverified; the README states the published weights are MIT. Checkpoints (about 78 MB each) come from a JKU cloud share; pin --model final0 and cache them.",
+        "2026-12-19: CPU determinism and Apple MPS use are unverified; --gpu=-1 forces CPU."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-11-30-discovery.md",
+      "summary": "Neural beat and downbeat tracker (ISMIR 2024) driven by the beat_this CLI or a Python File2Beats API; writes a .beats TSV of beat and downbeat times per file or folder. Gives downbeats without DBN post-processing, which aubio and librosa do not.",
+      "use_when": [
+        "Cut motion to bars: need downbeats as well as beats, over aubio or librosa",
+        "Batch beat times for a folder of music tracks from one CLI call"
+      ],
+      "avoid_when": [
+        "Need onsets or pitch rather than beats: aubio",
+        "Need spectral features or tempo curves in a wider analysis: librosa",
+        "Cannot install PyTorch: aubio is a small native install"
+      ],
+      "pairs_with": [
+        "aubio",
+        "librosa",
+        "ffmpeg-ffprobe"
+      ],
+      "license": "MIT (code and published model weights, per README); some training data has other terms",
+      "install": {
+        "macos": "uv pip install beat-this in a venv (pulls torch and torchaudio); checkpoints download on first run",
+        "check_command": "beat_this --help"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.1.0 (PyPI)",
+        "last_release": "2026-04-14",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT code and weights, PyPI 1.1.0 (2026-04-14), last commit 2026-05-28. Fills the downbeat gap left by aubio and librosa and the beat-tick failure in essentia's fixture.",
+        "sources": [
+          "https://github.com/CPJKU/beat_this",
+          "https://raw.githubusercontent.com/CPJKU/beat_this/main/README.md",
+          "https://pypi.org/pypi/beat-this/json"
         ]
       }
     },
@@ -1121,6 +1298,66 @@
       "skill": "skills/box2d/SKILL.md"
     },
     {
+      "id": "budoux",
+      "name": "BudouX",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "CJK and Thai phrase line breaks",
+      "official_url": "https://github.com/google/budoux",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "typography",
+        "text-rendering"
+      ],
+      "notes": [
+        "2026-12-19: triaged from documentation only; nothing installed or run.",
+        "2026-12-19: lead said 0.10.4 (2026-11-16); npm and PyPI now show 0.11.0 (2026-12-17). A version bump can move breaks, so pin it.",
+        "2026-12-19: Korean support not checked."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-11-28-discovery.md",
+      "summary": "Google's small machine-learned segmenter that splits Japanese, Chinese and Thai text into phrases, so a title or caption wraps between phrases rather than inside a word. JS, Python and Java libraries plus a CLI; the model ships in the package, so breaks are fixed for a pinned version.",
+      "use_when": [
+        "Wrap a localised Japanese, Chinese or Thai title or caption at phrase boundaries",
+        "Pick break points before measuring lines in a satori, canvas or SVG scene"
+      ],
+      "avoid_when": [
+        "Latin-script hyphenation: use hyphenopoly",
+        "Japanese spacing and kerning, not breaking: use palt-typesetting"
+      ],
+      "pairs_with": [
+        "hyphenopoly",
+        "palt-typesetting",
+        "pseudo-localization"
+      ],
+      "license": "Apache-2.0",
+      "install": {
+        "macos": "pnpm add budoux (or pip install budoux, Python 3.11+)",
+        "check_command": "npm view budoux version"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.11.0 (npm and PyPI)",
+        "last_release": "2026-12-17",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Apache-2.0, released 2026-12-17 on npm and PyPI, repository pushed 2026-12-17. No catalogued tool decides CJK or Thai line breaks; it returns phrases only, so the scene still measures and wraps.",
+        "sources": [
+          "https://github.com/google/budoux",
+          "https://registry.npmjs.org/budoux",
+          "https://pypi.org/pypi/budoux/json"
+        ]
+      }
+    },
+    {
       "id": "build123d",
       "name": "build123d",
       "category": "A7. Native applications and procedural tools",
@@ -1284,6 +1521,123 @@
       "skill": "skills/bvh-mocap/SKILL.md"
     },
     {
+      "id": "bwip-js",
+      "name": "bwip-js",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "QR codes and barcodes to SVG",
+      "official_url": "https://github.com/metafloor/bwip-js",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "vector-authoring",
+        "2d-rendering"
+      ],
+      "notes": [
+        "2026-12-19: triaged from documentation only; nothing installed or run.",
+        "2026-12-19: a code in video needs size, hold time and a quiet zone to scan; check after encode."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-11-28-discovery.md",
+      "summary": "JavaScript barcode writer for over 100 symbologies, QR Code included, that outputs SVG or PNG from Node, the browser or a CLI. Deterministic for fixed input and options; an SVG code composes into any scene and rasterises through resvg.",
+      "use_when": [
+        "Put a scannable QR code with a link on an end card or poster",
+        "Generate any standard barcode as SVG for a scene"
+      ],
+      "avoid_when": [
+        "Scannability after a platform re-encode: that is a delivery check this tool does not do"
+      ],
+      "pairs_with": [
+        "resvg",
+        "svgo",
+        "sharp"
+      ],
+      "license": "MIT (LICENSE file; GitHub reports NOASSERTION)",
+      "install": {
+        "macos": "pnpm add bwip-js",
+        "check_command": "npm view bwip-js version"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "4.11.4 (npm)",
+        "last_release": "2026-08-19",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT per the LICENSE file, npm 4.11.4 released 2026-08-19. No catalogued tool generates a QR code, and an end-card call to action is a common VCR need.",
+        "sources": [
+          "https://github.com/metafloor/bwip-js",
+          "https://raw.githubusercontent.com/metafloor/bwip-js/master/LICENSE",
+          "https://registry.npmjs.org/bwip-js"
+        ]
+      }
+    },
+    {
+      "id": "c2pa-node",
+      "name": "c2pa-node",
+      "category": "A12. Captions, accessibility and provenance",
+      "tier": "candidate",
+      "role": "C2PA signing in Node",
+      "official_url": "https://github.com/contentauth/c2pa-js",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "media-inspection"
+      ],
+      "notes": [
+        "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
+        "2026-12-19: Lead said 0.12.2 and 0.17.2 (2026-11-23); npm now shows 0.12.5 and 0.17.5 (2026-12-18). The README lists precompiled macOS aarch64 binaries. Signing needs a certificate; trust results depend on bundled roots."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-01-discovery.md",
+      "summary": "Official Content Authenticity Initiative Node library (@contentauth/c2pa-node, native bindings to c2pa-rs) that reads, validates and signs C2PA manifests in-process; @contentauth/c2pa-web reads them in the browser. It signs from a Node pipeline, which c2pa-ts cannot.",
+      "use_when": [
+        "Sign content credentials from a Node delivery step, over shelling out to c2patool",
+        "Read manifests in a browser review page with c2pa-web"
+      ],
+      "avoid_when": [
+        "Shell or one-off inspection: c2patool",
+        "Read-only, no native binary: c2pa-ts"
+      ],
+      "pairs_with": [
+        "c2patool",
+        "c2pa-ts",
+        "ffmpeg-ffprobe"
+      ],
+      "license": "MIT (repository LICENSE and npm)",
+      "install": {
+        "macos": "pnpm add @contentauth/c2pa-node (Node 22+ patched release; prebuilt macOS arm64 binary per README)",
+        "check_command": "node -e \"require('@contentauth/c2pa-node')\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "@contentauth/c2pa-node 0.12.5, @contentauth/c2pa-web 0.17.5 (npm)",
+        "last_release": "2026-12-18",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, official CAI monorepo, npm 0.12.5 published 2026-12-18. Adds in-process signing for Node, which the catalogued c2pa-ts lacks and c2patool only offers as a CLI.",
+        "sources": [
+          "https://github.com/contentauth/c2pa-js",
+          "https://github.com/contentauth/c2pa-js/blob/main/packages/c2pa-node/README.md",
+          "https://registry.npmjs.org/@contentauth%2fc2pa-node",
+          "https://registry.npmjs.org/@contentauth%2fc2pa-web"
+        ]
+      }
+    },
+    {
       "id": "c2pa-ts",
       "name": "c2pa-ts",
       "category": "A12. Captions, accessibility and provenance",
@@ -1431,6 +1785,66 @@
       "checked_at": "2026-11-15",
       "source": "prospects/inbox/2026-11-01-discovery.md",
       "skill": "skills/c2patool/SKILL.md"
+    },
+    {
+      "id": "caire",
+      "name": "Caire",
+      "category": "A6. Image processing and colour",
+      "tier": "candidate",
+      "role": "Content-aware still resizing",
+      "official_url": "https://github.com/esimov/caire",
+      "repository_url": "https://github.com/esimov/caire",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "image-processing"
+      ],
+      "notes": [
+        "2026-12-19: Documentation assessed only; nothing installed or run.",
+        "2026-12-19: The preview GUI is on by default for single files; headless runs must pass -preview=false (README).",
+        "2026-12-19: Byte-identical reruns, and the effect of face and text detection on determinism, are unverified. Stills only: seam carving is not temporally stable across frames.",
+        "2026-12-19: Homebrew 1.6.1 is from the README badge; formulae.brew.sh was unreachable."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-07-discovery.md",
+      "summary": "Go CLI and library for seam-carving resize that shrinks or enlarges a still in either direction while protecting detected faces (embedded Pigo), text and masked regions. It suits aspect-ratio versions of a master still when a crop would cut the subject, but bends straight lines and needs art-direction review.",
+      "use_when": [
+        "Change a still's aspect ratio while keeping faces or text intact, where a crop cuts the subject",
+        "Remove a masked region from a still by carving seams through it"
+      ],
+      "avoid_when": [
+        "Plain scale, crop or pad: use imagemagick or libvips",
+        "Video frame sequences: seam carving is not temporally stable"
+      ],
+      "pairs_with": [
+        "imagemagick",
+        "libvips"
+      ],
+      "license": "MIT (GitHub)",
+      "install": {
+        "macos": "brew install caire",
+        "check_command": "caire -help"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.6.1 (Go module proxy)",
+        "last_release": "2026-11-24",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 10.9k stars, tagged v1.6.1 on 2026-11-24. Headless CLI with -preview=false; content-aware resizing with face and text protection is a job imagemagick and libvips do not do. Determinism is unverified.",
+        "sources": [
+          "https://github.com/esimov/caire",
+          "https://raw.githubusercontent.com/esimov/caire/master/README.md",
+          "https://proxy.golang.org/github.com/esimov/caire/@latest"
+        ]
+      }
     },
     {
       "id": "canvas-2d",
@@ -1809,6 +2223,64 @@
       "skill": "skills/caption-checker/SKILL.md"
     },
     {
+      "id": "cartopy",
+      "name": "Cartopy",
+      "category": "A11. Maps and geodata",
+      "tier": "candidate",
+      "role": "Projected maps in Matplotlib",
+      "official_url": "https://github.com/SciTools/cartopy",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "geospatial",
+        "data-visualisation"
+      ],
+      "notes": [
+        "2026-12-19: triage confirmed Cartopy 0.26.0 (2026-09-17) on PyPI, BSD-3-Clause, Python >= 3.11, with a macOS arm64 wheel. Assessed alongside the pygmt lead, which was deferred.",
+        "2026-12-19: unverified: Natural Earth data download and caching path, and whether PNG or SVG output is byte-stable across runs with pinned fonts and versions."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-02-discovery.md",
+      "summary": "Python library that adds map projections, reprojection and Natural Earth coastlines and borders to Matplotlib, writing PNG, SVG or PDF one figure per call. Its strength is sharing axes, fonts and style with a Matplotlib chart, from a wheel with no system library.",
+      "use_when": [
+        "Draw a projected map frame (graticule, coastlines, great circles) from Python, over mapnik when no tile style is needed",
+        "Map and chart must share one Matplotlib figure and style"
+      ],
+      "avoid_when": [
+        "Need styled vector-tile cartography: use maplibre-native or mapnik",
+        "Need to reproject or clip data only: use gdal"
+      ],
+      "pairs_with": [
+        "gdal",
+        "mapshaper",
+        "elevation-eio"
+      ],
+      "license": "BSD-3-Clause; Natural Earth data public domain (per lead, not checked)",
+      "install": {
+        "macos": "uv pip install cartopy in a venv (Python >= 3.11; arm64 wheel on PyPI)",
+        "check_command": "python -c \"import cartopy; print(cartopy.__version__)\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.26.0 (PyPI)",
+        "last_release": "2026-09-17",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "BSD-3-Clause, 0.26.0 released 2026-09-17 with a macOS arm64 wheel. Fills the projected-map gap next to mapnik and maplibre-native without a system library. Kept as a candidate; determinism and data caching unverified.",
+        "sources": [
+          "https://github.com/SciTools/cartopy",
+          "https://pypi.org/pypi/cartopy/json"
+        ]
+      }
+    },
+    {
       "id": "ccapture-js",
       "name": "CCapture.js",
       "category": "A5. Video, capture and delivery",
@@ -1883,6 +2355,119 @@
       "checked_at": "2026-10-26",
       "source": "specifications/vcr-prd.md#appendix-a",
       "skill": "skills/ccapture-js/SKILL.md"
+    },
+    {
+      "id": "cesiumjs",
+      "name": "CesiumJS",
+      "category": "A11. Maps and geodata",
+      "tier": "candidate",
+      "role": "Clock-driven 3D globe fly-throughs",
+      "official_url": "https://github.com/CesiumGS/cesium",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "geospatial",
+        "3d-rendering"
+      ],
+      "notes": [
+        "2026-12-19: ion token and terms, and the per-frame wait on tilesLoaded with shouldAnimate=false, are from the lead and unverified. Data and imagery sources carry their own licences."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-06-discovery.md",
+      "summary": "WebGL globe and map engine with ellipsoid geodesy, terrain, 3D Tiles, time-dynamic CZML entities and a scene clock whose time can be set per frame. It suits flight paths and geographic fly-throughs that three-globe and deck-gl do not model.",
+      "use_when": [
+        "Camera fly-through over terrain or 3D Tiles with a clock set per frame",
+        "Time-dynamic flight or satellite paths on a geodesically correct globe"
+      ],
+      "avoid_when": [
+        "Stylised globe with arcs and points: use three-globe",
+        "Flat data layers over a basemap: use deck-gl"
+      ],
+      "pairs_with": [
+        "three-js",
+        "playwright",
+        "gdal"
+      ],
+      "license": "Apache-2.0 (code); Cesium ion imagery and terrain need a token and have their own terms",
+      "install": {
+        "macos": "pnpm add cesium",
+        "check_command": "node -e \"console.log(require('cesium/package.json').version)\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.148.1 (npm)",
+        "last_release": "2026-12-02",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Apache-2.0, npm 1.148.1 (2026-12-02), 16k stars. Fills the terrain and geo fly-through gap; offline use needs self-hosted imagery and terrain instead of Cesium ion.",
+        "sources": [
+          "https://github.com/CesiumGS/cesium",
+          "https://raw.githubusercontent.com/CesiumGS/cesium/main/README.md",
+          "https://registry.npmjs.org/cesium"
+        ]
+      }
+    },
+    {
+      "id": "cetz",
+      "name": "CeTZ",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "TikZ-style drawing in Typst",
+      "official_url": "https://github.com/cetz-package/cetz",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "diagram-generation",
+        "vector-authoring"
+      ],
+      "notes": [
+        "2026-12-19: the Typst package registry was not checked; the version comes from the git tag. First compile needs network to fetch the package."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-14-discovery.md",
+      "summary": "Drawing library for Typst with a TikZ- and Processing-inspired API (paths, shapes, transforms, tree layout, 3D projection), compiled by the typst CLI to SVG, PNG or PDF. Programmatic figures sit in the same source as the typeset text, without a TeX install.",
+      "use_when": [
+        "Figures that share fonts and layout with a typst card or still",
+        "TikZ-class programmatic drawings without installing TeX"
+      ],
+      "avoid_when": [
+        "Text-defined box-and-arrow diagrams: use d2, graphviz or pikchr",
+        "Motion: stills only; per-frame typst compiles are untested, use svg or d3 scenes"
+      ],
+      "pairs_with": [
+        "typst",
+        "resvg"
+      ],
+      "license": "LGPL-3.0",
+      "install": {
+        "macos": "brew install typst; #import \"@preview/cetz:0.5.3\" downloads from the Typst registry on first compile (vendor for offline)",
+        "check_command": "typst --version"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.5.3 (git tag v0.5.3)",
+        "last_release": "2026-10-19",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "LGPL-3.0, tag v0.5.3 dated 2026-10-19. Extends the catalogued typst route with programmatic drawing; LGPL applies to the package source and passes the free-software gate.",
+        "sources": [
+          "https://github.com/cetz-package/cetz"
+        ]
+      }
     },
     {
       "id": "chainner",
@@ -2207,6 +2792,67 @@
       "skill": "skills/clipper2/SKILL.md"
     },
     {
+      "id": "cobe",
+      "name": "COBE",
+      "category": "A11. Maps and geodata",
+      "tier": "candidate",
+      "role": "Dotted WebGL globe with arcs",
+      "official_url": "https://github.com/shuding/cobe",
+      "repository_url": "https://github.com/shuding/cobe",
+      "automation_route": "browser-platform-api",
+      "capabilities": [
+        "geospatial",
+        "3d-rendering"
+      ],
+      "notes": [
+        "2026-12-19: Documentation assessed only; nothing installed or run.",
+        "2026-12-19: The README drives motion from onRender, called on every animation frame; setting phi, theta, flatten and arc progress from a seeked time and forcing a frame for capture is unverified.",
+        "2026-12-19: Lead said 2.1.0 (2026-12-02); npm latest is 2.2.1 (2026-12-15).",
+        "2026-12-19: Land is a fixed dot sample (mapSamples), not real geodata; DOM-bound markers need DOM capture, not canvas readback."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-07-discovery.md",
+      "summary": "Zero-dependency WebGL globe of about 6 KB that draws a dotted land map, markers and arcs from plain parameters, with arc progress and a 0 to 1 flatten from globe to flat map. Seeking a frame from a requested time is unverified, and the land is a stylised dot sample, not cartography.",
+      "use_when": [
+        "Dotted 'where in the world' globe with arcs from one call, no Three.js scene to build",
+        "Animate a globe unrolling to a flat map with flatten"
+      ],
+      "avoid_when": [
+        "Globe as one layer of a larger Three.js scene, or real data layers: use three-globe",
+        "Real cartography, tiles or coastlines: use maplibre-native"
+      ],
+      "pairs_with": [
+        "three-globe",
+        "playwright"
+      ],
+      "license": "MIT (GitHub and npm)",
+      "install": {
+        "macos": "pnpm add cobe",
+        "check_command": "node -e \"import('cobe').then(()=>console.log('ok'))\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "2.2.1 (npm)",
+        "last_release": "2026-12-15",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 6.1k stars, pushed 2026-12-15. A one-call explainer globe with arcs and a flat-map transition fills the dot-globe look that three-globe needs a full scene for. Deterministic seeking from onRender is unverified.",
+        "sources": [
+          "https://github.com/shuding/cobe",
+          "https://raw.githubusercontent.com/shuding/cobe/main/README.md",
+          "https://registry.npmjs.org/cobe"
+        ]
+      }
+    },
+    {
       "id": "colmap",
       "name": "COLMAP",
       "category": "A10. 3D assets and interchange",
@@ -2343,6 +2989,64 @@
         "check_command": "npm view colorjs.io version"
       },
       "skill": "skills/color-js/SKILL.md"
+    },
+    {
+      "id": "colorvideovdp",
+      "name": "ColorVideoVDP",
+      "category": "A5. Video, capture and delivery",
+      "tier": "candidate",
+      "role": "HDR-aware perceptual video metric",
+      "official_url": "https://github.com/gfxdisp/ColorVideoVDP",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "media-inspection",
+        "colour-management"
+      ],
+      "notes": [
+        "2026-12-19: README says MPS on a Mac needs torch>=2.1.0; CPU and MPS speed on video and run-to-run score stability are unverified. Pin one named display model in any evidence."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-05-discovery.md",
+      "summary": "Python CLI (cvvdp) on PyTorch that scores a test image or video against a reference in JOD units under a named display model, SDR or HDR (PQ, HLG), with optional heatmaps and distograms. Unlike vmaf it models colour and the display, so it can judge HDR masters and colour treatments.",
+      "use_when": [
+        "Judge an HDR or colour-graded encode against its master: vmaf is SDR luma only",
+        "Compare a treatment against a reference under a pinned display model, with a heatmap"
+      ],
+      "avoid_when": [
+        "SDR streaming ladder or CRF search: use vmaf or ab-av1",
+        "Single stills where speed matters: use dssim or odiff"
+      ],
+      "pairs_with": [
+        "vmaf",
+        "ffmpeg-ffprobe",
+        "dovi-tool"
+      ],
+      "license": "MIT (GitHub licence file); PyTorch dependency, checked separately",
+      "install": {
+        "macos": "uv pip install cvvdp in a venv with PyTorch; needs ffmpeg",
+        "check_command": "cvvdp --help"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.5.7 (PyPI)",
+        "last_release": "2026-08-02",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, PyPI 0.5.7 (2026-08-02), repository pushed 2026-12-19. Only catalogued-lead metric covering colour and HDR with a display model; vmaf, dssim and odiff do not.",
+        "sources": [
+          "https://github.com/gfxdisp/ColorVideoVDP",
+          "https://raw.githubusercontent.com/gfxdisp/ColorVideoVDP/main/LICENSE",
+          "https://pypi.org/pypi/cvvdp/json"
+        ]
+      }
     },
     {
       "id": "colour-science",
@@ -2757,6 +3461,118 @@
       "skill": "skills/d3/SKILL.md"
     },
     {
+      "id": "d3-cloud",
+      "name": "d3-cloud",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "Word-cloud layout positions",
+      "official_url": "https://github.com/jasondavies/d3-cloud",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "data-visualisation",
+        "typography"
+      ],
+      "notes": [
+        "2026-12-19: glyph measurement goes through the canvas backend; whether skia-canvas can stand in for the canvas package is unverified."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-13-discovery.md",
+      "summary": "Word-cloud layout that places words by size and rotation without overlap using sprite masks, and returns positions for canvas or SVG to draw. A .random(fn) hook replaces the unseeded default, so layouts can be repeated.",
+      "use_when": [
+        "Word clouds whose words fly in or re-sort between two layouts in a scene",
+        "Placement coordinates only, drawn by d3, svg or a canvas scene"
+      ],
+      "avoid_when": [
+        "A static chart from a spec: vl-convert has a word-cloud transform",
+        "Repeatable output without passing a seeded .random(fn): the default is unseeded"
+      ],
+      "pairs_with": [
+        "d3",
+        "skia-canvas"
+      ],
+      "license": "BSD-3-Clause",
+      "install": {
+        "macos": "pnpm add d3-cloud canvas (ESM-only, Node 20+, needs a canvas implementation)",
+        "check_command": "node -e \"import('d3-cloud')\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "2.0.1 (npm; git tag v2.0.1)",
+        "last_release": "2026-11-27",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "BSD-3-Clause, 2.0.1 released 2026-11-27 after a long gap. No catalogued word-cloud layout outside a full Vega spec; seeding is documented through .random(fn).",
+        "sources": [
+          "https://github.com/jasondavies/d3-cloud",
+          "https://registry.npmjs.org/d3-cloud"
+        ]
+      }
+    },
+    {
+      "id": "d3-geo-voronoi",
+      "name": "d3-geo-voronoi",
+      "category": "A11. Maps and geodata",
+      "tier": "candidate",
+      "role": "Spherical Voronoi and Delaunay",
+      "official_url": "https://github.com/Fil/d3-geo-voronoi",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "geospatial",
+        "data-visualisation"
+      ],
+      "notes": [
+        "2026-12-19: maintenance is active on commits only; the last npm release is 2024-05-17."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-12-discovery.md",
+      "summary": "D3 module for Voronoi cells, Delaunay triangulation, contours and nearest-point search on the sphere, returned as GeoJSON for any d3-geo projection. Unlike planar d3-delaunay, cells stay correct across the antimeridian and poles.",
+      "use_when": [
+        "Catchment or nearest-city cells on a globe or world map, drawn with d3 projections",
+        "Tessellating points for a three-globe scene where planar Voronoi breaks at the poles"
+      ],
+      "avoid_when": [
+        "Flat, local maps: d3-delaunay inside d3 is planar and enough",
+        "Drawing the globe itself: use three-globe or d3-geo"
+      ],
+      "pairs_with": [
+        "d3",
+        "three-globe"
+      ],
+      "license": "ISC",
+      "install": {
+        "macos": "pnpm add d3-geo-voronoi",
+        "check_command": "node -e \"require.resolve('d3-geo-voronoi')\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "2.1.0 (npm)",
+        "last_release": "2024-05-17",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "ISC, by a d3 maintainer, pure function of its input. Last npm release 2024-05-17 but commits continue (2026-12-05), so active on commits only. No catalogued spherical tessellation.",
+        "sources": [
+          "https://github.com/Fil/d3-geo-voronoi",
+          "https://registry.npmjs.org/d3-geo-voronoi"
+        ]
+      }
+    },
+    {
       "id": "dawn-node-webgpu",
       "name": "Dawn Node WebGPU",
       "category": "A3. 3D rendering, shaders and effects",
@@ -3117,6 +3933,65 @@
       "skill": "skills/depth-anything-v2/SKILL.md"
     },
     {
+      "id": "depthflow",
+      "name": "DepthFlow",
+      "category": "A6. Image processing and colour",
+      "tier": "candidate",
+      "role": "Still-to-parallax video",
+      "official_url": "https://github.com/BrokenSource/DepthFlow",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "shaders",
+        "video-composition",
+        "effects"
+      ],
+      "notes": [
+        "2026-12-19: torch and transformers are hard dependencies, so the install is large even when a depth map is supplied. Whether it renders without a window on macOS, and frame equality across GPUs, are unverified."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-18-discovery.md",
+      "summary": "Python CLI and library that turns one still plus a depth map into a 3D parallax video through a ray-marching GLSL shader, piped to FFmpeg at any resolution and frame rate, with loopable camera motion. Depth can come from bundled estimation models.",
+      "use_when": [
+        "Animate a still photo with depth parallax, e.g. from a depth-anything-v2 map",
+        "Need a scripted 2.5D camera move without hand-writing a displacement shader"
+      ],
+      "avoid_when": [
+        "Need full control of the shader or scene: write it in glslviewer or three-js",
+        "Cannot accept AGPL-3.0 tooling in the pipeline"
+      ],
+      "pairs_with": [
+        "depth-anything-v2",
+        "ffmpeg-ffprobe",
+        "glslviewer"
+      ],
+      "license": "AGPL-3.0 (pyproject); depends on AGPL shaderflow; depth-model weight terms checked separately",
+      "install": {
+        "macos": "uv tool install depthflow (Python 3.10+; pulls torch and transformers)",
+        "check_command": "depthflow --help"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.0.1 (PyPI)",
+        "last_release": "2026-08-25",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "AGPL-3.0, PyPI 1.0.1 (2026-08-25), 1.6k stars; pyproject declares `depthflow` and `depth` scripts. Nothing catalogued animates a still with a depth map. Headless rendering on macOS arm64 and the depth-model weight terms are unverified.",
+        "sources": [
+          "https://pypi.org/pypi/depthflow/json",
+          "https://raw.githubusercontent.com/BrokenSource/DepthFlow/HEAD/pyproject.toml",
+          "https://raw.githubusercontent.com/BrokenSource/DepthFlow/HEAD/readme.md"
+        ]
+      }
+    },
+    {
       "id": "diffusion-studio-core",
       "name": "Diffusion Studio Core",
       "category": "A5. Video, capture and delivery",
@@ -3175,6 +4050,67 @@
       "checked_at": "2026-10-26",
       "source": "specifications/vcr-prd.md#appendix-a",
       "skill": "skills/diffusion-studio-core/SKILL.md"
+    },
+    {
+      "id": "dolly",
+      "name": "Dolly",
+      "category": "A5. Video, capture and delivery",
+      "tier": "candidate",
+      "role": "UI shots filmed by a virtual camera",
+      "official_url": "https://github.com/0xBreadguy/dolly",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "3d-rendering",
+        "video-composition",
+        "capture"
+      ],
+      "notes": [
+        "2026-12-19: release date and cross-machine frame repeatability unverified; it renders through OpenGL 4.1, which Apple has deprecated. GitHub API was unreachable, so stars and dates come from the lead.",
+        "2026-12-19: ships its own agent skill; a VCR guide would be written separately."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-15-discovery.md",
+      "summary": "Zig and OpenGL CLI that mounts UI screenshots or short recordings on a virtual display and films them with a keyframed camera (depth of field, subpixels, bloom) from a stage.json folder. `dolly render` writes stills, MP4, ProRes 4444 or PNG sequences headlessly on a virtual clock.",
+      "use_when": [
+        "Turn app screenshots into a lens-shot camera move without building a three-js or Blender scene",
+        "Need a committed stage.json project an agent can edit and re-render headlessly"
+      ],
+      "avoid_when": [
+        "Only need a flat device frame around a screenshot: use frames-cli",
+        "Need the shot inside a custom 3D scene: use three-js or blender-background"
+      ],
+      "pairs_with": [
+        "frames-cli",
+        "baguette",
+        "ffmpeg-ffprobe",
+        "playwright"
+      ],
+      "license": "MIT (code); bundled fonts and vendored code in THIRD_PARTY_NOTICES.md not reviewed",
+      "install": {
+        "macos": "brew install 0xBreadguy/tap/dolly (Apple Silicon; installs ffmpeg); Intel Macs build from source with Zig",
+        "check_command": "dolly --version"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.3.1 (git tag v0.3.1)",
+        "last_release": "unverified (repository created 2026-12-06 per lead)",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, tags v0.2.0 to v0.3.1 and a Homebrew tap; the README documents headless render through CGL on macOS. Fills the app-preview camera-move gap, but the project is under a month old and its format may change.",
+        "sources": [
+          "https://raw.githubusercontent.com/0xBreadguy/dolly/HEAD/README.md",
+          "https://raw.githubusercontent.com/0xBreadguy/dolly/HEAD/LICENSE",
+          "https://github.com/0xBreadguy/dolly"
+        ]
+      }
     },
     {
       "id": "dotlottie",
@@ -3318,6 +4254,65 @@
         ]
       },
       "skill": "skills/dovi-tool/SKILL.md"
+    },
+    {
+      "id": "drawbot",
+      "name": "DrawBot",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "macOS Python type drawing",
+      "official_url": "https://github.com/typemytype/drawbot",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "typography",
+        "2d-rendering",
+        "generative-2d"
+      ],
+      "notes": [
+        "2026-12-19: triaged from documentation only; nothing installed or run.",
+        "2026-12-19: lead said the licence was unverified; license.txt is a BSD licence with two conditions. Homebrew cask version 3.132 from the lead was not checked (formulae.brew.sh unreachable)."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-11-28-discovery.md",
+      "summary": "macOS Python drawing module (and app) on CoreText and CoreGraphics, with per-run OpenType features and variable-font axes, exporting PDF, SVG, PNG, GIF and MP4 from a multi-page script. Its strength is variable-font animation: one page per frame, axis values as a function of the frame.",
+      "use_when": [
+        "Animate variable-font axes or OpenType features frame by frame from Python",
+        "Typographic stills or sequences where CoreText shaping is wanted over drawsvg or generativepy"
+      ],
+      "avoid_when": [
+        "Cross-platform or Linux rendering: macOS only; use drawsvg or generativepy",
+        "Shaping inspection without drawing: use harfbuzz or fonttools"
+      ],
+      "pairs_with": [
+        "fonttools",
+        "ffmpeg-ffprobe",
+        "harfbuzz"
+      ],
+      "license": "BSD-2-Clause-style (license.txt in the repository; GitHub reports NOASSERTION)",
+      "install": {
+        "macos": "pip install git+https://github.com/typemytype/drawbot in a Python 3.11+ venv (pin a commit); macOS only"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "repository master (no PyPI release); app via Homebrew cask, version unverified",
+        "last_release": "unknown",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "license.txt is a two-clause BSD licence and the repository was pushed 2026-12-08. The module installs from git only and needs PyObjC and CoreText, so output can shift with macOS versions; encode PNG pages with ffmpeg.",
+        "sources": [
+          "https://github.com/typemytype/drawbot",
+          "https://raw.githubusercontent.com/typemytype/drawbot/master/license.txt",
+          "https://raw.githubusercontent.com/typemytype/drawbot/master/README.md"
+        ]
+      }
     },
     {
       "id": "drawsvg",
@@ -3798,6 +4793,62 @@
       "checked_at": null,
       "source": "prospects/inbox/2026-11-22-discovery.md",
       "skill": "skills/elevation-eio/SKILL.md"
+    },
+    {
+      "id": "elkjs",
+      "name": "elkjs",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "Graph layout coordinates, ports",
+      "official_url": "https://github.com/kieler/elkjs",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "diagram-generation"
+      ],
+      "notes": [
+        "2026-12-19: layout stability between runs and versions is unverified; a layout that shifts when one node is added would make animated transitions jump. The Node worker path needs the separate web-worker package."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-13-discovery.md",
+      "summary": "Eclipse Layout Kernel compiled to JavaScript: takes a JSON graph of nodes, ports and edges and returns positions and edge routes, leaving drawing to the caller. Handles ports and nested nodes, which DOT layouts do poorly.",
+      "use_when": [
+        "Animated diagrams where a scene draws and moves the nodes itself from layout coordinates",
+        "Graphs with ports or nested groups that graphviz lays out poorly"
+      ],
+      "avoid_when": [
+        "A finished diagram image: graphviz, d2 or mermaid-cli draw it in one step",
+        "Small DAGs only: a lighter layered layout may do"
+      ],
+      "pairs_with": [
+        "d3",
+        "svg",
+        "graphviz"
+      ],
+      "license": "EPL-2.0 OR GPL-3.0-or-later",
+      "install": {
+        "macos": "pnpm add elkjs",
+        "check_command": "node -e \"require.resolve('elkjs')\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.12.2 (npm; git tag 0.12.2)",
+        "last_release": "2026-11-25",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "EPL-2.0 OR GPL-3.0-or-later (npm metadata and LICENSE.md), 0.12.2 released 2026-11-25. Coordinates-only layout fills a gap next to catalogued draw-in-one-step diagram tools.",
+        "sources": [
+          "https://github.com/kieler/elkjs",
+          "https://registry.npmjs.org/elkjs"
+        ]
+      }
     },
     {
       "id": "essentia",
@@ -4373,6 +5424,66 @@
       }
     },
     {
+      "id": "ffmpeg-quality-metrics",
+      "name": "ffmpeg-quality-metrics",
+      "category": "A5. Video, capture and delivery",
+      "tier": "candidate",
+      "role": "Per-frame PSNR, SSIM, VMAF",
+      "official_url": "https://github.com/slhck/ffmpeg-quality-metrics",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "media-inspection"
+      ],
+      "notes": [
+        "2026-12-19: lead said 3.13.0 (2026-10-14); PyPI shows 3.14.2 released 2026-12-16. Licence MIT per repository LICENSE.md and PyPI.",
+        "2026-12-19: README: needs FFmpeg >= 7.1 on the PATH, libvmaf for VMAF (v1 models need libvmaf >= 3.2.1), bundles VMAF models, scales the distorted file to the reference and warns on resolution, rate or duration mismatch. JSON and CSV output; not run."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-02-discovery.md",
+      "summary": "Python CLI and library that runs FFmpeg's PSNR, SSIM, VIF, MSAD and VMAF filters on an encode against its reference and writes per-frame values and global statistics as JSON or CSV. Its strength is several metrics from one command with scaling and offset alignment handled.",
+      "use_when": [
+        "Find the worst frames of an encode across several metrics in one pass, over writing libvmaf filtergraphs by hand",
+        "Need PSNR or SSIM next to VMAF in one per-frame JSON"
+      ],
+      "avoid_when": [
+        "Need one VMAF score with a known filtergraph: use vmaf",
+        "Need a CRF that meets a VMAF target: use ab-av1",
+        "Comparing stills: use dssim"
+      ],
+      "pairs_with": [
+        "vmaf",
+        "ffmpeg-ffprobe",
+        "ab-av1"
+      ],
+      "license": "MIT",
+      "install": {
+        "macos": "uvx ffmpeg-quality-metrics (Python >= 3.10; FFmpeg >= 7.1 with libvmaf on the PATH)",
+        "check_command": "ffmpeg-quality-metrics -h"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "3.14.2 (PyPI)",
+        "last_release": "2026-12-16",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 3.14.2 released 2026-12-16. Wraps FFmpeg metric filters with input alignment and per-frame JSON or CSV, which vmaf alone does not give for PSNR and SSIM. Kept as a candidate; results depend on the FFmpeg build.",
+        "sources": [
+          "https://github.com/slhck/ffmpeg-quality-metrics",
+          "https://raw.githubusercontent.com/slhck/ffmpeg-quality-metrics/master/README.md",
+          "https://raw.githubusercontent.com/slhck/ffmpeg-quality-metrics/master/LICENSE.md",
+          "https://pypi.org/pypi/ffmpeg-quality-metrics/json"
+        ]
+      }
+    },
+    {
       "id": "ffmpeg-wasm",
       "name": "ffmpeg.wasm",
       "category": "A5. Video, capture and delivery",
@@ -4735,6 +5846,63 @@
       "skill": "skills/fogleman-sdf/SKILL.md"
     },
     {
+      "id": "fontkit",
+      "name": "fontkit",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "Font inspection and layout in JS",
+      "official_url": "https://github.com/foliojs/fontkit",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "font-processing"
+      ],
+      "notes": [
+        "2026-12-19: lead said 3.0.0 (2026-11-11); npm now has 3.1.1 (2026-12-15) and 3.x is an ES module package. What changed from 2.x is unverified."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-06-discovery.md",
+      "summary": "Node and browser font engine that reads TTF, OTF, WOFF, WOFF2, TTC and DFONT, exposes cmap and metrics, does OpenType and AAT layout, instances variable fonts and extracts glyph paths. The adaptation knowledge base already names it for checking locale coverage from cmap tables.",
+      "use_when": [
+        "Check a font's cmap covers each locale's strings from Node",
+        "Instance a variable font or read AAT features where opentype-js lacks support"
+      ],
+      "avoid_when": [
+        "Complex-script shaping: use harfbuzzjs or harfbuzz",
+        "Subsetting or table edits from the shell: use fonttools"
+      ],
+      "pairs_with": [
+        "opentype-js",
+        "fonttools",
+        "pseudo-localization"
+      ],
+      "license": "MIT (npm, GitHub)",
+      "install": {
+        "macos": "pnpm add fontkit",
+        "check_command": "node -e \"console.log(require('fontkit/package.json').version)\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "3.1.1 (npm)",
+        "last_release": "2026-12-15",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, npm 3.1.1 (2026-12-15), pushed 2026-12-18. Named in the adaptation knowledge base for cmap coverage; adds WOFF2, AAT and variable instancing over opentype-js.",
+        "sources": [
+          "https://github.com/foliojs/fontkit",
+          "https://raw.githubusercontent.com/foliojs/fontkit/master/README.md",
+          "https://registry.npmjs.org/fontkit"
+        ]
+      }
+    },
+    {
       "id": "fontsource",
       "name": "Fontsource",
       "category": "A13. Reference data and asset sources",
@@ -4807,6 +5975,66 @@
       "checked_at": null,
       "source": "prospects/inbox/2026-11-25-discovery.md",
       "skill": "skills/fontsource/SKILL.md"
+    },
+    {
+      "id": "fontspector",
+      "name": "Fontspector",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "Font QA checks",
+      "official_url": "https://github.com/fonttools/fontspector",
+      "repository_url": "https://github.com/fonttools/fontspector",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "font-processing",
+        "typography"
+      ],
+      "notes": [
+        "2026-12-19: Documentation assessed only; nothing installed or run.",
+        "2026-12-19: The install guide documents aarch64-apple-darwin release binaries (unsigned, Gatekeeper prompt) and cargo-binstall; cargo install builds from source and needs protobuf.",
+        "2026-12-19: Many checks target font distribution; which subset matters for a VCR font-acceptance step is not yet chosen."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-08-discovery.md",
+      "summary": "Rust CLI successor to fontbakery that checks font files against OpenType, Universal and Google Fonts profiles and writes reports. It judges a font before a scene uses it, which fonttools and harfbuzz do not; many checks matter only to font producers, so a VCR subset is needed.",
+      "use_when": [
+        "Check a supplied or pinned font for missing glyphs, metrics and naming before a scene uses it"
+      ],
+      "avoid_when": [
+        "Subset or instance a font: use fonttools",
+        "Check shaping of a specific string: use harfbuzz"
+      ],
+      "pairs_with": [
+        "fonttools",
+        "harfbuzz",
+        "fontsource"
+      ],
+      "license": "Apache-2.0 (GitHub and crates.io)",
+      "install": {
+        "macos": "cargo binstall fontspector (or the aarch64-apple-darwin release binary)",
+        "check_command": "fontspector --version"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.9.3 (crates.io)",
+        "last_release": "2026-12-04",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Apache-2.0, fonttools organisation, pushed 2026-12-18, documented macOS arm64 binaries. A font QA CLI fills the typography pillar's font-acceptance step that no catalogued tool covers.",
+        "sources": [
+          "https://github.com/fonttools/fontspector",
+          "https://raw.githubusercontent.com/fonttools/fontspector/main/INSTALLATION.md",
+          "https://crates.io/crates/fontspector"
+        ]
+      }
     },
     {
       "id": "fonttools",
@@ -5400,6 +6628,63 @@
         "generativepy-frames"
       ],
       "skill": "skills/generativepy/SKILL.md"
+    },
+    {
+      "id": "geotiff-js",
+      "name": "geotiff.js",
+      "category": "A11. Maps and geodata",
+      "tier": "candidate",
+      "role": "GeoTIFF bands to typed arrays",
+      "official_url": "https://github.com/geotiffjs/geotiff.js",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "geospatial"
+      ],
+      "notes": [
+        "2026-12-19: worker-pool readRasters equivalence with single-threaded reads is unverified; leave the pool out of any fixture. A 3.1.0-beta.0 tag exists in the repository; npm latest is 3.0.5."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-12-discovery.md",
+      "summary": "Pure-JavaScript TIFF and GeoTIFF reader for Node and the browser, including Cloud Optimized GeoTIFF over HTTP ranges. It returns raster bands as typed arrays with the GeoTIFF metadata, so a scene can build terrain, hillshade or contours from a DEM in-process.",
+      "use_when": [
+        "Read DEM heights from an elevation-eio or gdal GeoTIFF inside a three-js or deck-gl scene",
+        "Skip a GDAL round trip to PNG or JSON when the scene only needs the band values"
+      ],
+      "avoid_when": [
+        "Reprojection, clipping or format conversion: use gdal",
+        "Fetching elevation for a lat/lon box: use elevation-eio first"
+      ],
+      "pairs_with": [
+        "elevation-eio",
+        "gdal",
+        "three-js",
+        "deck-gl"
+      ],
+      "license": "MIT",
+      "install": {
+        "macos": "pnpm add geotiff",
+        "check_command": "node -e \"require.resolve('geotiff')\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "3.0.5 (npm geotiff); 3.1.0-beta.0 tag in the repository",
+        "last_release": "2026-03-11",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, repository pushed 2026-12-15, 3.0.5 on npm. Fills the in-process read step between catalogued GeoTIFF producers and JS scenes; read-only, so gdal keeps transforms.",
+        "sources": [
+          "https://github.com/geotiffjs/geotiff.js",
+          "https://registry.npmjs.org/geotiff"
+        ]
+      }
     },
     {
       "id": "gifsicle",
@@ -6505,6 +7790,64 @@
       "skill": "skills/graphviz/SKILL.md"
     },
     {
+      "id": "grav1synth",
+      "name": "grav1synth",
+      "category": "A5. Video, capture and delivery",
+      "tier": "candidate",
+      "role": "AV1 film grain table editor",
+      "official_url": "https://github.com/rust-av/grav1synth",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "video-encoding",
+        "media-inspection"
+      ],
+      "notes": [
+        "2026-12-19: README documents a --replace flag that may postdate crates.io 0.2.0; prefer a pinned git revision if it is needed. macOS arm64 build untested. Grain is synthesised by the decoder, so check playback with a dav1d-based decoder."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-05-discovery.md",
+      "summary": "Rust CLI that inspects, applies, removes and estimates AV1 film grain synthesis tables on an existing encode: inspect dumps a table, apply adds grain from a table or an ISO strength, diff estimates one from a source and its denoised copy. It lets a deliberate grain look ship as signalled grain instead of encoded noise.",
+      "use_when": [
+        "Add or confirm signalled film grain on an AV1 delivery file after encoding",
+        "Estimate a grain table from a source and denoised copy before an svt-av1 encode"
+      ],
+      "avoid_when": [
+        "Encoding AV1 itself: use svt-av1 or ab-av1",
+        "Non-AV1 deliveries: grain must be rendered into the pixels with ffmpeg-ffprobe"
+      ],
+      "pairs_with": [
+        "svt-av1",
+        "ab-av1",
+        "ffmpeg-ffprobe"
+      ],
+      "license": "MIT (GitHub licence detection, crates.io)",
+      "install": {
+        "macos": "cargo install grav1synth (needs FFmpeg headers: brew install ffmpeg)",
+        "check_command": "grav1synth --version"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.2.0 (crates.io)",
+        "last_release": "2026-02-28",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, crates.io 0.2.0 (2026-02-28), repository pushed 2026-11-30. No catalogued tool edits grain parameters on an existing AV1 stream. Young (96 stars) and AV1 only.",
+        "sources": [
+          "https://github.com/rust-av/grav1synth",
+          "https://raw.githubusercontent.com/rust-av/grav1synth/main/README.md",
+          "https://crates.io/api/v1/crates/grav1synth"
+        ]
+      }
+    },
+    {
       "id": "gstreamer",
       "name": "GStreamer",
       "category": "A5. Video, capture and delivery",
@@ -6577,6 +7920,66 @@
         "2026-10-29: Skill opportunity: further research first; a standalone live-pipeline skill may be useful after a reproducible streaming fixture and an existing-skill check.",
         "2026-11-24: Guide written at skills/gstreamer/SKILL.md from partial evidence (headless x264 MP4 encode only); evidence unchanged."
       ]
+    },
+    {
+      "id": "h3-js",
+      "name": "h3-js",
+      "category": "A11. Maps and geodata",
+      "tier": "candidate",
+      "role": "H3 hexagonal cell ids",
+      "official_url": "https://github.com/uber/h3-js",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "geospatial",
+        "math-utilities"
+      ],
+      "notes": [
+        "2026-12-19: GitHub API was unreachable; tag v4.5.0 confirmed with git ls-remote."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-15-discovery.md",
+      "summary": "JavaScript build of Uber's H3 hexagonal global grid for Node and the browser: lat/lon to cell, cell to boundary, polygon fill, rings and resolution changes. Pure functions, so hex aggregations are repeatable inputs for deck-gl H3 layers or a three-globe scene.",
+      "use_when": [
+        "Aggregate points into hexagons on the globe for a deck-gl H3 layer or three-globe hex map",
+        "Need stable multi-resolution cells rather than d3 screen-space hexbins"
+      ],
+      "avoid_when": [
+        "Hexbins in screen space for a flat chart: use d3",
+        "Need exact equal-area cells: H3 cells vary in area and include twelve pentagons"
+      ],
+      "pairs_with": [
+        "deck-gl",
+        "three-globe",
+        "maplibre-native",
+        "mapshaper"
+      ],
+      "license": "Apache-2.0",
+      "install": {
+        "macos": "pnpm add h3-js (Python equivalent: uv pip install h3)",
+        "check_command": "node -e \"console.log(require('h3-js').latLngToCell(53.35,-6.26,7))\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "4.5.0 (npm); Python h3 4.5.1 (PyPI)",
+        "last_release": "2026-07-01 (npm 4.5.0)",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Apache-2.0, npm 4.5.0 (2026-07-01), published since 2018, with a Python sibling released 2026-11-18. Produces the cell ids that deck-gl H3 layers consume and nothing catalogued generates.",
+        "sources": [
+          "https://registry.npmjs.org/h3-js",
+          "https://pypi.org/pypi/h3/json",
+          "https://raw.githubusercontent.com/uber/h3-js/master/LICENSE",
+          "https://github.com/uber/h3-js"
+        ]
+      }
     },
     {
       "id": "halftone-converter",
@@ -6719,6 +8122,126 @@
         ]
       },
       "skill": "skills/harfbuzz/SKILL.md"
+    },
+    {
+      "id": "harfbuzzjs",
+      "name": "harfbuzzjs",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "In-process HarfBuzz shaping (WASM)",
+      "official_url": "https://github.com/harfbuzz/harfbuzzjs",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "font-processing",
+        "text-rendering",
+        "typography"
+      ],
+      "notes": [
+        "2026-12-19: shaping determinism for a pinned font and wasm build is expected but unverified."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-06-discovery.md",
+      "summary": "Official WebAssembly build of HarfBuzz for Node and the browser: load a font, shape a buffer, read glyph ids, advances, offsets and outlines. It gives correct complex-script shaping inside a canvas, SVG or WebGL scene without spawning hb-shape.",
+      "use_when": [
+        "Shape Arabic, Indic or mark-heavy text inside a Node or browser scene",
+        "Glyph positions for localised titles where opentype-js layout falls short"
+      ],
+      "avoid_when": [
+        "Shaping check or shaped-text still from the shell: use harfbuzz",
+        "Line breaking, bidi or font fallback: harfbuzzjs leaves those to the caller"
+      ],
+      "pairs_with": [
+        "harfbuzz",
+        "opentype-js",
+        "pseudo-localization",
+        "skia-canvas"
+      ],
+      "license": "MIT (npm); upstream HarfBuzz Old MIT",
+      "install": {
+        "macos": "pnpm add harfbuzzjs",
+        "check_command": "node -e \"console.log(require('harfbuzzjs/package.json').version)\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.6.4 (npm)",
+        "last_release": "2026-10-22",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, npm 1.6.4 (2026-10-22), pushed 2026-12-16, maintained under the HarfBuzz org. Adds in-process shaping that the catalogued native harfbuzz utilities and opentype-js do not give.",
+        "sources": [
+          "https://github.com/harfbuzz/harfbuzzjs",
+          "https://raw.githubusercontent.com/harfbuzz/harfbuzzjs/main/README.md",
+          "https://registry.npmjs.org/harfbuzzjs"
+        ]
+      }
+    },
+    {
+      "id": "hdrify",
+      "name": "HDRify",
+      "category": "A6. Image processing and colour",
+      "tier": "candidate",
+      "role": "Pure-JS EXR, HDR and gain maps",
+      "official_url": "https://github.com/bhouston/hdrify",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "image-processing",
+        "colour-management"
+      ],
+      "notes": [
+        "2026-12-19: README lists JPEG XL as well; which directions are supported was not checked."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-10-discovery.md",
+      "summary": "Pure-JavaScript library and hdrify CLI that read and write OpenEXR, Radiance HDR and gain-map JPEG (Ultra HDR), with resize, colour-space conversion and ACES, AgX, Khronos Neutral and Reinhard tone mapping. No native bindings, so it runs in Node or a browser.",
+      "use_when": [
+        "Read a render's EXR or HDR inside a Node scene, which sharp cannot",
+        "Tone-map EXR to an SDR still or gain-map JPEG with no native install"
+      ],
+      "avoid_when": [
+        "Production EXR work across many channels and layers: use openimageio-oiiotool or openexr",
+        "Reference Ultra HDR encoding: use libultrahdr"
+      ],
+      "pairs_with": [
+        "openexr",
+        "openimageio-oiiotool",
+        "libultrahdr",
+        "sharp"
+      ],
+      "license": "MIT",
+      "install": {
+        "macos": "pnpm add hdrify; CLI: pnpm add -g hdrify-cli",
+        "check_command": "hdrify --help"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "2.2.0 (npm hdrify and hdrify-cli)",
+        "last_release": "2026-11-10",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 2.2.0 on npm, small (46 stars) but recent. Gives in-process EXR and gain-map access in Node; output should be checked against oiiotool before delivery use.",
+        "sources": [
+          "https://github.com/bhouston/hdrify",
+          "https://raw.githubusercontent.com/bhouston/hdrify/main/README.md",
+          "https://registry.npmjs.org/hdrify",
+          "https://registry.npmjs.org/hdrify-cli"
+        ]
+      }
     },
     {
       "id": "heerich",
@@ -7392,6 +8915,65 @@
       "skill": "skills/iris-pse-detection/SKILL.md"
     },
     {
+      "id": "isobar",
+      "name": "isobar",
+      "category": "A9. Audio, music and speech",
+      "tier": "candidate",
+      "role": "Pattern-based MIDI generation",
+      "official_url": "https://github.com/ideoforms/isobar",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "audio"
+      ],
+      "notes": [
+        "2026-12-19: PyPI metadata carries no licence field; MIT is from LICENSE.md. How random patterns are seeded for repeatable output is unverified."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-18-discovery.md",
+      "summary": "Python library for algorithmic composition: patterns (sequences, scale degrees, Euclidean rhythms, Markov chains, L-systems) scheduled on a Timeline and sent to MIDI, OSC or a MIDI file. With MidiFileOutputDevice and MAX_CLOCK_RATE it writes a file without real-time waiting.",
+      "use_when": [
+        "Generate a MIDI bed from a few pattern expressions, then render it with fluidsynth",
+        "Need generated material rather than writing notes one by one with mido"
+      ],
+      "avoid_when": [
+        "Only writing known notes: use mido or pretty-midi",
+        "Need score analysis or notation: use music21"
+      ],
+      "pairs_with": [
+        "fluidsynth",
+        "mido",
+        "pretty-midi",
+        "music21"
+      ],
+      "license": "MIT (LICENSE.md)",
+      "install": {
+        "macos": "uv pip install isobar in a venv",
+        "check_command": "python -c \"import isobar\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.2.1 (PyPI)",
+        "last_release": "2025-08-08",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, PyPI 0.2.1 (2025-08-08) with repository commits in 2026-11 per the lead; example 31 writes a MIDI file at MAX_CLOCK_RATE. Generates pattern material that mido and pretty-midi only write.",
+        "sources": [
+          "https://pypi.org/pypi/isobar/json",
+          "https://raw.githubusercontent.com/ideoforms/isobar/HEAD/README.md",
+          "https://raw.githubusercontent.com/ideoforms/isobar/HEAD/examples/31.ex-midifile-write.py",
+          "https://raw.githubusercontent.com/ideoforms/isobar/HEAD/LICENSE.md"
+        ]
+      }
+    },
+    {
       "id": "isometric-js",
       "name": "isometric (@elchininet/isometric)",
       "category": "A4. Vector, typography, diagrams and stills",
@@ -7460,6 +9042,64 @@
       "checked_at": null,
       "source": "prospects/inbox/2026-11-21-discovery.md",
       "skill": "skills/isometric-js/SKILL.md"
+    },
+    {
+      "id": "jassub",
+      "name": "JASSUB",
+      "category": "A12. Captions, accessibility and provenance",
+      "tier": "candidate",
+      "role": "ASS subtitles drawn in the browser",
+      "official_url": "https://github.com/ThaUnknown/jassub",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "text-rendering",
+        "typography"
+      ],
+      "notes": [
+        "2026-12-19: renders asynchronously; whether output matches native libass pixel for pixel, or across GPUs, is unverified. Needs OffscreenCanvas, Web Workers and WASM. Redistributing the LGPL parts needs review."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-16-discovery.md",
+      "summary": "libass compiled to WASM, running in a web worker and drawing ASS/SSA subtitles to a canvas. `manualRender({ mediaTime, width, height })` draws the track at a caller-chosen time, so a browser scene can show styled ASS captions on its own canvas with the libass engine.",
+      "use_when": [
+        "Draw a styled ASS track inside a playwright-captured browser scene at the seeked time",
+        "Need the same engine as native libass without burning captions in afterwards"
+      ],
+      "avoid_when": [
+        "Burn ASS into rendered frames outside the browser: use libass",
+        "Captions are IMSC/TTML: use imscjs"
+      ],
+      "pairs_with": [
+        "libass",
+        "pysubs2",
+        "playwright"
+      ],
+      "license": "MIT (wrapper, GitHub LICENSE); npm declares LGPL-2.1-or-later AND (FTL OR GPL-2.0-or-later) AND MIT, ISC, Zlib, BSL-1.0 and others for the bundled WASM",
+      "install": {
+        "macos": "pnpm add jassub",
+        "check_command": "node -e \"require.resolve('jassub')\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "2.5.38 (npm)",
+        "last_release": "2026-11-16",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT wrapper with LGPL and other free licences for the bundled libass and FreeType WASM; npm 2.5.38 (2026-11-16), 145 releases since 2022. Rendering is asynchronous in a worker, so a capture must await each frame.",
+        "sources": [
+          "https://registry.npmjs.org/jassub",
+          "https://raw.githubusercontent.com/ThaUnknown/jassub/HEAD/README.md",
+          "https://raw.githubusercontent.com/ThaUnknown/jassub/HEAD/LICENSE"
+        ]
+      }
     },
     {
       "id": "jimp",
@@ -7604,6 +9244,64 @@
       "checked_at": null,
       "source": "prospects/inbox/2026-11-26-discovery.md",
       "skill": "skills/jolt-physics-js/SKILL.md"
+    },
+    {
+      "id": "jsfxr",
+      "name": "jsfxr",
+      "category": "A9. Audio, music and speech",
+      "tier": "candidate",
+      "role": "Parametric UI sound effects",
+      "official_url": "https://github.com/chr15m/jsfxr",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "audio"
+      ],
+      "notes": [
+        "2026-12-19: licence is the Unlicense per the repository's UNLICENSE file; the npm 1.4.1 metadata has no licence field. npm declares an sfxr-to-wav bin whose usage was not read.",
+        "2026-12-19: sfxr.js fills the noise waveform buffer with Math.random() during synthesis and presets call Math.random(), so noise sounds are not reproducible unless Math.random is seeded or replaced; store serialised parameters, not preset names. Default output 8-bit, 44.1 kHz."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-02-discovery.md",
+      "summary": "JavaScript port of the sfxr generator: about twenty numbers, or a preset such as click or blipSelect, become a WAV buffer or data URI in Node or the browser. Its strength is short interface sounds stored as scene data with no samples to license.",
+      "use_when": [
+        "Make clicks, blips and whooshes from stored parameters in Node, over writing a sox or csound patch per sound"
+      ],
+      "avoid_when": [
+        "Need musical scheduling or polished synthesis: use tone-js or web-audio",
+        "Need reproducible noise sounds without seeding Math.random: prefer sox"
+      ],
+      "pairs_with": [
+        "sox",
+        "ffmpeg-normalize"
+      ],
+      "license": "Unlicense",
+      "install": {
+        "macos": "pnpm add jsfxr",
+        "check_command": "node -e \"import('jsfxr').then(m => console.log(typeof m.sfxr.toBuffer))\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.4.1 (npm)",
+        "last_release": "2026-05-05",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Unlicense (UNLICENSE file), npm 1.4.1 released 2026-05-05. Gives sample-free UI sound effects from parameters in Node, a job no catalogued audio tool does without a patch. Noise synthesis uses Math.random, so determinism needs seeding.",
+        "sources": [
+          "https://github.com/chr15m/jsfxr",
+          "https://raw.githubusercontent.com/chr15m/jsfxr/master/UNLICENSE",
+          "https://raw.githubusercontent.com/chr15m/jsfxr/master/README.md",
+          "https://raw.githubusercontent.com/chr15m/jsfxr/master/sfxr.js",
+          "https://registry.npmjs.org/jsfxr"
+        ]
+      }
     },
     {
       "id": "kokoro-onnx",
@@ -7826,6 +9524,63 @@
       "skill": "skills/ktx-software/SKILL.md"
     },
     {
+      "id": "leonardo-contrast-colors",
+      "name": "Leonardo",
+      "category": "A6. Image processing and colour",
+      "tier": "candidate",
+      "role": "Contrast-targeted colour scales",
+      "official_url": "https://github.com/adobe/leonardo",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "colour-management",
+        "math-utilities"
+      ],
+      "notes": [
+        "2026-12-19: triaged from documentation only; nothing installed or run.",
+        "2026-12-19: APCA support mentioned by the lead was not checked."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-11-28-discovery.md",
+      "summary": "Adobe's JavaScript library that generates colours from key colours and target contrast ratios against a background, so each swatch meets a stated ratio by construction. Pure calculation, so deterministic for fixed inputs.",
+      "use_when": [
+        "Plan caption, label or UI colours that must reach a stated contrast ratio",
+        "Build a themed palette in light and dark backgrounds with matched contrast steps"
+      ],
+      "avoid_when": [
+        "Convert or measure colours after the fact: use color-js or colour-science",
+        "Text over moving imagery: a flat-background ratio says nothing there"
+      ],
+      "pairs_with": [
+        "color-js",
+        "colour-science"
+      ],
+      "license": "Apache-2.0",
+      "install": {
+        "macos": "pnpm add @adobe/leonardo-contrast-colors",
+        "check_command": "npm view @adobe/leonardo-contrast-colors version"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.1.0 (npm)",
+        "last_release": "2026-02-18",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Apache-2.0, npm 1.1.0 released 2026-02-18, repository pushed 2026-07-08. It solves for the colour from a contrast target, which color-js and colour-science do not; fits the accessibility pillar.",
+        "sources": [
+          "https://github.com/adobe/leonardo",
+          "https://registry.npmjs.org/@adobe/leonardo-contrast-colors"
+        ]
+      }
+    },
+    {
       "id": "libass",
       "name": "libass",
       "category": "A12. Captions, accessibility and provenance",
@@ -7970,6 +9725,62 @@
         ]
       },
       "skill": "skills/libavif/SKILL.md"
+    },
+    {
+      "id": "libopenmpt",
+      "name": "libopenmpt / openmpt123",
+      "category": "A9. Audio, music and speech",
+      "tier": "candidate",
+      "role": "Tracker modules to WAV",
+      "official_url": "https://lib.openmpt.org/libopenmpt/",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "audio"
+      ],
+      "notes": [
+        "2026-12-19: lib.openmpt.org and formulae.brew.sh were unreachable from this session; version and licence come from the GitHub mirror. Render determinism needs pinned interpolation, stereo separation and sample rate (unverified). Module licences are separate."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-14-discovery.md",
+      "summary": "Reference playback library for tracker modules (MOD, S3M, XM, IT and more) with the openmpt123 CLI, whose --render mode writes each module to a PCM file offline. C and C++ APIs plus a JS/WASM build.",
+      "use_when": [
+        "Render a supplied chiptune or demoscene module to WAV for a soundtrack",
+        "Openly licensed game music that ships only as tracker modules"
+      ],
+      "avoid_when": [
+        "MIDI with SoundFonts: use fluidsynth",
+        "Scored synthesis from code: use csound or supercollider"
+      ],
+      "pairs_with": [
+        "fluidsynth",
+        "sox",
+        "ffmpeg-normalize"
+      ],
+      "license": "BSD-3-Clause",
+      "install": {
+        "macos": "brew install libopenmpt (whether the formula ships openmpt123 is unverified)",
+        "check_command": "openmpt123 --version"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "libopenmpt 0.8.10 (git tag libopenmpt-0.8.10)",
+        "last_release": "2026-10-31",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "BSD-3-Clause, tag libopenmpt-0.8.10 dated 2026-10-31, repository pushed 2026-12-19. openmpt123 source documents --render to PCM files; nothing catalogued plays tracker modules.",
+        "sources": [
+          "https://github.com/OpenMPT/openmpt",
+          "https://github.com/OpenMPT/openmpt/blob/master/openmpt123/openmpt123.cpp"
+        ]
+      }
     },
     {
       "id": "libplacebo",
@@ -8765,6 +10576,65 @@
       "skill": "skills/lv2/SKILL.md"
     },
     {
+      "id": "maestro",
+      "name": "Maestro",
+      "category": "A5. Video, capture and delivery",
+      "tier": "candidate",
+      "role": "Scripted mobile UI flows",
+      "official_url": "https://github.com/mobile-dev-inc/Maestro",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "capture"
+      ],
+      "notes": [
+        "2026-12-19: triaged from documentation only; nothing installed or run.",
+        "2026-12-19: lead said the CLI install and version were unverified; README gives a curl installer and Java 17+, CHANGELOG tops at 2.14.0 with no date. The installer runs a remote script; read it before use.",
+        "2026-12-19: whether it records video itself was not checked."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-11-28-discovery.md",
+      "summary": "CLI that drives iOS simulators and Android devices through a flat YAML flow (launch, tap, type, scroll, assert) via the accessibility layer; it also ships an MCP server. It makes an app-preview take repeatable by replaying the same steps while another tool records.",
+      "use_when": [
+        "Replay the same taps and scrolls for every app-preview take while baguette or scrcpy records",
+        "Drive an app to a known state before a simulator screenshot"
+      ],
+      "avoid_when": [
+        "Screen recording itself: use baguette (iOS) or scrcpy (Android)",
+        "Frame-identical takes: simulator timing varies between runs"
+      ],
+      "pairs_with": [
+        "baguette",
+        "scrcpy",
+        "frames-cli"
+      ],
+      "license": "Apache-2.0 (CLI; Maestro Studio and cloud are separate products)",
+      "install": {
+        "macos": "curl -fsSL https://get.maestro.mobile.dev | bash (per README); needs Java 17+, Xcode and an iOS runtime",
+        "check_command": "maestro --version"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "2.14.0 (CHANGELOG.md)",
+        "last_release": "unknown",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Apache-2.0, repository pushed 2026-12-18, README documents the CLI install and a Java 17 requirement. Nothing catalogued drives an app for capture; baguette and scrcpy only record.",
+        "sources": [
+          "https://github.com/mobile-dev-inc/Maestro",
+          "https://raw.githubusercontent.com/mobile-dev-inc/Maestro/main/README.md",
+          "https://raw.githubusercontent.com/mobile-dev-inc/Maestro/main/CHANGELOG.md"
+        ]
+      }
+    },
+    {
       "id": "magenta-studio",
       "name": "Magenta Studio",
       "category": "A9. Audio, music and speech",
@@ -9334,6 +11204,123 @@
       "skill": "skills/mapshaper/SKILL.md"
     },
     {
+      "id": "markmap",
+      "name": "markmap",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "Markdown outline to mind map",
+      "official_url": "https://github.com/markmap/markmap",
+      "repository_url": "https://github.com/markmap/markmap",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "diagram-generation"
+      ],
+      "notes": [
+        "2026-12-19: Documentation assessed only; nothing installed or run.",
+        "2026-12-19: Lead named markmap-cli 0.18.13 and said static SVG export was unverified; the README now documents @markmap/cli 1.1.2 (npm, 2026-12-01) with --svg and --png, and SVG or PNG export in Node.",
+        "2026-12-19: Expand and collapse transitions run on real time in @markmap/view; a seeked-clock route is undocumented, so only static frames are in scope.",
+        "2026-12-19: Whether the npm package name for the command is @markmap/cli alone or still markmap-cli is not confirmed."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-08-discovery.md",
+      "summary": "Turns a Markdown outline into a tree or radial mind map, with a CLI that writes an offline HTML page, SVG or PNG. It gives an outline-to-mind-map look the graph layout tools do not; animated expand and collapse runs on real time, so only static frames are in scope.",
+      "use_when": [
+        "Mind map still from a Markdown outline, e.g. a topic overview beat",
+        "Several outline states rendered as successive static SVG frames"
+      ],
+      "avoid_when": [
+        "Flowcharts, sequences or graphs: use mermaid-cli or d2",
+        "Hand-placed layouts: use svg"
+      ],
+      "pairs_with": [
+        "resvg",
+        "mermaid-cli",
+        "d2"
+      ],
+      "license": "MIT (GitHub and npm)",
+      "install": {
+        "macos": "pnpm add -D @markmap/cli",
+        "check_command": "pnpm exec markmap --version"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "@markmap/cli 1.1.2 (npm); markmap-cli 0.18.13 also published",
+        "last_release": "2026-12-01",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 13.4k stars, pushed 2026-12-17. README documents SVG and PNG export from the CLI and Node, so static mind-map frames have a headless route. mermaid-cli has a mindmap type via Chromium; markmap is outline-native.",
+        "sources": [
+          "https://github.com/markmap/markmap",
+          "https://raw.githubusercontent.com/markmap/markmap/master/README.md",
+          "https://registry.npmjs.org/@markmap/cli"
+        ]
+      }
+    },
+    {
+      "id": "materialx",
+      "name": "MaterialX",
+      "category": "A10. 3D assets and interchange",
+      "tier": "candidate",
+      "role": "Read and write .mtlx materials",
+      "official_url": "https://github.com/AcademySoftwareFoundation/MaterialX",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "3d-asset-processing"
+      ],
+      "notes": [
+        "2026-12-19: which features the wheel includes (shader generation, texture baking, viewer) and whether baking runs headless on macOS are unverified."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-13-discovery.md",
+      "summary": "Academy Software Foundation standard and reference library for material and look-development graphs in .mtlx documents, with Python bindings on PyPI. It reads, writes and validates the files texture libraries publish next to their maps.",
+      "use_when": [
+        "Read or validate a .mtlx shipped with an ambientCG texture set before wiring it into a scene",
+        "Author a material graph once for openusd or blender handoff"
+      ],
+      "avoid_when": [
+        "Materials already inside USD: openusd carries the network",
+        "Measured material values only: use physically-based-api"
+      ],
+      "pairs_with": [
+        "openusd",
+        "ambientcg-api",
+        "physically-based-api"
+      ],
+      "license": "Apache-2.0",
+      "install": {
+        "macos": "uv pip install materialx (macOS arm64 wheels on PyPI)",
+        "check_command": "python -c \"import MaterialX\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.39.6 (PyPI materialx; git tag v1.39.6)",
+        "last_release": "2026-12-03",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Apache-2.0 ASF project, 1.39.6 on PyPI 2026-12-03 with macOS arm64 wheels, repository pushed 2026-12-14. Nothing catalogued handles .mtlx directly.",
+        "sources": [
+          "https://github.com/AcademySoftwareFoundation/MaterialX",
+          "https://pypi.org/pypi/materialx/json"
+        ]
+      }
+    },
+    {
       "id": "mathjax",
       "name": "MathJax",
       "category": "A4. Vector, typography, diagrams and stills",
@@ -9773,6 +11760,64 @@
       "skill": "skills/mediabunny-server-extension/SKILL.md"
     },
     {
+      "id": "mediaconch",
+      "name": "MediaConch",
+      "category": "A5. Video, capture and delivery",
+      "tier": "candidate",
+      "role": "Policy check for media deliverables",
+      "official_url": "https://github.com/MediaArea/MediaConch_SourceCode",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "media-inspection"
+      ],
+      "notes": [
+        "2026-12-19: triage found the code licence BSD-2-Clause (repository LICENSE) and the last release 25.04 dated 2025-05-05 in History_CLI.txt; 25.04 added JSON report output. Commit activity since then could not be checked (GitHub API blocked in this session).",
+        "2026-12-19: unverified: the Homebrew formula and arm64 bottle the lead names, the exact policy-check flags (lead: mediaconch -p policy.xml file) and report formats beyond JSON. Public policies target archive formats, so VCR would write its own delivery policies."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-02-discovery.md",
+      "summary": "CLI from the MediaInfo authors that checks a media file against an XML policy (codec, frame rate, dimensions, colour, audio layout) and reports pass or fail per rule, plus Matroska, FFV1 and LPCM conformance checks. Its strength is a machine-readable verdict per deliverable rather than a metadata dump.",
+      "use_when": [
+        "Gate a master against a written delivery spec, rule by rule, over reading mediainfo output by hand",
+        "Need a pass or fail report per file for a batch of deliverables"
+      ],
+      "avoid_when": [
+        "Only need to read what a file contains: use mediainfo or ffmpeg-ffprobe",
+        "Need perceptual quality of an encode: use vmaf"
+      ],
+      "pairs_with": [
+        "mediainfo",
+        "ffmpeg-ffprobe"
+      ],
+      "license": "BSD-2-Clause",
+      "install": {
+        "macos": "brew install mediaconch (lead's route; formula unverified)",
+        "check_command": "mediaconch --Help"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "25.04",
+        "last_release": "2025-05-05",
+        "maintenance": "slow",
+        "verdict": "keep",
+        "rationale": "BSD-2-Clause, CLI policy checker from the MediaInfo authors; last release 25.04 (2025-05-05) added JSON reports. No catalogued tool turns a delivery spec into a per-rule verdict. Kept as a candidate; install and flags unverified.",
+        "sources": [
+          "https://github.com/MediaArea/MediaConch_SourceCode",
+          "https://raw.githubusercontent.com/MediaArea/MediaConch_SourceCode/master/LICENSE",
+          "https://raw.githubusercontent.com/MediaArea/MediaConch_SourceCode/master/History_CLI.txt",
+          "https://raw.githubusercontent.com/MediaArea/MediaConch_SourceCode/master/Release/ReadMe_CLI_Mac.txt"
+        ]
+      }
+    },
+    {
       "id": "mediainfo",
       "name": "MediaInfo",
       "category": "A5. Video, capture and delivery",
@@ -10182,6 +12227,59 @@
         "version_seen": "v1.3 (release page; date year unverified)"
       },
       "skill": "skills/meshoptimizer/SKILL.md"
+    },
+    {
+      "id": "met-open-access-api",
+      "name": "The Met Collection API",
+      "category": "A13. Reference data and asset sources",
+      "tier": "candidate",
+      "role": "CC0 museum artwork source",
+      "official_url": "https://metmuseum.github.io/",
+      "automation_route": "remote-api",
+      "capabilities": [
+        "image-processing"
+      ],
+      "notes": [
+        "2026-12-19: collectionapi.metmuseum.org and metmuseum.github.io were not reachable from this session, so the API shape, the 80 requests per second limit and the image policy page are from the lead and unverified. Keep the record JSON with each downloaded image."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-06-discovery.md",
+      "summary": "Keyless JSON API for The Metropolitan Museum of Art's collection, plus a CC0 CSV dump on GitHub; each object record carries isPublicDomain and image links. It gives museum-grade public-domain artwork with a per-record licence flag, unlike Openverse's mixed sources.",
+      "use_when": [
+        "Public-domain artwork or photographs for collage, editorial or history pieces",
+        "A per-object licence flag to keep with the downloaded image as provenance"
+      ],
+      "avoid_when": [
+        "Broad search across many openly licensed sources: use openverse-api",
+        "Materials or textures: use ambientcg-api"
+      ],
+      "pairs_with": [
+        "openverse-api",
+        "sharp",
+        "imagemagick"
+      ],
+      "license": "Dataset CC0-1.0 (openaccess repository); images CC0 only where the object is marked public domain",
+      "install": {},
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "no versioned API; dump repository pushed 2026-12-14",
+        "last_release": "unknown",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Dataset waived under CC0 per the official openaccess README; repository pushed 2026-12-14. Adds a single-institution public-domain source with a licence flag per record.",
+        "sources": [
+          "https://github.com/metmuseum/openaccess",
+          "https://raw.githubusercontent.com/metmuseum/openaccess/master/README.md"
+        ]
+      }
     },
     {
       "id": "meyda",
@@ -11188,6 +13286,63 @@
       "skill": "skills/nerfstudio/SKILL.md"
     },
     {
+      "id": "newton-physics",
+      "name": "Newton",
+      "category": "A8. Physics and simulation",
+      "tier": "candidate",
+      "role": "Cloth, soft-body and MPM bakes",
+      "official_url": "https://github.com/newton-physics/newton",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "physics-simulation"
+      ],
+      "notes": [
+        "2026-12-19: lead said 1.8.0 (2026-11-11); PyPI now has 1.9.0 (2026-12-10) and requires Python 3.11+. CPU speed for cloth or MPM and run-to-run repeatability are unverified; the project targets robotics."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-06-discovery.md",
+      "summary": "Python physics engine on NVIDIA Warp that runs several solvers on one scene description: VBD and Style3D cloth and soft bodies, implicit MPM for sand and snow, XPBD, MuJoCo rigid bodies, with OpenUSD import and a recording example. It covers deformable simulation that the catalogued rigid-body and fluid tools do not.",
+      "use_when": [
+        "Bake cloth, cable, soft-body or granular motion per frame for a 3D scene",
+        "Couple rigid bodies with deformables in one Python simulation"
+      ],
+      "avoid_when": [
+        "Rigid bodies only: use rapier or box2d",
+        "Liquids: use splishsplash; custom kernels without solvers: use nvidia-warp"
+      ],
+      "pairs_with": [
+        "nvidia-warp",
+        "openusd",
+        "blender"
+      ],
+      "license": "Apache-2.0 (code), CC-BY-4.0 (docs); bundled third-party licences in newton/licenses",
+      "install": {
+        "macos": "uv pip install \"newton[examples]\" (Python 3.11+; macOS runs on CPU)",
+        "check_command": "python -c \"import newton; print(newton.__version__)\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.9.0 (PyPI)",
+        "last_release": "2026-12-10",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Apache-2.0, PyPI 1.9.0 (2026-12-10), 6k stars, Linux Foundation project. Only lead with cloth, soft-body and MPM solvers; macOS is CPU only, so production-size speed is unknown.",
+        "sources": [
+          "https://github.com/newton-physics/newton",
+          "https://raw.githubusercontent.com/newton-physics/newton/main/README.md",
+          "https://pypi.org/pypi/newton/json"
+        ]
+      }
+    },
+    {
       "id": "node-av",
       "name": "node-av",
       "category": "A5. Video, capture and delivery",
@@ -11333,6 +13488,64 @@
         "ntsc-rs-vhs-preset"
       ],
       "skill": "skills/ntsc-rs/SKILL.md"
+    },
+    {
+      "id": "nvidia-flip",
+      "name": "NVIDIA FLIP",
+      "category": "A6. Image processing and colour",
+      "tier": "candidate",
+      "role": "Perceptual render difference maps",
+      "official_url": "https://github.com/NVlabs/flip",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "image-processing"
+      ],
+      "notes": [
+        "2026-12-19: macOS arm64 wheels, CLI output names and flags are unverified. HDR-FLIP picks exposures automatically unless pinned; record them in evidence."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-05-discovery.md",
+      "summary": "Python CLI and library (also C++/CUDA) that compares a test render with a reference and writes a per-pixel error map and summary statistics: LDR-FLIP for PNG, HDR-FLIP for EXR. It models what a viewer flipping between renders would notice, so it suits render regression where pixel-exact diffs are too strict.",
+      "use_when": [
+        "Regression-check renderer or shader output where noise makes odiff too strict",
+        "Compare HDR EXR renders directly with a visible error map"
+      ],
+      "avoid_when": [
+        "Pixel-exact mask of changed pixels: use odiff",
+        "One structural score for stills: use dssim"
+      ],
+      "pairs_with": [
+        "odiff",
+        "dssim",
+        "openexr",
+        "mitsuba-3"
+      ],
+      "license": "BSD-3-Clause (repository LICENSE; GitHub reports NOASSERTION)",
+      "install": {
+        "macos": "uv pip install flip-evaluator (Python 3.8+)",
+        "check_command": "flip -h"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.7 (PyPI flip-evaluator)",
+        "last_release": "2025-11-07",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "BSD-3-Clause, PyPI 1.7 (2025-11-07), repository pushed 2026-12-09. Adds a perceptual, HDR-capable error map that dssim and odiff lack.",
+        "sources": [
+          "https://github.com/NVlabs/flip",
+          "https://raw.githubusercontent.com/NVlabs/flip/main/LICENSE",
+          "https://pypi.org/pypi/flip-evaluator/json"
+        ]
+      }
     },
     {
       "id": "nvidia-warp",
@@ -11697,6 +13910,127 @@
       "checked_at": null,
       "source": "prospects/inbox/2026-11-23-discovery.md",
       "skill": "skills/omakase-player/SKILL.md"
+    },
+    {
+      "id": "open-assets",
+      "name": "Open Assets",
+      "category": "A5. Video, capture and delivery",
+      "tier": "candidate",
+      "role": "Store screenshot sets from HTML",
+      "official_url": "https://github.com/Parra-Inc/open-assets",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "2d-rendering"
+      ],
+      "notes": [
+        "2026-12-19: lead said 0.6.6 from package.json; npm latest is 0.7.2 (2026-12-18).",
+        "2026-12-19: stills only; real app screenshots come from another tool. Ships its own Claude Code skill, not reviewed."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-18-discovery.md",
+      "summary": "Node CLI that renders App Store and Play Store screenshots, icons, OG images and favicons from HTML/CSS/SVG templates in an assets.json, at every store size and locale (placeholders, RTL). `assets.lock` checksums sources so `open-assets render` re-renders only what changed.",
+      "use_when": [
+        "Lay out a localised store screenshot set from one template, re-rendered in CI",
+        "Over easy-frame-style SwiftUI tools when the run must be cross-platform"
+      ],
+      "avoid_when": [
+        "One framed screenshot only: use frames-cli",
+        "One image from a React layout without a browser: use satori"
+      ],
+      "pairs_with": [
+        "playwright",
+        "baguette",
+        "frames-cli",
+        "satori"
+      ],
+      "license": "MIT (LICENSE, npm)",
+      "install": {
+        "macos": "pnpm add --save-dev @open-assets/open-assets, then npx open-assets init",
+        "check_command": "npx open-assets --help"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.7.2 (npm)",
+        "last_release": "2026-12-18",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, npm 0.7.2 (2026-12-18), 16 releases since 2026-03. Batches store assets per size and locale where frames-cli and satori do one image. Renders through Puppeteer's own Chrome, so output tracks that Chrome and installed fonts.",
+        "sources": [
+          "https://registry.npmjs.org/@open-assets/open-assets",
+          "https://raw.githubusercontent.com/Parra-Inc/open-assets/HEAD/README.md",
+          "https://raw.githubusercontent.com/Parra-Inc/open-assets/HEAD/LICENSE"
+        ]
+      }
+    },
+    {
+      "id": "open-image-denoise",
+      "name": "Intel Open Image Denoise",
+      "category": "A3. 3D rendering, shaders and effects",
+      "tier": "candidate",
+      "role": "Path-traced render denoiser",
+      "official_url": "https://github.com/RenderKit/oidn",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "ray-tracing",
+        "image-processing"
+      ],
+      "notes": [
+        "2026-12-19: release date not read; GitHub releases API was not reachable from this run. The Homebrew formula does not set OIDN_APPS, so the CMake default (ON) should install oidnDenoise; not checked on a machine.",
+        "2026-12-19: per-frame denoising may flicker across a sequence and CPU and GPU devices may differ bit for bit; temporal stability is not claimed upstream."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-09-discovery.md",
+      "summary": "C/C++ library and oidnDenoise CLI that remove Monte Carlo noise from a ray-traced beauty pass, optionally guided by albedo and normal AOVs, so a render can stop at far fewer samples. The CLI reads and writes little-endian PFM unless rebuilt with OpenImageIO.",
+      "use_when": [
+        "Clean a low-sample mitsuba-3, pov-ray or Blender frame before compositing",
+        "Denoise with albedo and normal AOVs, which g-mic and imagemagick cannot use"
+      ],
+      "avoid_when": [
+        "Photographic or compression noise: use g-mic or imagemagick",
+        "Blender renders already denoised inside Cycles: use blender"
+      ],
+      "pairs_with": [
+        "mitsuba-3",
+        "pov-ray",
+        "blender",
+        "openimageio-oiiotool"
+      ],
+      "license": "Apache-2.0 (code and trained weights, RenderKit/oidn-weights)",
+      "install": {
+        "macos": "brew install open-image-denoise (formula builds with OIDN_APPS on by default; Metal device off, CPU only)",
+        "check_command": "oidnDenoise -h"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "2.5.1 (Homebrew formula source URL)",
+        "last_release": "unknown",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Apache-2.0 code and weights, active (push 2026-12-04), CLI plus C API. No catalogued tool denoises path-traced renders with AOV guides.",
+        "sources": [
+          "https://github.com/RenderKit/oidn",
+          "https://raw.githubusercontent.com/RenderKit/oidn/master/README.md",
+          "https://raw.githubusercontent.com/RenderKit/oidn/master/CMakeLists.txt",
+          "https://github.com/RenderKit/oidn-weights",
+          "https://raw.githubusercontent.com/Homebrew/homebrew-core/master/Formula/o/open-image-denoise.rb"
+        ]
+      }
     },
     {
       "id": "open3d",
@@ -12306,6 +14640,62 @@
       "skill": "skills/opentimelineio/SKILL.md"
     },
     {
+      "id": "opentimestamps-client",
+      "name": "OpenTimestamps client",
+      "category": "A12. Captions, accessibility and provenance",
+      "tier": "candidate",
+      "role": "Blockchain timestamp proofs",
+      "official_url": "https://github.com/opentimestamps/opentimestamps-client",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "media-inspection"
+      ],
+      "notes": [
+        "2026-12-19: verification without a local Bitcoin Core node relies on the calendar servers; any re-encode needs a new stamp."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-17-discovery.md",
+      "summary": "Python CLI (`ots`) that writes a detached .ots proof that a file's exact bytes existed by a given time, anchored to Bitcoin through public calendar servers, and later upgrades, inspects and verifies it. An existence-time sidecar for a delivery master, independent of who signed it.",
+      "use_when": [
+        "Add an independent proof of when a delivery master existed, alongside a C2PA manifest",
+        "Need a time proof without a signing certificate"
+      ],
+      "avoid_when": [
+        "Need who made a file and how: use c2patool",
+        "Need offline or deterministic output: stamping calls remote calendars and upgrades change the file"
+      ],
+      "pairs_with": [
+        "c2patool",
+        "exiftool"
+      ],
+      "license": "LGPL-3.0-or-later (PyPI metadata, LICENSE)",
+      "install": {
+        "macos": "uv tool install opentimestamps-client (Python 3.11+)",
+        "check_command": "ots --version"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.8.0 (PyPI)",
+        "last_release": "2026-10-27",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "LGPL-3.0-or-later, PyPI 0.8.0 (2026-10-27). Gives existence-time proofs c2patool and exiftool do not. Stamping needs network and hours to confirm; the README says verification needs a local Bitcoin Core node.",
+        "sources": [
+          "https://pypi.org/pypi/opentimestamps-client/json",
+          "https://raw.githubusercontent.com/opentimestamps/opentimestamps-client/HEAD/README.md",
+          "https://raw.githubusercontent.com/opentimestamps/opentimestamps-client/HEAD/LICENSE"
+        ]
+      }
+    },
+    {
       "id": "opentype-js",
       "name": "opentype.js",
       "category": "A4. Vector, typography, diagrams and stills",
@@ -12599,6 +14989,65 @@
         ]
       },
       "skill": "skills/osm-static-maps/SKILL.md"
+    },
+    {
+      "id": "osmnx",
+      "name": "OSMnx",
+      "category": "A11. Maps and geodata",
+      "tier": "candidate",
+      "role": "OSM features for a named place",
+      "official_url": "https://github.com/gboeing/osmnx",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "geospatial",
+        "data-visualisation"
+      ],
+      "notes": [
+        "2026-12-19: triaged from documentation only; nothing installed or run.",
+        "2026-12-19: results change as OSM is edited and Overpass rate-limits; ODbL attribution applies to the finished video."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-11-28-discovery.md",
+      "summary": "Python package that fetches OpenStreetMap street networks, buildings and other features for a place name, point or polygon from the Overpass API and returns graphs or GeoDataFrames, ready to save as GeoJSON. It also computes routes along the network, a common source for animated route lines.",
+      "use_when": [
+        "Fetch one city's streets, buildings or water as GeoJSON for a map scene",
+        "Compute a route along real streets for an animated route line"
+      ],
+      "avoid_when": [
+        "Data already on disk: convert with gdal or mapshaper",
+        "Rendering the map: use maplibre-native, chiitiler or mapnik"
+      ],
+      "pairs_with": [
+        "mapshaper",
+        "tippecanoe",
+        "maplibre-native",
+        "gdal"
+      ],
+      "license": "MIT (code); OpenStreetMap data is ODbL and needs attribution",
+      "install": {
+        "macos": "pip install osmnx in a Python 3.12+ venv",
+        "check_command": "python -c \"import osmnx; print(osmnx.__version__)\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "2.2.0 (PyPI)",
+        "last_release": "2026-11-18",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, PyPI 2.2.0 released 2026-11-18, repository pushed 2026-12-13. No catalogued tool fetches vector features by place; it queries the live Overpass API, so fetch once and render from a saved, hashed file.",
+        "sources": [
+          "https://github.com/gboeing/osmnx",
+          "https://pypi.org/pypi/osmnx/json"
+        ]
+      }
     },
     {
       "id": "oxipng",
@@ -13282,6 +15731,69 @@
       "skill": "skills/physically-based-api/SKILL.md"
     },
     {
+      "id": "picosvg",
+      "name": "picosvg",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "Flatten SVG to filled paths",
+      "official_url": "https://github.com/googlefonts/picosvg",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "svg-optimisation",
+        "vector-authoring"
+      ],
+      "notes": [
+        "2026-12-19: licence Apache-2.0 per the repository LICENSE; PyPI 0.23.0 (2026-08-14) carries no licence expression. Dependency skia-pathops 0.9.2 (BSD-3-Clause) has a macOS arm64 wheel on PyPI.",
+        "2026-12-19: README: <filter> and <mask> are unsupported; strokes and clip paths become filled paths through Skia path operations and <use> is expanded. Built for colour-font work; not run."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-02-discovery.md",
+      "summary": "Python CLI and library that rewrites an SVG into gradients plus plain absolute filled paths, turning strokes and clip paths into fills via Skia path ops and expanding <use>. Its strength is a uniform fill-only input for path morphing, glyph building or plotting.",
+      "use_when": [
+        "Turn strokes and clips into filled paths before morphing or path maths, over svgo which keeps them",
+        "Need a predictable path-only SVG from mixed artwork"
+      ],
+      "avoid_when": [
+        "Only need a smaller file: use svgo",
+        "Artwork relies on filters or masks: unsupported, rasterise with resvg",
+        "Need stroke-to-path inside a full editor run: use inkscape"
+      ],
+      "pairs_with": [
+        "svgo",
+        "svg-path-commander",
+        "morphicons",
+        "resvg"
+      ],
+      "license": "Apache-2.0",
+      "install": {
+        "macos": "uv pip install picosvg in a venv (Python >= 3.10)",
+        "check_command": "picosvg --help"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.23.0 (PyPI)",
+        "last_release": "2026-08-14",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Apache-2.0 (repository), 0.23.0 released 2026-08-14; skia-pathops has an arm64 wheel. Converts strokes and clips to fills, which svgo and svg-path-commander do not. Kept as a candidate; documentation outside colour fonts is thin.",
+        "sources": [
+          "https://github.com/googlefonts/picosvg",
+          "https://raw.githubusercontent.com/googlefonts/picosvg/main/LICENSE",
+          "https://raw.githubusercontent.com/googlefonts/picosvg/main/README.md",
+          "https://pypi.org/pypi/picosvg/json",
+          "https://pypi.org/pypi/skia-pathops/json"
+        ]
+      }
+    },
+    {
       "id": "pikchr",
       "name": "Pikchr",
       "category": "A4. Vector, typography, diagrams and stills",
@@ -13958,6 +16470,64 @@
       "source": "specifications/spikes/browser-capture.md"
     },
     {
+      "id": "plinkfx",
+      "name": "plinkfx",
+      "category": "A9. Audio, music and speech",
+      "tier": "candidate",
+      "role": "CC0 procedural sound effects",
+      "official_url": "https://github.com/maximilianfeix/plinkfx",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "audio"
+      ],
+      "notes": [
+        "2026-12-19: GitHub reports NOASSERTION because there are two licence files; npm says (MIT AND CC0-1.0). README says a few takes land between -1 and -0.4 dBTP at 48 kHz (plinkfx check --all lists them). Pre-1.0."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-11-discovery.md",
+      "summary": "Node CLI and library that render about 300 parameter-recipe sound effects (UI clicks, pickups, hits, whooshes, footsteps) offline to levelled 48 kHz mono WAV, with four seeded takes per sound. Sounds and renders are CC0 and the README states same parameters and take give the same samples, hash-tested.",
+      "use_when": [
+        "UI click, pop or impact for a motion cue with no audio file to license",
+        "Editable, repeatable effect from a named recipe rather than a sox or csound patch from scratch"
+      ],
+      "avoid_when": [
+        "Film-style ambience or designed layers: use supercollider, csound or pedalboard",
+        "Delivery loudness: level the mix with ffmpeg-normalize, not per-sound targets"
+      ],
+      "pairs_with": [
+        "ffmpeg-normalize",
+        "ffmpeg-ffprobe",
+        "sox",
+        "web-audio"
+      ],
+      "license": "MIT (code); CC0-1.0 (sound definitions and rendered audio)",
+      "install": {
+        "macos": "pnpm add -D plinkfx or npx plinkfx (Node; OGG export needs ffmpeg on PATH)",
+        "check_command": "npx plinkfx --help"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.3.0 (npm)",
+        "last_release": "2026-11-15",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT code and CC0 sounds per LICENSE and LICENSE-SOUNDS in the npm tarball; push 2026-12-10. No catalogued source of ready, licence-free UI and impact sounds.",
+        "sources": [
+          "https://github.com/maximilianfeix/plinkfx",
+          "https://registry.npmjs.org/plinkfx",
+          "https://registry.npmjs.org/plinkfx/-/plinkfx-0.3.0.tgz"
+        ]
+      }
+    },
+    {
       "id": "plutobook",
       "name": "PlutoBook",
       "category": "A4. Vector, typography, diagrams and stills",
@@ -14402,6 +16972,121 @@
       "skill": "skills/pretty-midi/SKILL.md"
     },
     {
+      "id": "prettymapp",
+      "name": "prettymapp",
+      "category": "A11. Maps and geodata",
+      "tier": "candidate",
+      "role": "Styled OSM poster maps",
+      "official_url": "https://github.com/chrieke/prettymapp",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "geospatial",
+        "2d-rendering"
+      ],
+      "notes": [
+        "2026-12-19: output changes as OSM changes; cache fetched geometries to pin a frame. Stills only."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-09-discovery.md",
+      "summary": "Python package that fetches OpenStreetMap geometries for a place or radius and plots a print-style poster map with matplotlib, with four preset styles and editable layer colours. It is the shortest route to a stylised map title card.",
+      "use_when": [
+        "Map title card or establishing still in a few lines of Python, over a full mapnik style",
+        "Poster look with editable layer palette rather than a tile basemap from osm-static-maps"
+      ],
+      "avoid_when": [
+        "Animated or tiled maps: use maplibre-native or deck-gl",
+        "Exact, pinned geometry without live Overpass fetches: use mapshaper on a saved GeoJSON"
+      ],
+      "pairs_with": [
+        "osm-static-maps",
+        "mapshaper",
+        "resvg"
+      ],
+      "license": "MIT (code); OpenStreetMap data ODbL, attribution required",
+      "install": {
+        "macos": "uv pip install prettymapp in a venv (Python 3.11+)",
+        "check_command": "python -c \"import prettymapp\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.7.0 (PyPI)",
+        "last_release": "2026-07-08",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 0.7.0 on PyPI, 2856 stars. Fills the stylised map still job; fetches live OSM data, so geometries must be cached to pin a frame.",
+        "sources": [
+          "https://github.com/chrieke/prettymapp",
+          "https://raw.githubusercontent.com/chrieke/prettymapp/main/README.md",
+          "https://pypi.org/pypi/prettymapp/json"
+        ]
+      }
+    },
+    {
+      "id": "pse-test-media",
+      "name": "PSE Test Media",
+      "category": "A12. Captions, accessibility and provenance",
+      "tier": "candidate",
+      "role": "Known-answer flash test clips",
+      "official_url": "https://github.com/traceRERC/pse-test-media",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "video-encoding"
+      ],
+      "notes": [
+        "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
+        "2026-12-19: Failing clips flash by design; generate and check them headlessly and never open them in a review page without a warning.",
+        "2026-12-19: Output codec comes from OpenCV VideoWriter (video_config.json), so frame values depend on the OpenCV build. No tags exist on the repository."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-04-discovery.md",
+      "summary": "Trace R&D Center scripts and pattern files (PNG areas, CSV timings, JSON cases) that generate benchmark videos for photosensitive-epilepsy checkers, each case built to pass or fail a named flash threshold. Gives iris-pse-detection a known-answer fixture set.",
+      "use_when": [
+        "Check that iris-pse-detection flags failing clips and passes safe ones",
+        "Need peer-reviewed flash cases (luminance, red, count, area) as fixtures"
+      ],
+      "avoid_when": [
+        "Screening a real render for flash risk: iris-pse-detection",
+        "Need byte-stable clips: re-encode the output with ffmpeg first"
+      ],
+      "pairs_with": [
+        "iris-pse-detection",
+        "ffmpeg-ffprobe"
+      ],
+      "license": "BSD-3-Clause",
+      "install": {
+        "macos": "git clone, then uv pip install opencv-python numpy Pillow in a venv",
+        "check_command": "python -c \"import cv2, numpy, PIL\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "no tagged release; HEAD of main",
+        "last_release": "none tagged",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "BSD-3-Clause, last commit 2026-12-08, method published at HCII 2025. Supplies the known-answer media that the catalogued iris-pse-detection checker has no other source for.",
+        "sources": [
+          "https://github.com/traceRERC/pse-test-media",
+          "https://raw.githubusercontent.com/traceRERC/pse-test-media/main/README.md"
+        ]
+      }
+    },
+    {
       "id": "pseudo-localization",
       "name": "pseudo-localization",
       "category": "A4. Vector, typography, diagrams and stills",
@@ -14677,6 +17362,65 @@
       "adapter_maturity": "none",
       "checked_at": null,
       "source": "prospects/inbox/2026-11-18-discovery.md"
+    },
+    {
+      "id": "pyav",
+      "name": "PyAV",
+      "category": "A5. Video, capture and delivery",
+      "tier": "candidate",
+      "role": "In-process FFmpeg for Python",
+      "official_url": "https://github.com/PyAV-Org/PyAV",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "video-encoding",
+        "media-inspection",
+        "audio"
+      ],
+      "notes": [
+        "2026-12-19: triaged from documentation only; nothing installed or run.",
+        "2026-12-19: lead said 19.0.2 (2026-10-21); PyPI now shows 19.1.0 (2026-12-12). The wheel's FFmpeg differs from Homebrew's, so encoder availability can differ; the bundled FFmpeg licence (LGPL or GPL) is unverified."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-11-28-discovery.md",
+      "summary": "Python bindings to FFmpeg's libraries that decode and encode in-process, giving frames as NumPy arrays with exact timestamps; wheels bundle their own FFmpeg. It is the Python counterpart of node-av, avoiding shell-outs and pipes.",
+      "use_when": [
+        "A Python step needs frame N of a clip, or writes frames straight to an encoder",
+        "Read stream timestamps and packets from Python without parsing ffprobe output"
+      ],
+      "avoid_when": [
+        "Command-line encodes and filter graphs: use ffmpeg-ffprobe or typed-ffmpeg",
+        "Node pipelines: use node-av"
+      ],
+      "pairs_with": [
+        "ffmpeg-ffprobe",
+        "typed-ffmpeg",
+        "node-av"
+      ],
+      "license": "BSD-3-Clause (bindings); bundled FFmpeg in wheels has its own licence, unverified",
+      "install": {
+        "macos": "pip install av in a Python 3.12+ venv (macOS arm64 wheels on PyPI)",
+        "check_command": "python -c \"import av; print(av.__version__)\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "19.1.0 (PyPI)",
+        "last_release": "2026-12-12",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "BSD-3-Clause bindings, PyPI 19.1.0 released 2026-12-12 with macOS arm64 wheels, repository pushed 2026-12-19. The catalogue has an in-process route for Node only.",
+        "sources": [
+          "https://github.com/PyAV-Org/PyAV",
+          "https://pypi.org/pypi/av/json"
+        ]
+      }
     },
     {
       "id": "pygfx",
@@ -15422,6 +18166,64 @@
       "skill": "skills/rawtherapee-cli/SKILL.md"
     },
     {
+      "id": "rawtoaces",
+      "name": "rawtoaces",
+      "category": "A6. Image processing and colour",
+      "tier": "candidate",
+      "role": "Camera RAW to ACES",
+      "official_url": "https://github.com/AcademySoftwareFoundation/rawtoaces",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "raw-processing",
+        "colour-management"
+      ],
+      "notes": [
+        "2026-12-19: cameras without spectral data fall back to metadata matrices; byte-identical output across versions unverified."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-18-discovery.md",
+      "summary": "Academy Software Foundation CLI (with C++ and Python APIs) that converts camera RAW to ACES2065-1 image data in ACES container files, using measured camera spectral sensitivities where available and metadata matrices otherwise. The scene-linear ingest step for photographed plates and textures.",
+      "use_when": [
+        "Bring camera RAW plates or textures into an ACES pipeline before opencolorio",
+        "Need scene-linear output rather than a display-referred develop"
+      ],
+      "avoid_when": [
+        "Need a display-referred develop: use rawtherapee-cli",
+        "Pixels are already decoded: transform with opencolorio or openimageio-oiiotool"
+      ],
+      "pairs_with": [
+        "opencolorio",
+        "openexr",
+        "openimageio-oiiotool"
+      ],
+      "license": "Apache-2.0 (LICENSE, Homebrew formula)",
+      "install": {
+        "macos": "brew install rawtoaces (arm64 bottles; the formula bundles rawtoaces-data)",
+        "check_command": "rawtoaces --list-cameras"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "2.3.0 (git tag v2.3.0, Homebrew)",
+        "last_release": "unverified",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Apache-2.0 ASWF project; tag v2.3.0 with a Homebrew core formula whose test runs `rawtoaces --list-cameras`. Fills scene-linear RAW ingest ahead of opencolorio, where rawtherapee-cli is display-referred. Only useful with camera RAW input.",
+        "sources": [
+          "https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/r/rawtoaces.rb",
+          "https://raw.githubusercontent.com/AcademySoftwareFoundation/rawtoaces/HEAD/LICENSE",
+          "https://github.com/AcademySoftwareFoundation/rawtoaces"
+        ]
+      }
+    },
+    {
       "id": "react-spring",
       "name": "React Spring",
       "category": "A2. Animation and authored assets",
@@ -15794,6 +18596,123 @@
           "https://github.com/xinntao/Real-ESRGAN/releases"
         ],
         "version_seen": "0.3.0 (GitHub release; date year unverified)"
+      }
+    },
+    {
+      "id": "rebound",
+      "name": "REBOUND",
+      "category": "A8. Physics and simulation",
+      "tier": "candidate",
+      "role": "N-body gravity integrator",
+      "official_url": "https://github.com/hannorein/rebound",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "physics-simulation",
+        "scientific-visualisation"
+      ],
+      "notes": [
+        "2026-12-19: lead said 5.2.4 (2026-12-08); PyPI now shows 5.2.5. PyPI licence is GPL-3.0-only while the README grants v3 or later.",
+        "2026-12-19: README cites a Simulationarchive for exact reproducibility; bit-for-bit results across machines not checked. Its contribution policy rejects AI-generated code; this does not affect using it."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-11-discovery.md",
+      "summary": "C N-body integrator with a Python module (symplectic and adaptive integrators, collisions, granular dynamics) for orbits, rings and gravitating particle clouds. sim.integrate(t) advances to an exact time, so positions can be baked per frame for any renderer.",
+      "use_when": [
+        "Orbits, rings or gravitating clouds baked per frame, which rapier and pymunk do not integrate",
+        "Exact-time integration for seekable bakes over custom nvidia-warp kernels"
+      ],
+      "avoid_when": [
+        "Contact and rigid-body motion: use rapier, pymunk or jolt-physics-js",
+        "Fluids or smoke: use splishsplash or phiflow"
+      ],
+      "pairs_with": [
+        "three-js",
+        "pygfx",
+        "pyvista"
+      ],
+      "license": "GPL-3.0 (GitHub; README says v3 or later); copyleft affects linking, not baked data",
+      "install": {
+        "macos": "uv pip install rebound in a venv (arm64 wheels on PyPI)",
+        "check_command": "python -c \"import rebound; print(rebound.__version__)\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "5.2.5 (PyPI)",
+        "last_release": "2026-12-17",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "GPL-3.0, 5.2.5 on PyPI, push 2026-12-17, 1176 stars. Only catalogue route to accurate gravity integration; narrow to space and orbital visuals.",
+        "sources": [
+          "https://github.com/hannorein/rebound",
+          "https://raw.githubusercontent.com/hannorein/rebound/main/README.md",
+          "https://pypi.org/pypi/rebound/json"
+        ]
+      }
+    },
+    {
+      "id": "recast-navigation-js",
+      "name": "recast-navigation-js",
+      "category": "A8. Physics and simulation",
+      "tier": "candidate",
+      "role": "Navmesh and crowd steering",
+      "official_url": "https://github.com/isaac-mason/recast-navigation-js",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "physics-simulation"
+      ],
+      "notes": [
+        "2026-12-19: README shows a fixed-stepping-with-interpolation crowd example; whether repeated runs give identical agent paths is unverified. Not seekable: bake positions per frame.",
+        "2026-12-19: the licence of the bundled upstream Recast/Detour C++ was not read this run; check it before promotion."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-11-discovery.md",
+      "summary": "WebAssembly port of Recast and Detour that builds a navigation mesh from scene geometry, answers path queries and steps a crowd of agents with avoidance, with a Three.js helper package. Agent positions can be stepped at a fixed timestep and baked per frame.",
+      "use_when": [
+        "Crowds walking around obstacles toward goals in a three-js or react-three-fiber scene",
+        "Goal-seeking agents, which rapier and jolt-physics-js bodies do not do"
+      ],
+      "avoid_when": [
+        "Bodies under forces and collisions: use rapier or jolt-physics-js",
+        "Character walk cycles or facing: pair with an animation tool"
+      ],
+      "pairs_with": [
+        "three-js",
+        "react-three-fiber",
+        "rapier"
+      ],
+      "license": "MIT (npm and GitHub); licence of the bundled Recast/Detour C++ not checked",
+      "install": {
+        "macos": "pnpm add recast-navigation @recast-navigation/three",
+        "check_command": "node -e \"require('recast-navigation')\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.44.0 (npm)",
+        "last_release": "2026-10-30",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 0.44.0 on npm, 458 stars, push 2026-10-30. First route to crowd motion; repeatable paths under fixed stepping are unverified.",
+        "sources": [
+          "https://github.com/isaac-mason/recast-navigation-js",
+          "https://raw.githubusercontent.com/isaac-mason/recast-navigation-js/main/README.md",
+          "https://registry.npmjs.org/recast-navigation"
+        ]
       }
     },
     {
@@ -16680,6 +19599,61 @@
       "skill": "skills/segment-anything/SKILL.md"
     },
     {
+      "id": "sfx-kit",
+      "name": "SFX Kit",
+      "category": "A13. Reference data and asset sources",
+      "tier": "candidate",
+      "role": "CC0 sound effects with sync points",
+      "official_url": "https://github.com/wyzowl/sfx-kit",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "audio"
+      ],
+      "notes": [
+        "2026-12-19: an asset pack with no executable; pin a commit. README says every sound was synthesised by code written with an AI model and reviewed by a person. Matched loudness and true-peak figures are stated, not measured."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-13-discovery.md",
+      "summary": "A pack of 320 synthesised sound effects (whooshes, impacts, UI clicks, stings) as 48 kHz 24-bit WAVs, with sounds.json and a JSON Schema giving each sound its uses, length, sync point and level. Placement is one rule: start the file at the moment minus its sync offset.",
+      "use_when": [
+        "Whooshes, pops and UI clicks for a cut, chosen by metadata rather than by ear",
+        "Placing effects on beats: each sound carries a sync point and ducking advice"
+      ],
+      "avoid_when": [
+        "A bespoke or tuned effect: synthesise with csound or supercollider",
+        "Loudness claims taken as fact: measure with ffmpeg-normalize or sox first"
+      ],
+      "pairs_with": [
+        "sox",
+        "ffmpeg-normalize"
+      ],
+      "license": "CC0-1.0 (sounds and data)",
+      "install": {
+        "macos": "git clone https://github.com/wyzowl/sfx-kit and pin a commit (about 67 MB of WAVs per the README)",
+        "check_command": "test -f sfx-kit/sounds.json"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "v1.0.0 (git tag)",
+        "last_release": "2026-10-19",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "CC0-1.0 for sounds and data per LICENSE and README; v1.0.0 tagged 2026-10-19. No catalogued sound-effect source; the per-sound sync point suits the sound-design pillar.",
+        "sources": [
+          "https://github.com/wyzowl/sfx-kit",
+          "https://github.com/wyzowl/sfx-kit/blob/main/README.md"
+        ]
+      }
+    },
+    {
       "id": "shaders-smaa",
       "name": "shaders-smaa (glsl-smaa, wgsl-smaa)",
       "category": "A3. 3D rendering, shaders and effects",
@@ -16754,6 +19728,65 @@
       "checked_at": null,
       "source": "prospects/inbox/2026-11-23-discovery.md",
       "skill": "skills/shaders-smaa/SKILL.md"
+    },
+    {
+      "id": "shaders-tone-map",
+      "name": "shaders-tone-map",
+      "category": "A3. 3D rendering, shaders and effects",
+      "tier": "candidate",
+      "role": "GLSL and WGSL tone mappers",
+      "official_url": "https://github.com/dmnsgn/shaders-tone-map",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "shaders",
+        "colour-management"
+      ],
+      "notes": [
+        "2026-12-19: GPU float precision varies by device; the unreal operator has gamma 2.2 baked in per the lead (README not re-read)."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-14-discovery.md",
+      "summary": "Fourteen tone-mapping operators (ACES fits, AgX, Khronos PBR Neutral, GT7, Reinhard, Uchimura and others) as matching GLSL and WGSL ports, shipped as npm ES module strings. Gives the same curve in raw webgl and webgpu shaders when a scene mixes renderers.",
+      "use_when": [
+        "The same AgX or PBR Neutral curve in raw webgl, regl, webgpu or typegpu shaders",
+        "Tone mapping in glslviewer or glslify pipelines outside Three.js"
+      ],
+      "avoid_when": [
+        "A Three.js scene: its built-in tone mapping or postprocessing already covers it",
+        "Config-driven colour pipelines: use opencolorio"
+      ],
+      "pairs_with": [
+        "glslify",
+        "webgl",
+        "webgpu",
+        "glslviewer"
+      ],
+      "license": "MIT",
+      "install": {
+        "macos": "pnpm add glsl-tone-map or pnpm add wgsl-tone-map",
+        "check_command": "node -e \"require.resolve('glsl-tone-map')\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "glsl-tone-map 3.0.0, wgsl-tone-map 2.0.0 (npm)",
+        "last_release": "2026-12-10",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, both packages released 2026-12-10. Pure shader functions; nothing catalogued offers renderer-independent tone-mapping curves.",
+        "sources": [
+          "https://github.com/dmnsgn/shaders-tone-map",
+          "https://registry.npmjs.org/glsl-tone-map",
+          "https://registry.npmjs.org/wgsl-tone-map"
+        ]
+      }
     },
     {
       "id": "sharp",
@@ -17197,6 +20230,64 @@
       "checked_at": null,
       "source": "prospects/inbox/2026-11-27-discovery.md",
       "skill": "skills/spark-splats/SKILL.md"
+    },
+    {
+      "id": "spessasynth-core",
+      "name": "spessasynth_core",
+      "category": "A9. Audio, music and speech",
+      "tier": "candidate",
+      "role": "SoundFont MIDI render in JS",
+      "official_url": "https://github.com/spessasus/spessasynth_core",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "audio"
+      ],
+      "notes": [
+        "2026-12-19: whether two offline renders are bit-identical (chorus and reverb modulation) is unverified; output will not match fluidsynth sample for sample."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-17-discovery.md",
+      "summary": "TypeScript library that reads and writes MIDI and SF2/SF3/DLS banks and synthesises MIDI offline to sample buffers; `audioToWav` writes the WAV. Runs in Node with no native install, and the same engine runs in a browser through spessasynth_lib.",
+      "use_when": [
+        "Render MIDI to WAV inside a Node pipeline without installing fluidsynth",
+        "Need the same synth in a browser scene and in the offline render"
+      ],
+      "avoid_when": [
+        "A native CLI render is fine: use fluidsynth",
+        "Only editing MIDI data: use mido or pretty-midi"
+      ],
+      "pairs_with": [
+        "fluidsynth",
+        "mido",
+        "pretty-midi",
+        "tone-js"
+      ],
+      "license": "Apache-2.0 (code); sound banks are supplied separately and carry their own licences",
+      "install": {
+        "macos": "pnpm add spessasynth_core",
+        "check_command": "node -e \"require.resolve('spessasynth_core')\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "4.4.16 (npm)",
+        "last_release": "2026-12-07",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Apache-2.0, npm 4.4.16 (2026-12-07), 160 releases since 2024; the README shows offline Node rendering with audioToWav. A JS route for SoundFont rendering where fluidsynth is native only.",
+        "sources": [
+          "https://registry.npmjs.org/spessasynth_core",
+          "https://raw.githubusercontent.com/spessasus/spessasynth_core/HEAD/README.md",
+          "https://raw.githubusercontent.com/spessasus/spessasynth_core/HEAD/LICENSE"
+        ]
+      }
     },
     {
       "id": "splat-transform",
@@ -17786,6 +20877,65 @@
       "skill": "skills/svg-path-commander/SKILL.md"
     },
     {
+      "id": "svgbob",
+      "name": "Svgbob",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "ASCII art to SVG",
+      "official_url": "https://github.com/ivanceras/svgbob",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "diagram-generation",
+        "vector-authoring"
+      ],
+      "notes": [
+        "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
+        "2026-12-19: Lead gave cargo install svgbob_cli; homebrew-core also packages it. Output determinism and styling beyond CSS are unverified."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-11-30-discovery.md",
+      "summary": "Rust CLI and library that converts ASCII-art diagrams into SVG, keeping the author's exact character layout (svgbob in.bob -o out.svg). Suits terminal-flavoured explainer graphics an agent sketches as plain text.",
+      "use_when": [
+        "Keep a hand-drawn text layout exactly, over d2 or mermaid-cli which lay out for you",
+        "Turn an ASCII sketch from docs or a README into a clean SVG still"
+      ],
+      "avoid_when": [
+        "Want automatic layout from a graph description: d2 or graphviz",
+        "Need placement by direction and distance: pikchr"
+      ],
+      "pairs_with": [
+        "resvg",
+        "svgo",
+        "d2"
+      ],
+      "license": "Apache-2.0",
+      "install": {
+        "macos": "brew install svgbob (installs svgbob_cli with an svgbob symlink)",
+        "check_command": "svgbob --version"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.7.6 (crates.io, homebrew-core)",
+        "last_release": "2025-01-27",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Apache-2.0, 0.7.6 released 2025-01-27, last commit 2026-03-12, in homebrew-core with arm64 bottles. Its exact-layout ASCII route is unlike the layout languages already catalogued.",
+        "sources": [
+          "https://github.com/ivanceras/svgbob",
+          "https://crates.io/api/v1/crates/svgbob_cli",
+          "https://raw.githubusercontent.com/Homebrew/homebrew-core/main/Formula/s/svgbob.rb"
+        ]
+      }
+    },
+    {
       "id": "svgo",
       "name": "SVGO",
       "category": "A4. Vector, typography, diagrams and stills",
@@ -17861,6 +21011,64 @@
       "skill": "skills/svgo/SKILL.md"
     },
     {
+      "id": "svgpathtools",
+      "name": "svgpathtools",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "Python SVG path maths",
+      "official_url": "https://github.com/mathandy/svgpathtools",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "vector-authoring",
+        "math-utilities"
+      ],
+      "notes": [
+        "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
+        "2026-12-19: Arc length is numeric with a tolerance; nested group transform handling is unverified."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-11-30-discovery.md",
+      "summary": "Python library that parses SVG paths into line, Bézier and arc segments and evaluates points, tangents, arc length and inverse arc length, intersections and splits, then writes SVG back. It is the Python counterpart of svg-path-commander for constant-speed motion along a path.",
+      "use_when": [
+        "Move along or draw a path by distance in a Python scene, over drawsvg which has no curve maths",
+        "Find path intersections or split curves in Python without a browser"
+      ],
+      "avoid_when": [
+        "Scene is in Node or the browser: svg-path-commander",
+        "Only need to write SVG shapes: drawsvg"
+      ],
+      "pairs_with": [
+        "drawsvg",
+        "generativepy",
+        "resvg"
+      ],
+      "license": "MIT (LICENSE.txt; LICENSE2.txt is MIT for bundled parser code)",
+      "install": {
+        "macos": "uv pip install svgpathtools (numpy, scipy, svgwrite)",
+        "check_command": "python -c \"import svgpathtools\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.8.0 (PyPI)",
+        "last_release": "2026-09-05",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, PyPI 1.8.0 (2026-09-05), last commit 2026-10-07. Gives Python scenes the arc-length and inverse arc-length maths that svg-path-commander gives Node.",
+        "sources": [
+          "https://github.com/mathandy/svgpathtools",
+          "https://pypi.org/pypi/svgpathtools/json"
+        ]
+      }
+    },
+    {
       "id": "svt-av1",
       "name": "SVT-AV1",
       "category": "A5. Video, capture and delivery",
@@ -17934,6 +21142,63 @@
         ]
       },
       "skill": "skills/svt-av1/SKILL.md"
+    },
+    {
+      "id": "swift-f0",
+      "name": "SwiftF0",
+      "category": "A9. Audio, music and speech",
+      "tier": "candidate",
+      "role": "Learned pitch tracking",
+      "official_url": "https://github.com/lars76/swift-f0",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "audio"
+      ],
+      "notes": [
+        "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
+        "2026-12-19: Lead said the weights licence was unverified; model.onnx is in the MIT-licensed repository. PyPI lists no licence classifier. Multi-thread determinism is unverified; the benchmark is the author's own."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-01-discovery.md",
+      "summary": "Small CNN pitch (F0) tracker in Python with only ONNX Runtime and numpy as hard dependencies and a bundled model; returns pitch, confidence and voicing per 16 ms frame, with CSV, MIDI and note-segment export. A learned alternative to aubio and librosa pyin for pitch-driven motion.",
+      "use_when": [
+        "Draw a voice or melody line on screen from per-frame pitch, over aubiopitch",
+        "Need pitch without PyTorch: bundled ONNX model"
+      ],
+      "avoid_when": [
+        "Need onsets or beats: aubio or beat-this",
+        "Pitch outside 47 to 2094 Hz"
+      ],
+      "pairs_with": [
+        "aubio",
+        "librosa",
+        "mido"
+      ],
+      "license": "MIT (repository LICENSE covers code and the bundled model.onnx)",
+      "install": {
+        "macos": "uv pip install \"swift-f0[audio]\"",
+        "check_command": "python -c \"import swift_f0\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.3.0 (PyPI)",
+        "last_release": "2026-09-25",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, model bundled in the repo and wheel, PyPI 0.3.0 (2026-09-25). aubio's fixture missed two low tones by more than 10 cents, so a learned pitch tracker has a concrete comparison to make.",
+        "sources": [
+          "https://github.com/lars76/swift-f0",
+          "https://pypi.org/pypi/swift-f0/json"
+        ]
+      }
     },
     {
       "id": "syncalong",
@@ -18085,6 +21350,183 @@
       "skill": "skills/synfig/SKILL.md"
     },
     {
+      "id": "takumi",
+      "name": "Takumi",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "JSX/HTML to raster without a browser",
+      "official_url": "https://github.com/kane50613/takumi",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "text-rendering",
+        "typography",
+        "2d-rendering"
+      ],
+      "notes": [
+        "2026-12-19: triaged from documentation only; nothing installed or run.",
+        "2026-12-19: lead said @takumi-rs/core 2.22.1 (2026-11-20); npm now shows 2.23.2 (2026-12-12). The npm readme recommends takumi-js for most apps.",
+        "2026-12-19: whether frame N renders alone by time, and byte-identical output across runs, are unverified."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-11-29-discovery.md",
+      "summary": "Rust layout engine with Node (napi), WASM and Rust APIs that renders JSX, HTML and CSS to PNG, JPEG, WebP or SVG without a browser, with bidi, Arabic and CJK shaping. It also renders CSS @keyframes to animated WebP, APNG, GIF or frames, in one tree where satori needs resvg.",
+      "use_when": [
+        "Raster stills or frames from JSX/HTML without Chromium, over satori plus resvg",
+        "Text-heavy cards with grid layout, bidi or CJK"
+      ],
+      "avoid_when": [
+        "Scenes needing page scripts or full browser CSS: use playwright",
+        "Print PDF from HTML: use plutobook"
+      ],
+      "pairs_with": [
+        "satori",
+        "resvg",
+        "playwright"
+      ],
+      "license": "MIT OR Apache-2.0 (npm; GitHub reports Apache-2.0)",
+      "install": {
+        "macos": "pnpm add takumi-js (or @takumi-rs/core); prebuilt macOS arm64 binaries",
+        "check_command": "npm view takumi-js version"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "2.23.2 (npm takumi-js and @takumi-rs/core)",
+        "last_release": "2026-12-12",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT OR Apache-2.0 on npm, 2.23.2 released 2026-12-12, repository pushed 2026-12-19. Raster and animation output from one tree goes past satori; it supports a subset of browser CSS.",
+        "sources": [
+          "https://github.com/kane50613/takumi",
+          "https://raw.githubusercontent.com/kane50613/takumi/master/README.md",
+          "https://registry.npmjs.org/@takumi-rs/core",
+          "https://registry.npmjs.org/takumi-js"
+        ]
+      }
+    },
+    {
+      "id": "tegaki",
+      "name": "Tegaki",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "Font text as handwriting strokes",
+      "official_url": "https://github.com/gkurt/tegaki",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "typography",
+        "svg-animation",
+        "text-rendering"
+      ],
+      "notes": [
+        "2026-12-19: the CLI emits CSS-animated SVG only, which is not seekable as a file; frame capture would use the renderer in controlled time. Fonts beyond the bundled ones need a bundle made in the web studio; scripting that step is unverified."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-13-discovery.md",
+      "summary": "Turns text set in a font into stroke-by-stroke handwriting animation, through a JS renderer (React, Svelte, Vue, Solid, plain core) or an SVG-only CLI. A controlled time mode makes a frame seekable by time, and a fixed default seed keeps strokes the same between processes.",
+      "use_when": [
+        "Write-on titles or signatures from a font, not hand-drawn centreline paths",
+        "Seekable handwriting in a browser scene via controlled time and a fixed seed"
+      ],
+      "avoid_when": [
+        "A sketched look for shapes, not text: use rough-js or p5-brush",
+        "Static glyph outlines or shaping only: use opentype-js or harfbuzz"
+      ],
+      "pairs_with": [
+        "opentype-js",
+        "harfbuzz",
+        "playwright"
+      ],
+      "license": "MIT",
+      "install": {
+        "macos": "pnpm add tegaki (CLI via npx tegaki)",
+        "check_command": "npx tegaki --help"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.1.0 (npm tegaki)",
+        "last_release": "2026-10-11",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 1.1.0 on npm, repository pushed 2026-11-05. Repository docs describe a controlled time mode seekable by seconds; nothing catalogued writes text along pen strokes.",
+        "sources": [
+          "https://github.com/gkurt/tegaki",
+          "https://registry.npmjs.org/tegaki",
+          "https://github.com/gkurt/tegaki/blob/main/AGENTS.md"
+        ]
+      }
+    },
+    {
+      "id": "textstat",
+      "name": "textstat",
+      "category": "A12. Captions, accessibility and provenance",
+      "tier": "candidate",
+      "role": "Readability scores for scripts",
+      "official_url": "https://github.com/textstat/textstat",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "text-rendering"
+      ],
+      "notes": [
+        "2026-12-19: capability vocabulary has no text-analysis value; text-rendering is the nearest fit and is not accurate. Whether textstat exposes __version__ is unverified."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-06-discovery.md",
+      "summary": "Python library that computes readability statistics (Flesch reading ease, grade levels, syllables, reading time) with set_lang for several languages. It gives a measured reading-level figure for narration scripts and on-screen text, which caption-checker does not.",
+      "use_when": [
+        "Measure the reading level of a narration script or on-screen copy against a target",
+        "Estimate reading time for a block of on-screen text"
+      ],
+      "avoid_when": [
+        "Cue timing and line length: use caption-checker",
+        "Short captions: formulas tuned for prose are unreliable there"
+      ],
+      "pairs_with": [
+        "caption-checker",
+        "pseudo-localization"
+      ],
+      "license": "MIT (GitHub, PyPI)",
+      "install": {
+        "macos": "uv pip install textstat",
+        "check_command": "python -c \"import textstat; print(textstat.__version__)\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.7.13 (PyPI)",
+        "last_release": "2026-02-18",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, PyPI 0.7.13 (2026-02-18), 1.4k stars, pushed 2026-10-26. Adds a measured reading-level figure for the accessibility pillar; a measure, not a judgement (ADR 0012).",
+        "sources": [
+          "https://github.com/textstat/textstat",
+          "https://raw.githubusercontent.com/textstat/textstat/main/README.md",
+          "https://pypi.org/pypi/textstat/json"
+        ]
+      }
+    },
+    {
       "id": "theatre-js",
       "name": "Theatre.js",
       "category": "A2. Animation and authored assets",
@@ -18158,6 +21600,69 @@
       "checked_at": null,
       "source": "specifications/vcr-prd.md#appendix-a",
       "skill": "skills/theatre-js/SKILL.md"
+    },
+    {
+      "id": "thi-ng-umbrella",
+      "name": "thi.ng/umbrella",
+      "category": "A1. Creative coding and 2D",
+      "tier": "candidate",
+      "role": "DOM-free geometry to SVG",
+      "official_url": "https://github.com/thi-ng/umbrella",
+      "repository_url": "https://github.com/thi-ng/umbrella",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "generative-2d",
+        "vector-authoring",
+        "math-utilities"
+      ],
+      "notes": [
+        "2026-12-19: Documentation assessed only; nothing installed or run.",
+        "2026-12-19: Scoped to @thi.ng/geom, @thi.ng/hiccup-svg and @thi.ng/color; the monorepo has about 215 independently versioned packages, and the rest are not assessed.",
+        "2026-12-19: Lead said @thi.ng/geom 8.3.39 (2026-12-07); npm latest is 8.3.41 (2026-12-16).",
+        "2026-12-19: Randomness goes through @thi.ng/random with explicit seeds; per-package determinism is unverified."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-08-discovery.md",
+      "summary": "TypeScript monorepo whose geom, hiccup-svg and color packages give pure-function 2D geometry (shapes, sampling, offsets, clipping), colour and SVG serialisation in Node with no DOM. A frame can be a function of t that returns SVG text for resvg, or plotter paths for vpype.",
+      "use_when": [
+        "Frame as a pure function of t returning SVG text in Node, no browser or canvas",
+        "Shape sampling, offsets and clipping plus palettes in one dependency-light TypeScript stack"
+      ],
+      "avoid_when": [
+        "Polygon booleans only: use clipper2",
+        "Data-bound charts and scales: use d3"
+      ],
+      "pairs_with": [
+        "resvg",
+        "vpype",
+        "svg"
+      ],
+      "license": "Apache-2.0 (GitHub and npm)",
+      "install": {
+        "macos": "pnpm add @thi.ng/geom @thi.ng/hiccup-svg @thi.ng/color",
+        "check_command": "node -e \"import('@thi.ng/geom').then(()=>console.log('ok'))\""
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "@thi.ng/geom 8.3.41, @thi.ng/hiccup-svg 5.6.26 (npm)",
+        "last_release": "2026-12-16",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Apache-2.0, 3.8k stars, pushed 2026-12-16. DOM-free geometry and SVG serialisation suits seekable SVG frames rendered by resvg; paper-js and two-js are scene libraries. Record scoped to three packages.",
+        "sources": [
+          "https://github.com/thi-ng/umbrella",
+          "https://registry.npmjs.org/@thi.ng/geom",
+          "https://registry.npmjs.org/@thi.ng/hiccup-svg"
+        ]
+      }
     },
     {
       "id": "thorvg",
@@ -18997,6 +22502,63 @@
       "skill": "skills/troika-three-text/SKILL.md"
     },
     {
+      "id": "trustmark",
+      "name": "TrustMark",
+      "category": "A12. Captions, accessibility and provenance",
+      "tier": "candidate",
+      "role": "Invisible image watermark",
+      "official_url": "https://github.com/adobe/trustmark",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "image-processing"
+      ],
+      "notes": [
+        "2026-12-19: triaged from documentation only; nothing installed or run.",
+        "2026-12-19: GitHub reports NOASSERTION; the LICENSE file is MIT with an Adobe notice. Model files download from S3 at first use (moved April 2026); pin them by hash. No CLI is documented."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-11-29-discovery.md",
+      "summary": "Adobe's Python library that hides and recovers a 100-bit payload in image pixels with BCH error correction, at any resolution, on CPU. It survives metadata stripping, so it can point back to a C2PA manifest after upload removes it.",
+      "use_when": [
+        "Mark a poster, thumbnail or still with an ID that survives metadata stripping",
+        "Link a still to its C2PA manifest alongside c2patool"
+      ],
+      "avoid_when": [
+        "Writing or reading manifests: use c2patool or c2pa-ts",
+        "Video watermarking: robustness to frame-by-frame re-encode is unverified"
+      ],
+      "pairs_with": [
+        "c2patool",
+        "c2pa-ts"
+      ],
+      "license": "MIT (LICENSE; README says it covers code and downloaded model files)",
+      "install": {
+        "macos": "pip install trustmark in a venv (pulls PyTorch; models download on first use)"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.9.2 (PyPI)",
+        "last_release": "2026-09-08",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT for code and models per the LICENSE and README, PyPI 0.9.2 released 2026-09-08, repository pushed 2026-11-11, and CPU use is shown. No catalogued tool puts provenance in the pixels.",
+        "sources": [
+          "https://github.com/adobe/trustmark",
+          "https://raw.githubusercontent.com/adobe/trustmark/main/LICENSE",
+          "https://raw.githubusercontent.com/adobe/trustmark/main/README.md",
+          "https://pypi.org/pypi/trustmark/json"
+        ]
+      }
+    },
+    {
       "id": "ttconv",
       "name": "ttconv",
       "category": "A12. Captions, accessibility and provenance",
@@ -19735,6 +23297,67 @@
         "vello-cpu-raster"
       ],
       "skill": "skills/vello/SKILL.md"
+    },
+    {
+      "id": "vengi",
+      "name": "vengi voxconvert",
+      "category": "A10. 3D assets and interchange",
+      "tier": "candidate",
+      "role": "Voxel format conversion",
+      "official_url": "https://github.com/vengi-voxel/vengi",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "3d-asset-processing"
+      ],
+      "notes": [
+        "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
+        "2026-12-19: Not in homebrew-core; the docs say to copy the CLI out of the dmg app bundle and use Shift+Open the first time, so Gatekeeper handling on macOS is unverified.",
+        "2026-12-19: Mesh export determinism is unverified; the unreleased 0.8.0 adds an optional t-junction fix that changes mesh output. vengi-thumbnailer needs a GL context."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-19",
+      "source": "prospects/inbox/2026-12-04-discovery.md",
+      "summary": "Voxel tool suite whose vengi-voxconvert CLI converts MagicaVoxel .vox, Qubicle, Minecraft and other voxel formats to and from glTF, OBJ, STL and PLY, voxelises meshes, remaps palettes and runs Lua scripts. It is the headless route from voxel art to GLB.",
+      "use_when": [
+        "Turn .vox or other voxel art into GLB for three-js or f3d",
+        "Voxelise a mesh or reduce its palette for a blocky look from a CLI"
+      ],
+      "avoid_when": [
+        "Voxel scene authored in code with SVG output: heerich",
+        "Input is a triangle mesh with no voxel step: gltf-transform or trimesh"
+      ],
+      "pairs_with": [
+        "gltf-transform",
+        "f3d",
+        "three-js",
+        "heerich"
+      ],
+      "license": "MIT (LICENSE); bundled third-party code under its own licences",
+      "install": {
+        "macos": "Download the macOS dmg from GitHub Releases and copy the binaries from vengi-voxconvert.app/Contents/MacOS",
+        "check_command": "vengi-voxconvert --help"
+      },
+      "assessment": {
+        "date": "2026-12-19",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.7.1 (docs/CHANGELOG.md, git tag)",
+        "last_release": "2026-11-29",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 0.7.1 released 2026-11-29, last commit 2026-12-18. No catalogued tool reads voxel formats; voxconvert has a documented headless CLI.",
+        "sources": [
+          "https://github.com/vengi-voxel/vengi",
+          "https://github.com/vengi-voxel/vengi/blob/master/docs/voxconvert/Usage.md",
+          "https://github.com/vengi-voxel/vengi/blob/master/docs/voxconvert/Index.md",
+          "https://github.com/vengi-voxel/vengi/blob/master/docs/CHANGELOG.md"
+        ]
+      }
     },
     {
       "id": "verovio",

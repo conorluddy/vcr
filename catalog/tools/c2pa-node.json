@@ -1,0 +1,59 @@
+{
+  "id": "c2pa-node",
+  "name": "c2pa-node",
+  "category": "A12. Captions, accessibility and provenance",
+  "tier": "candidate",
+  "role": "C2PA signing in Node",
+  "official_url": "https://github.com/contentauth/c2pa-js",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "media-inspection"
+  ],
+  "notes": [
+    "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
+    "2026-12-19: Lead said 0.12.2 and 0.17.2 (2026-11-23); npm now shows 0.12.5 and 0.17.5 (2026-12-18). The README lists precompiled macOS aarch64 binaries. Signing needs a certificate; trust results depend on bundled roots."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-19",
+  "source": "prospects/inbox/2026-12-01-discovery.md",
+  "summary": "Official Content Authenticity Initiative Node library (@contentauth/c2pa-node, native bindings to c2pa-rs) that reads, validates and signs C2PA manifests in-process; @contentauth/c2pa-web reads them in the browser. It signs from a Node pipeline, which c2pa-ts cannot.",
+  "use_when": [
+    "Sign content credentials from a Node delivery step, over shelling out to c2patool",
+    "Read manifests in a browser review page with c2pa-web"
+  ],
+  "avoid_when": [
+    "Shell or one-off inspection: c2patool",
+    "Read-only, no native binary: c2pa-ts"
+  ],
+  "pairs_with": [
+    "c2patool",
+    "c2pa-ts",
+    "ffmpeg-ffprobe"
+  ],
+  "license": "MIT (repository LICENSE and npm)",
+  "install": {
+    "macos": "pnpm add @contentauth/c2pa-node (Node 22+ patched release; prebuilt macOS arm64 binary per README)",
+    "check_command": "node -e \"require('@contentauth/c2pa-node')\""
+  },
+  "assessment": {
+    "date": "2026-12-19",
+    "assessed_by": "triage-routine",
+    "version_seen": "@contentauth/c2pa-node 0.12.5, @contentauth/c2pa-web 0.17.5 (npm)",
+    "last_release": "2026-12-18",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, official CAI monorepo, npm 0.12.5 published 2026-12-18. Adds in-process signing for Node, which the catalogued c2pa-ts lacks and c2patool only offers as a CLI.",
+    "sources": [
+      "https://github.com/contentauth/c2pa-js",
+      "https://github.com/contentauth/c2pa-js/blob/main/packages/c2pa-node/README.md",
+      "https://registry.npmjs.org/@contentauth%2fc2pa-node",
+      "https://registry.npmjs.org/@contentauth%2fc2pa-web"
+    ]
+  }
+}

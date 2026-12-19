@@ -13,7 +13,8 @@ Summary line: 7 leads (0 in new categories).
 ## Leads
 
 ### Dolly (`dolly`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT (LICENSE), tags v0.2.0–v0.3.1, Homebrew tap and macOS arm64 archive; README documents headless `dolly render` on a virtual clock via CGL. Fills the app-preview camera-move gap no catalogued tool covers. Very young: project format may change.
 - URL: https://github.com/0xBreadguy/dolly
 - Role: native CLI (Zig, OpenGL) that mounts UI screenshots or short screen recordings on a virtual display and films them with a keyframed camera: shallow depth of field, LCD/OLED subpixels, glass sheen, bloom and grading. `dolly render <dir>` renders stills or video headlessly from a `stage.json` project on a virtual clock (`--4k`, `--codec h264|hevc10|prores4444|png-seq`, `--transparent`); `dolly bounce` writes a 48 kHz soundtrack with an EBU R128 report; `dolly capture` grabs `@4x` frames from a URL; `dolly mcp` exposes it to agents.
 - Category: A5. Video, capture and delivery (app-preview and device capture gap)
@@ -27,7 +28,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic search `depth-of-field` (also `product-demo`), README, packaging notes, Homebrew tap formula
 
 ### Glyph (`pmndrs-glyph`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, npm 0.1.0 (2026-09-18) with 0.2 canaries and a documented breaking migration; Three.js support is WebGPURenderer only; `troika-three-text` covers SDF text today. Revisit when @pmndrs/glyph 0.2.0 is published as latest on npm.
 - URL: https://github.com/pmndrs/glyph
 - Role: typography engine for GPU scenes: Unicode shaping (complex scripts, ligatures, bidirectional text), paragraph layout and batched text rendering as bitmap, MSDF or Slug glyphs, with adapters for Three.js, React Three Fiber, TresJS, PixiJS 3D and raw WebGPU. A `glyph bake` CLI turns a TTF into a `.font.glb` (optionally a subset, and with outlines kept).
 - Category: A4. Vector, typography, diagrams and stills
@@ -41,7 +43,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic search `text-rendering`, README, npm registry
 
 ### three-openvdb and webvdb (`three-openvdb`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, npm 0.32.0 (2026-11-28); the author calls .wvdb a live proposal, frame seeking is unverified and no roadmap job needs volumes in a browser scene. Revisit when a roadmap item needs VDB volumes in a three-js scene or .wvdb reaches 1.0.
 - URL: https://github.com/mjurczyk/openvdb
 - Role: JavaScript port of the OpenVDB file format in three packages: `openvdb` (reader and grids, no renderer), `three-openvdb` (Three.js loaders and volume rendering for fog volumes, level sets and points, including animated sequences) and `webvdb` (a Node CLI, `wvdb`, that converts `.vdb` files or folders into compact streaming `.wvdb` files).
 - Category: A3. 3D rendering, shaders and effects
@@ -55,7 +58,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic search `openvdb`, README, `src/wvdb/README.md`, npm registry
 
 ### foil (`foil-uv`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, but no git tag or release, not on crates.io (the `foil` crate is unrelated, 0.0.1 from 2021), repository about two weeks old, OBJ only. Revisit when foil has a tagged release or a published crate.
 - URL: https://github.com/codepawl/foil
 - Role: automatic UV unwrapping in Rust, as a library, a CLI (`foil --input mesh.obj --output out.obj`) and a 331 KB WebAssembly module with no JavaScript dependencies. Chooses seams, flattens charts and packs one atlas; accepts triangle soups and non-manifold meshes, forced seams and polygon groups.
 - Category: A10. 3D assets and interchange
@@ -69,7 +73,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic search `uv-unwrapping`, README, `Cargo.toml`, crates.io
 
 ### deck.gl-raster (`deck-gl-raster`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, npm 0.10.0 (2026-11-09) from Development Seed; async tile loading needs settling before capture, and `gdal` to PNG plus a deck-gl bitmap layer covers rendered raster maps. Revisit when a roadmap map job needs in-browser band maths or COG reads.
 - URL: https://github.com/developmentseed/deck.gl-raster
 - Role: deck.gl layers that read GeoTIFF, Cloud-Optimized GeoTIFF and Zarr directly in the browser and render them on the GPU (band maths, false-colour composites, colour maps), with no tile server.
 - Category: A11. Maps and geodata
@@ -83,7 +88,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic search `geospatial-visualization`, README, npm registry
 
 ### h3-js (`h3-js`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0, npm 4.5.0 (2026-07-01), tag v4.5.0, mature since 2018; pure deterministic functions. Produces the H3 cell ids that `deck-gl` H3 layers need and nothing catalogued generates.
 - URL: https://github.com/uber/h3-js
 - Role: JavaScript build of Uber's H3 hexagonal grid: convert a lat/lon to a cell, a cell to its boundary polygon, fill a polygon with cells, walk neighbours and rings, change resolution. Runs in Node and the browser.
 - Category: A11. Maps and geodata
@@ -97,7 +103,8 @@ Summary line: 7 leads (0 in new categories).
 - Found via: GitHub topic search `h3`, README, npm and PyPI registries
 
 ### ultra-text (`ultra-text`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, npm 1.6.0 (2026-12-14) but first published 2026-11-13; needs WebGPU and browser layout, and rebuild timing vs a seeked frame is unverified; `troika-three-text` covers 3D text. Revisit when it has six months of releases and documents a seek-safe update.
 - URL: https://github.com/Makio64/ultra-text
 - Role: turns marked HTML or a CSS-styled string into 3D text for the Three.js `WebGPURenderer` and TSL (also React Three Fiber, TresJS and a Three.js-free build). The browser does the layout, so web fonts, CSS layout, colour emoji, right-to-left and CJK text carry over; glyphs draw as runtime SDF or analytic outlines.
 - Category: A4. Vector, typography, diagrams and stills

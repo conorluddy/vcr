@@ -14,7 +14,7 @@ Read `specifications/vcr-prd.md` for product intent and release gates. This repo
 - Generated media, caches, and temporary render artifacts belong in ignored output directories.
 - Prefer official documentation links and preserve uncertainty where versions or support are unverified.
 - Load only the relevant toolkit or workflow guidance for a task. Do not copy the entire catalogue into a prompt.
-- Edit tool and technique records, never the generated `catalog/tools.json`, `catalog/INDEX.md`, `catalog/CANDIDATES.md` or `catalog/TECHNIQUES.md`; run `pnpm vcr catalog build` and commit the result. A technique record (`catalog/techniques/`, authoring rules in its README) holds links only: never an evidence, validation or installation claim, a threshold or a recipe.
+- Edit tool and technique records, never the generated `catalog/tools.json`, `catalog/INDEX.md`, `catalog/CANDIDATES.md`, `catalog/LEADS.md` or `catalog/TECHNIQUES.md`; run `pnpm vcr catalog build` and commit the result. A technique record (`catalog/techniques/`, authoring rules in its README) holds links only: never an evidence, validation or installation claim, a threshold or a recipe.
 - For questions about catalogue-wide tool progress, coverage, installation or readiness, run `pnpm vcr tools status` before answering; use its filters or `--json` when useful. Do not run it automatically at every session start.
 - `pnpm validate` fails on a stale index, a dangling reference or a budget overrun.
 - `plugin/` is generated and committed (bundled CLI, catalogue, skills, example sources, both host manifests). Never edit it; run `pnpm vcr plugin build` after changing the CLI, catalogue, skills or examples. `pnpm validate` fails when it is stale, over the interim 12 MiB cap or carries media; the cap was raised from 8 MiB during the 2026-11 backfill and still needs its steady-state review. The `.githooks/pre-commit` hook (enabled by `pnpm install`) runs `catalog build` and `plugin build` and stages their output when sources are staged; sandboxes, `--no-verify` and hookless clones still need the manual step.
@@ -31,7 +31,7 @@ Four tiers, each sized to one decision. Descend only as far as the task needs.
 
 For cross-catalogue progress and coverage, use `pnpm vcr tools status`; it combines documentation, this machine's installation, validation evidence and adapter maturity. Tool records and machine environment records remain the sources of truth. Run the command when the user asks about catalogue-wide progress, not on every session.
 
-1. Route: read `catalog/INDEX.md` whole (under 16 KB). One line per routable tool; unassessed candidates are in `catalog/CANDIDATES.md`.
+1. Route: read `catalog/INDEX.md` whole (under 16 KB). One line per routable tool; candidates are in `catalog/CANDIDATES.md`, and card-only leads in `catalog/LEADS.md`.
 2. Shortlist: `pnpm vcr tools info <id>` for two or three tools. Summary, use when, avoid when, pairs with, evidence.
 3. Commit: `pnpm vcr tools info <id> --full` loads the operating guide (`skills/<id>/SKILL.md`). One at a time.
 4. Do: `pnpm vcr tools examples <id>`, then open one example directory (or `vcr example create <id>` to copy it into a workspace).
@@ -54,7 +54,7 @@ Before opening a follow-up, check existing issues for duplicates. Keep each acti
 
 ## Repository map
 
-- `catalog/`: one record per tool under `tools/`, one per visual technique under `techniques/` (generated `TECHNIQUES.md`; `vcr techniques list|info`), retired records under `retired/`, generated `tools.json`, `INDEX.md` and `CANDIDATES.md`, vocabulary, `ASSESSMENT-BRIEF.md`, and every JSON Schema under `schemas/` (tools, briefs, beat sheet, findings, manifests, approvals, inspiration items, studio sessions).
+- `catalog/`: one record per tool under `tools/`, one per visual technique under `techniques/` (generated `TECHNIQUES.md`; `vcr techniques list|info`), retired records under `retired/`, generated `tools.json`, `INDEX.md`, `CANDIDATES.md` and `LEADS.md`, vocabulary, `ASSESSMENT-BRIEF.md`, and every JSON Schema under `schemas/` (tools, briefs, beat sheet, findings, manifests, approvals, inspiration items, studio sessions).
 - `environment/`: the maintainer's per-machine tool availability from `vcr doctor --record` (`pnpm doctor`). The only place installation is a fact for validation evidence; other machines record to `~/.vcr/environment/`.
 - `vcr.json`: marks this repository as a VCR workspace, so harness and workspace resolve to the same root (dev mode). See `vcr status`.
 - `packages/`: `cli` (the `vcr` command; bundled into `plugin/cli/vcr.mjs`), `timeline` (time types), `capture` (browser frame capture, driven by `vcr capture`; exports `openScenePage` and `settleFrame`), `lint` (layout checks on browser scenes, driven by `vcr lint`; reads safe zones from `references/typography/rules.json`), `studio-session` (the studio session folder contract shared by the CLI and the studio app: types, round transitions, cross-file checks; fixture session in `fixtures/`).
