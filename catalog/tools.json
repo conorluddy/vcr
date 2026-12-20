@@ -9467,7 +9467,7 @@
         "2026-11-27: Lead said version 5.0.0 and no macOS installer; the latest stable release is v4.4.2 (2025-10-04) and ships a Darwin-arm64 .pkg. 5.0.0 exists only as release candidates.",
         "2026-11-27: Licence is Apache-2.0 for repository-own files with many other open licences for bundled code; check LICENSE.md before redistributing."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
         "status": "validated",
