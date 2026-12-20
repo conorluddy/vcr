@@ -1,6 +1,6 @@
 ---
 name: ktx-software
-description: Create, validate, inspect and extract KTX2 GPU textures (UASTC or ETC1S) with the Khronos `ktx` CLI. Load when a 3D asset needs a compressed texture, or a KTX2 file must be checked.
+description: Create, validate, inspect and extract KTX2 GPU textures (UASTC or ETC1S) with the Khronos `ktx` CLI. Load when a 3D asset needs a compressed texture, or a KTX2 file must be checked; use meshoptimizer for geometry and gltf-transform to edit a glTF scene.
 ---
 
 # KTX-Software (`ktx`)
@@ -10,7 +10,8 @@ description: Create, validate, inspect and extract KTX2 GPU textures (UASTC or E
 ## Use cases and limits
 - Turn a PNG into a mipmapped KTX2 texture, then prove it is valid and round-trips. The fixture covers UASTC with sRGB RGBA at 256x256 only.
 - It compresses textures, not geometry (use `meshoptimizer`) and does not edit glTF scenes (use `gltf-transform`, whose KTX2 commands call this binary).
-- GPU decoding and photographic quality are untested.
+- Evidence covers `ktx` 4.4.2 on macOS arm64 only. Other platforms and versions, GPU decoding and photographic quality are untested.
+- Texture setup rules live in the materials pillar, not here: this fixture shows a colour texture encoded as sRGB (`MAT-TEXTURE-COLORSPACE`) with a full mip chain (`MAT-MIP-ANISO`). Both rules are advisory; run `vcr rules info <ID>` for what they check. Non-colour maps (normal, roughness) and GPU-side checks were not run.
 
 ## Capability map
 The unified `ktx` command groups [create, encode, extract, info, validate, transcode, compare and more](https://github.khronos.org/KTX-Software/ktxtools/ktx.html). Older tools (`toktx`, `ktx2check`, `ktxinfo`) are deprecated aliases. Libraries (`libktx`, `pyktx`, WebAssembly builds) are documented at the [project docs](https://github.khronos.org/KTX-Software/). VCR exercised `create --encode uastc`, `validate`, `info` and `extract` only; ETC1S was run once ad hoc and validated.
@@ -25,10 +26,9 @@ vcr doctor
 ## Smoke test
 ```text
 vcr example create ktx-software-roundtrip
-cd examples/ktx-software-roundtrip && ./run.sh
-# expect: ktx-software-roundtrip: OK
+examples/ktx-software-roundtrip/run.sh   # expect: ktx-software-roundtrip: OK
 ```
-First run downloads about 8 MB. Recorded: 9 levels, UASTC, sRGB, round-trip PSNR 54.5 dB.
+First run downloads about 8 MB. The script exits 0 only if validate reports `valid`, the header has 9 levels, UASTC and sRGB, and the level 0 round trip is within tolerance (recorded: PSNR 54.5 dB, max error 3; see `examples/ktx-software-roundtrip`). Only those outputs are recorded; ETC1S was run once ad hoc and is not in the script.
 
 ## Recipe
 ```text
