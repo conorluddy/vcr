@@ -25,11 +25,11 @@ Nothing to install. Rasterisation needs resvg (`skills/resvg`) or the capture ha
 ## Smoke test
 ```text
 vcr example create native-svg && (cd examples/native-svg && ./run.sh)
-# expect: native-svg: OK
+# expect: native-svg: OK   # static SVG rasterised by resvg; PNG hash and ffprobe metadata match expected/
 vcr example create svg-paper-collage && (cd examples/svg-paper-collage && ./run.sh)
-# expect: svg-paper-collage: OK (<fps> fps)   # fps varies; one recorded run was about 15
+# expect: svg-paper-collage: OK (<fps> fps)   # 90 frames, shuffled equals sequential, settles; fps varies, one recorded run was about 15
 ```
-Evidence: `native-svg` is a static file through resvg, no browser. `svg-paper-collage` is Chromium 156.0.8078.4 and Playwright 1.64.1 on macOS arm64: 90 frames at 1280x720, shuffled equals sequential, alpha at frame 0, last frames identical. The platform has no version of its own (`n/a`).
+Evidence: `native-svg` is a static file through resvg 0.47.0 and FFmpeg 8.0.1 on macOS arm64 (2026-10-26), no browser and no SVG animation. `svg-paper-collage` is Chromium 156.0.8078.4 and Playwright 1.64.1 on macOS arm64: 90 frames at 1280x720, shuffled equals sequential, alpha at frame 0, last frames identical. The platform has no version of its own (`n/a`).
 
 ## Static authoring
 - Always set `viewBox` and omit fixed `width`/`height` on the root unless the asset is a fixed-size card; resvg and browsers then scale cleanly.
