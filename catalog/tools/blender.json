@@ -74,7 +74,7 @@
   "notes": [
     "Not on PATH on macOS; use the app bundle executable. First native application spike planned in M0."
   ],
-  "documentation_status": "skill-verified",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
     "status": "validated",
