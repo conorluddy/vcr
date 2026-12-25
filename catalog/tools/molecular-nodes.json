@@ -1,0 +1,61 @@
+{
+  "id": "molecular-nodes",
+  "name": "Molecular Nodes",
+  "category": "A3. 3D rendering, shaders and effects",
+  "tier": "candidate",
+  "role": "Molecules and MD trajectories in Blender",
+  "official_url": "https://github.com/BradyAJohnston/MolecularNodes",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "3d-rendering",
+    "scientific-visualisation",
+    "model-loading"
+  ],
+  "notes": [
+    "2026-12-25: the README calls the Python API experimental and subject to change between versions. Molecule.fetch downloads structures, so keep the files in the project.",
+    "2026-12-25: needs Python 3.13 and bpy 5.2.x; PyPI lists macOS arm64 wheels for bpy 5.2.0 to 5.2.6 and no Intel macOS wheel for 5.x. Repeatability of Cycles output is unverified."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-25",
+  "source": "prospects/inbox/2026-12-19-discovery.md",
+  "summary": "Blender extension and Python package that imports PDB, AlphaFold, molecular-dynamics, oxDNA and density-map data, styles it with Geometry Nodes and renders it. The Python API drives Blender through the bpy module: snapshot() writes a still and animation() a frame range, with the scene frame stepping the trajectory.",
+  "use_when": [
+    "Need a cinematic 3D protein or a molecular-dynamics trajectory as motion",
+    "Already rendering in blender and the subject is molecular data it cannot import"
+  ],
+  "avoid_when": [
+    "Flat vector molecule stills: use xyzrender",
+    "Non-molecular 3D scenes: use blender directly"
+  ],
+  "pairs_with": [
+    "blender",
+    "xyzrender",
+    "ffmpeg-ffprobe"
+  ],
+  "license": "GPL-3.0-or-later",
+  "install": {
+    "macos": "uv pip install \"molecularnodes[bpy]\" (Python 3.13; Apple Silicon only)",
+    "check_command": "python3.13 -c \"import molecularnodes\""
+  },
+  "assessment": {
+    "date": "2026-12-25",
+    "assessed_by": "triage-routine",
+    "version_seen": "520.3.0 (PyPI; git tag v520.3.0)",
+    "last_release": "2026-11-23",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "GPL-3.0-or-later, 520.3.0 released 2026-11-23; the README lists test runs on Linux, macOS and Windows. The only assessed route to 3D molecular animation; pinned to one Blender minor version and a Python API marked experimental.",
+    "sources": [
+      "https://raw.githubusercontent.com/BradyAJohnston/MolecularNodes/HEAD/README.md",
+      "https://raw.githubusercontent.com/BradyAJohnston/MolecularNodes/HEAD/LICENSE",
+      "https://pypi.org/pypi/molecularnodes/json",
+      "https://pypi.org/pypi/bpy/json"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "libheif",
+  "name": "libheif",
+  "category": "A6. Image processing and colour",
+  "tier": "candidate",
+  "role": "HEIC and AVIF stills in and out",
+  "official_url": "https://github.com/strukturag/libheif",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "image-processing",
+    "image-sequence-processing"
+  ],
+  "notes": [
+    "2026-12-25: the Homebrew formula in the lead could not be checked because the site was unreachable, so the install line is unverified. Codecs depend on the build; run heif-enc --list-encoders, a flag taken from the lead.",
+    "2026-12-25: HEVC encoding uses x265 (GPL) or kvazaar (BSD) and HEVC may need patent licences; review before distributing HEIC. The project status notice says one developer maintains it with little funding and 89 security advisories were handled in 2026, so keep it current."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-25",
+  "source": "prospects/inbox/2026-12-20-discovery.md",
+  "summary": "HEIF and AVIF codec library with command-line tools: heif-dec turns HEIC photos into JPEG, PNG, TIFF, WebP or Y4M, heif-enc writes HEIC or AVIF stills, image sequences and MP4, and heif-info dumps file structure. Its distinguishing job is reading the HEIC files that phones produce.",
+  "use_when": [
+    "Supplied photos arrive as HEIC and a scene needs PNG or JPEG",
+    "Need HEIC output, which libavif and libwebp do not write"
+  ],
+  "avoid_when": [
+    "AVIF only: use libavif",
+    "SDR plus HDR gain-map JPEG: use libultrahdr"
+  ],
+  "pairs_with": [
+    "libvips",
+    "imagemagick",
+    "exiftool"
+  ],
+  "license": "LGPL-3.0 (library); MIT (command-line sample applications); codec libraries carry their own licences",
+  "install": {
+    "macos": "brew install libheif (unverified)",
+    "check_command": "command -v heif-info"
+  },
+  "assessment": {
+    "date": "2026-12-25",
+    "assessed_by": "triage-routine",
+    "version_seen": "1.23.7 (git tag v1.23.7)",
+    "last_release": "2026-10-26 (tag commit date)",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "LGPL-3.0 library with MIT tools, v1.23.7 tagged 2026-10-26. No catalogued record covers HEIC, a common format for supplied photos; codec licences and patents need review before any HEIC delivery.",
+    "sources": [
+      "https://raw.githubusercontent.com/strukturag/libheif/HEAD/README.md",
+      "https://raw.githubusercontent.com/strukturag/libheif/HEAD/COPYING",
+      "https://github.com/strukturag/libheif"
+    ]
+  }
+}

@@ -6907,6 +6907,65 @@
       "source": "specifications/vcr-prd.md#appendix-a"
     },
     {
+      "id": "git-sim",
+      "name": "git-sim",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "Commit-graph pictures of one Git command",
+      "official_url": "https://github.com/initialcommit-com/git-sim",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "diagram-generation",
+        "vector-authoring"
+      ],
+      "notes": [
+        "2026-12-25: the default output is an interactive HTML page opened in a viewer hosted at initialcommit.com. For unattended use pass --img-format svg or png with -d, or --open-in local; whether other paths contact the network was not fully checked.",
+        "2026-12-25: output depends on the state of the repository it runs in, so keep a fixture repository. The core package also installs an MCP server and a Claude Code hook command, which VCR does not need."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-25",
+      "source": "prospects/inbox/2026-12-20-discovery.md",
+      "summary": "Python CLI that draws what a Git command such as merge, rebase or reset would do to a repository, as a commit graph in SVG, PNG, JPEG or HTML. With --animate it renders MP4 or WebM through Manim. It shows a single operation, where gource shows a whole history.",
+      "use_when": [
+        "Developer explainer that must show one merge, rebase or reset on the commit graph",
+        "Need the graph as SVG to animate in a scene instead of drawing it by hand in manim-community"
+      ],
+      "avoid_when": [
+        "Visualising a whole project history over time: use gource",
+        "Generic graphs unrelated to Git: use graphviz or d2"
+      ],
+      "pairs_with": [
+        "manim-community",
+        "svg",
+        "resvg"
+      ],
+      "license": "GPL-2.0",
+      "install": {
+        "macos": "uv tool install git-sim (Python 3.10 or later); --animate needs git-sim[extras] and Manim system packages",
+        "check_command": "git-sim --help"
+      },
+      "assessment": {
+        "date": "2026-12-25",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.4.0 (PyPI; git tag v0.4.0)",
+        "last_release": "2026-10-10",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "GPL-2.0, 0.4.0 released 2026-10-10. The README documents static SVG and PNG output and a flag that stops files opening, so an agent can drive it; no catalogued tool draws a single Git operation.",
+        "sources": [
+          "https://raw.githubusercontent.com/initialcommit-com/git-sim/HEAD/README.md",
+          "https://raw.githubusercontent.com/initialcommit-com/git-sim/HEAD/LICENSE",
+          "https://pypi.org/pypi/git-sim/json"
+        ]
+      }
+    },
+    {
       "id": "gl-react",
       "name": "gl-react",
       "category": "A3. 3D rendering, shaders and effects",
@@ -9725,6 +9784,65 @@
         ]
       },
       "skill": "skills/libavif/SKILL.md"
+    },
+    {
+      "id": "libheif",
+      "name": "libheif",
+      "category": "A6. Image processing and colour",
+      "tier": "candidate",
+      "role": "HEIC and AVIF stills in and out",
+      "official_url": "https://github.com/strukturag/libheif",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "image-processing",
+        "image-sequence-processing"
+      ],
+      "notes": [
+        "2026-12-25: the Homebrew formula in the lead could not be checked because the site was unreachable, so the install line is unverified. Codecs depend on the build; run heif-enc --list-encoders, a flag taken from the lead.",
+        "2026-12-25: HEVC encoding uses x265 (GPL) or kvazaar (BSD) and HEVC may need patent licences; review before distributing HEIC. The project status notice says one developer maintains it with little funding and 89 security advisories were handled in 2026, so keep it current."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-25",
+      "source": "prospects/inbox/2026-12-20-discovery.md",
+      "summary": "HEIF and AVIF codec library with command-line tools: heif-dec turns HEIC photos into JPEG, PNG, TIFF, WebP or Y4M, heif-enc writes HEIC or AVIF stills, image sequences and MP4, and heif-info dumps file structure. Its distinguishing job is reading the HEIC files that phones produce.",
+      "use_when": [
+        "Supplied photos arrive as HEIC and a scene needs PNG or JPEG",
+        "Need HEIC output, which libavif and libwebp do not write"
+      ],
+      "avoid_when": [
+        "AVIF only: use libavif",
+        "SDR plus HDR gain-map JPEG: use libultrahdr"
+      ],
+      "pairs_with": [
+        "libvips",
+        "imagemagick",
+        "exiftool"
+      ],
+      "license": "LGPL-3.0 (library); MIT (command-line sample applications); codec libraries carry their own licences",
+      "install": {
+        "macos": "brew install libheif (unverified)",
+        "check_command": "command -v heif-info"
+      },
+      "assessment": {
+        "date": "2026-12-25",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.23.7 (git tag v1.23.7)",
+        "last_release": "2026-10-26 (tag commit date)",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "LGPL-3.0 library with MIT tools, v1.23.7 tagged 2026-10-26. No catalogued record covers HEIC, a common format for supplied photos; codec licences and patents need review before any HEIC delivery.",
+        "sources": [
+          "https://raw.githubusercontent.com/strukturag/libheif/HEAD/README.md",
+          "https://raw.githubusercontent.com/strukturag/libheif/HEAD/COPYING",
+          "https://github.com/strukturag/libheif"
+        ]
+      }
     },
     {
       "id": "libopenmpt",
@@ -12628,6 +12746,67 @@
       "checked_at": null,
       "source": "specifications/vcr-prd.md#appendix-a",
       "skill": "skills/mo-js/SKILL.md"
+    },
+    {
+      "id": "molecular-nodes",
+      "name": "Molecular Nodes",
+      "category": "A3. 3D rendering, shaders and effects",
+      "tier": "candidate",
+      "role": "Molecules and MD trajectories in Blender",
+      "official_url": "https://github.com/BradyAJohnston/MolecularNodes",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "3d-rendering",
+        "scientific-visualisation",
+        "model-loading"
+      ],
+      "notes": [
+        "2026-12-25: the README calls the Python API experimental and subject to change between versions. Molecule.fetch downloads structures, so keep the files in the project.",
+        "2026-12-25: needs Python 3.13 and bpy 5.2.x; PyPI lists macOS arm64 wheels for bpy 5.2.0 to 5.2.6 and no Intel macOS wheel for 5.x. Repeatability of Cycles output is unverified."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-25",
+      "source": "prospects/inbox/2026-12-19-discovery.md",
+      "summary": "Blender extension and Python package that imports PDB, AlphaFold, molecular-dynamics, oxDNA and density-map data, styles it with Geometry Nodes and renders it. The Python API drives Blender through the bpy module: snapshot() writes a still and animation() a frame range, with the scene frame stepping the trajectory.",
+      "use_when": [
+        "Need a cinematic 3D protein or a molecular-dynamics trajectory as motion",
+        "Already rendering in blender and the subject is molecular data it cannot import"
+      ],
+      "avoid_when": [
+        "Flat vector molecule stills: use xyzrender",
+        "Non-molecular 3D scenes: use blender directly"
+      ],
+      "pairs_with": [
+        "blender",
+        "xyzrender",
+        "ffmpeg-ffprobe"
+      ],
+      "license": "GPL-3.0-or-later",
+      "install": {
+        "macos": "uv pip install \"molecularnodes[bpy]\" (Python 3.13; Apple Silicon only)",
+        "check_command": "python3.13 -c \"import molecularnodes\""
+      },
+      "assessment": {
+        "date": "2026-12-25",
+        "assessed_by": "triage-routine",
+        "version_seen": "520.3.0 (PyPI; git tag v520.3.0)",
+        "last_release": "2026-11-23",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "GPL-3.0-or-later, 520.3.0 released 2026-11-23; the README lists test runs on Linux, macOS and Windows. The only assessed route to 3D molecular animation; pinned to one Blender minor version and a Python API marked experimental.",
+        "sources": [
+          "https://raw.githubusercontent.com/BradyAJohnston/MolecularNodes/HEAD/README.md",
+          "https://raw.githubusercontent.com/BradyAJohnston/MolecularNodes/HEAD/LICENSE",
+          "https://pypi.org/pypi/molecularnodes/json",
+          "https://pypi.org/pypi/bpy/json"
+        ]
+      }
     },
     {
       "id": "montreal-forced-aligner",
@@ -19382,6 +19561,65 @@
       "skill": "skills/rubber-band/SKILL.md"
     },
     {
+      "id": "satellite-js",
+      "name": "satellite.js",
+      "category": "A11. Maps and geodata",
+      "tier": "candidate",
+      "role": "Satellite positions from orbital elements at a given time",
+      "official_url": "https://github.com/shashwatak/satellite-js",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "geospatial",
+        "math-utilities"
+      ],
+      "notes": [
+        "2026-12-25: SGP4 accuracy falls with distance from the element-set epoch; store the TLE or OMM text with the project and do not present positions as precise. The package is ESM only and also ships a WASM bulk propagator, which was not assessed."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-25",
+      "source": "prospects/inbox/2026-12-19-discovery.md",
+      "summary": "JavaScript SGP4/SDP4 propagator. Given a TLE or OMM element set and a time, it returns inertial, Earth-fixed and geodetic positions plus look angles. It computes numbers only; the scene draws them. Position is a function of the time passed in, which suits seekable orbit arcs and ground tracks.",
+      "use_when": [
+        "A globe or map scene must show where a real satellite is at frame time; three-globe only draws given points",
+        "Need orbit data in a browser or Node scene without the full cesiumjs engine"
+      ],
+      "avoid_when": [
+        "Sun, Moon, planets or stars: use skyfield",
+        "A complete time-dynamic globe with terrain: use cesiumjs"
+      ],
+      "pairs_with": [
+        "three-globe",
+        "deck-gl",
+        "three-js",
+        "d3"
+      ],
+      "license": "MIT",
+      "install": {
+        "macos": "pnpm add satellite.js",
+        "check_command": "node --input-type=module -e \"await import('satellite.js')\""
+      },
+      "assessment": {
+        "date": "2026-12-25",
+        "assessed_by": "triage-routine",
+        "version_seen": "7.2.0 (npm)",
+        "last_release": "2026-11-11",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 7.2.0 on npm 2026-11-11. The README documents propagation from minutes since epoch or a Date, so frame time can drive it; no catalogued tool computes orbits as a small library.",
+        "sources": [
+          "https://raw.githubusercontent.com/shashwatak/satellite-js/HEAD/README.md",
+          "https://raw.githubusercontent.com/shashwatak/satellite-js/HEAD/LICENSE.md",
+          "https://registry.npmjs.org/satellite.js"
+        ]
+      }
+    },
+    {
       "id": "satori",
       "name": "Satori",
       "category": "A4. Vector, typography, diagrams and stills",
@@ -19454,6 +19692,65 @@
       "checked_at": null,
       "source": "specifications/vcr-prd.md#appendix-a",
       "skill": "skills/satori/SKILL.md"
+    },
+    {
+      "id": "schemdraw",
+      "name": "Schemdraw",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "Electrical circuit schematics from Python",
+      "official_url": "https://github.com/cdelker/schemdraw",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "diagram-generation",
+        "vector-authoring"
+      ],
+      "notes": [
+        "2026-12-25: the 0.23 source defaults to the Matplotlib backend; call schemdraw.use(\"svg\") for the native one, which saves SVG only. SVG label metrics without the svgmath extra are unverified.",
+        "2026-12-25: the documentation site was unreachable; the README and the 0.23 source package were read instead."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-25",
+      "source": "prospects/inbox/2026-12-20-discovery.md",
+      "summary": "Python package that draws circuit schematics by placing elements one after another in code, and also makes digital timing diagrams, state machines and flowcharts. It writes SVG natively, or other formats through Matplotlib. Because placement is sequential code, a circuit can be redrawn with one more element per step.",
+      "use_when": [
+        "Need a circuit with real component symbols; d2, graphviz and pikchr only offer boxes and arrows",
+        "Need a digital timing diagram as SVG for a scene"
+      ],
+      "avoid_when": [
+        "General flowcharts or architecture diagrams: use d2 or mermaid-cli",
+        "Diagrams derived from mathematical statements: use penrose"
+      ],
+      "pairs_with": [
+        "resvg",
+        "svgo",
+        "svg"
+      ],
+      "license": "MIT",
+      "install": {
+        "macos": "uv pip install schemdraw (add [matplotlib] or [svgmath] as needed)",
+        "check_command": "python3 -c \"import schemdraw\""
+      },
+      "assessment": {
+        "date": "2026-12-25",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.23 (PyPI; git tag 0.23)",
+        "last_release": "2026-05-29",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 0.23 released 2026-05-29. No catalogued tool draws circuit symbols, and the SVG backend needs no extra package according to the PyPI metadata.",
+        "sources": [
+          "https://raw.githubusercontent.com/cdelker/schemdraw/HEAD/README.md",
+          "https://raw.githubusercontent.com/cdelker/schemdraw/HEAD/LICENSE.txt",
+          "https://pypi.org/pypi/schemdraw/json"
+        ]
+      }
     },
     {
       "id": "scrcpy",
@@ -19945,6 +20242,64 @@
       "skill": "skills/shikijs-magic-move/SKILL.md"
     },
     {
+      "id": "silero-vad",
+      "name": "Silero VAD",
+      "category": "A9. Audio, music and speech",
+      "tier": "candidate",
+      "role": "Speech start and end times without a transcript",
+      "official_url": "https://github.com/snakers4/silero-vad",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "audio"
+      ],
+      "notes": [
+        "2026-12-25: the lead suggests the onnx-cpu extra avoids PyTorch, but PyPI metadata for 6.3 lists torch as a required dependency and the package imports it at load. The ONNX files ship in the package, so a torch-free wrapper would be custom work.",
+        "2026-12-25: span boundaries depend on threshold and silence settings, so record them. Agreement between the TorchScript and ONNX models is unverified."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-25",
+      "source": "prospects/inbox/2026-12-20-discovery.md",
+      "summary": "Pre-trained voice activity detector with a Python API: get_speech_timestamps() takes 8 or 16 kHz mono samples and returns the start and end of each speech span. The model of about 2 MB ships in the package. It answers where someone is speaking without transcribing.",
+      "use_when": [
+        "Duck music or place cuts on speech where a loudness threshold, as in auto-editor, would misfire",
+        "Check caption timing against the voice before paying for whisperx alignment"
+      ],
+      "avoid_when": [
+        "Need the words or word timings: use whisper-cpp or whisperx",
+        "Only shifting an existing SRT to match speech: use ffsubsync"
+      ],
+      "pairs_with": [
+        "ffmpeg-ffprobe",
+        "auto-editor",
+        "pysubs2"
+      ],
+      "license": "MIT (code and bundled models, per the repository licence)",
+      "install": {
+        "macos": "uv pip install silero-vad (pulls in PyTorch)",
+        "check_command": "python3 -c \"import silero_vad\""
+      },
+      "assessment": {
+        "date": "2026-12-25",
+        "assessed_by": "triage-routine",
+        "version_seen": "6.3 (PyPI; git tag v6.3)",
+        "last_release": "2026-11-23",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 6.3 released 2026-11-23, models bundled and no telemetry claimed in the README. Gives speech spans as data, which loudness cutters and transcribers do not offer directly; the PyTorch dependency is heavy for the job.",
+        "sources": [
+          "https://raw.githubusercontent.com/snakers4/silero-vad/HEAD/README.md",
+          "https://raw.githubusercontent.com/snakers4/silero-vad/HEAD/LICENSE",
+          "https://pypi.org/pypi/silero-vad/json"
+        ]
+      }
+    },
+    {
       "id": "skia-canvas",
       "name": "skia-canvas",
       "category": "A1. Creative coding and 2D",
@@ -20017,6 +20372,66 @@
       "checked_at": null,
       "source": "prospects/inbox/2026-11-26-discovery.md",
       "skill": "skills/skia-canvas/SKILL.md"
+    },
+    {
+      "id": "skyfield",
+      "name": "Skyfield",
+      "category": "A11. Maps and geodata",
+      "tier": "candidate",
+      "role": "Sun, Moon, planet and star positions for any time and place",
+      "official_url": "https://github.com/skyfielders/python-skyfield",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "geospatial",
+        "math-utilities"
+      ],
+      "notes": [
+        "2026-12-25: planet positions need a JPL ephemeris file such as de421.bsp, which load() downloads when missing; keep a copy in the project. Time-scale tables are bundled in 1.55 and used by default, so the lead's note that they download on first call applies only to builtin=False.",
+        "2026-12-25: the documentation site was unreachable; the PyPI description and the 1.55 source package were read instead. The licence of the JPL ephemeris files was not checked."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-25",
+      "source": "prospects/inbox/2026-12-19-discovery.md",
+      "summary": "Pure-Python astronomy library that returns apparent positions of the Sun, Moon, planets, stars and Earth satellites for a chosen time and observer. It produces numbers for sky charts, day-night terminators, sun paths and planet motion; a separate tool draws them. NumPy is its only binary dependency.",
+      "use_when": [
+        "A scene needs true Sun, Moon or planet positions for a date, not an artistic guess",
+        "Baking sky or terminator data to JSON for a globe, map or chart scene"
+      ],
+      "avoid_when": [
+        "Only artificial satellites, inside a JavaScript scene: use satellite-js",
+        "Drawing the map itself: use cartopy or d3"
+      ],
+      "pairs_with": [
+        "cartopy",
+        "drawsvg",
+        "manim-community",
+        "three-globe"
+      ],
+      "license": "MIT (code); JPL ephemeris files not reviewed",
+      "install": {
+        "macos": "uv pip install skyfield",
+        "check_command": "python3 -c \"import skyfield\""
+      },
+      "assessment": {
+        "date": "2026-12-25",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.55 (PyPI; git tag 1.55)",
+        "last_release": "2026-08-07",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 1.55 released 2026-08-07 with commits to 2026-09-28. No catalogued tool computes where the Sun or a planet is; the ephemeris must be vendored for offline, repeatable runs.",
+        "sources": [
+          "https://pypi.org/pypi/skyfield/json",
+          "https://raw.githubusercontent.com/skyfielders/python-skyfield/HEAD/LICENSE",
+          "https://github.com/skyfielders/python-skyfield"
+        ]
+      }
     },
     {
       "id": "sonic-annotator",
@@ -24532,6 +24947,67 @@
         ]
       },
       "skill": "skills/whisperx/SKILL.md"
+    },
+    {
+      "id": "xyzrender",
+      "name": "xyzrender",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "Molecular structures to vector SVG",
+      "official_url": "https://github.com/aligfellow/xyzrender",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "scientific-visualisation",
+        "diagram-generation",
+        "vector-authoring",
+        "gif-encoding"
+      ],
+      "notes": [
+        "2026-12-25: built-in animation is GIF only. The Python render() takes orient=False to suppress auto-orientation; a per-frame rotation loop through that API is unverified.",
+        "2026-12-25: documentation site was unreachable, so the CLI and API were read from the README and the 0.4.1 source package. PyPI has 0.4.1 while the newest git tag seen was v0.4.0."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-25",
+      "source": "prospects/inbox/2026-12-19-discovery.md",
+      "summary": "Python CLI and library that draws molecules and proteins from XYZ, SDF, PDB, mmCIF, CIF, cube and quantum-chemistry files as vector SVG, plus PNG, PDF, TIFF and GIF. It infers bonds and orientation from the geometry, so one command gives a labelled, depth-cued structure with no viewer setup.",
+      "use_when": [
+        "Need a molecule or protein as editable vector art; graphviz and penrose know nothing of atoms and bonds",
+        "Need orbitals, surfaces or bond labels in a flat 2D style rather than a path-traced one"
+      ],
+      "avoid_when": [
+        "Cinematic 3D molecules or molecular-dynamics motion: use molecular-nodes",
+        "Abstract node-and-edge diagrams: use graphviz or d2"
+      ],
+      "pairs_with": [
+        "resvg",
+        "svgo",
+        "svg"
+      ],
+      "license": "MIT",
+      "install": {
+        "macos": "uv tool install xyzrender (Python 3.10 or later)",
+        "check_command": "xyzrender --help"
+      },
+      "assessment": {
+        "date": "2026-12-25",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.4.1 (PyPI)",
+        "last_release": "2026-12-17",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 0.4.1 on PyPI 2026-12-17 and commits to 2026-12-25. Fills the chemistry gap with SVG that existing raster steps accept; young 0.x API, and no frame-sequence output is documented.",
+        "sources": [
+          "https://raw.githubusercontent.com/aligfellow/xyzrender/HEAD/README.md",
+          "https://raw.githubusercontent.com/aligfellow/xyzrender/HEAD/LICENSE",
+          "https://pypi.org/pypi/xyzrender/json"
+        ]
+      }
     },
     {
       "id": "zpup",
