@@ -6919,7 +6919,7 @@
         "vector-authoring"
       ],
       "notes": [
-        "2026-12-25: the default output is an interactive HTML page opened in a viewer hosted at initialcommit.com. For unattended use pass --img-format svg or png with -d, or --open-in local; whether other paths contact the network was not fully checked.",
+        "2026-12-25: the default output is an interactive HTML page opened in a viewer hosted at initialcommit.com. For unattended use pass --img-format svg or png together with -d, which stops anything opening; --open-in local only avoids the hosted viewer and still opens a browser. Whether other paths contact the network was not fully checked.",
         "2026-12-25: output depends on the state of the repository it runs in, so keep a fixture repository. The core package also installs an MCP server and a Claude Code hook command, which VCR does not need."
       ],
       "documentation_status": "listed-in-prd",
@@ -19706,7 +19706,8 @@
         "vector-authoring"
       ],
       "notes": [
-        "2026-12-25: the 0.23 source defaults to the Matplotlib backend; call schemdraw.use(\"svg\") for the native one, which saves SVG only. SVG label metrics without the svgmath extra are unverified.",
+        "2026-12-25: the 0.23 source uses the Matplotlib backend when Matplotlib is importable and native SVG otherwise, so the default varies by machine; call schemdraw.use(\"svg\") to pin SVG, which saves SVG only. SVG label metrics without the svgmath extra are unverified.",
+        "2026-12-25: Drawing defaults to show=True, which opens the result in a desktop viewer; pass show=False for unattended runs.",
         "2026-12-25: the documentation site was unreachable; the README and the 0.23 source package were read instead."
       ],
       "documentation_status": "listed-in-prd",
@@ -20254,7 +20255,8 @@
       ],
       "notes": [
         "2026-12-25: the lead suggests the onnx-cpu extra avoids PyTorch, but PyPI metadata for 6.3 lists torch as a required dependency and the package imports it at load. The ONNX files ship in the package, so a torch-free wrapper would be custom work.",
-        "2026-12-25: span boundaries depend on threshold and silence settings, so record them. Agreement between the TorchScript and ONNX models is unverified."
+        "2026-12-25: span boundaries depend on threshold and silence settings, so record them. Agreement between the TorchScript and ONNX models is unverified.",
+        "2026-12-25: with return_seconds=True the 6.3 source rounds to one decimal place by default; raise time_resolution, or divide sample indices by the rate, for frame-accurate cuts."
       ],
       "documentation_status": "listed-in-prd",
       "installation_status": "unknown",
@@ -20265,7 +20267,7 @@
       "adapter_maturity": "none",
       "checked_at": "2026-12-25",
       "source": "prospects/inbox/2026-12-20-discovery.md",
-      "summary": "Pre-trained voice activity detector with a Python API: get_speech_timestamps() takes 8 or 16 kHz mono samples and returns the start and end of each speech span. The model of about 2 MB ships in the package. It answers where someone is speaking without transcribing.",
+      "summary": "Pre-trained voice activity detector with a Python API: get_speech_timestamps() takes 8 or 16 kHz mono samples and returns the start and end of each speech span, in samples unless return_seconds=True. The model of about 2 MB ships in the package. It answers where someone is speaking without transcribing.",
       "use_when": [
         "Duck music or place cuts on speech where a loudness threshold, as in auto-editor, would misfire",
         "Check caption timing against the voice before paying for whisperx alignment"
@@ -20398,14 +20400,14 @@
       "adapter_maturity": "none",
       "checked_at": "2026-12-25",
       "source": "prospects/inbox/2026-12-19-discovery.md",
-      "summary": "Pure-Python astronomy library that returns apparent positions of the Sun, Moon, planets, stars and Earth satellites for a chosen time and observer. It produces numbers for sky charts, day-night terminators, sun paths and planet motion; a separate tool draws them. NumPy is its only binary dependency.",
+      "summary": "Pure-Python astronomy library that returns apparent positions of the Sun, Moon, planets, stars and Earth satellites for a chosen time and observer. It produces numbers for sky charts, day-night terminators, sun paths and planet motion; a separate tool draws them. Compiled dependencies are NumPy and sgp4.",
       "use_when": [
-        "A scene needs true Sun, Moon or planet positions for a date, not an artistic guess",
-        "Baking sky or terminator data to JSON for a globe, map or chart scene"
+        "A scene needs planet, star or Moon positions, or rise and set times, for a real date and place",
+        "Baking sky-chart or sun-path data to JSON for a chart, globe or map scene"
       ],
       "avoid_when": [
         "Only artificial satellites, inside a JavaScript scene: use satellite-js",
-        "Drawing the map itself: use cartopy or d3"
+        "Only a day-night terminator on a map: cartopy draws it with its Nightshade feature"
       ],
       "pairs_with": [
         "cartopy",
@@ -20425,11 +20427,12 @@
         "last_release": "2026-08-07",
         "maintenance": "active",
         "verdict": "keep",
-        "rationale": "MIT, 1.55 released 2026-08-07 with commits to 2026-09-28. No catalogued tool computes where the Sun or a planet is; the ephemeris must be vendored for offline, repeatable runs.",
+        "rationale": "MIT, 1.55 released 2026-08-07 with commits to 2026-09-28. Adds planet, star and observer-based positions; cartopy covers only the night side of a map. The ephemeris must be vendored for offline, repeatable runs.",
         "sources": [
           "https://pypi.org/pypi/skyfield/json",
           "https://raw.githubusercontent.com/skyfielders/python-skyfield/HEAD/LICENSE",
-          "https://github.com/skyfielders/python-skyfield"
+          "https://github.com/skyfielders/python-skyfield",
+          "https://pypi.org/pypi/cartopy/json"
         ]
       }
     },

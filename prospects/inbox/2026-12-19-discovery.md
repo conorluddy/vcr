@@ -80,7 +80,7 @@ This run went after areas earlier digests had not covered: molecular graphics, s
 
 ### Skyfield (`skyfield`) — worth cataloguing
 - [x] triage: assess
-  MIT, 1.55. Computes Sun, Moon and planet positions, which nothing catalogued does; the ephemeris file must be vendored.
+  MIT, 1.55. Adds planet, star and observer-based positions; `cartopy` covers only the night side of a map. The ephemeris file must be vendored.
 - URL: https://github.com/skyfielders/python-skyfield (docs https://rhodesmill.org/skyfield/)
 - Role: pure-Python astronomy library for apparent positions of the Sun, Moon, planets, stars and Earth satellites, plus rise and set, phases, eclipses and alt/az from any place on Earth. It is the data source for sky charts, day and night terminators, sun paths and planet-motion explainers.
 - Category: A11. Maps and geodata

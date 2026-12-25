@@ -23,14 +23,14 @@
   "adapter_maturity": "none",
   "checked_at": "2026-12-25",
   "source": "prospects/inbox/2026-12-19-discovery.md",
-  "summary": "Pure-Python astronomy library that returns apparent positions of the Sun, Moon, planets, stars and Earth satellites for a chosen time and observer. It produces numbers for sky charts, day-night terminators, sun paths and planet motion; a separate tool draws them. NumPy is its only binary dependency.",
+  "summary": "Pure-Python astronomy library that returns apparent positions of the Sun, Moon, planets, stars and Earth satellites for a chosen time and observer. It produces numbers for sky charts, day-night terminators, sun paths and planet motion; a separate tool draws them. Compiled dependencies are NumPy and sgp4.",
   "use_when": [
-    "A scene needs true Sun, Moon or planet positions for a date, not an artistic guess",
-    "Baking sky or terminator data to JSON for a globe, map or chart scene"
+    "A scene needs planet, star or Moon positions, or rise and set times, for a real date and place",
+    "Baking sky-chart or sun-path data to JSON for a chart, globe or map scene"
   ],
   "avoid_when": [
     "Only artificial satellites, inside a JavaScript scene: use satellite-js",
-    "Drawing the map itself: use cartopy or d3"
+    "Only a day-night terminator on a map: cartopy draws it with its Nightshade feature"
   ],
   "pairs_with": [
     "cartopy",
@@ -50,11 +50,12 @@
     "last_release": "2026-08-07",
     "maintenance": "active",
     "verdict": "keep",
-    "rationale": "MIT, 1.55 released 2026-08-07 with commits to 2026-09-28. No catalogued tool computes where the Sun or a planet is; the ephemeris must be vendored for offline, repeatable runs.",
+    "rationale": "MIT, 1.55 released 2026-08-07 with commits to 2026-09-28. Adds planet, star and observer-based positions; cartopy covers only the night side of a map. The ephemeris must be vendored for offline, repeatable runs.",
     "sources": [
       "https://pypi.org/pypi/skyfield/json",
       "https://raw.githubusercontent.com/skyfielders/python-skyfield/HEAD/LICENSE",
-      "https://github.com/skyfielders/python-skyfield"
+      "https://github.com/skyfielders/python-skyfield",
+      "https://pypi.org/pypi/cartopy/json"
     ]
   }
 }

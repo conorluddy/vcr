@@ -11,7 +11,8 @@
   ],
   "notes": [
     "2026-12-25: the lead suggests the onnx-cpu extra avoids PyTorch, but PyPI metadata for 6.3 lists torch as a required dependency and the package imports it at load. The ONNX files ship in the package, so a torch-free wrapper would be custom work.",
-    "2026-12-25: span boundaries depend on threshold and silence settings, so record them. Agreement between the TorchScript and ONNX models is unverified."
+    "2026-12-25: span boundaries depend on threshold and silence settings, so record them. Agreement between the TorchScript and ONNX models is unverified.",
+    "2026-12-25: with return_seconds=True the 6.3 source rounds to one decimal place by default; raise time_resolution, or divide sample indices by the rate, for frame-accurate cuts."
   ],
   "documentation_status": "listed-in-prd",
   "installation_status": "unknown",
@@ -22,7 +23,7 @@
   "adapter_maturity": "none",
   "checked_at": "2026-12-25",
   "source": "prospects/inbox/2026-12-20-discovery.md",
-  "summary": "Pre-trained voice activity detector with a Python API: get_speech_timestamps() takes 8 or 16 kHz mono samples and returns the start and end of each speech span. The model of about 2 MB ships in the package. It answers where someone is speaking without transcribing.",
+  "summary": "Pre-trained voice activity detector with a Python API: get_speech_timestamps() takes 8 or 16 kHz mono samples and returns the start and end of each speech span, in samples unless return_seconds=True. The model of about 2 MB ships in the package. It answers where someone is speaking without transcribing.",
   "use_when": [
     "Duck music or place cuts on speech where a loudness threshold, as in auto-editor, would misfire",
     "Check caption timing against the voice before paying for whisperx alignment"
