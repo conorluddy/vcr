@@ -1,0 +1,59 @@
+{
+  "id": "satellite-js",
+  "name": "satellite.js",
+  "category": "A11. Maps and geodata",
+  "tier": "candidate",
+  "role": "Satellite positions from orbital elements at a given time",
+  "official_url": "https://github.com/shashwatak/satellite-js",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "geospatial",
+    "math-utilities"
+  ],
+  "notes": [
+    "2026-12-25: SGP4 accuracy falls with distance from the element-set epoch; store the TLE or OMM text with the project and do not present positions as precise. The package is ESM only and also ships a WASM bulk propagator, which was not assessed."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-25",
+  "source": "prospects/inbox/2026-12-19-discovery.md",
+  "summary": "JavaScript SGP4/SDP4 propagator. Given a TLE or OMM element set and a time, it returns inertial, Earth-fixed and geodetic positions plus look angles. It computes numbers only; the scene draws them. Position is a function of the time passed in, which suits seekable orbit arcs and ground tracks.",
+  "use_when": [
+    "A globe or map scene must show where a real satellite is at frame time; three-globe only draws given points",
+    "Need orbit data in a browser or Node scene without the full cesiumjs engine"
+  ],
+  "avoid_when": [
+    "Sun, Moon, planets or stars: use skyfield",
+    "A complete time-dynamic globe with terrain: use cesiumjs"
+  ],
+  "pairs_with": [
+    "three-globe",
+    "deck-gl",
+    "three-js",
+    "d3"
+  ],
+  "license": "MIT",
+  "install": {
+    "macos": "pnpm add satellite.js",
+    "check_command": "node --input-type=module -e \"await import('satellite.js')\""
+  },
+  "assessment": {
+    "date": "2026-12-25",
+    "assessed_by": "triage-routine",
+    "version_seen": "7.2.0 (npm)",
+    "last_release": "2026-11-11",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, 7.2.0 on npm 2026-11-11. The README documents propagation from minutes since epoch or a Date, so frame time can drive it; no catalogued tool computes orbits as a small library.",
+    "sources": [
+      "https://raw.githubusercontent.com/shashwatak/satellite-js/HEAD/README.md",
+      "https://raw.githubusercontent.com/shashwatak/satellite-js/HEAD/LICENSE.md",
+      "https://registry.npmjs.org/satellite.js"
+    ]
+  }
+}

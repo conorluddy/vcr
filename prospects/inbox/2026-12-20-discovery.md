@@ -15,7 +15,8 @@ The topic searches for this run were thin, so most leads came from checking well
 ## Leads
 
 ### Schemdraw (`schemdraw`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 0.23. Draws circuit symbols and timing diagrams to SVG; catalogued diagram tools offer only boxes and arrows.
 - URL: https://github.com/cdelker/schemdraw (docs https://schemdraw.readthedocs.io)
 - Role: Python package that draws electrical circuit schematics from code and writes them to SVG (`with schemdraw.Drawing(file='schematic.svg') as d: elm.Resistor().label('100KΩ') …`). The README says it also draws digital timing diagrams, state machine diagrams and flowcharts, and has symbols for opamps and signal-processing blocks.
 - Category: A4. Vector, typography, diagrams and stills
@@ -30,7 +31,8 @@ The topic searches for this run were thin, so most leads came from checking well
 - Found via: direct check by name after the `circuit-diagram` and `timing-diagram` topic searches returned nothing usable
 
 ### Silero VAD (`silero-vad`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 6.3, model bundled. Speech spans without a transcript for ducking and cuts; needs PyTorch even with the ONNX extra.
 - URL: https://github.com/snakers4/silero-vad
 - Role: small pre-trained voice activity detector. `get_speech_timestamps(wav, model, return_seconds=True)` returns the start and end of each speech span in an audio file, which is what cutting on speech, ducking music under narration and checking caption timing against the voice track need.
 - Category: A9. Audio, music and speech
@@ -45,7 +47,8 @@ The topic searches for this run were thin, so most leads came from checking well
 - Found via: GitHub topic search `voice-activity-detection` (the well-known project behind several of the results)
 
 ### Marp CLI (`marp-cli`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 4.5.1. Slide stills from Markdown through a browser; `satori`, `typst` and `plutobook` already set title cards. Revisit when the roadmap names a slide-deck or Markdown storyboard output.
 - URL: https://github.com/marp-team/marp-cli (site https://marp.app)
 - Role: CLI that turns a Markdown slide deck into HTML, PDF, PPTX or one image per slide (`marp --images png slide-deck.md`), styled by CSS themes.
 - Category: A4. Vector, typography, diagrams and stills
@@ -60,7 +63,8 @@ The topic searches for this run were thin, so most leads came from checking well
 - Found via: direct check by name (slide tools were absent from the catalogue and the inbox)
 
 ### git-sim (`git-sim`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  GPL-2.0, 0.4.0. SVG or PNG of one Git operation for developer explainers; `gource` shows only whole histories.
 - URL: https://github.com/initialcommit-com/git-sim
 - Role: Python CLI that draws what a Git command does to a repository (commit, merge, rebase, reset and others) as a commit-graph image, and with `--animate` as a video rendered through Manim.
 - Category: A4. Vector, typography, diagrams and stills
@@ -75,7 +79,8 @@ The topic searches for this run were thin, so most leads came from checking well
 - Found via: direct check by name after the `git-visualization` topic search returned only dashboards
 
 ### Cytoscape.js (`cytoscape-js`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 3.35.1. `elkjs`, `d3` and `graphviz` already give layout coordinates. Revisit when the roadmap names a network scene that needs a layout those three lack.
 - URL: https://github.com/cytoscape/cytoscape.js (docs https://js.cytoscape.org)
 - Role: JavaScript graph library with layout algorithms (force-directed, hierarchical, concentric, grid and more through extensions) and graph-theory functions. It runs without a DOM in Node, so node and edge positions can be computed ahead of time and drawn by any renderer.
 - Category: A4. Vector, typography, diagrams and stills
@@ -90,7 +95,8 @@ The topic searches for this run were thin, so most leads came from checking well
 - Found via: GitHub topic search `network-visualization` (results were dashboards; checked the standard library by name)
 
 ### libheif (`libheif`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  LGPL-3.0 library, MIT tools, 1.23.7. Reads and writes HEIC, which no catalogued tool record covers.
 - URL: https://github.com/strukturag/libheif
 - Role: HEIF and AVIF encoder and decoder with the CLIs `heif-enc`, `heif-dec` and `heif-info`. The README says `heif-enc` takes JPEG, PNG, TIFF, WebP or Y4M and writes HEIC or AVIF stills, image sequences or MP4 video, with alpha.
 - Category: A6. Image processing and colour
@@ -105,7 +111,8 @@ The topic searches for this run were thin, so most leads came from checking well
 - Found via: direct check by name (image delivery formats missing from the catalogue)
 
 ### BWF MetaEdit (`bwfmetaedit`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Permissive licence, v26.08. Writes Broadcast Wave metadata, but no VCR delivery target asks for it. Revisit when a delivery profile or the roadmap names Broadcast Wave.
 - URL: https://github.com/MediaArea/BWFMetaEdit (site https://mediaarea.net/BWFMetaEdit)
 - Role: CLI (and GUI) that embeds, validates and exports Broadcast Wave metadata in WAV files: the `bext` and INFO chunks, XML chunks, and an MD5 of the audio data alone that can be embedded and verified later.
 - Category: A12. Captions, accessibility and provenance

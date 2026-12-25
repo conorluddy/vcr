@@ -15,7 +15,8 @@ This run went after areas earlier digests had not covered: molecular graphics, s
 ## Leads
 
 ### xyzrender (`xyzrender`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT CLI writing molecules as SVG; no catalogued record covers molecular structure files. Frame sequences go through the Python API, unverified.
 - URL: https://github.com/aligfellow/xyzrender (docs https://xyzrender.readthedocs.io)
 - Role: Python CLI and library that renders molecular structures (XYZ, mol/SDF, PDB/mmCIF, SMILES, CIF, cube files, quantum-chemistry output) to vector SVG, plus PNG, PDF, TIFF and GIF. It works out bond orders, stereo labels and non-covalent interactions from the geometry, draws pure-SVG protein ribbons and orbital surfaces, and makes rotation, vibration and trajectory GIFs (`xyzrender caffeine.xyz --gif-rot -go caffeine.gif`).
 - Category: A4. Vector, typography, diagrams and stills
@@ -30,7 +31,8 @@ This run went after areas earlier digests had not covered: molecular graphics, s
 - Found via: GitHub topic search `molecular-graphics`
 
 ### satellite.js (`satellite-js`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 7.2.0. Orbit positions as a function of time for three-globe or deck-gl scenes; no small catalogued library computes them.
 - URL: https://github.com/shashwatak/satellite-js (docs https://shashwatak.github.io/satellite-js/)
 - Role: JavaScript SGP4/SDP4 propagator. It turns a TLE or OMM orbital element set and a timestamp into ECI, geodetic latitude/longitude/height and look angles, which is what satellite positions, ground tracks and orbit arcs on a globe or map need.
 - Category: A11. Maps and geodata
@@ -45,7 +47,8 @@ This run went after areas earlier digests had not covered: molecular graphics, s
 - Found via: GitHub topic search `orbital-mechanics` (from the `tle.js` result, which wraps it)
 
 ### Molecular Nodes (`molecular-nodes`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  GPL-3.0-or-later, 520.3.0. Headless Python route to 3D molecules and MD trajectories; bpy 5.2 has macOS arm64 wheels.
 - URL: https://github.com/BradyAJohnston/MolecularNodes (docs https://bradyajohnston.github.io/MolecularNodes/)
 - Role: Blender extension and Python package that imports PDB/AlphaFold structures, molecular-dynamics trajectories, oxDNA, EM density maps and cryo-ET `.star` files, styles them as Geometry Nodes trees and renders them. The Python API (`mn.Canvas(mn.scene.Cycles(...))`, `mn.Molecule.fetch(...)`) scripts Blender through the `bpy` module, with no GUI.
 - Category: A3. 3D rendering, shaders and effects
@@ -60,7 +63,8 @@ This run went after areas earlier digests had not covered: molecular graphics, s
 - Found via: GitHub topic search `geometry-nodes` / `molecular-graphics`
 
 ### Geometry Script (`geometry-script`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  GPL-3.0, but distributed only as a rolling nightly build; `blender` already runs bpy scripts headlessly. Revisit when a versioned, non-nightly release ships.
 - URL: https://github.com/carson-katri/geometry-script (book https://carson-katri.github.io/geometry-script/)
 - Role: Python API that builds Blender Geometry Nodes, shader and compositor node trees from decorated functions (`@tree("Repeat Grid") def …: grid(...).mesh … instance_on_points(...)`). Procedural node setups become reviewable text instead of GUI wiring.
 - Category: A7. Native applications and procedural tools
@@ -75,7 +79,8 @@ This run went after areas earlier digests had not covered: molecular graphics, s
 - Found via: GitHub topic search `geometry-nodes`, `bpy`
 
 ### Skyfield (`skyfield`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 1.55. Adds planet, star and observer-based positions; `cartopy` covers only the night side of a map. The ephemeris file must be vendored.
 - URL: https://github.com/skyfielders/python-skyfield (docs https://rhodesmill.org/skyfield/)
 - Role: pure-Python astronomy library for apparent positions of the Sun, Moon, planets, stars and Earth satellites, plus rise and set, phases, eclipses and alt/az from any place on Earth. It is the data source for sky charts, day and night terminators, sun paths and planet-motion explainers.
 - Category: A11. Maps and geodata
@@ -90,7 +95,8 @@ This run went after areas earlier digests had not covered: molecular graphics, s
 - Found via: GitHub topic search `astronomy` / `ephemeris` (as the long-standing Python reference among the results)
 
 ### Blendify (`blendify`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  GPL-3.0 convenience wrapper over bpy. `blender` renders the same Cycles output from a Python script, and `pyvista` covers quick point-cloud and mesh stills.
 - URL: https://github.com/ptrvilya/blendify (docs https://ptrvilya.github.io/blendify/)
 - Role: lightweight Python framework over the `bpy` module. It gives a short API for meshes, point clouds, primitives, per-vertex colours, textures, cameras and lights, then renders with Cycles, without a standalone Blender install. It was built for 3D computer-vision figures.
 - Category: A3. 3D rendering, shaders and effects
@@ -105,7 +111,8 @@ This run went after areas earlier digests had not covered: molecular graphics, s
 - Found via: GitHub topic search `bpy`
 
 ### 3Dmol.js (`3dmol-js`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  BSD-3-Clause, 3.0.0. `xyzrender` and `molecular-nodes` cover molecules first, and per-frame seeking is not documented in the README. Revisit when the roadmap names a browser-captured molecular scene.
 - URL: https://github.com/3dmol/3Dmol.js (site https://3dmol.org/)
 - Role: WebGL JavaScript molecular viewer (PDB, SDF, mol2, XYZ, CIF, cube, PyMOL sessions and more) with cartoon, stick, sphere and surface styles, labels and shapes. In a browser scene it can render one frame per requested camera state.
 - Category: A3. 3D rendering, shaders and effects
@@ -120,7 +127,8 @@ This run went after areas earlier digests had not covered: molecular graphics, s
 - Found via: GitHub topic search `molecular-graphics`
 
 ### Lensfun (`lensfun`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  LGPL-3.0; the last stable tag, 0.3.4, dates from 2023 and VCR has no footage-correction job. Revisit when a stable release after 0.3.4 ships or the roadmap names lens correction.
 - URL: https://github.com/lensfun/lensfun (site https://lensfun.github.io)
 - Role: library and community database of lens profiles (distortion, transverse chromatic aberration, vignetting) that corrects camera footage and stills by make, lens and focal length. It ships with `lensfun-update-data`, and Python bindings come from `lensfunpy`.
 - Category: A6. Image processing and colour

@@ -1,0 +1,60 @@
+{
+  "id": "silero-vad",
+  "name": "Silero VAD",
+  "category": "A9. Audio, music and speech",
+  "tier": "candidate",
+  "role": "Speech start and end times without a transcript",
+  "official_url": "https://github.com/snakers4/silero-vad",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "audio"
+  ],
+  "notes": [
+    "2026-12-25: the lead suggests the onnx-cpu extra avoids PyTorch, but PyPI metadata for 6.3 lists torch as a required dependency and the package imports it at load. The ONNX files ship in the package, so a torch-free wrapper would be custom work.",
+    "2026-12-25: span boundaries depend on threshold and silence settings, so record them. Agreement between the TorchScript and ONNX models is unverified.",
+    "2026-12-25: with return_seconds=True the 6.3 source rounds to one decimal place by default; raise time_resolution, or divide sample indices by the rate, to avoid that. Boundaries are still approximate: the default window is 512 samples (32 ms at 16 kHz) and speech_pad_ms adds 30 ms per side.",
+    "2026-12-25: without those extras, decode with ffmpeg and pass a 1-D float32 tensor. whisper.cpp also documents VAD, so compare it before installing PyTorch only for speech spans; its span output was not assessed here."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-25",
+  "source": "prospects/inbox/2026-12-20-discovery.md",
+  "summary": "Pre-trained voice activity detector with a Python API: get_speech_timestamps() takes 8 or 16 kHz mono samples and returns the start and end of each speech span, in samples unless return_seconds=True. The model of about 2 MB ships in the package. It answers where someone is speaking without transcribing.",
+  "use_when": [
+    "Duck music or place cuts on speech where a loudness threshold, as in auto-editor, would misfire",
+    "Check caption timing against the voice before paying for whisperx alignment"
+  ],
+  "avoid_when": [
+    "Need the words or word timings: use whisper-cpp or whisperx",
+    "Only shifting an existing SRT to match speech: use ffsubsync"
+  ],
+  "pairs_with": [
+    "ffmpeg-ffprobe",
+    "auto-editor",
+    "pysubs2"
+  ],
+  "license": "MIT (code and bundled models, per the repository licence)",
+  "install": {
+    "macos": "uv pip install silero-vad (pulls in PyTorch); read_audio() also needs the [audio] or [codec] extra",
+    "check_command": "python3 -c \"import silero_vad\""
+  },
+  "assessment": {
+    "date": "2026-12-25",
+    "assessed_by": "triage-routine",
+    "version_seen": "6.3 (PyPI; git tag v6.3)",
+    "last_release": "2026-11-23",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, 6.3 released 2026-11-23, models bundled and no telemetry claimed in the README. Gives speech spans as data through one Python call; the PyTorch dependency is heavy for the job, and whisper-cpp has a VAD option that needs comparing first.",
+    "sources": [
+      "https://raw.githubusercontent.com/snakers4/silero-vad/HEAD/README.md",
+      "https://raw.githubusercontent.com/snakers4/silero-vad/HEAD/LICENSE",
+      "https://pypi.org/pypi/silero-vad/json"
+    ]
+  }
+}
