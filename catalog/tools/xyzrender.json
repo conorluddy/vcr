@@ -13,7 +13,7 @@
     "gif-encoding"
   ],
   "notes": [
-    "2026-12-25: built-in animation is GIF only. The Python render() takes orient=False to suppress auto-orientation; a per-frame rotation loop through that API is unverified.",
+    "2026-12-25: built-in animation is GIF only. For a frame sequence the source offers a rotation argument (rot= in render(), --rot on the CLI) and orient=False; expect the canvas to be refitted per angle, so frames need a fixed canvas and scale. The loop is unverified in VCR.",
     "2026-12-25: documentation site was unreachable, so the CLI and API were read from the README and the 0.4.1 source package. PyPI has 0.4.1 while the newest git tag seen was v0.4.0."
   ],
   "documentation_status": "listed-in-prd",
@@ -25,7 +25,7 @@
   "adapter_maturity": "none",
   "checked_at": "2026-12-25",
   "source": "prospects/inbox/2026-12-19-discovery.md",
-  "summary": "Python CLI and library that draws molecules and proteins from XYZ, SDF, PDB, mmCIF, CIF, cube and quantum-chemistry files as vector SVG, plus PNG, PDF, TIFF and GIF. It infers bonds and orientation from the geometry, so one command gives a labelled, depth-cued structure with no viewer setup.",
+  "summary": "Python CLI and library that draws molecules and proteins from XYZ, SDF, PDB, mmCIF, CIF, cube and quantum-chemistry files as vector SVG, plus PNG, PDF, TIFF and GIF. It infers bonds and orientation from the geometry, so one command gives a depth-cued structure with no viewer setup; atom labels are opt-in flags.",
   "use_when": [
     "Need a molecule or protein drawn from its structure file as vector art, with bonds inferred",
     "Need orbitals, surfaces or bond labels in a flat 2D style rather than a path-traced one"

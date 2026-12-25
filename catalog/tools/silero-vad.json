@@ -12,7 +12,8 @@
   "notes": [
     "2026-12-25: the lead suggests the onnx-cpu extra avoids PyTorch, but PyPI metadata for 6.3 lists torch as a required dependency and the package imports it at load. The ONNX files ship in the package, so a torch-free wrapper would be custom work.",
     "2026-12-25: span boundaries depend on threshold and silence settings, so record them. Agreement between the TorchScript and ONNX models is unverified.",
-    "2026-12-25: with return_seconds=True the 6.3 source rounds to one decimal place by default; raise time_resolution, or divide sample indices by the rate, to avoid that. Boundaries are still approximate: the default window is 512 samples (32 ms at 16 kHz) and speech_pad_ms adds 30 ms per side."
+    "2026-12-25: with return_seconds=True the 6.3 source rounds to one decimal place by default; raise time_resolution, or divide sample indices by the rate, to avoid that. Boundaries are still approximate: the default window is 512 samples (32 ms at 16 kHz) and speech_pad_ms adds 30 ms per side.",
+    "2026-12-25: without those extras, decode with ffmpeg and pass a 1-D float32 tensor. whisper.cpp also documents VAD, so compare it before installing PyTorch only for speech spans; its span output was not assessed here."
   ],
   "documentation_status": "listed-in-prd",
   "installation_status": "unknown",
@@ -39,7 +40,7 @@
   ],
   "license": "MIT (code and bundled models, per the repository licence)",
   "install": {
-    "macos": "uv pip install silero-vad (pulls in PyTorch)",
+    "macos": "uv pip install silero-vad (pulls in PyTorch); read_audio() also needs the [audio] or [codec] extra",
     "check_command": "python3 -c \"import silero_vad\""
   },
   "assessment": {
@@ -49,7 +50,7 @@
     "last_release": "2026-11-23",
     "maintenance": "active",
     "verdict": "keep",
-    "rationale": "MIT, 6.3 released 2026-11-23, models bundled and no telemetry claimed in the README. Gives speech spans as data, which loudness cutters and transcribers do not offer directly; the PyTorch dependency is heavy for the job.",
+    "rationale": "MIT, 6.3 released 2026-11-23, models bundled and no telemetry claimed in the README. Gives speech spans as data through one Python call; the PyTorch dependency is heavy for the job, and whisper-cpp has a VAD option that needs comparing first.",
     "sources": [
       "https://raw.githubusercontent.com/snakers4/silero-vad/HEAD/README.md",
       "https://raw.githubusercontent.com/snakers4/silero-vad/HEAD/LICENSE",

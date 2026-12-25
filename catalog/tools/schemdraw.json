@@ -13,7 +13,8 @@
   "notes": [
     "2026-12-25: the 0.23 source uses the Matplotlib backend when Matplotlib is importable and native SVG otherwise, so the default varies by machine; call schemdraw.use(\"svg\") to pin SVG, which saves SVG only. SVG label metrics without the svgmath extra are unverified.",
     "2026-12-25: Drawing defaults to show=True, which opens the result in a desktop viewer; pass show=False for unattended runs.",
-    "2026-12-25: the documentation site was unreachable; the README and the 0.23 source package were read instead."
+    "2026-12-25: the documentation site was unreachable; the README and the 0.23 source package were read instead.",
+    "2026-12-25: the canvas is fitted to the current contents, so an element-by-element build changes size at each step; reuse the final drawing's viewBox, or reveal elements inside the finished SVG."
   ],
   "documentation_status": "listed-in-prd",
   "installation_status": "unknown",
