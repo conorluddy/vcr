@@ -24,7 +24,7 @@
   "adapter_maturity": "none",
   "checked_at": "2026-12-25",
   "source": "prospects/inbox/2026-12-19-discovery.md",
-  "summary": "Blender extension and Python package that imports PDB, AlphaFold, molecular-dynamics, oxDNA and density-map data, styles it with Geometry Nodes and renders it. The Python API drives Blender through the bpy module: snapshot() writes a still and animation() a frame range, with the scene frame stepping the trajectory.",
+  "summary": "Blender extension and Python package that imports PDB, AlphaFold, molecular-dynamics, oxDNA and density-map data, styles it with Geometry Nodes and renders it. The Python API drives Blender through the bpy module: animation() writes MP4 or GIF, and snapshot(path, frame=n) called per frame gives an image sequence.",
   "use_when": [
     "Need a cinematic 3D protein or a molecular-dynamics trajectory as motion",
     "Already rendering in blender and the subject is molecular data it cannot import"

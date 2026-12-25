@@ -12,7 +12,7 @@
   "notes": [
     "2026-12-25: the lead suggests the onnx-cpu extra avoids PyTorch, but PyPI metadata for 6.3 lists torch as a required dependency and the package imports it at load. The ONNX files ship in the package, so a torch-free wrapper would be custom work.",
     "2026-12-25: span boundaries depend on threshold and silence settings, so record them. Agreement between the TorchScript and ONNX models is unverified.",
-    "2026-12-25: with return_seconds=True the 6.3 source rounds to one decimal place by default; raise time_resolution, or divide sample indices by the rate, for frame-accurate cuts."
+    "2026-12-25: with return_seconds=True the 6.3 source rounds to one decimal place by default; raise time_resolution, or divide sample indices by the rate, to avoid that. Boundaries are still approximate: the default window is 512 samples (32 ms at 16 kHz) and speech_pad_ms adds 30 ms per side."
   ],
   "documentation_status": "listed-in-prd",
   "installation_status": "unknown",

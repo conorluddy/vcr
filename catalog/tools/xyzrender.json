@@ -27,7 +27,7 @@
   "source": "prospects/inbox/2026-12-19-discovery.md",
   "summary": "Python CLI and library that draws molecules and proteins from XYZ, SDF, PDB, mmCIF, CIF, cube and quantum-chemistry files as vector SVG, plus PNG, PDF, TIFF and GIF. It infers bonds and orientation from the geometry, so one command gives a labelled, depth-cued structure with no viewer setup.",
   "use_when": [
-    "Need a molecule or protein as editable vector art; graphviz and penrose know nothing of atoms and bonds",
+    "Need a molecule or protein drawn from its structure file as vector art, with bonds inferred",
     "Need orbitals, surfaces or bond labels in a flat 2D style rather than a path-traced one"
   ],
   "avoid_when": [
@@ -41,7 +41,7 @@
   ],
   "license": "MIT",
   "install": {
-    "macos": "uv tool install xyzrender (Python 3.10 or later)",
+    "macos": "uv tool install xyzrender (Python 3.10 or later); CIF input needs \"xyzrender[cif]\", SMILES needs \"xyzrender[smi]\"",
     "check_command": "xyzrender --help"
   },
   "assessment": {
@@ -51,7 +51,7 @@
     "last_release": "2026-12-17",
     "maintenance": "active",
     "verdict": "keep",
-    "rationale": "MIT, 0.4.1 on PyPI 2026-12-17 and commits to 2026-12-25. Fills the chemistry gap with SVG that existing raster steps accept; young 0.x API, and no frame-sequence output is documented.",
+    "rationale": "MIT, 0.4.1 on PyPI 2026-12-17 and commits to 2026-12-25. Reads structure files and writes SVG that existing raster steps accept; young 0.x API, and no frame-sequence output is documented.",
     "sources": [
       "https://raw.githubusercontent.com/aligfellow/xyzrender/HEAD/README.md",
       "https://raw.githubusercontent.com/aligfellow/xyzrender/HEAD/LICENSE",

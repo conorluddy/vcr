@@ -16,7 +16,7 @@ This run went after areas earlier digests had not covered: molecular graphics, s
 
 ### xyzrender (`xyzrender`) — strong candidate
 - [x] triage: assess
-  MIT CLI writing molecules as SVG; no catalogued tool draws chemistry. Frame sequences go through the Python API, unverified.
+  MIT CLI writing molecules as SVG; no catalogued record covers molecular structure files. Frame sequences go through the Python API, unverified.
 - URL: https://github.com/aligfellow/xyzrender (docs https://xyzrender.readthedocs.io)
 - Role: Python CLI and library that renders molecular structures (XYZ, mol/SDF, PDB/mmCIF, SMILES, CIF, cube files, quantum-chemistry output) to vector SVG, plus PNG, PDF, TIFF and GIF. It works out bond orders, stereo labels and non-covalent interactions from the geometry, draws pure-SVG protein ribbons and orbital surfaces, and makes rotation, vibration and trajectory GIFs (`xyzrender caffeine.xyz --gif-rot -go caffeine.gif`).
 - Category: A4. Vector, typography, diagrams and stills
