@@ -62,9 +62,12 @@ Follow [catalog/CANDIDATE-INGESTION.md](../catalog/CANDIDATE-INGESTION.md) ยง1โ€
 - Branch `triage/<RUN_DATE>` from up-to-date main. Commit: `prospects(triage): <n> leads (<a> assess, <d> defer, <r> retire)`.
 - `gh pr create --base main --title "Lead triage <RUN_DATE>: <n> leads (<a> assess, <d> defer, <r> retire)" --label triage` (skip the label if it doesn't exist).
 - Body: a table of every lead in the batch (digest, id, decision, one-line reason); records added; anything repeated, already catalogued or retired; proposed vocabulary or category additions; backlog before and after; the validation result; and "Assessed records are unproven candidates; evidence and guides follow through `onboard` or `backfill`."
-- Review the diff with the `code-review` skill if available, otherwise against `catalog/ASSESSMENT-BRIEF.md` and this file. Also check: every licence and version in a new record traces to a source in `assessment.sources`; no record claims installation, testing or validation; only allowed files changed; no digest text changed except triage lines.
-- Fix every blocker and major finding in new commits on the same branch, re-run step 5, review again. At most three rounds.
-- Merge only when the latest review has no blocker or major findings, `pnpm validate && pnpm test` pass, CI on the PR is green (`gh pr checks --watch`) and the branch is up to date with main. Then `gh pr merge --squash --delete-branch`. Otherwise leave it open and comment with what remains. Never force-merge, bypass checks or use admin override.
+- Review the full diff once with the `code-review` skill if available, otherwise against `catalog/ASSESSMENT-BRIEF.md` and this file. The review reads only: tell the reviewer not to install or run the assessed tools. Also check: every licence and version in a new record traces to a source in `assessment.sources`; no record claims installation, testing or validation; only allowed files changed; no digest text changed except triage lines.
+- Sort the findings:
+  - **Blocking**: a wrong or unresolved licence; a claim that something was installed, tested or validated; a change outside the allowed files; an assess, defer or retire decision the finding contradicts.
+  - **Everything else**, whatever severity the reviewer gave it: missing caveats, flags, extras, wording.
+- Confirm each finding against the primary source, then fix every confirmed one in new commits on the same branch and re-run step 5. Check each fix against its source; don't repeat the full review. If a blocking finding can't be settled, or you still doubt a lead, restore its untriaged template, delete its record and rebuild, so one lead doesn't hold up the batch. Correct the counts in the PR title and body.
+- Merge when no blocking finding is open, every confirmed finding is fixed, `pnpm validate && pnpm test` pass, CI on the PR's latest commit is green (`gh pr checks --watch`) and the branch is up to date with main. Then `gh pr merge --squash --delete-branch`. Otherwise leave it open and comment with what remains. Never force-merge, bypass checks or use admin override.
 
 ## 7. Report
 Send a short message with SendUserMessage:
