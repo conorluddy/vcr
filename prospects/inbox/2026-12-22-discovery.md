@@ -15,7 +15,8 @@ Most leads this run came from checking established tools by name against the cat
 ## Leads
 
 ### Pretext (`pretext`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 1.0.0. Line breaks and widths per line for native browser canvas and SVG scenes; `canvaskit-skia` and `skia-canvas` wrap text only inside their own renderers.
 - URL: https://github.com/chenglou/pretext (demos https://chenglou.me/pretext/)
 - Role: JavaScript library that measures and lays out multi-line text without the DOM. `prepare(text, font)` segments the text and measures the segments once; `layout(prepared, width, lineHeight)` then returns the height and line count by arithmetic alone, and other calls return the lines themselves for drawing to Canvas, SVG or the DOM. Handles mixed scripts and emoji.
 - Category: A4. Vector, typography, diagrams and stills
@@ -30,7 +31,8 @@ Most leads this run came from checking established tools by name against the cat
 - Found via: by-name check against the catalogue and inbox
 
 ### searoute-py (`searoute`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Code is Apache-2.0, but the bundled lane network derives from Eurostat's EUPL-1.2 project and older data, with no licence stated for it. Revisit when the project states a licence for its network and port data.
 - URL: https://github.com/genthalili/searoute-py
 - Role: Python package that returns the shortest sea route between two coordinates as a GeoJSON LineString with its length, over a bundled network of shipping lanes. Passages such as Suez or Panama can be excluded, and a custom network or port list can be supplied.
 - Category: A11. Maps and geodata

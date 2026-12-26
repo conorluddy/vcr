@@ -15,7 +15,8 @@ Three routes produced this week's leads: topic searches on topics not used befor
 ## Leads
 
 ### renderlint (`renderlint`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 0.2.0. Reports clipped, overlapping and low-contrast text in a rendered page; no catalogued tool does. Its Playwright call checks a page in its current state, but CSS animations are jumped to their end.
 - URL: https://github.com/ngocanhnckh/renderlint (site https://renderlint.yitec.net)
 - Role: CLI that loads rendered web pages in a browser and reports visual defects as text: low text contrast measured against what is actually behind the text, text clipped by `overflow: hidden`, overlapping elements, overflowing text. Each finding names the element, the source file and an annotated screenshot. Output formats are plain text, `--json`, Markdown, GitHub annotations and HTML; the exit code is 1 when an error is found.
 - Category: A12. Captions, accessibility and provenance
@@ -30,7 +31,8 @@ Three routes produced this week's leads: topic searches on topics not used befor
 - Found via: keyword search "wcag contrast" limited to repositories created after 2026-10-22
 
 ### Shapely (`shapely`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  BSD-3-Clause, 2.2.0, macOS arm64 wheels. Polygon Booleans, offsets and points along a line in Python; `clipper2` covers only Node.
 - URL: https://github.com/shapely/shapely (docs https://shapely.readthedocs.io)
 - Role: Python library for planar geometry on points, lines and polygons: union, difference, intersection, buffer (inset and outset), simplify, convex hull, interpolation of a point along a line, and predicates such as contains and intersects. Built on GEOS.
 - Category: A4. Vector, typography, diagrams and stills
@@ -45,7 +47,8 @@ Three routes produced this week's leads: topic searches on topics not used befor
 - Found via: by-name check against the catalogue and inbox
 
 ### DiffTape (`difftape`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 1.0.0, but 12 days old, one author, and installable only from GitHub. `shikijs-magic-move` already animates code changes in a browser scene. Revisit when a release is published to npm.
 - URL: https://github.com/Hugohong258/difftape (editor https://hugohong258.github.io/difftape/)
 - Role: turns a unified diff, or two source files, into an animated SVG in which moved tokens travel, deleted tokens fade out and new ones are highlighted. Has a CLI (`git diff | difftape -o change.svg`, `--hunk N`, `--duration`, `--theme`, `--still before|after`) and an ESM API with no DOM dependency: `compare()`, `createScene()`, `renderSVG(scene, { progress: 0.65 })`.
 - Category: A2. Animation and authored assets
@@ -60,7 +63,8 @@ Three routes produced this week's leads: topic searches on topics not used befor
 - Found via: keyword search "svg animation" limited to repositories created after 2026-10-22
 
 ### rawpy (`rawpy`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 0.28.0. `rawtherapee-cli` and `rawtoaces` already develop camera RAW to files, and VCR has no job needing RAW pixels in Python. Revisit when the roadmap names a RAW timelapse or photo-plate workflow.
 - URL: https://github.com/letmaik/rawpy
 - Role: Python wrapper for LibRaw. Reads camera RAW files and returns the demosaiced image as a numpy array, with control over white balance, gamma, output colour space and bit depth.
 - Category: A6. Image processing and colour
@@ -75,7 +79,8 @@ Three routes produced this week's leads: topic searches on topics not used befor
 - Found via: by-name check against the catalogue and inbox
 
 ### monobit (`monobit`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT with one LGPL-2.1-or-later module, 0.55.1. Reads period bitmap fonts and writes PNG sheets, BDF or BMFont; catalogued font tools handle outline fonts only.
 - URL: https://github.com/robhagemans/monobit
 - Role: converts and modifies bitmap fonts across dozens of formats (BDF, PSF, Windows `.fon`, Amiga, Apple, Unifont HEX and others), to and from a text format (`yaff`) and to a PNG glyph sheet. `monobit-convert fixed.psf to fixed.png`; `monobit-banner` renders a string in a bitmap font as text blocks. Usable as a Python package.
 - Category: A4. Vector, typography, diagrams and stills
@@ -90,7 +95,8 @@ Three routes produced this week's leads: topic searches on topics not used befor
 - Found via: topic `bitmap-font`
 
 ### FontForge (`fontforge`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  GPL-3.0-or-later, 20251009. Scriptable, but no VCR job builds a font from drawings, and `fonttools` covers subsetting and instancing. Revisit when the roadmap names custom lettering or icon fonts.
 - URL: https://github.com/fontforge/fontforge (site https://fontforge.org)
 - Role: font editor with a headless scripting mode (`fontforge -lang=py -script build.py`) and a Python module. Opens and generates most font formats, and can import SVG outlines as glyphs, merge fonts, change metrics and export glyphs as SVG.
 - Category: A4. Vector, typography, diagrams and stills
@@ -105,7 +111,8 @@ Three routes produced this week's leads: topic searches on topics not used befor
 - Found via: by-name check against the catalogue and inbox
 
 ### motlab (`motlab`) — worth cataloguing (revisited)
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT OR Apache-2.0, 1.1.0. Another canvas-to-MP4 engine beside `framefields`, `hyperframes` and `revideo`; its frame-note viewer is the useful part. Revisit when work starts on the plugin P3 review pages.
 - URL: https://github.com/staryone/motlab (site https://motlab.dev)
 - Role: video engine in which each scene is a canvas page exposing one function, `renderAt(t)`. A local viewer steps through scenes frame by frame and takes notes drawn on a frame (written to `selection.json`); `motlab render` encodes MP4 with WebCodecs inside headless Chrome; `motlab check` reports spans where nothing moves, motion without easing and text that is too small or gone too quickly; `motlab audio-check` measures loudness and true peak.
 - Category: A5. Video, capture and delivery
@@ -120,7 +127,8 @@ Three routes produced this week's leads: topic searches on topics not used befor
 - Found via: keyword search "video render headless" limited to repositories created after 2026-10-22
 
 ### mln-rs (`mln-rs`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  BSD-2-Clause, but its README calls it experimental and shows no headless still route. `maplibre-native` already renders map frames. Revisit when a release documents headless still rendering.
 - URL: https://github.com/maplibre/mln-rs (demo https://maplibre.org/mln-rs)
 - Role: a MapLibre map renderer written in Rust by the MapLibre organisation, implementing the MapLibre Style Spec for native platforms and the browser. Usable as a Rust crate or through a C API.
 - Category: A11. Maps and geodata
@@ -135,7 +143,8 @@ Three routes produced this week's leads: topic searches on topics not used befor
 - Found via: keyword search "maplibre" limited to repositories created after 2026-10-22
 
 ### equilib (`equilib`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  Apache-2.0, 0.6.0. Adds PyTorch for work catalogued tools already do: `ffmpeg-ffprobe` (v360 filter) reprojects 360° images and `three-js` renders a camera move inside a panorama.
 - URL: https://github.com/haruishi43/equilib (docs https://haruishi43.github.io/equilib/)
 - Role: Python library that converts between equirectangular (360°), cubemap and perspective images: `equi2pers`, `equi2cube`, `cube2equi`, `equi2equi`, `pers2equi`, each taking a rotation as pitch, yaw and roll in radians.
 - Category: A6. Image processing and colour
@@ -150,7 +159,8 @@ Three routes produced this week's leads: topic searches on topics not used befor
 - Found via: topic `panorama`
 
 ### Material Color Utilities (`material-color-utilities`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0, 0.4.0. Derives light and dark colour roles from one brand colour or an image; `leonardo-contrast-colors` needs key colours and ratios supplied.
 - URL: https://github.com/material-foundation/material-color-utilities
 - Role: Google's colour libraries behind Material You: the HCT colour space, tonal palettes, and generation of a full light and dark colour scheme from one seed colour. Published for TypeScript, with Dart, Java, Swift and C++ versions in the same repository.
 - Category: A6. Image processing and colour

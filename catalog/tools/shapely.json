@@ -1,0 +1,63 @@
+{
+  "id": "shapely",
+  "name": "Shapely",
+  "category": "A4. Vector, typography, diagrams and stills",
+  "tier": "candidate",
+  "role": "Planar geometry in Python: Booleans, offsets, points along a line",
+  "official_url": "https://github.com/shapely/shapely",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "vector-authoring",
+    "math-utilities",
+    "geospatial"
+  ],
+  "notes": [
+    "2026-12-26: the wheels bundle GEOS, which is LGPL-2.1, so meet its terms before redistributing the wheel.",
+    "2026-12-26: results can change with the bundled GEOS version, so pin the wheel when coordinates must repeat. Curves are approximated by line segments."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-26",
+  "source": "prospects/inbox/2026-12-21-discovery.md",
+  "summary": "Python library for points, lines and polygons, built on GEOS: union, difference, intersection, inset and outset, simplify, convex hull, distance and the point at a given length along a line. It computes geometry and draws nothing; scripts pass the coordinates to a renderer.",
+  "use_when": [
+    "Python scene needs polygon Booleans or offsets; clipper2 is the Node route",
+    "Combine, inset or simplify GeoJSON shapes in a Python map script before drawing"
+  ],
+  "avoid_when": [
+    "Scene code is in Node: use clipper2",
+    "Keep Bézier curves through Booleans: use paper-js",
+    "Simplify or convert whole map files from the shell: use mapshaper"
+  ],
+  "pairs_with": [
+    "drawsvg",
+    "vsketch",
+    "gdal",
+    "cartopy"
+  ],
+  "license": "BSD-3-Clause (Shapely); bundled GEOS is LGPL-2.1",
+  "install": {
+    "macos": "uv pip install shapely (Python 3.11 or later; arm64 wheels on PyPI)",
+    "check_command": "python -c \"import shapely; print(shapely.__version__)\""
+  },
+  "assessment": {
+    "date": "2026-12-26",
+    "assessed_by": "triage-routine",
+    "version_seen": "2.2.0 (PyPI)",
+    "last_release": "2026-10-07",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "BSD-3-Clause, 2.2.0 released 2026-10-07 with macOS arm64 wheels. The catalogued Python drawing tools have no polygon Booleans or offsets; clipper2 fills that role only in Node.",
+    "sources": [
+      "https://raw.githubusercontent.com/shapely/shapely/HEAD/README.rst",
+      "https://raw.githubusercontent.com/shapely/shapely/HEAD/LICENSE.txt",
+      "https://pypi.org/pypi/shapely/json",
+      "https://raw.githubusercontent.com/libgeos/geos/HEAD/COPYING"
+    ]
+  }
+}
