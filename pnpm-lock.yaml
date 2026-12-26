@@ -1784,8 +1784,8 @@ packages:
     resolution: {integrity: sha512-/XKpKDakL//LZ66bq1XsZOswuqeI5MZqPLDu18o3XdkU1fNJ7bdPtzgnc4ZNS+bBGHV0FJG8jjb8SwcC3nNVQQ==}
     engines: {node: '>=6.9.0'}
 
-  '@bbc/smp-imsc@git+https://git@github.com:bbc/imscJS.git#f54dd419db8e506fa8bfe89fcc5570243546e0d3':
-    resolution: {commit: f54dd419db8e506fa8bfe89fcc5570243546e0d3, repo: git@github.com:bbc/imscJS.git, type: git}
+  '@bbc/smp-imsc@https://codeload.github.com/bbc/imscJS/tar.gz/f54dd419db8e506fa8bfe89fcc5570243546e0d3':
+    resolution: {tarball: https://codeload.github.com/bbc/imscJS/tar.gz/f54dd419db8e506fa8bfe89fcc5570243546e0d3}
     version: 1.0.11-9
 
   '@bokuweb/zstd-wasm@0.0.27':
@@ -11939,7 +11939,7 @@ snapshots:
       '@babel/helper-string-parser': 7.29.15
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@bbc/smp-imsc@git+https://git@github.com:bbc/imscJS.git#f54dd419db8e506fa8bfe89fcc5570243546e0d3':
+  '@bbc/smp-imsc@https://codeload.github.com/bbc/imscJS/tar.gz/f54dd419db8e506fa8bfe89fcc5570243546e0d3':
     dependencies:
       sax: 1.2.4
 
@@ -11965,7 +11965,7 @@ snapshots:
       mediabunny: 1.66.0
       patch-package: 8.0.1
       rxjs: 7.8.2
-      smp-imsc: '@bbc/smp-imsc@git+https://git@github.com:bbc/imscJS.git#f54dd419db8e506fa8bfe89fcc5570243546e0d3'
+      smp-imsc: '@bbc/smp-imsc@https://codeload.github.com/bbc/imscJS/tar.gz/f54dd419db8e506fa8bfe89fcc5570243546e0d3'
       sortablejs: 1.15.7
       stats.js: 0.17.0
       yoga-layout: 3.2.1
