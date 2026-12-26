@@ -13,13 +13,24 @@
     "2026-12-26: it jumps finite CSS and Web Animations to their end state before measuring, so a frame partway through such an animation is not what gets checked. Scenes that set styles from t in script should hold their state; not checked.",
     "2026-12-26: in 0.2.0 the Playwright function skips a page whose URL, title, tags, classes and text match one already checked, and returns no findings. Styles, transforms and the name argument are not compared, so seeks of one scene look identical: pass a different role option for each time, and clear .renderlint/playwright between runs of a plain script.",
     "2026-12-26: for one composition, set a single WxH viewport, one colour scheme, and turn off stress and sweep, which test other widths and longer text. Text inside a canvas cannot be inspected.",
-    "2026-12-26: the init command sets up a project for coding agents, which VCR does not need; run the check command alone. Chromium is downloaded once through Playwright. The repository dates from 2026-10-25, so expect change."
+    "2026-12-26: the init command sets up a project for coding agents, which VCR does not need; run the check command alone. Chromium is downloaded once through Playwright. The repository dates from 2026-10-25, so expect change.",
+    "2026-12-26: for a fixed frame, switch off missing-viewport-meta; it fired at every seek until disabled in the rules option."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-26",
+        "hostname": "vm",
+        "version": "0.2.0",
+        "command": "examples/renderlint-seeked-scene/run.sh",
+        "result": "No findings at 0 s; text-clipped on #title at 1 s (269 px past the edge); contrast on #note at 2 s (1.24:1); with one shared role the later seeks returned nothing.",
+        "example": "examples/renderlint-seeked-scene",
+        "scope": "Playwright function on one seeked DOM scene with inline styles, Chromium 159.0.8154.112, Linux x86_64. Not the CLI, CSS animations, canvas, SVG text, overlaps or gradients."
+      }
+    ]
   },
   "adapter_maturity": "none",
   "checked_at": "2026-12-26",
@@ -59,5 +70,9 @@
       "https://registry.npmjs.org/@yitec/renderlint",
       "https://registry.npmjs.org/@yitec/renderlint/-/renderlint-0.2.0.tgz"
     ]
-  }
+  },
+  "examples": [
+    "renderlint-seeked-scene"
+  ],
+  "skill": "skills/renderlint/SKILL.md"
 }

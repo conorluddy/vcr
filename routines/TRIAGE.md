@@ -4,7 +4,7 @@ Body of the "VCR lead triage" claude.ai routine (daily, 04:46 Europe/Dublin, aft
 
 Daily pass over the discovery inbox for the VCR tooling catalogue (GitHub repo conorluddy/vcr). The scout ([SCOUT.md](SCOUT.md)) adds leads to `prospects/inbox/`; this routine works them off. Goal: take the oldest untriaged leads, decide **assess**, **defer** or **retire** for each, write a `candidate` record with a documentation assessment for each **assess**, open one pull request, review it, fix what the review finds and merge it. You are running unattended: make reasonable calls, don't ask questions. Never push to main directly; changes land only by merging your own green PR (step 6).
 
-This routine does steps 1 and 2 of [catalog/CANDIDATE-INGESTION.md](../catalog/CANDIDATE-INGESTION.md) and nothing after them: it reads documentation, it does not install, run fixtures, record validation evidence or write toolkit guides. Those need a real machine and belong to the `onboard`, `evidence`, `backfill` and `guide` skills.
+This routine does steps 1 and 2 of [catalog/CANDIDATE-INGESTION.md](../catalog/CANDIDATE-INGESTION.md) and nothing after them: it reads documentation, it does not install, run fixtures, record validation evidence or write toolkit guides. Those belong to the nightly evidence routine ([EVIDENCE.md](EVIDENCE.md)), or to the `onboard`, `evidence`, `backfill` and `guide` skills on a real machine.
 
 Touch only: the triage lines of the leads you triage in `prospects/inbox/*.md`, new `catalog/tools/<id>.json` records for the leads you assess, and the generated output those records require.
 

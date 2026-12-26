@@ -15,11 +15,21 @@
     "2026-12-26: text widths are estimated from standard monospace metrics, so long labels or another font can overflow their boxes. The standalone mode embeds the stylesheet; the default svg mode is a fragment for HTML.",
     "2026-12-26: the default expression syntax evaluates its input as code, so pass text from outside through -s dsl or -s kdl."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-26",
+        "hostname": "vm",
+        "version": "4.0.1",
+        "command": "examples/railroad-diagrams-grammar/run.sh",
+        "result": "DSL and KDL sources gave byte-identical standalone SVG, repeated identically; labels -, digit, ., digit in 2 terminals and 2 non-terminals; text mode carried all labels.",
+        "example": "examples/railroad-diagrams-grammar",
+        "scope": "One small grammar as standalone SVG from DSL and KDL via the npm CLI, Linux x86_64. Not the Python or Rust versions, custom CSS, long labels or macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
   "checked_at": "2026-12-26",
@@ -59,5 +69,9 @@
       "https://pypi.org/pypi/railroad-diagrams/json",
       "https://registry.npmjs.org/railroad-diagrams"
     ]
-  }
+  },
+  "examples": [
+    "railroad-diagrams-grammar"
+  ],
+  "skill": "skills/railroad-diagrams/SKILL.md"
 }

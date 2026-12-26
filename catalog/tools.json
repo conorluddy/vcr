@@ -1427,14 +1427,24 @@
         "2026-12-19: lead said 0.10.4 (2026-11-16); npm and PyPI now show 0.11.0 (2026-12-17). A version bump can move breaks, so pin it.",
         "2026-12-19: Korean support not checked."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-26",
+            "hostname": "vm",
+            "version": "0.11.0",
+            "command": "examples/budoux-phrase-breaks/run.sh",
+            "result": "Three sentences split into 6, 6 and 4 phrases that rejoin to the input; greedy wrap at 13 characters gave two lines each, none ending inside a phrase; repeat parse identical.",
+            "example": "examples/budoux-phrase-breaks",
+            "scope": "Default Japanese model on three short sentences in Node, Linux x86_64. Not Chinese, Thai, HTML output, pixel widths, or a native reader review of the breaks."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-26",
       "source": "prospects/inbox/2026-11-28-discovery.md",
       "summary": "Google's small machine-learned segmenter that splits Japanese, Chinese and Thai text into phrases, so a title or caption wraps between phrases rather than inside a word. JS, Python and Java libraries plus a CLI; the model ships in the package, so breaks are fixed for a pinned version.",
       "use_when": [
@@ -1468,7 +1478,11 @@
           "https://registry.npmjs.org/budoux",
           "https://pypi.org/pypi/budoux/json"
         ]
-      }
+      },
+      "examples": [
+        "budoux-phrase-breaks"
+      ],
+      "skill": "skills/budoux/SKILL.md"
     },
     {
       "id": "build123d",
@@ -1647,16 +1661,27 @@
       ],
       "notes": [
         "2026-12-19: triaged from documentation only; nothing installed or run.",
-        "2026-12-19: a code in video needs size, hold time and a quiet zone to scan; check after encode."
+        "2026-12-19: a code in video needs size, hold time and a quiet zone to scan; check after encode.",
+        "2026-12-26: calls change the options object in place (scaled padding fields are added), so a reused object gives a larger code. Pass a new object each time."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-26",
+            "hostname": "vm",
+            "version": "4.11.4",
+            "command": "examples/bwip-js-qr-roundtrip/run.sh",
+            "result": "QR PNG 528x528 decoded by jsQR 1.4.0 to the exact input link; PNG pixels and SVG repeated identically with fresh options; toSVG was seen to change the options object it receives.",
+            "example": "examples/bwip-js-qr-roundtrip",
+            "scope": "QR code at level M as PNG and SVG in Node, PNG decoded by software, Linux x86_64. Not phone scanning, other symbologies, or codes in compressed video."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-26",
       "source": "prospects/inbox/2026-11-28-discovery.md",
       "summary": "JavaScript barcode writer for over 100 symbologies, QR Code included, that outputs SVG or PNG from Node, the browser or a CLI. Deterministic for fixed input and options; an SVG code composes into any scene and rasterises through resvg.",
       "use_when": [
@@ -1689,7 +1714,11 @@
           "https://raw.githubusercontent.com/metafloor/bwip-js/master/LICENSE",
           "https://registry.npmjs.org/bwip-js"
         ]
-      }
+      },
+      "examples": [
+        "bwip-js-qr-roundtrip"
+      ],
+      "skill": "skills/bwip-js/SKILL.md"
     },
     {
       "id": "c2pa-node",
@@ -8215,11 +8244,21 @@
         "2026-12-26: split after document.fonts.ready and leave autoSplit off during capture. Ligatures are disabled in split text, so a font that relies on them will look different.",
         "2026-12-26: seeking depends on the animation library that moves the pieces; drive them from a paused timeline."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-26",
+            "hostname": "vm",
+            "version": "1.1.1",
+            "command": "examples/griffo-kerned-split/run.sh",
+            "result": "At 170 px the worst letter shift was 0.016 px with Griffo and 67.8 px with a plain inline-block split; 30 frames of a seeked reveal, shuffled equals sequential.",
+            "example": "examples/griffo-kerned-split",
+            "scope": "One Latin title split into characters, Inter 700, Chromium 159.0.8154.112, Linux x86_64. Not words, lines, masks, ligatures, other scripts or the React and Motion entry points."
+          }
+        ]
       },
       "adapter_maturity": "none",
       "checked_at": "2026-12-26",
@@ -8257,7 +8296,11 @@
           "https://raw.githubusercontent.com/dimicx/griffo/HEAD/LICENSE",
           "https://registry.npmjs.org/griffo"
         ]
-      }
+      },
+      "examples": [
+        "griffo-kerned-split"
+      ],
+      "skill": "skills/griffo/SKILL.md"
     },
     {
       "id": "gstreamer",
@@ -14209,7 +14252,8 @@
       ],
       "notes": [
         "2026-12-26: the README warns that getChannelData is unreliable in some situations; read samples with copyFromChannel. Writing the buffer to a WAV file is a separate step.",
-        "2026-12-26: on Linux the 2.3.0 prebuilt binary needs libpipewire-0.3 installed, which matters for CI. Whether repeat offline renders match byte for byte was not checked."
+        "2026-12-26: on Linux the 2.3.0 prebuilt binary needs libpipewire-0.3 installed, which matters for CI. Whether repeat offline renders match byte for byte was not checked.",
+        "2026-12-26: evidence blocked on a Linux cloud VM: the binary failed to load without libpipewire-0.3, a system library. The fixture examples/node-web-audio-offline is ready to run on macOS."
       ],
       "documentation_status": "listed-in-prd",
       "installation_status": "unknown",
@@ -14253,7 +14297,10 @@
           "https://raw.githubusercontent.com/ircam-ismm/node-web-audio-api/HEAD/LICENSE",
           "https://registry.npmjs.org/node-web-audio-api"
         ]
-      }
+      },
+      "examples": [
+        "node-web-audio-offline"
+      ]
     },
     {
       "id": "ntsc-rs",
@@ -17815,11 +17862,21 @@
         "2026-12-26: in Node every prepare() call throws unless a global OffscreenCanvas with measureText is supplied first. Whether skia-canvas can fill that role was not checked, so plan on the browser route.",
         "2026-12-26: load the web font before prepare(), use a named font rather than system-ui, and set overflow-wrap: break-word on DOM text. It gives no visual order for mixed left-to-right and right-to-left text."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-26",
+            "hostname": "vm",
+            "version": "1.0.0",
+            "command": "examples/pretext-line-breaks/run.sh",
+            "result": "Line breaks equal to the DOM at 240, 320, 480, 640 and 900 px; every line within its limit; text around a block kept every word; 30 canvas frames, shuffled equals sequential.",
+            "example": "examples/pretext-line-breaks",
+            "scope": "One English paragraph in Inter on canvas, Chromium 159.0.8154.112, Linux x86_64. Not bidi, CJK, rich inline text, system fonts, other browsers or Node."
+          }
+        ]
       },
       "adapter_maturity": "none",
       "checked_at": "2026-12-26",
@@ -17861,7 +17918,11 @@
           "https://registry.npmjs.org/@chenglou/pretext",
           "https://raw.githubusercontent.com/samizdatco/skia-canvas/HEAD/README.md"
         ]
-      }
+      },
+      "examples": [
+        "pretext-line-breaks"
+      ],
+      "skill": "skills/pretext/SKILL.md"
     },
     {
       "id": "pretty-midi",
@@ -18920,11 +18981,21 @@
         "2026-12-26: text widths are estimated from standard monospace metrics, so long labels or another font can overflow their boxes. The standalone mode embeds the stylesheet; the default svg mode is a fragment for HTML.",
         "2026-12-26: the default expression syntax evaluates its input as code, so pass text from outside through -s dsl or -s kdl."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-26",
+            "hostname": "vm",
+            "version": "4.0.1",
+            "command": "examples/railroad-diagrams-grammar/run.sh",
+            "result": "DSL and KDL sources gave byte-identical standalone SVG, repeated identically; labels -, digit, ., digit in 2 terminals and 2 non-terminals; text mode carried all labels.",
+            "example": "examples/railroad-diagrams-grammar",
+            "scope": "One small grammar as standalone SVG from DSL and KDL via the npm CLI, Linux x86_64. Not the Python or Rust versions, custom CSS, long labels or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
       "checked_at": "2026-12-26",
@@ -18964,7 +19035,11 @@
           "https://pypi.org/pypi/railroad-diagrams/json",
           "https://registry.npmjs.org/railroad-diagrams"
         ]
-      }
+      },
+      "examples": [
+        "railroad-diagrams-grammar"
+      ],
+      "skill": "skills/railroad-diagrams/SKILL.md"
     },
     {
       "id": "ranim",
@@ -20093,13 +20168,24 @@
         "2026-12-26: it jumps finite CSS and Web Animations to their end state before measuring, so a frame partway through such an animation is not what gets checked. Scenes that set styles from t in script should hold their state; not checked.",
         "2026-12-26: in 0.2.0 the Playwright function skips a page whose URL, title, tags, classes and text match one already checked, and returns no findings. Styles, transforms and the name argument are not compared, so seeks of one scene look identical: pass a different role option for each time, and clear .renderlint/playwright between runs of a plain script.",
         "2026-12-26: for one composition, set a single WxH viewport, one colour scheme, and turn off stress and sweep, which test other widths and longer text. Text inside a canvas cannot be inspected.",
-        "2026-12-26: the init command sets up a project for coding agents, which VCR does not need; run the check command alone. Chromium is downloaded once through Playwright. The repository dates from 2026-10-25, so expect change."
+        "2026-12-26: the init command sets up a project for coding agents, which VCR does not need; run the check command alone. Chromium is downloaded once through Playwright. The repository dates from 2026-10-25, so expect change.",
+        "2026-12-26: for a fixed frame, switch off missing-viewport-meta; it fired at every seek until disabled in the rules option."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-26",
+            "hostname": "vm",
+            "version": "0.2.0",
+            "command": "examples/renderlint-seeked-scene/run.sh",
+            "result": "No findings at 0 s; text-clipped on #title at 1 s (269 px past the edge); contrast on #note at 2 s (1.24:1); with one shared role the later seeks returned nothing.",
+            "example": "examples/renderlint-seeked-scene",
+            "scope": "Playwright function on one seeked DOM scene with inline styles, Chromium 159.0.8154.112, Linux x86_64. Not the CLI, CSS animations, canvas, SVG text, overlaps or gradients."
+          }
+        ]
       },
       "adapter_maturity": "none",
       "checked_at": "2026-12-26",
@@ -20139,7 +20225,11 @@
           "https://registry.npmjs.org/@yitec/renderlint",
           "https://registry.npmjs.org/@yitec/renderlint/-/renderlint-0.2.0.tgz"
         ]
-      }
+      },
+      "examples": [
+        "renderlint-seeked-scene"
+      ],
+      "skill": "skills/renderlint/SKILL.md"
     },
     {
       "id": "resvg",
@@ -21258,11 +21348,21 @@
         "2026-12-26: the wheels bundle GEOS, which is LGPL-2.1, so meet its terms before redistributing the wheel.",
         "2026-12-26: results can change with the bundled GEOS version, so pin the wheel when coordinates must repeat. Curves are approximated by line segments."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-26",
+            "hostname": "vm",
+            "version": "2.2.0",
+            "command": "examples/shapely-polygon-ops/run.sh",
+            "result": "Union, difference, outset and ring areas matched their formulas within 1e-6; mitred inset exactly 25600 px2; one hole in the ring; midpoint of a 400 px route at (200, 0); SVG repeated identically.",
+            "example": "examples/shapely-polygon-ops",
+            "scope": "Planar Booleans, buffers and interpolation on small shapes, Shapely 2.2.0 with GEOS 3.14.1, Python 3.12, Linux x86_64. Not geographic data, other GEOS versions or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
       "checked_at": "2026-12-26",
@@ -21302,7 +21402,11 @@
           "https://pypi.org/pypi/shapely/json",
           "https://raw.githubusercontent.com/libgeos/geos/HEAD/COPYING"
         ]
-      }
+      },
+      "examples": [
+        "shapely-polygon-ops"
+      ],
+      "skill": "skills/shapely/SKILL.md"
     },
     {
       "id": "sharp",

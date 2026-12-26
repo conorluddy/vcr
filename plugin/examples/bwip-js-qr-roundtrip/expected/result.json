@@ -1,0 +1,12 @@
+{
+  "version": "4.11.4",
+  "png": {
+    "width": 528,
+    "height": 528
+  },
+  "svg_view_box": "0 0 528 528",
+  "decoded_equals_input": true,
+  "repeat_png_pixels_identical": true,
+  "call_changes_its_options": true,
+  "repeat_svg_identical": true
+}

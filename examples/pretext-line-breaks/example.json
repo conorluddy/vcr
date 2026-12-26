@@ -1,0 +1,20 @@
+{
+  "id": "pretext-line-breaks",
+  "title": "Paragraph that reflows on canvas while its box narrows",
+  "summary": "Pretext breaks a paragraph at five widths exactly where Chromium does, flows it around a block, and reflows it on canvas as a box narrows; any frame order gives the same frames.",
+  "status": "validated",
+  "tools": [
+    "pretext"
+  ],
+  "run": "./run.sh",
+  "capture": {
+    "scene": "scene.html",
+    "width": 1280,
+    "height": 720,
+    "fps": 15
+  },
+  "validated_on": {
+    "date": "2026-12-26",
+    "hostname": "vm"
+  }
+}

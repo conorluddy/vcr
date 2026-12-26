@@ -1,0 +1,11 @@
+{
+  "name": "@vcr/example-bwip-js-qr-roundtrip",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "bwip-js": "4.11.4",
+    "jsqr": "1.4.0",
+    "pngjs": "7.0.0"
+  }
+}

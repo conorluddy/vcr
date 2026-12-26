@@ -1,0 +1,14 @@
+{
+  "id": "budoux-phrase-breaks",
+  "title": "Japanese caption lines broken between phrases",
+  "summary": "BudouX splits three Japanese sentences into phrases; a greedy wrap then fits them to 13 characters a line without splitting a phrase.",
+  "status": "validated",
+  "tools": [
+    "budoux"
+  ],
+  "run": "./run.sh",
+  "validated_on": {
+    "date": "2026-12-26",
+    "hostname": "vm"
+  }
+}

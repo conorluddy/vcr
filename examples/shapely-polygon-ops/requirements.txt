@@ -1,0 +1,3 @@
+# Installed into output/venv by run.sh.
+shapely==2.2.0
+numpy==2.5.5

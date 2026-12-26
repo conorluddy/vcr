@@ -1,0 +1,15 @@
+{
+  "version": "4.0.1",
+  "labels": [
+    "-",
+    "digit",
+    ".",
+    "digit"
+  ],
+  "terminals": 2,
+  "non_terminals": 2,
+  "standalone": true,
+  "dsl_equals_kdl": true,
+  "repeat_identical": true,
+  "text_mode_has_labels": true
+}

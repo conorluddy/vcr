@@ -1,0 +1,14 @@
+{
+  "id": "bwip-js-qr-roundtrip",
+  "title": "QR code drawn by bwip-js and read back",
+  "summary": "bwip-js writes a QR code as PNG and SVG in Node; a separate decoder reads the PNG and gets the original link back.",
+  "status": "validated",
+  "tools": [
+    "bwip-js"
+  ],
+  "run": "./run.sh",
+  "validated_on": {
+    "date": "2026-12-26",
+    "hostname": "vm"
+  }
+}

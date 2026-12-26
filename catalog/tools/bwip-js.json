@@ -12,16 +12,27 @@
   ],
   "notes": [
     "2026-12-19: triaged from documentation only; nothing installed or run.",
-    "2026-12-19: a code in video needs size, hold time and a quiet zone to scan; check after encode."
+    "2026-12-19: a code in video needs size, hold time and a quiet zone to scan; check after encode.",
+    "2026-12-26: calls change the options object in place (scaled padding fields are added), so a reused object gives a larger code. Pass a new object each time."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-26",
+        "hostname": "vm",
+        "version": "4.11.4",
+        "command": "examples/bwip-js-qr-roundtrip/run.sh",
+        "result": "QR PNG 528x528 decoded by jsQR 1.4.0 to the exact input link; PNG pixels and SVG repeated identically with fresh options; toSVG was seen to change the options object it receives.",
+        "example": "examples/bwip-js-qr-roundtrip",
+        "scope": "QR code at level M as PNG and SVG in Node, PNG decoded by software, Linux x86_64. Not phone scanning, other symbologies, or codes in compressed video."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-26",
   "source": "prospects/inbox/2026-11-28-discovery.md",
   "summary": "JavaScript barcode writer for over 100 symbologies, QR Code included, that outputs SVG or PNG from Node, the browser or a CLI. Deterministic for fixed input and options; an SVG code composes into any scene and rasterises through resvg.",
   "use_when": [
@@ -54,5 +65,9 @@
       "https://raw.githubusercontent.com/metafloor/bwip-js/master/LICENSE",
       "https://registry.npmjs.org/bwip-js"
     ]
-  }
+  },
+  "examples": [
+    "bwip-js-qr-roundtrip"
+  ],
+  "skill": "skills/bwip-js/SKILL.md"
 }

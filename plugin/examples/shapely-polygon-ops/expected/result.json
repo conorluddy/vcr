@@ -1,0 +1,14 @@
+{
+  "version": "2.2.0",
+  "union_is_square_plus_half_disc": true,
+  "difference_is_square_minus_half_disc": true,
+  "outset_matches_formula": true,
+  "inset_area": 25600.0,
+  "ring_has_one_hole": true,
+  "all_valid": true,
+  "midpoint_of_400_px_route": [
+    200.0,
+    0.0
+  ],
+  "repeat_svg_identical": true
+}
