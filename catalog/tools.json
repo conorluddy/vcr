@@ -8200,6 +8200,66 @@
       }
     },
     {
+      "id": "griffo",
+      "name": "Griffo",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "Splits titles into letters without losing kerning",
+      "official_url": "https://github.com/dimicx/griffo",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "typography",
+        "text-rendering"
+      ],
+      "notes": [
+        "2026-12-26: split after document.fonts.ready and leave autoSplit off during capture. Ligatures are disabled in split text, so a font that relies on them will look different.",
+        "2026-12-26: seeking depends on the animation library that moves the pieces; drive them from a paused timeline."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-26",
+      "source": "prospects/inbox/2026-12-25-discovery.md",
+      "summary": "JavaScript library that splits text into characters, words and lines for animation and corrects the spacing lost when each letter gets its own element. The core has no dependencies and returns plain elements, so any animation library can move them. React and Motion entry points are optional.",
+      "use_when": [
+        "Large title animates letter by letter and must not shift when split",
+        "Line or word reveals with masks in a browser scene"
+      ],
+      "avoid_when": [
+        "Type drawn on canvas or outside a browser: use opentype-js or coldtype",
+        "Script or ligature-dependent lettering: animate glyph outlines instead"
+      ],
+      "pairs_with": [
+        "anime-js",
+        "motion",
+        "web-animations-api",
+        "playwright"
+      ],
+      "license": "MIT",
+      "install": {
+        "macos": "pnpm add griffo",
+        "check_command": "node -p \"require('./node_modules/griffo/package.json').version\""
+      },
+      "assessment": {
+        "date": "2026-12-26",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.1.1 (npm)",
+        "last_release": "2026-06-27",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 1.1.1 released 2026-06-27. Kerning loss is plain to see at title size, and no catalogued record mentions correcting it after splitting.",
+        "sources": [
+          "https://raw.githubusercontent.com/dimicx/griffo/HEAD/README.md",
+          "https://raw.githubusercontent.com/dimicx/griffo/HEAD/LICENSE",
+          "https://registry.npmjs.org/griffo"
+        ]
+      }
+    },
+    {
       "id": "gstreamer",
       "name": "GStreamer",
       "category": "A5. Video, capture and delivery",
@@ -17456,6 +17516,66 @@
       }
     },
     {
+      "id": "pocket-tts",
+      "name": "Pocket TTS",
+      "category": "A9. Audio, music and speech",
+      "tier": "candidate",
+      "role": "CPU speech in seven languages, with a voice from a sample",
+      "official_url": "https://github.com/kyutai-labs/pocket-tts",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "audio"
+      ],
+      "notes": [
+        "2026-12-26: huggingface.co was unreachable. The lead reports the weights as CC-BY-4.0 behind an access form; confirm that before any production. The 4.0.1 source shows a voice sample needs the gated weights: accept the terms on the model page and log in with hf auth login, or it raises an error. Supplied voices fall back to ungated weights.",
+        "2026-12-26: each supplied voice has its own licence, listed on the project's tts-voices page, and some are non-commercial per the lead. Check the voice before use.",
+        "2026-12-26: the project prohibits cloning a voice without explicit, lawful consent and presenting output as a genuine recording. No seed option is known, so keep the WAV as the source asset."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-26",
+      "source": "prospects/inbox/2026-12-26-discovery.md",
+      "summary": "Text-to-speech from Kyutai that runs on a CPU. pocket-tts generate writes a WAV in English, French, German, Portuguese, Italian, Spanish or Dutch, from a supplied voice or a short voice sample. The sample option can keep one consenting narrator across a series.",
+      "use_when": [
+        "Series narration should keep one consenting person's voice across languages",
+        "European-language narration without a GPU or a hosted service"
+      ],
+      "avoid_when": [
+        "Voice and weight terms must be settled already: use kokoro-onnx or piper and check theirs",
+        "Language outside the seven: check piper voices"
+      ],
+      "pairs_with": [
+        "ffmpeg-ffprobe",
+        "whisperx",
+        "audioseal"
+      ],
+      "license": "MIT (code); weights and each voice carry separate terms",
+      "install": {
+        "macos": "uv tool install pocket-tts (Python 3.10 or later; needs PyTorch 2.5 or later); voice samples also need a Hugging Face login",
+        "check_command": "pocket-tts --help"
+      },
+      "assessment": {
+        "date": "2026-12-26",
+        "assessed_by": "triage-routine",
+        "version_seen": "4.0.1 (PyPI, Homebrew)",
+        "last_release": "2026-10-21",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT code, 4.0.1 released 2026-10-21. Adds a voice taken from a sample, which the kokoro-onnx and piper records do not offer. Weight and voice licences must be confirmed before use.",
+        "sources": [
+          "https://raw.githubusercontent.com/kyutai-labs/pocket-tts/HEAD/README.md",
+          "https://raw.githubusercontent.com/kyutai-labs/pocket-tts/HEAD/LICENSE",
+          "https://pypi.org/pypi/pocket-tts/json",
+          "https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/p/pocket-tts.rb"
+        ]
+      }
+    },
+    {
       "id": "postprocessing",
       "name": "postprocessing",
       "category": "A3. 3D rendering, shaders and effects",
@@ -19187,6 +19307,66 @@
           "https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/r/rawtoaces.rb",
           "https://raw.githubusercontent.com/AcademySoftwareFoundation/rawtoaces/HEAD/LICENSE",
           "https://github.com/AcademySoftwareFoundation/rawtoaces"
+        ]
+      }
+    },
+    {
+      "id": "rclip",
+      "name": "rclip",
+      "category": "A6. Image processing and colour",
+      "tier": "candidate",
+      "role": "Search local image folders by what they show",
+      "official_url": "https://github.com/yurijmikhalevich/rclip",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "computer-vision"
+      ],
+      "notes": [
+        "2026-12-26: the first run downloads an OpenCLIP ViT-B/32 model from Hugging Face; the README says it comes with its own model card and attribution, which were not read. Later searches run offline unless a query is a URL.",
+        "2026-12-26: it keeps an index of the folders it searches. Stills only, so extract frames before searching a video. Scores rank results and do not prove a match."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-26",
+      "source": "prospects/inbox/2026-12-26-discovery.md",
+      "summary": "Command-line search over the person's own image folders by content, from a text query, an example image or a mix of both. Everything runs locally, and --json prints scored file paths that an agent can read. No tagging or import is needed.",
+      "use_when": [
+        "Find a reference in a large inspiration or stills folder by describing it",
+        "Find images similar to one the person picked"
+      ],
+      "avoid_when": [
+        "Finding new images online: use openverse-api",
+        "Checking whether two frames match: use odiff",
+        "Reading camera or licence metadata: use exiftool"
+      ],
+      "pairs_with": [
+        "ffmpeg-ffprobe",
+        "exiftool",
+        "sharp"
+      ],
+      "license": "MIT; the downloaded model carries its own notices",
+      "install": {
+        "macos": "brew install rclip",
+        "check_command": "rclip --help"
+      },
+      "assessment": {
+        "date": "2026-12-26",
+        "assessed_by": "triage-routine",
+        "version_seen": "5.1.6 (PyPI, Homebrew)",
+        "last_release": "2026-12-24",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 5.1.6 released 2026-12-24 with a Homebrew formula. Local, scriptable and JSON-friendly; nothing catalogued searches a person's own images by content.",
+        "sources": [
+          "https://raw.githubusercontent.com/yurijmikhalevich/rclip/HEAD/README.md",
+          "https://raw.githubusercontent.com/yurijmikhalevich/rclip/HEAD/LICENSE",
+          "https://pypi.org/pypi/rclip/json",
+          "https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/r/rclip.rb"
         ]
       }
     },

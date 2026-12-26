@@ -111,7 +111,8 @@ Most leads came from comparing the Homebrew formula list with the catalogue and 
 - Found via: Homebrew formula list
 
 ### MaterialCraft CLI (`materialcraft`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT OR Apache-2.0, 0.5.1, two months old. Exports tileable maps from a graph, but its library of ready materials was removed, and `ambientcg-api` supplies finished ones. Revisit when it ships ready-made graphs again.
 - URL: https://github.com/storytold/materialcraft
 - Role: node-based procedural material tool in Rust. `materialcraft-cli export` writes base colour, normal, roughness, metallic, height and occlusion maps from an `.sbs` graph, with graph inputs set on the command line (`--set wear=0.7`), and `render` previews the material on a sphere.
 - Category: A10. 3D assets and interchange
@@ -126,7 +127,8 @@ Most leads came from comparing the Homebrew formula list with the catalogue and 
 - Found via: Homebrew formula list
 
 ### FilmCraft CLI (`filmcraft`) — worth cataloguing (revisited)
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Repeat of 2026-11-12 lead. Headless export is now documented and 0.21.1 is in Homebrew, but it is still alpha and `mlt-melt` covers headless timelines. Revisit when the project drops its alpha status.
 - URL: https://github.com/storytold/filmcraft
 - Role: video editing engine in Rust. `filmcraft-cli export <out>` renders the active sequence to a file and waits for it to finish; `render --seconds S --out f.png` writes one frame.
 - Category: A5. Video, capture and delivery
@@ -141,7 +143,8 @@ Most leads came from comparing the Homebrew formula list with the catalogue and 
 - Found via: Homebrew formula list
 
 ### TextureCraft CLI (`texturecraft`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT OR Apache-2.0, 0.7.4, ten weeks old and mostly interactive; `blender` can bake mesh maps from a script. Revisit when the roadmap names scripted texturing of 3D models.
 - URL: https://github.com/storytold/texturecraft
 - Role: 3D texture painting engine in Rust. `texturecraft-cli` creates a project from a mesh, bakes mesh maps, applies layered materials and exports PBR textures with no window; `render` path traces a still.
 - Category: A10. 3D assets and interchange
@@ -156,7 +159,8 @@ Most leads came from comparing the Homebrew formula list with the catalogue and 
 - Found via: Homebrew formula list
 
 ### Griffo (`griffo`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 1.1.1. Splits titles into letters without losing kerning, in plain JavaScript and with any animation library; no catalogued splitter is recorded as correcting it.
 - URL: https://github.com/dimicx/griffo
 - Role: JavaScript library that splits text into characters, words and lines for animation and corrects the kerning lost when each letter gets its own element.
 - Category: A4. Vector, typography, diagrams and stills
@@ -171,7 +175,8 @@ Most leads came from comparing the Homebrew formula list with the catalogue and 
 - Found via: GitHub topic `text-animation`
 
 ### fx-upscale (`fx-upscale`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  CC0-1.0, 1.3.2. Upscales footage with Apple's MetalFX on macOS only; VCR scenes render at target size. Revisit when the roadmap names upscaling of supplied footage.
 - URL: https://github.com/finnvoor/fx-upscale
 - Role: macOS command that upscales a video file with Apple's MetalFX: `fx-upscale clip.mov --width 3840`.
 - Category: A5. Video, capture and delivery

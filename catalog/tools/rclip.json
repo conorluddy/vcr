@@ -1,0 +1,60 @@
+{
+  "id": "rclip",
+  "name": "rclip",
+  "category": "A6. Image processing and colour",
+  "tier": "candidate",
+  "role": "Search local image folders by what they show",
+  "official_url": "https://github.com/yurijmikhalevich/rclip",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "computer-vision"
+  ],
+  "notes": [
+    "2026-12-26: the first run downloads an OpenCLIP ViT-B/32 model from Hugging Face; the README says it comes with its own model card and attribution, which were not read. Later searches run offline unless a query is a URL.",
+    "2026-12-26: it keeps an index of the folders it searches. Stills only, so extract frames before searching a video. Scores rank results and do not prove a match."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-26",
+  "source": "prospects/inbox/2026-12-26-discovery.md",
+  "summary": "Command-line search over the person's own image folders by content, from a text query, an example image or a mix of both. Everything runs locally, and --json prints scored file paths that an agent can read. No tagging or import is needed.",
+  "use_when": [
+    "Find a reference in a large inspiration or stills folder by describing it",
+    "Find images similar to one the person picked"
+  ],
+  "avoid_when": [
+    "Finding new images online: use openverse-api",
+    "Checking whether two frames match: use odiff",
+    "Reading camera or licence metadata: use exiftool"
+  ],
+  "pairs_with": [
+    "ffmpeg-ffprobe",
+    "exiftool",
+    "sharp"
+  ],
+  "license": "MIT; the downloaded model carries its own notices",
+  "install": {
+    "macos": "brew install rclip",
+    "check_command": "rclip --help"
+  },
+  "assessment": {
+    "date": "2026-12-26",
+    "assessed_by": "triage-routine",
+    "version_seen": "5.1.6 (PyPI, Homebrew)",
+    "last_release": "2026-12-24",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, 5.1.6 released 2026-12-24 with a Homebrew formula. Local, scriptable and JSON-friendly; nothing catalogued searches a person's own images by content.",
+    "sources": [
+      "https://raw.githubusercontent.com/yurijmikhalevich/rclip/HEAD/README.md",
+      "https://raw.githubusercontent.com/yurijmikhalevich/rclip/HEAD/LICENSE",
+      "https://pypi.org/pypi/rclip/json",
+      "https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/r/rclip.rb"
+    ]
+  }
+}

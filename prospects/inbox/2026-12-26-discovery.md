@@ -15,7 +15,8 @@ Four leads came from GitHub topic and description searches and four from the Hom
 ## Leads
 
 ### RaTeX (`ratex`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 0.1.16. `mathjax` already gives self-contained SVG equations in Node; a single Rust binary is the main addition. Revisit when a 1.0 release ships or a Rust renderer needs equations.
 - URL: https://github.com/erweixin/RaTeX
 - Role: KaTeX-compatible maths typesetter in Rust. It reads a TeX formula from standard input and writes PNG, SVG or PDF, with no browser or JavaScript runtime. `render-svg` embeds the glyph outlines, so the SVG needs no web font. Chemistry (`\ce{...}`) is supported.
 - Category: A4. Vector, typography, diagrams and stills
@@ -30,7 +31,8 @@ Four leads came from GitHub topic and description searches and four from the Hom
 - Found via: GitHub topic `latex`
 
 ### Pocket TTS (`pocket-tts`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT code, 4.0.1. CPU speech in seven languages from one command, with a voice kept from a sample; `kokoro-onnx` and `piper` do not follow a sample. Voice and weight terms need checking per use.
 - URL: https://github.com/kyutai-labs/pocket-tts
 - Role: text-to-speech from Kyutai that runs on the CPU. `pocket-tts generate` writes a WAV file. It covers English, French, German, Portuguese, Italian, Spanish and Dutch, and can follow a voice sample.
 - Category: A9. Audio, music and speech
@@ -45,7 +47,8 @@ Four leads came from GitHub topic and description searches and four from the Hom
 - Found via: Homebrew formula list
 
 ### rclip (`rclip`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 5.1.6. Searches the person's own image folders by content, locally, with JSON output; no catalogued tool does, and the inspiration library could use it.
 - URL: https://github.com/yurijmikhalevich/rclip
 - Role: searches a folder of images by what they show, from a text query, an example image or both. `rclip --json -t 5 "sunset over water"` prints scored file paths.
 - Category: A13. Reference data and asset sources
@@ -60,7 +63,8 @@ Four leads came from GitHub topic and description searches and four from the Hom
 - Found via: Homebrew formula list
 
 ### OpenEmber (`openember`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, but two weeks old and moved from 0.30.0 to 0.35.0 since the scout read it. `blender` can simulate smoke and fire. Revisit when a version has stood for a month without a new minor release.
 - URL: https://github.com/opencodepers/openember
 - Role: smoke and fire simulator in Rust on wgpu. `openember-cli render --project plume.ember --frame 0..120 --out frames --format png` simulates from frame 0 at a fixed time step and writes PNG, EXR or VDB files with no window.
 - Category: A8. Physics and simulation
@@ -75,7 +79,8 @@ Four leads came from GitHub topic and description searches and four from the Hom
 - Found via: GitHub description search `headless render`
 
 ### OpenAPV (`openapv`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  BSD-3-Clause, 1.1.4.0. A mezzanine codec that no VCR delivery target asks for; `ffmpeg-ffprobe` covers ProRes masters. Revisit when a delivery profile or the roadmap names APV.
 - URL: https://github.com/AcademySoftwareFoundation/openapv
 - Role: reference encoder and decoder for APV, an intra-frame professional video codec, hosted by the Academy Software Foundation. `oapv_app_enc -i input.y4m --family 422-HQ -o out.apv` encodes, and `oapv_app_dec` decodes.
 - Category: A5. Video, capture and delivery
@@ -90,7 +95,8 @@ Four leads came from GitHub topic and description searches and four from the Hom
 - Found via: Homebrew formula list
 
 ### Kimodo MLX (`kimodo-mlx`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Free code, 0.3.0, two weeks old, but the weights are under NVIDIA's own model licence and the default text encoder under Meta's. Revisit when it runs on freely licensed weights.
 - URL: https://github.com/ch1ppyone/kimodo-mlx
 - Role: generates 3D human motion from an English description on Apple silicon, using NVIDIA's Kimodo 1.2 models through MLX. Exports BVH, NPZ or JSON, and takes a duration, step count and seed.
 - Category: A10. 3D assets and interchange
@@ -105,7 +111,8 @@ Four leads came from GitHub topic and description searches and four from the Hom
 - Found via: GitHub topic `bvh`
 
 ### threers (`threers`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT AND Apache-2.0, 0.1.8. Re-creates an older three.js API in Rust; `three-js` and `pygfx` already render these scenes. Revisit when a 1.0 release ships or a Rust pipeline needs three.js scenes.
 - URL: https://github.com/eugenehp/threers
 - Role: Rust reimplementation of the three.js API on wgpu. `HeadlessRenderer` draws a scene to pixels with no window or browser, and a JavaScript shim offers the `THREE.*` names in the browser.
 - Category: A3. 3D rendering, shaders and effects
@@ -120,7 +127,8 @@ Four leads came from GitHub topic and description searches and four from the Hom
 - Found via: GitHub topic `bvh`
 
 ### SwiftDraw (`swiftdraw`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  Zlib, 0.31.0. `resvg` and `inkscape` already turn SVG into PNG and PDF; its SF Symbol and Swift code outputs serve apps, not video.
 - URL: https://github.com/swhitty/SwiftDraw
 - Role: SVG parser and renderer in Swift with a command-line tool. `swiftdraw key.svg --format sfsymbol` turns an SVG into a custom SF Symbol; it also writes PNG, JPEG, PDF and Swift drawing code.
 - Category: A4. Vector, typography, diagrams and stills
