@@ -2,8 +2,6 @@
 
 VCR is an agent-friendly studio for code-first motion graphics, images and video. It ships as a plugin for Claude Code and Codex. An agent can then pick the right native tool for a job, capture browser scenes frame by frame, plan a video before building it, and file review findings that only a person can close. It runs locally and has no editor: humans review renders, and agents do the building.
 
-The [design studio](apps/studio/README.md) is a local app: `pnpm vcr studio` serves it and opens your browser. Generate static layouts, mark details across variants and export a selected design. Workspaces are saved in that browser.
-
 ## What works today
 
 | Area | What exists |
@@ -122,7 +120,7 @@ pnpm validate && pnpm test && pnpm typecheck
 The decisions behind it:
 
 - ADR 0001: the composition engine is built in-house.
-- ADR 0002: the studio is headless, with no editor.
+- ADR 0002: VCR is headless, with no editor. The design studio moved to its own repository (ADR 0018).
 - ADR 0003: VCR ships as a plugin with three roots.
 - ADR 0004: progressive disclosure and structured feedback for agents.
 - ADR 0006: the creative pillars stay independent of tools.

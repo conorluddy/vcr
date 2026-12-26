@@ -4,10 +4,6 @@ import { dirname, join, resolve } from "node:path";
 import { applyCaptureSetup, formatCaptureSetupPlan, planCaptureSetup, runCapture } from "./capture.js";
 import { parsePreviewOptions, runPreview } from "./preview.js";
 import { COMMANDS, findCommand, findCommandGroup, formatCommandHelp, formatGlobalUsage, GLOBAL_FLAGS } from "./commands.js";
-import { DEFAULT_STUDIO_PORT, launchStudio } from "./studio.js";
-import { addStudioReference, annotateStudioReference, parseReferenceRole } from "./studio-references.js";
-import { pickStudioVariant } from "./studio-pick.js";
-import { checkSessionId, DEFAULT_FEEDBACK_TIMEOUT_SECONDS, FEEDBACK_TIMEOUT_EXIT_CODE, newRound, readFeedback, readyRound } from "./studio-rounds.js";
 import { buildCatalogIndex, formatToolStatusTable, writeCatalogIndex } from "./catalog.js";
 import { filterPillarRules, findPillarRule, formatPillarRule, formatPillarRuleList, loadPillarRules, loadPillars, readKnowledgeBaseSection, renderReferencesIndex, writeReferencesIndex } from "./references.js";
 import { checkLintSampleFlags, DEFAULT_LINT_SAMPLES, formatLintReport, parseSampleTimes, runLint } from "./lint.js";
@@ -66,68 +62,6 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
   const repositoryRoot = roots.harness;
   const harnessVersion = readHarnessVersion(roots.harness);
   if (!harnessVersion.ok) return failWith(harnessVersion.error, asJson);
-
-  if (command === "studio" && (subcommand === "feedback" || (subcommand === "round" && (target === "new" || target === "ready")))) {
-    const workspace = requireWorkspace(roots);
-    if (!workspace.ok) return failWith(workspace.error, asJson);
-    const session = checkSessionId(text(options.session));
-    if (!session.ok) return failWith(session.error, asJson, 2);
-    const context = { harnessRoot: repositoryRoot, workspaceRoot: workspace.value, now: new Date() };
-    let outcome;
-    if (subcommand === "feedback") {
-      const timeout = options.timeout === undefined ? DEFAULT_FEEDBACK_TIMEOUT_SECONDS : Number(text(options.timeout));
-      if (!Number.isFinite(timeout) || timeout <= 0) return failWith({ code: "INVALID_ARGUMENT", message: "--timeout must be a positive number of seconds." }, asJson, 2);
-      outcome = await readFeedback(context, session.value, { wait: options.wait === true, timeoutSeconds: timeout });
-    } else outcome = target === "new" ? newRound(context, session.value) : await readyRound(context, session.value, text(options.summary));
-    if (!outcome.ok) return failWith(outcome.error, asJson, outcome.error.code === "INVALID_ARGUMENT" ? 2 : outcome.error.code === "STUDIO_FEEDBACK_TIMEOUT" ? FEEDBACK_TIMEOUT_EXIT_CODE : 1);
-    print(asJson || subcommand === "feedback" ? outcome.value.json : outcome.value.text);
-    return 0;
-  }
-
-  if (command === "studio" && subcommand === "pick") {
-    const workspace = requireWorkspace(roots);
-    if (!workspace.ok) return failWith(workspace.error, asJson);
-    const session = checkSessionId(text(options.session));
-    if (!session.ok) return failWith(session.error, asJson, 2);
-    const variant = text(options.variant);
-    const videoId = text(options.video);
-    if (!variant || !videoId || options.round === undefined) return failWith({ code: "INVALID_ARGUMENT", message: "Usage: vcr studio pick --session <s> --round <n> --variant <id> --video <project>/<video>." }, asJson, 2);
-    const outcome = pickStudioVariant({ harnessRoot: repositoryRoot, workspaceRoot: workspace.value, now: new Date() }, { session: session.value, round: Number(text(options.round)), variant, videoId });
-    if (!outcome.ok) return failWith(outcome.error, asJson, outcome.error.code === "INVALID_ARGUMENT" ? 2 : 1);
-    print(asJson ? outcome.value.json : outcome.value.text);
-    return 0;
-  }
-
-  if (command === "studio" && subcommand === "reference" && (target === "add" || target === "annotate")) {
-    const workspace = requireWorkspace(roots);
-    if (!workspace.ok) return failWith(workspace.error, asJson);
-    const session = checkSessionId(text(options.session));
-    if (!session.ok) return failWith(session.error, asJson, 2);
-    const note = text(options.note);
-    if (target === "annotate") {
-      const referenceId = positional[3];
-      if (!referenceId || note === undefined) return failWith({ code: "INVALID_ARGUMENT", message: "Usage: vcr studio reference annotate --session <s> <reference-id> --note <text>." }, asJson, 2);
-      const annotated = annotateStudioReference({ harnessRoot: repositoryRoot, workspaceRoot: workspace.value, now: new Date() }, session.value, referenceId, note);
-      if (!annotated.ok) return failWith(annotated.error, asJson, 1);
-      print(asJson ? annotated.value.json : annotated.value.text);
-      return 0;
-    }
-    const role = parseReferenceRole(text(options.role));
-    if (!role.ok) return failWith(role.error, asJson, 2);
-    const outcome = addStudioReference({ harnessRoot: repositoryRoot, workspaceRoot: workspace.value, now: new Date() }, session.value, { ...(text(options.file) ? { file: text(options.file)! } : {}), ...(text(options.inspiration) ? { inspirationId: text(options.inspiration)! } : {}), role: role.value, ...(note ? { note } : {}) });
-    if (!outcome.ok) return failWith(outcome.error, asJson, outcome.error.code === "INVALID_ARGUMENT" ? 2 : 1);
-    print(asJson ? outcome.value.json : outcome.value.text);
-    return 0;
-  }
-
-  if (command === "studio" && !subcommand) {
-    const port = options.port === undefined ? DEFAULT_STUDIO_PORT : Number(text(options.port));
-    if (!Number.isInteger(port) || port < 1024 || port > 65535) return failWith({ code: "INVALID_ARGUMENT", message: "--port must be a whole number from 1024 to 65535.", retryable: false }, asJson);
-    const result = await launchStudio(repositoryRoot, { session: text(options.session), input: text(options.input), references: repeatedValues(argv, "reference"), inspirations: repeatedValues(argv, "inspiration"), role: text(options.role), urlOnly: options["print-url"] === true, rebuild: options.rebuild === true, port, serve: options.serve === true, ...(roots.workspace && existsSync(join(roots.workspace, "vcr.json")) ? { workspaceRoot: roots.workspace } : {}) });
-    if (!result.ok) return failWith(result.error, asJson);
-    print(asJson ? result.value : result.value.url);
-    return 0;
-  }
 
   if (command === "status" && options["brief"] === true) {
     const storageWarnings = roots.workspace ? storageReport({ workspace: roots.workspace, machine: roots.machine }, loadBudgets(roots.workspace)).warnings : [];
@@ -222,7 +156,7 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
     if (asJson) print(report);
     else {
       for (const diagnostic of report.diagnostics) {
-        print(`${diagnostic.severity.toUpperCase()}${diagnostic.code ? ` ${diagnostic.code}` : ""} ${diagnostic.file}${diagnostic.path}: ${diagnostic.message}${diagnostic.suggestion ? ` (${diagnostic.suggestion})` : ""}`);
+        print(`${diagnostic.severity.toUpperCase()} ${diagnostic.file}${diagnostic.path}: ${diagnostic.message}${diagnostic.suggestion ? ` (${diagnostic.suggestion})` : ""}`);
       }
       print(`${report.filesChecked} files checked, ${report.diagnostics.length} diagnostics`);
     }
@@ -596,10 +530,6 @@ function parseArguments(args: string[]): { flags: Record<string, string | true>;
   return { flags, positional, ...(error ? { error } : {}) };
 }
 
-/** Every value of a repeatable flag, in order: `--reference a.png --reference b.png`. */
-function repeatedValues(args: string[], name: string): string[] {
-  return args.flatMap((argument, index) => (argument === `--${name}` && args[index + 1] !== undefined ? [args[index + 1]!] : []));
-}
 
 /** How a human or skill should call this CLI again: the bundle path when installed, the pnpm script in the repository. */
 function cliInvocation(roots: Roots): string {

@@ -2,6 +2,11 @@
 
 One entry per release of the plugin (harness, catalogue and plugin share one version). Add the entry in the same PR that bumps `packages/cli/package.json`, even if it is "no functional changes". Copied into `plugin/` by `vcr plugin build`.
 
+## 0.5.0 (2026-12-26)
+
+- **Removed: the design studio.** `vcr studio` and its subcommands, the `studio` skill, the bundled app and the studio session schemas are gone; the studio continues in its own repository (ADR 0018). `vcr validate` no longer checks `studio/<session>/` folders. A `look:` line already in a video's `brief.md` stays valid, and its path is still checked.
+- `pnpm validate` no longer caps the generated index lists at 16 KB (#383).
+
 ## 0.4.0 (2026-12-08)
 
 From the studio → social video field notes (#340):

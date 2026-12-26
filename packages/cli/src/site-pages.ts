@@ -151,7 +151,7 @@ export function layout(title: string, base: string, current: Section, body: stri
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
-<meta name="description" content="An experimental workspace for AI-augmented design. Explore a recorded design session, craft guidance and creative tools.">
+<meta name="description" content="Tools, techniques and craft guidance that help a coding agent make motion graphics and video.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpath fill='%23c0c0c0' d='M0 0h1v7H0z'/%3E%3Cpath fill='%23c0c000' d='M1 0h1v7H1z'/%3E%3Cpath fill='%2300c0c0' d='M2 0h1v7H2z'/%3E%3Cpath fill='%2300c000' d='M3 0h1v7H3z'/%3E%3Cpath fill='%23c000c0' d='M4 0h1v7H4z'/%3E%3Cpath fill='%23c00000' d='M5 0h1v7H5z'/%3E%3Cpath fill='%230000c0' d='M6 0h1v7H6z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -165,7 +165,7 @@ export function layout(title: string, base: string, current: Section, body: stri
 <header class="masthead">
   <div class="masthead-inner">
     <a class="wordmark" href="${base}index.html">VCR</a>
-    <nav aria-label="Site">${link("map", "index.html", "Session")}${link("network", "network.html", "Explore")}${link("tools", "library.html", "Library")}</nav>
+    <nav aria-label="Site">${link("map", "index.html", "Overview")}${link("network", "network.html", "Explore")}${link("tools", "library.html", "Library")}</nav>
   </div>
 </header>
 <main id="main">

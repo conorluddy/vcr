@@ -32,11 +32,11 @@ export interface VideoBriefFrontMatter {
   confirmed?: string;
   /** Ids from the workspace inspiration library this video draws on. */
   inspiration?: string[];
-  /** The studio variant the person picked as this video's look (`vcr studio pick`, ADR 0014). */
+  /** A still the person picked as this video's look in an earlier studio session (ADR 0014). VCR checks the path; nothing here writes it since ADR 0018. */
   look?: VideoBriefLook;
 }
 
-/** Written by `vcr studio pick`; `path` is the variant record, relative to the workspace. */
+/** `path` is the picked variant's record, relative to the workspace. */
 export interface VideoBriefLook {
   session: string;
   round: number;
@@ -57,7 +57,7 @@ export interface ParsedVideoBrief {
 export const SERIES_BRIEF_FILE = "brief.json";
 export const VIDEO_BRIEF_FILE = "brief.md";
 export const VIDEO_BRIEF_SECTIONS = ["Objective", "Audience and placement", "Content", "Constraints", "Review notes"] as const;
-/** Front matter between `---` lines: [1] the lines, [2] the body. Shared with `vcr studio pick`. */
+/** Front matter between `---` lines: [1] the lines, [2] the body. */
 export const FRONT_MATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
 const FLOW_MAPPING_LINE = /^[a-z_]+:\s*\{/;
 const FLASH_STRICTNESS: FlashProfile[] = ["wcag", "broadcast", "strict"];

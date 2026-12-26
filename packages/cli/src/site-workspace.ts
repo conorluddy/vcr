@@ -5,48 +5,25 @@ import { loadPillars, loadPillarRules } from "./references.js";
 import type { SiteModel } from "./site-model.js";
 import { layout } from "./site-pages.js";
 
-export function renderSession(root: string) {
-  const fixture = join(root, "packages/studio-session/fixtures/demo-session");
-  const read = (file: string) => JSON.parse(readFileSync(join(fixture, file), "utf8"));
-  const brief = read("brief.json");
-  const headline = esc(brief.required_copy.join(" "));
-  const feedback = "Keep the split layout. Make the event name readable from across the room.";
-  function poster(asset: string, caption: string, note = false) {
-    return `<figure class="print"><div class="poster-image"><img src="assets/poster-${asset}.svg" alt="${headline}. ${caption}.">${note ? '<span class="poster-pin" aria-hidden="true">1</span>' : ""}</div><figcaption>${caption}</figcaption></figure>`;
-  }
-  return layout("VCR · Design workspace", "", "map", `
-    <section class="cover"><div><h1>An experimental workspace for AI-augmented design</h1>
-    <p class="lede">Give your agent a brief. Review its design directions in Studio. Choose what changes next.</p>
-    <a class="button" href="#brief">Explore the Studio demo ↓</a></div>
-    <div><p class="label">Studio demo / Poster study</p>${poster("01-v02", "First-round proposal")}</div></section>
-    <section id="brief"><p class="label">Illustrative Studio replay</p><h2>The brief</h2>
-    <blockquote>Design a poster for an open studio night. The event name should be readable across the room.</blockquote>
-    <a href="library.html#skill-studio">How the Studio skill runs a round</a></section>
-    <section><h2>Round 1 · Three proposals</h2><div class="prints proposals">${poster("01-v01", "Stacked")}${poster("01-v02", "Split")}${poster("01-v03", "Centred")}</div>
-    <details class="studio-step"><summary>See what the designer chose</summary>
-      <div class="studio-feedback">${poster("01-v02", "Selected layout · Split", true)}
-        <div><p class="label">1 · Headline feedback</p><blockquote>${feedback}</blockquote>
-        <a href="library.html#pillar-typography">Explore the typography guidance</a></div>
-      </div>
-      <details class="studio-step"><summary>Reveal the next round</summary>
-        <h3>Round 2 · A headline you can read from farther away</h3>
-        <p>The revision keeps the split and palette. The event name now fills the left panel, with one word per line.</p>
-        <div class="prints comparison">${poster("01-v02", "Before · Small, two-line headline")}${poster("02-v01", "After · Large, three-line headline")}</div>
-        <fieldset class="poster-toggle"><legend>Compare in place</legend>
-          <label><input type="radio" name="poster-view" checked> Before</label>
-          <label><input type="radio" name="poster-view"> After</label>
-          <div class="toggle-before">${poster("01-v02", "Before")}</div>
-          <div class="toggle-after">${poster("02-v01", "After")}</div>
-        </fieldset>
-        <p><a href="tools/svg.html">SVG tool record</a> · <a href="network.html#tool-svg">See SVG’s connections</a></p>
-      </details>
-    </details></section>
-    <section><h2>Start your own session</h2><p>In a VCR-enabled Claude Code or Codex workspace, ask your agent:</p><blockquote>Start a Studio session. Show me three poster directions and wait for my feedback.</blockquote></section>`);
+/** The landing page: what the catalogue holds and where to look next. */
+export function renderHome(model: SiteModel) {
+  const proven = model.tools.filter((tool) => tool.tier !== "candidate").length;
+  return layout("VCR · Tools and craft for code-first motion", "", "map", `
+    <section><h1>Tools and craft for code-first motion graphics and video</h1>
+    <p class="lede">VCR helps a coding agent choose the right tool, use it properly and check the result.</p>
+    <a class="button" href="tools/index.html">Browse the tools</a></section>
+    <section><h2>What is inside</h2><ul>
+      <li><a href="tools/index.html">${proven} catalogued tools</a> to choose from, and ${model.tools.length - proven} candidates still being assessed</li>
+      <li><a href="library.html#techniques">${model.techniques.length} visual techniques</a>, each linked to the tools that make it</li>
+      <li><a href="library.html">${Object.keys(model.pillarNames).length} craft pillars</a>, from typography to delivery</li>
+    </ul></section>
+    <section><h2>See how it connects</h2><p>Follow a craft pillar into a technique, then see the tools used to make it.</p>
+    <a class="button button-secondary" href="network.html">Explore the connections</a></section>
+    <section><h2>Start with your agent</h2><p>In a VCR-enabled Claude Code or Codex workspace, ask:</p><blockquote>${esc(prompts.brief)}</blockquote></section>`);
 }
 
 const prompts = {
   brief: "Help me turn my idea into a design brief.",
-  studio: "Show me three visual directions and iterate on my favourite.",
   inspiration: "Review these references before proposing a direction.",
   review: "Review my latest render against the brief.",
 };

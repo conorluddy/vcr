@@ -1,7 +1,7 @@
 ---
 id: ADR-0015
 title: The VCRStudio design system and studio app are an experimental exception to headless
-status: proposed
+status: rejected
 date: "2026-12-06"
 prd: PRD-0001
 ---

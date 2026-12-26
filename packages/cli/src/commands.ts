@@ -46,72 +46,6 @@ export const COMMANDS: CommandSpec[] = [
     flags: [{ name: "brief", description: "Videos needing attention first, with open-finding counts and warnings" }],
     example: "vcr status --brief",
   },
-  {
-    name: "studio", summary: "Serve the design studio locally and open it in the desktop browser",
-    flags: [
-      { name: "session", value: "slug", description: "Create or reopen a named studio session" },
-      { name: "input", value: "file", description: "Create the session from a JSON session brief (title, direction, required_copy, canvas)" },
-      { name: "reference", value: "file", description: "With --input: copy this image into the session's references/ (repeat the flag for more)" },
-      { name: "inspiration", value: "item-id", description: "With --input: copy this inspiration-library image into references/ (repeat the flag for more)" },
-      { name: "role", value: "fixed|guide", description: "Role for the --reference and --inspiration references: fixed appears unaltered in every variant, guide steers the look (default guide)" },
-      { name: "print-url", description: "Return the local URL without opening a browser" },
-      { name: "port", value: "number", description: "Local studio server port (default 5174); one server per workspace" },
-      { name: "rebuild", description: "Rebuild the studio app before serving it" },
-      { name: "serve", description: "Run the studio server in the foreground (started for you by default)" },
-    ],
-    example: "vcr studio --session poster-study --input brief.json --reference logo.png --role fixed --inspiration poster-orange",
-  },
-  {
-    name: "studio reference add", summary: "Copy one image into the session's references/ with its sha256 and provenance; the same file or item twice is a no-op",
-    flags: [
-      { name: "session", value: "slug", description: "The studio session", isRequired: true },
-      { name: "file", value: "path", description: "An image file to copy (or use --inspiration)" },
-      { name: "inspiration", value: "item-id", description: "An inspiration-library image item to copy (or use --file); its own note is carried over" },
-      { name: "role", value: "fixed|guide", description: "fixed appears unaltered in every variant; guide steers the look", defaultValue: "guide" },
-      { name: "note", value: "text", description: "The person's own words about it; never an agent observation" },
-    ],
-    example: "vcr studio reference add --session poster-study --file logo.png --role fixed --note \"Do not redraw this\"",
-  },
-  {
-    name: "studio reference annotate", argumentsHint: "<reference-id>", summary: "Set the person's own words (verbatim) on a reference added without a note; the same note again writes nothing",
-    flags: [
-      { name: "session", value: "slug", description: "The studio session", isRequired: true },
-      { name: "note", value: "text", description: "The person's own words about it; never an agent observation", isRequired: true },
-    ],
-    example: "vcr studio reference annotate --session poster-study logo --note \"Do not redraw this\"",
-  },
-  {
-    name: "studio round new", summary: "Create the next studio round folder in rendering; refused until the latest round is judged. Prints the path (--json: round, path, variants_path)",
-    flags: [{ name: "session", value: "slug", description: "The studio session", isRequired: true }],
-    example: "vcr studio round new --session poster-study --json",
-  },
-  {
-    name: "studio round ready", summary: "Validate the latest rendering round and mark it ready for the person; writes round.json and an empty judgments.json",
-    flags: [
-      { name: "session", value: "slug", description: "The studio session", isRequired: true },
-      { name: "summary", value: "text", description: "What changed since the last round and why", isRequired: true },
-    ],
-    example: "vcr studio round ready --session poster-study --summary \"Tightened the grid\"",
-  },
-  {
-    name: "studio feedback", summary: "Print the latest judged round (judgments, person note, round summary) as JSON; --wait blocks until a ready round is judged. Exit 0 judged, 1 failure, 2 bad arguments, 3 --wait timed out (run it again)",
-    flags: [
-      { name: "session", value: "slug", description: "The studio session", isRequired: true },
-      { name: "wait", description: "Block until the latest ready round is judged" },
-      { name: "timeout", value: "seconds", description: "With --wait: give up after this long with a retryable error and exit code 3", defaultValue: "600" },
-    ],
-    example: "vcr studio feedback --session poster-study --wait --timeout 900",
-  },
-  {
-    name: "studio pick", summary: "Record the variant the person chose as the video's look in its brief.md front matter (look:): path, image, tool, settings, round and judgment ids. Idempotent; picking another variant replaces it",
-    flags: [
-      { name: "session", value: "slug", description: "The studio session", isRequired: true },
-      { name: "round", value: "n", description: "The round the variant is in", isRequired: true },
-      { name: "variant", value: "id", description: "The variant id, e.g. v03", isRequired: true },
-      { name: "video", value: "project/video", description: "The video whose brief.md receives the look", isRequired: true },
-    ],
-    example: "vcr studio pick --session poster-study --round 2 --variant v03 --video demo/teaser",
-  },
   { name: "workspace init", summary: "Make this directory (or --workspace) a VCR workspace; idempotent", flags: [], example: "vcr workspace init" },
   { name: "video init", argumentsHint: "<project>/<video>", summary: "Register a video: the project in vcr.json and project.json, plus its review/ directories; idempotent", flags: [], example: "vcr video init demo/teaser" },
   { name: "validate", summary: "Validate the workspace (in the harness repository: everything)", flags: [], example: "vcr validate --json" },
@@ -451,7 +385,7 @@ export const COMMANDS: CommandSpec[] = [
     example: "vcr catalog build --check",
     isMaintainerOnly: true,
   },
-  { name: "site build", summary: "Generate the public design workspace site into site/ (ignored): Studio replay, relationship explorer and library", flags: [], example: "vcr site build", isMaintainerOnly: true },
+  { name: "site build", summary: "Generate the public design workspace site into site/ (ignored): overview, relationship explorer and library", flags: [], example: "vcr site build", isMaintainerOnly: true },
   { name: "plugin build", summary: "Assemble plugin/ for Claude Code and Codex; regenerates references/cli.md", flags: [], example: "vcr plugin build", isMaintainerOnly: true },
 ];
 

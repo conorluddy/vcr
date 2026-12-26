@@ -16,8 +16,6 @@ import { loadBudgets, storageReport } from "./storage.js";
 import { REVIEW_SUMMARY_FILE, reviewSummaryDiagnostics } from "./review-summary.js";
 import { BEAT_SHEET_FILE, beatSheetDiagnostics, type BeatSheet } from "./plan-check.js";
 import { INSPIRATION_PATHS, inspirationCitationDiagnostics, inspirationDiagnostics, type InspirationItem, type LoadedInspirationItem } from "./inspiration-record.js";
-import { listStudioSessionDirectories, readStudioSession } from "./studio-session.js";
-import type { SessionIssue } from "@vcr/studio-session";
 import { parseVideoBrief, SERIES_BRIEF_FILE, seriesBriefDiagnostics, VIDEO_BRIEF_FILE, videoBriefDiagnostics, type SeriesBrief, type VideoBriefFrontMatter } from "./brief.js";
 
 // === TYPES ===
@@ -30,9 +28,6 @@ export interface Diagnostic {
   path: string;
   message: string;
   suggestion?: string | undefined;
-  /** Machine-parseable code, set by contracts that define one (studio sessions). */
-  code?: string | undefined;
-  retryable?: boolean | undefined;
 }
 
 export interface ValidationReport {
@@ -124,15 +119,6 @@ export function beatSheetSchemaDiagnostics(harnessRoot: string, document: unknow
   return schemaDiagnostics(loadSchemas(harnessRoot).beatSheet, document, file).filter((diagnostic) => diagnostic.severity === "error");
 }
 
-/** Checks one studio session folder (schemas and cross-file rules) for the studio commands; every problem carries a code. */
-export function validateStudioSession(harnessRoot: string, sessionDirectory: string): SessionIssue[] {
-  const { check, diagnostics } = createChecker(loadSchemas(harnessRoot), sessionDirectory);
-  const sessionDiagnostics = studioSessionDiagnostics(check, sessionDirectory, sessionDirectory);
-  return [...diagnostics, ...sessionDiagnostics]
-    .filter((diagnostic) => diagnostic.severity === "error")
-    .map((diagnostic) => ({ code: (diagnostic.code ?? "STUDIO_SCHEMA_INVALID") as SessionIssue["code"], message: diagnostic.message, retryable: false, file: diagnostic.file, path: diagnostic.path, ...(diagnostic.suggestion ? { suggestion: diagnostic.suggestion } : {}) }));
-}
-
 export function hasErrors(report: ValidationReport): boolean {
   return report.diagnostics.some((diagnostic) => diagnostic.severity === "error");
 }
@@ -151,12 +137,11 @@ function createChecker(schemas: Schemas, displayRoot: string) {
     filesChecked += 1;
     const parsed = readJsonFile(filePath);
     const displayPath = relative(displayRoot, filePath);
-    const code = schemaName.startsWith("studio") ? { code: "STUDIO_SCHEMA_INVALID", retryable: false } : {};
     if (!parsed.ok) {
-      diagnostics.push({ severity: "error", file: displayPath, path: "", message: parsed.error.message, ...code });
+      diagnostics.push({ severity: "error", file: displayPath, path: "", message: parsed.error.message });
       return undefined;
     }
-    const issues = schemaDiagnostics(schemas[schemaName], parsed.value, displayPath).map((issue) => ({ ...issue, ...code }));
+    const issues = schemaDiagnostics(schemas[schemaName], parsed.value, displayPath);
     diagnostics.push(...issues);
     if (issues.some((issue) => issue.severity === "error")) return undefined;
     return parsed.value;
@@ -199,7 +184,6 @@ function checkWorkspaceDocuments(check: Check, checkDocument: CheckDocument, wor
     return brief;
   };
   for (const projectPath of listFilesNamed(join(workspaceRoot, "projects"), "project.json")) seriesBriefFor(basename(dirname(projectPath)));
-  for (const sessionDirectory of listStudioSessionDirectories(workspaceRoot)) diagnostics.push(...studioSessionDiagnostics(check, sessionDirectory, workspaceRoot));
   const budgetReport = storageReport({ workspace: workspaceRoot, machine: workspaceRoot }, loadBudgets(workspaceRoot));
   diagnostics.push(...budgetReport.warnings.map((warning) => ({ severity: "warning" as const, file: WORKSPACE_MARKER, path: "/storage", message: warning, suggestion: "Budgets warn and never delete; adjust storage in vcr.json if the budget is wrong." })));
   for (const { videoId, directory } of listVideoDirectories(workspaceRoot)) {
@@ -208,7 +192,7 @@ function checkWorkspaceDocuments(check: Check, checkDocument: CheckDocument, wor
     const videoBrief = existsSync(briefPath) ? checkVideoBrief(checkDocument, briefPath, videoId, seriesBrief, relative(workspaceRoot, briefPath)) : undefined;
     if (videoBrief) diagnostics.push(...videoBrief.diagnostics, ...inspirationCitationDiagnostics(videoBrief.frontMatter?.inspiration ?? [], inspirationIds, relative(workspaceRoot, briefPath), "/inspiration"));
     const look = videoBrief?.frontMatter?.look;
-    if (look && !existsSync(join(workspaceRoot, look.path))) diagnostics.push({ severity: "error", file: relative(workspaceRoot, briefPath), path: "/look/path", message: `the picked look ${look.path} does not exist`, suggestion: `Restore the studio session, or pick again with \`vcr studio pick --session <s> --round <n> --variant <id> --video ${videoId}\`.` });
+    if (look && !existsSync(join(workspaceRoot, look.path))) diagnostics.push({ severity: "error", file: relative(workspaceRoot, briefPath), path: "/look/path", message: `the picked look ${look.path} does not exist`, suggestion: `Restore the file, or remove the \`look:\` line from brief.md.` });
     const beatsPath = join(directory, BEAT_SHEET_FILE);
     const beats = existsSync(beatsPath) ? (check(beatsPath, "beatSheet") as BeatSheet | undefined) : undefined;
     if (beats) diagnostics.push(...beatSheetDiagnostics(beats, videoId, videoBrief?.frontMatter?.deliverables.map(deliverableFps), relative(workspaceRoot, beatsPath)));
@@ -216,12 +200,6 @@ function checkWorkspaceDocuments(check: Check, checkDocument: CheckDocument, wor
     diagnostics.push(...reviewDiagnostics(review), ...reviewSummaryDiagnostics(directory, videoId, review, relative(workspaceRoot, join(directory, REVIEW_PATHS.directory, REVIEW_SUMMARY_FILE))));
   }
   return diagnostics;
-}
-
-/** Schema-checks a studio session's files and returns its cross-file diagnostics, each with a code. */
-function studioSessionDiagnostics(check: Check, sessionDirectory: string, displayRoot: string): Diagnostic[] {
-  const { issues } = readStudioSession(sessionDirectory, basename(sessionDirectory), check);
-  return issues.map((issue) => ({ severity: "error" as const, file: relative(displayRoot, join(sessionDirectory, issue.file)), path: issue.path, message: issue.message, suggestion: issue.suggestion, code: issue.code, retryable: issue.retryable }));
 }
 
 function checkVideoBrief(checkDocument: CheckDocument, briefPath: string, videoId: string, seriesBrief: SeriesBrief | undefined, file: string): { diagnostics: Diagnostic[]; frontMatter?: VideoBriefFrontMatter } {
@@ -281,11 +259,6 @@ function loadSchemas(repositoryRoot: string) {
     videoBrief: ajv.compile(load("video-brief")),
     beatSheet: ajv.compile(load("beat-sheet")),
     inspiration: ajv.compile(load("inspiration")),
-    studioBrief: ajv.compile(load("studio-brief")),
-    studioReferences: ajv.compile(load("studio-references")),
-    studioRound: ajv.compile(load("studio-round")),
-    studioVariant: ajv.compile(load("studio-variant")),
-    studioJudgments: ajv.compile(load("studio-judgments")),
   };
 }
 
