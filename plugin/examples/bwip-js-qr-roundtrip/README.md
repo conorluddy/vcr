@@ -10,13 +10,15 @@
 
 ## Plan, before running
 
-- Encode an example.com link at error level M, scale 8, padding 4.
-- Checks: PNG size; jsQR decodes the PNG to the exact text; PNG pixels and SVG text repeat identically with fresh options; record whether a call changes the options object.
+- Encode an example.com link at error level M, scale 8, padding 8.
+- Checks: PNG size; a light border of at least the 4 modules QR codes need; jsQR decodes the PNG to the exact text; PNG pixels and SVG text repeat identically with fresh options; record whether a call changes the options object.
 
 Run `./run.sh --record` once, inspect the output, then `./run.sh`, which must print `bwip-js-qr-roundtrip: OK`.
 
 ## Observation, after running
 
-Pass, 2026-12-26, on `vm`. bwip-js 4.11.4, jsQR 1.4.0. PNG 528x528, decoded exactly.
+Pass, 2026-12-26, on `vm`. bwip-js 4.11.4, jsQR 1.4.0. PNG 592x592, border exactly 4 modules, decoded exactly.
 
-Deviation: the first run reused one options object and the repeats differed (SVG 976 instead of 528 wide). `toSVG` adds scaled padding fields to the object it is given, so a second call scales them again. The fixture now passes a fresh object each time and records that the object changes. Inspected the PNG: a clean code with an even quiet border.
+Deviations: padding was 4 at first. Padding is not counted in modules, and at this scale it gave a border of 2, half of what is required; the software decoder read it anyway. It is now 8, with a check.
+
+Also, the first run reused one options object and the repeats differed (at padding 4, the SVG was 976 units wide instead of 528). `toSVG` adds scaled padding fields to the object it is given, so a second call scales them again. The fixture now passes a fresh object each time and records that the object changes. Inspected the PNG: a clean code with an even border.

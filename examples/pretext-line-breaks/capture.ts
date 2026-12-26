@@ -1,5 +1,5 @@
 // Compares Pretext's line breaks with the browser's own, then captures a box that reflows as it narrows.
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { captureFrames, openScenePage } from "@vcr/capture";
@@ -11,7 +11,7 @@ const chromium = open.page.context().browser()!.version();
 await open.close();
 const report = await captureFrames({ ...scene, fps: 15, outputDirectory: join(here, "output/frames"), verifyDeterminism: true });
 const result = {
-  version: "1.0.0",
+  version: JSON.parse(readFileSync(join(here, "node_modules/@chenglou/pretext/package.json"), "utf8")).version,
   widths: facts.rows.map((row: any) => ({ width: row.width, lines: row.pretext.length, same_breaks_as_dom: JSON.stringify(row.pretext) === JSON.stringify(row.dom), fits: row.widest <= row.width })),
   around_block: { lines: facts.around.length, every_line_fits_its_own_width: facts.around.every((line: any) => line.width <= line.limit), text_kept: facts.around.map((line: any) => line.text).join(" ") === facts.text },
   frames: report.frames, shuffled_matches_sequential: report.shuffled_matches_sequential, frames_change: new Set(report.hashes).size > 10,

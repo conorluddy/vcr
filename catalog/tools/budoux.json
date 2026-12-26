@@ -25,7 +25,7 @@
         "hostname": "vm",
         "version": "0.11.0",
         "command": "examples/budoux-phrase-breaks/run.sh",
-        "result": "Three sentences split into 6, 6 and 4 phrases that rejoin to the input; greedy wrap at 13 characters gave two lines each, none ending inside a phrase; repeat parse identical.",
+        "result": "Three sentences split into 6, 6 and 4 phrases and wrapped at 13 characters without splitting any of 16 hand-marked units; a plain 13-character wrap split two of them; repeat parse identical.",
         "example": "examples/budoux-phrase-breaks",
         "scope": "Default Japanese model on three short sentences in Node, Linux x86_64. Not Chinese, Thai, HTML output, pixel widths, or a native reader review of the breaks."
       }

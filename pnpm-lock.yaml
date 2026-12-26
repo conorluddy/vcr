@@ -536,12 +536,13 @@ importers:
       '@fontsource/inter':
         specifier: 6.0.0
         version: 6.0.0
-      '@vcr/capture':
-        specifier: workspace:*
-        version: link:../../packages/capture
       griffo:
         specifier: 1.1.1
         version: 1.1.1(motion@14.12.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+    devDependencies:
+      '@vcr/capture':
+        specifier: workspace:*
+        version: link:../../packages/capture
       playwright:
         specifier: 1.64.1
         version: 1.64.1
@@ -1066,6 +1067,7 @@ importers:
       '@fontsource/inter':
         specifier: 6.0.0
         version: 6.0.0
+    devDependencies:
       '@vcr/capture':
         specifier: workspace:*
         version: link:../../packages/capture
@@ -1258,12 +1260,13 @@ importers:
       '@fontsource/inter':
         specifier: 6.0.0
         version: 6.0.0
-      '@vcr/capture':
-        specifier: workspace:*
-        version: link:../../packages/capture
       '@yitec/renderlint':
         specifier: 0.2.0
         version: 0.2.0
+    devDependencies:
+      '@vcr/capture':
+        specifier: workspace:*
+        version: link:../../packages/capture
       playwright:
         specifier: 1.64.1
         version: 1.64.1

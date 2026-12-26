@@ -34,12 +34,13 @@ cd examples/bwip-js-qr-roundtrip && ./run.sh
 ## Recipe: QR code to PNG and SVG
 ```js
 import bwipjs from 'bwip-js/node';
-const options = () => ({ bcid: 'qrcode', text: url, eclevel: 'M', scale: 8, padding: 4, backgroundcolor: 'FFFFFF', barcolor: '111111' });
+const options = () => ({ bcid: 'qrcode', text: url, eclevel: 'M', scale: 8, padding: 8, backgroundcolor: 'FFFFFF', barcolor: '111111' });
 const png = await bwipjs.toBuffer(options());
 const svg = bwipjs.toSVG(options());
 ```
-- **Pass a new options object every time.** Calls add scaled padding to the object they receive; the fixture saw a reused one grow from 528 to 976 units.
-- Keep the light border (`padding`) and dark-on-light colours. A code placed on artwork still needs both.
+- **Pass a new options object every time.** Calls add scaled padding to the object they receive; with padding 4, the fixture saw a reused one grow from 528 to 976 units.
+- **Check the border.** A QR code needs 4 clear modules on every side, and `padding` is not counted in modules: at `scale: 8`, a padding of 4 gave 2 modules and 8 gave 4. A software decoder read the bad one, so decoding alone will not catch it.
+- Keep dark-on-light colours. A code placed on artwork still needs its border.
 - Place the PNG at whole-number scale, or use the SVG, so module edges stay sharp.
 - Decode the finished frame with a separate library such as `jsqr` before delivery.
 

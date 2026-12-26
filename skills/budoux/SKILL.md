@@ -44,7 +44,7 @@ const lines = phrases.reduce((all, phrase) => {
   return all;
 }, []);
 ```
-- Take `max` and the line count from the caption profile in use (`TYPO-CAPTION-LINES`); the fixture's 13 is only an input.
+- **Get `max` from the delivery spec for that language.** VCR has no Japanese, Chinese or Thai caption profile yet, and the English figure in `TYPO-CAPTION-LINES` is far too long for full-width characters. The fixture's 13 is only an input.
 - A phrase longer than `max` stays on its own over-long line. Check for that and edit the text.
 - Greedy wrapping can leave a short last line (`TYPO-RUNT`); rebalance if it looks weak.
 

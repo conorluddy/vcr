@@ -1,5 +1,5 @@
 // Seeks one page to three times and asks renderlint what is wrong at each.
-import { rmSync, writeFileSync } from "node:fs";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { openScenePage, settleFrame } from "@vcr/capture";
@@ -19,7 +19,7 @@ for (const t of [0, 1, 2]) { await seek(t); oneRole.push((await renderlint(open.
 const chromium = open.page.context().browser()!.version();
 await open.close();
 const rules = (key: string) => [...new Set(found[key]!.map((issue) => issue.rule))].sort();
-const result = { version: "0.2.0", rules: { t0: rules("t0"), t1: rules("t1"), t2: rules("t2") }, one_role_finds_nothing_after_the_first_seek: oneRole[1] === 0 && oneRole[2] === 0 };
+const result = { version: JSON.parse(readFileSync(join(here, "node_modules/@yitec/renderlint/package.json"), "utf8")).version, rules: { t0: rules("t0"), t1: rules("t1"), t2: rules("t2") }, one_role_finds_nothing_after_the_first_seek: oneRole[1] === 0 && oneRole[2] === 0 };
 writeFileSync(join(here, "output/measured.json"), JSON.stringify({ chromium, found, oneRole }, null, 2));
 writeFileSync(join(here, "output/result.json"), `${JSON.stringify(result, null, 2)}\n`);
 if (result.rules.t0.length || !result.rules.t1.includes("text-clipped") || !result.rules.t2.includes("contrast") || !result.one_role_finds_nothing_after_the_first_seek) { console.error(JSON.stringify({ result, found, oneRole }, null, 1)); process.exit(1); }

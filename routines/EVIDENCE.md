@@ -34,12 +34,14 @@ Take up to 6. Fewer good fixtures beat six thin ones. If nothing is left, stop: 
 ## 3. Choose one claim per tool
 - The claim is the one job a VCR production would most likely use the tool for, and it must be able to fail.
 - **Compare with something independent.** The strongest checks in the pilot did: line breaks against the browser's own, areas against formulas, a QR code read by a different library, letter positions against unsplit text. "It ran and wrote a file" is not a claim.
+- Ask what result would make each check fail. If your own code guarantees it, it is not a check on the tool.
 - Where the card says the tool beats the usual way, measure the usual way too.
 - Include any trap the card's `notes` warn about.
 - Write the claim, the checks and what is not covered in the example's `README.md` before the first run. If a check changes afterwards, say so under "Observation" and why.
 
 ## 4. Build and run
-- Install only inside the example: exact versions in its `package.json`, or a venv in `output/venv` built by `run.sh` from a pinned `requirements.txt`. Never install system packages.
+- Installs inside the example directory are approved in advance for this routine, and replace the approval step in the `evidence` skill. Anything else a tool needs makes it blocked.
+- Install only inside the example: exact versions in its `package.json` (`@vcr/capture`, `playwright` and `tsx` under `devDependencies`), or a venv in `output/venv` built by `run.sh` from a pinned `requirements.txt` and rebuilt when that file changes. Read the version from the installed package, never from a typed-in string. Never install system packages.
 - `expected/` holds facts that should be true on any machine: counts, pass or fail, exact text, sizes. Put measurements and hashes that depend on fonts, GPU or browser in the ignored `output/`.
 - Take fonts from an npm package such as `@fontsource/<family>`. Don't commit another font file.
 - Browser scenes use `@vcr/capture` (`openScenePage`, `captureFrames` with `verifyDeterminism`), and state comes from `t` alone.

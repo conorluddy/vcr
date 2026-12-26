@@ -44,10 +44,12 @@ const font = '400 28px "Fixture Inter"';
 await document.fonts.load(font, text);
 const prepared = prepareWithSegments(text, font); // once
 // inside seek(t), with width a function of t:
+context.clearRect(0, 0, canvas.width, canvas.height);
+context.font = font;
 layoutWithLines(prepared, width, 40).lines.forEach((line, i) => context.fillText(line.text, x, y + i * 40));
 ```
 - Prepare once, lay out per frame. Prepare again only if the text or font changes.
-- Set `context.font` to the same string you prepared with.
+- Clear the canvas on every seek, and keep `context.font` the same string you prepared with.
 - For text beside a shape, call `layoutNextLineRange` with each line's own width and pass `range.end` on as the next cursor.
 - Lines jump when a word moves. Hold the width still while people read, and check the measure at its narrowest (`TYPO-MEASURE`).
 

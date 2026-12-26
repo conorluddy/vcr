@@ -11,10 +11,13 @@
 ## Plan, before running
 
 - Three sentences written for this fixture; 13 full-width characters per line.
-- Checks: phrases join back to the input; at least three phrases each; no line over the limit; every line ends on a phrase boundary; a repeat parse is the same. The phrases are recorded, so a model change shows as a diff.
+- The reference is a list of 16 units marked by hand, such as 道具を, that must not be split. A plain wrap at 13 characters is the baseline.
+- Checks: phrases join back to the input; at least three phrases each; no line over the limit; neither the lines nor any phrase boundary falls inside a marked unit; the plain wrap does break at least one; a repeat parse is the same. The phrases are recorded, so a model change shows as a diff.
 
 Run `./run.sh --record` once, inspect the output, then `./run.sh`, which must print `budoux-phrase-breaks: OK`.
 
 ## Observation, after running
 
-Pass, 2026-12-26, on `vm`. BudouX 0.11.0. Each sentence wrapped to two lines with no phrase split, for example 「今日は天気がとても良いので / 散歩に行きました。」. The breaks were read as text; no native reader has reviewed them.
+Pass, 2026-12-26, on `vm`. BudouX 0.11.0. Each sentence wrapped to two lines and no marked unit was split. The plain wrap split two, 道具を and 改行して. Example: 「今日は天気がとても良いので / 散歩に行きました。」. No native reader has reviewed the breaks or the marked units.
+
+Deviation: the first version only checked that lines ended on BudouX's own boundaries, which its wrapping code guaranteed. The marked units and the plain-wrap baseline replaced it.
