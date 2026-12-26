@@ -127,7 +127,8 @@ The topic searches for this run were thin, so most leads came from checking well
 - Found via: direct check by name (provenance and metadata gap area; the `ffv1` topic search was empty and led to MediaArea's tools)
 
 ### RAWcooked (`rawcooked`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  BSD-2-Clause. Packs DPX, TIFF or EXR frames, while VCR masters are mostly PNG, and no roadmap item archives frame masters. Current version unverified. Revisit when the roadmap or a delivery profile names a reversible frame-master archive.
 - URL: https://github.com/MediaArea/RAWcooked (site https://mediaarea.net/RAWcooked)
 - Role: CLI that packs a folder of DPX, TIFF or EXR frames and WAV audio into one Matroska file with FFV1 video and FLAC audio, and can restore the original files bit for bit. The README tells users to keep testing reversibility on their own files.
 - Category: A5. Video, capture and delivery
@@ -142,7 +143,8 @@ The topic searches for this run were thin, so most leads came from checking well
 - Found via: GitHub topic search `ffv1` (empty), then MediaArea's repositories by name
 
 ### OpenJPH (`openjph`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  BSD-2-Clause, 0.33.0, Homebrew bottles for Apple silicon. Encodes HTJ2K stills, but no VCR delivery target takes JPEG 2000. Revisit when a delivery profile or the roadmap names JPEG 2000 or HTJ2K.
 - URL: https://github.com/aous72/OpenJPH
 - Role: open implementation of High-Throughput JPEG 2000 (HTJ2K, JPEG 2000 Part 15) with the CLIs `ojph_compress` and `ojph_expand`, lossless (reversible 5/3) or lossy (9/7).
 - Category: A5. Video, capture and delivery
@@ -157,7 +159,8 @@ The topic searches for this run were thin, so most leads came from checking well
 - Found via: direct check by name (HDR and delivery lower-priority area)
 
 ### railroad-diagrams (`railroad-diagrams`) — niche, keep in mind
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 4.0.2. CLI and library draw grammar and command-syntax diagrams as standalone SVG; no catalogued diagram tool has a railroad form.
 - URL: https://github.com/tabatkins/railroad-diagrams
 - Role: small library that draws railroad (syntax) diagrams as SVG or as Unicode/ASCII text from nested calls such as `Diagram(Stack('Generate', 'some'), OneOrMore(NonTerminal('railroad diagrams')))`. JavaScript, Python and Rust implementations; the README says their output matches byte for byte.
 - Category: A4. Vector, typography, diagrams and stills
