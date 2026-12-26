@@ -1,0 +1,64 @@
+{
+  "id": "coldtype",
+  "name": "Coldtype",
+  "category": "A4. Vector, typography, diagrams and stills",
+  "tier": "candidate",
+  "role": "Kinetic display type from Python, frame by frame",
+  "official_url": "https://github.com/coldtype/coldtype",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "typography",
+    "text-rendering",
+    "2d-rendering",
+    "timeline-animation"
+  ],
+  "notes": [
+    "2026-12-26: the README calls the library alpha quality with an API that may change; pin the version. Its potrace effect imports potracer, a GPL library installed with coldtype; meet its terms before redistributing an environment.",
+    "2026-12-26: coldtype opens a viewer window by default. The coldtype-core 0.13.11 source defines --no-viewer (-nv), --all (-a) for every frame, --save-renders (-sv), --cpu-render (-cpu) and --output-folder (-of). They were read, not run, so prove the exact combination and that it exits first."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-26",
+  "source": "prospects/inbox/2026-12-23-discovery.md",
+  "summary": "Python library for programmatic typography. A script returns vector text for each frame, with variable-font axes, tracking, rotation and per-glyph transforms as plain arguments, drawn through Skia or written as SVG. It is built for animated display type rather than captions or layout.",
+  "use_when": [
+    "Title where weight, width or tracking changes on each frame, authored in Python",
+    "Over drawbot when the render must also run outside macOS"
+  ],
+  "avoid_when": [
+    "Browser scene: use svg or canvas-2d with opentype-js",
+    "Stable, documented API matters most: use drawbot on macOS",
+    "Explanatory or maths animation: use manim-community"
+  ],
+  "pairs_with": [
+    "fonttools",
+    "ffmpeg-ffprobe",
+    "resvg"
+  ],
+  "license": "Apache-2.0; the coldtype package requires potracer (GPL-2.0-or-later)",
+  "install": {
+    "macos": "uv tool install coldtype",
+    "check_command": "coldtype --version"
+  },
+  "assessment": {
+    "date": "2026-12-26",
+    "assessed_by": "triage-routine",
+    "version_seen": "0.13.11 (PyPI)",
+    "last_release": "2026-08-10",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "Apache-2.0, 0.13.11 released 2026-08-10. Variable-font animation in Python that is not tied to macOS as drawbot is; package source shows viewer-free, all-frame rendering options.",
+    "sources": [
+      "https://raw.githubusercontent.com/coldtype/coldtype/HEAD/packages/coldtype/README.md",
+      "https://raw.githubusercontent.com/coldtype/coldtype/HEAD/LICENSE",
+      "https://pypi.org/pypi/coldtype/json",
+      "https://pypi.org/pypi/coldtype-core/json",
+      "https://pypi.org/pypi/potracer/json"
+    ]
+  }
+}

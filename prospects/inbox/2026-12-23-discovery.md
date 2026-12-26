@@ -15,7 +15,8 @@ All seven leads came from checking established tools by name against the catalog
 ## Leads
 
 ### Coldtype (`coldtype`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0, 0.13.11. Kinetic type from Python with variable-font axes per frame and a flag that runs without a viewer; `drawbot` does this on macOS only. Alpha API.
 - URL: https://github.com/coldtype/coldtype (site https://coldtype.xyz)
 - Role: Python library for display typography and text animation. A script declares a `@renderable` or an animation whose function returns vector text for a frame; text is set from a font file with variable-font axes (`wdth`, `wght`), tracking and per-glyph transforms as arguments, and drawn through Skia. Written for the author's own type animations.
 - Category: A4. Vector, typography, diagrams and stills
@@ -30,7 +31,8 @@ All seven leads came from checking established tools by name against the catalog
 - Found via: by-name check against the catalogue and inbox
 
 ### diffoscope (`diffoscope`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  GPL-3.0-or-later, 343. Explains byte differences, but its source has no reader for MP4 or WAV and PNG needs a separate helper, so it misses VCR's own renders. Revisit when a release adds an MP4 or WAV comparator.
 - URL: https://diffoscope.org (PyPI https://pypi.org/project/diffoscope/)
 - Role: CLI that compares two files or directories in depth and reports where they differ. It unpacks archives and containers and hands each format to a suitable tool, so a difference is shown in readable terms rather than as bytes. The report is text or HTML (`diffoscope --html report.html a b`). From the Reproducible Builds project.
 - Category: A5. Video, capture and delivery
@@ -45,7 +47,8 @@ All seven leads came from checking established tools by name against the catalog
 - Found via: by-name check against the catalogue and inbox
 
 ### SAM 2 (`sam2`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Code and checkpoints are Apache-2.0. Carries one object's mask through a clip, for titles behind a moving subject; `segment-anything` and `rembg` handle stills only.
 - URL: https://github.com/facebookresearch/sam2
 - Role: Meta's Segment Anything Model 2. Given a click or box on one frame, its video predictor follows that object through the clip and returns a mask for every frame; it also segments stills.
 - Category: A6. Image processing and colour
@@ -60,7 +63,8 @@ All seven leads came from checking established tools by name against the catalog
 - Found via: by-name check against the catalogue and inbox
 
 ### Cleveland Museum of Art Open Access API (`cma-open-access-api`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Data and about 30,000 images are CC0 per the museum's repository. Records link web, print and full-size files; the catalogued Met API covers a different collection. Live docs unreachable this run.
 - URL: https://openaccess-api.clevelandart.org (data repository https://github.com/ClevelandMuseumArt/openaccess)
 - Role: keyless JSON API for the Cleveland Museum of Art's collection. A search can be limited to CC0 works with images (`cc0`, `has_image=1`); each record carries `share_license_status` and image URLs at `web`, `print` and `full` sizes.
 - Category: A13. Reference data and asset sources
@@ -75,7 +79,8 @@ All seven leads came from checking established tools by name against the catalog
 - Found via: by-name check against the catalogue and inbox
 
 ### Signalsmith Stretch (`signalsmith-stretch`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, but both packages date from 2025 and there is no command-line tool; `rubber-band` already stretches audio from the shell. Revisit when npm or python-stretch publishes a new release.
 - URL: https://github.com/Signalsmith-Audio/signalsmith-stretch
 - Role: C++ library that changes the length or pitch of polyphonic audio independently. Also published as a WASM/AudioWorklet build on npm, and as a Python binding by another author (`python-stretch`).
 - Category: A9. Audio, music and speech
@@ -90,7 +95,8 @@ All seven leads came from checking established tools by name against the catalog
 - Found via: by-name check against the catalogue and inbox
 
 ### GPX Animator (`gpx-animator`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Apache-2.0, but the last dated release, 1.8.1, is from 2023 and map backgrounds come from online tiles at render time. Revisit when 1.9.0 ships.
 - URL: https://github.com/gpx-animator/gpx-animator
 - Role: Java command-line tool that turns one or more GPX tracks into a video of a marker moving along the route over a map background, with a trail, a pre-drawn track, and an overlay of position, speed and time (`java -jar gpx-animator-x.y.z-all.jar --input track.gpx --output movie.mp4`). Total duration and viewport size are options.
 - Category: A11. Maps and geodata
@@ -105,7 +111,8 @@ All seven leads came from checking established tools by name against the catalog
 - Found via: by-name check against the catalogue and inbox
 
 ### MFLUX (`mflux`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT code, 0.25.0; each model's weights have their own terms. `comfyui` already covers generated stills and no roadmap item needs a second route. Revisit when the roadmap names generated imagery.
 - URL: https://github.com/mflux-community/mflux
 - Role: command-line tools and a Python package that run current image-generation models (FLUX.2, Z-Image and others) natively on Apple silicon through MLX. One command per model family, for example `mflux-generate-z-image-turbo`, with `--seed` and step options.
 - Category: A6. Image processing and colour

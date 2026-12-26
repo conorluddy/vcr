@@ -1,0 +1,61 @@
+{
+  "id": "rocketbox-threejs",
+  "name": "rocketbox-threejs",
+  "category": "A10. 3D assets and interchange",
+  "tier": "candidate",
+  "role": "115 rigged, clothed human avatars as GLB with a three.js loader",
+  "official_url": "https://github.com/ch-bas/rocketbox-threejs",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "model-loading",
+    "3d-rendering"
+  ],
+  "notes": [
+    "2026-12-26: the lead gave 0.2.1; npm has 0.3.0, released 2026-12-24. The repository was two weeks old with one author, so pin the version and vendor the avatar files.",
+    "2026-12-26: the avatars are separate zips on the releases page, not in the npm package. They use meshopt compression and WebP textures, so GLTFLoader needs three's MeshoptDecoder."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-26",
+  "source": "prospects/inbox/2026-12-22-discovery.md",
+  "summary": "Microsoft Rocketbox's 115 rigged human avatars converted to small GLB files at four detail levels, with face blendshapes and visemes, 25 shared animation clips and a TypeScript loader for three.js. It supplies ready clothed adults, children and professions, where three-vrm only loads avatars you already have.",
+  "use_when": [
+    "three-js scene needs believable clothed people without modelling them",
+    "Lip-sync or expression shots that need visemes and ARKit face shapes"
+  ],
+  "avoid_when": [
+    "Avatar already exists as VRM: use three-vrm",
+    "Body shape must be adjusted: use mpfb in Blender",
+    "Neutral posable dummy: use mannequin-js"
+  ],
+  "pairs_with": [
+    "three-js",
+    "react-three-fiber",
+    "gltf-transform"
+  ],
+  "license": "MIT (loader and pipeline); avatars and clips MIT, Copyright 2020 Microsoft",
+  "install": {
+    "macos": "pnpm add rocketbox-threejs three, plus the avatar zips from the releases page",
+    "check_command": "node -p \"require('./node_modules/rocketbox-threejs/package.json').version\""
+  },
+  "assessment": {
+    "date": "2026-12-26",
+    "assessed_by": "triage-routine",
+    "version_seen": "0.3.0 (npm)",
+    "last_release": "2026-12-24",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT for code and avatars, confirmed in both the project and Microsoft's repository. No catalogued tool supplies clothed, rigged people for three.js.",
+    "sources": [
+      "https://raw.githubusercontent.com/ch-bas/rocketbox-threejs/HEAD/README.md",
+      "https://raw.githubusercontent.com/ch-bas/rocketbox-threejs/HEAD/LICENSE",
+      "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/HEAD/LICENSE.md",
+      "https://registry.npmjs.org/rocketbox-threejs"
+    ]
+  }
+}

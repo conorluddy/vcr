@@ -377,6 +377,61 @@
       "skill": "skills/ardour/SKILL.md"
     },
     {
+      "id": "artic-api",
+      "name": "Art Institute of Chicago API",
+      "category": "A13. Reference data and asset sources",
+      "tier": "candidate",
+      "role": "Public-domain artwork with crops by URL",
+      "official_url": "https://api.artic.edu/docs/",
+      "automation_route": "remote-api",
+      "capabilities": [
+        "image-processing"
+      ],
+      "notes": [
+        "2026-12-26: api.artic.edu was unreachable from this session. The licence text comes from the official api-data repository; the IIIF address form, the keyless access and the is_public_domain field are from the lead. Rate limits and maximum image size are unverified.",
+        "2026-12-26: licences differ by endpoint: info.json puts places under CC BY 4.0 with Getty data under an attribution licence, so read the license_text returned with each response.",
+        "2026-12-26: images are not part of the CC0 dataset. Use one only where its record has is_public_domain true, and keep the record JSON with the file."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-26",
+      "source": "prospects/inbox/2026-12-22-discovery.md",
+      "summary": "JSON API for the Art Institute of Chicago's collection, with a public-domain flag on each artwork. Images come from an IIIF server, so the URL itself asks for a crop or a set width and a detail needs no full download. A full data dump is published for offline search.",
+      "use_when": [
+        "Public-domain painting or print for a history, editorial or collage piece",
+        "Close-up of one region of an artwork at a set width, straight from a URL"
+      ],
+      "avoid_when": [
+        "Works held by The Met or Cleveland: use met-open-access-api or cma-open-access-api",
+        "Broad search over mixed open licences: use openverse-api"
+      ],
+      "pairs_with": [
+        "openverse-api",
+        "met-open-access-api",
+        "sharp"
+      ],
+      "license": "Artworks endpoint CC0-1.0 except descriptions (CC BY 4.0); places endpoint CC BY 4.0; images only where public domain",
+      "install": {},
+      "assessment": {
+        "date": "2026-12-26",
+        "assessed_by": "triage-routine",
+        "version_seen": "API 1.17 (info.json in the data repository)",
+        "last_release": "unknown",
+        "maintenance": "unknown",
+        "verdict": "keep",
+        "rationale": "The official data repository states CC0 for artwork data, with descriptions under CC BY 4.0; terms vary by endpoint. Adds crop-by-URL images that the Met API record does not describe. Live docs were unreachable, so maintenance could not be judged.",
+        "sources": [
+          "https://raw.githubusercontent.com/art-institute-of-chicago/api-data/HEAD/README.md",
+          "https://raw.githubusercontent.com/art-institute-of-chicago/api-data/HEAD/json/info.json"
+        ]
+      }
+    },
+    {
       "id": "assimp",
       "name": "Assimp",
       "category": "A10. 3D assets and interchange",
@@ -2792,6 +2847,60 @@
       "skill": "skills/clipper2/SKILL.md"
     },
     {
+      "id": "cma-open-access-api",
+      "name": "Cleveland Museum of Art Open Access API",
+      "category": "A13. Reference data and asset sources",
+      "tier": "candidate",
+      "role": "CC0 museum artwork with full-size files",
+      "official_url": "https://openaccess-api.clevelandart.org",
+      "automation_route": "remote-api",
+      "capabilities": [
+        "image-processing"
+      ],
+      "notes": [
+        "2026-12-26: openaccess-api.clevelandart.org was unreachable from this session. The licence comes from the official data repository; the cc0 and has_image filters and the share_license_status field are from the lead. Rate limits are unverified.",
+        "2026-12-26: the museum releases images for about 30,000 of more than 61,000 works, so check share_license_status on each record and keep the record JSON with the file."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-26",
+      "source": "prospects/inbox/2026-12-23-discovery.md",
+      "summary": "JSON API and downloadable dataset for the Cleveland Museum of Art's collection. Records link web, print and full-size uncompressed image files, and a search can be limited to CC0 works. The museum waives rights to the data and to the images it releases.",
+      "use_when": [
+        "Large CC0 artwork file for a slow push-in or a print-size still",
+        "Search that must return only CC0 works, without filtering afterwards"
+      ],
+      "avoid_when": [
+        "Crop by URL without downloading the full image: use artic-api",
+        "Broad search over mixed open licences: use openverse-api"
+      ],
+      "pairs_with": [
+        "met-open-access-api",
+        "artic-api",
+        "sharp"
+      ],
+      "license": "Dataset CC0-1.0; images CC0 only where the record says so",
+      "install": {},
+      "assessment": {
+        "date": "2026-12-26",
+        "assessed_by": "triage-routine",
+        "version_seen": "no versioned API; data repository read 2026-12-26",
+        "last_release": "unknown",
+        "maintenance": "unknown",
+        "verdict": "keep",
+        "rationale": "The museum's repository dedicates the data to the public domain and says up to 30,000 images are released on the same terms. Live docs were unreachable, so maintenance could not be judged.",
+        "sources": [
+          "https://raw.githubusercontent.com/ClevelandMuseumArt/openaccess/HEAD/README.md",
+          "https://raw.githubusercontent.com/ClevelandMuseumArt/openaccess/HEAD/LICENSE"
+        ]
+      }
+    },
+    {
       "id": "cobe",
       "name": "COBE",
       "category": "A11. Maps and geodata",
@@ -2849,6 +2958,70 @@
           "https://github.com/shuding/cobe",
           "https://raw.githubusercontent.com/shuding/cobe/main/README.md",
           "https://registry.npmjs.org/cobe"
+        ]
+      }
+    },
+    {
+      "id": "coldtype",
+      "name": "Coldtype",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "Kinetic display type from Python, frame by frame",
+      "official_url": "https://github.com/coldtype/coldtype",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "typography",
+        "text-rendering",
+        "2d-rendering",
+        "timeline-animation"
+      ],
+      "notes": [
+        "2026-12-26: the README calls the library alpha quality with an API that may change; pin the version. Its potrace effect imports potracer, a GPL library installed with coldtype; meet its terms before redistributing an environment.",
+        "2026-12-26: coldtype opens a viewer window by default. The coldtype-core 0.13.11 source defines --no-viewer (-nv), --all (-a) for every frame, --save-renders (-sv), --cpu-render (-cpu) and --output-folder (-of). They were read, not run, so prove the exact combination and that it exits first."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-26",
+      "source": "prospects/inbox/2026-12-23-discovery.md",
+      "summary": "Python library for programmatic typography. A script returns vector text for each frame, with variable-font axes, tracking, rotation and per-glyph transforms as plain arguments, drawn through Skia or written as SVG. It is built for animated display type rather than captions or layout.",
+      "use_when": [
+        "Title where weight, width or tracking changes on each frame, authored in Python",
+        "Over drawbot when the render must also run outside macOS"
+      ],
+      "avoid_when": [
+        "Browser scene: use svg or canvas-2d with opentype-js",
+        "Stable, documented API matters most: use drawbot on macOS",
+        "Explanatory or maths animation: use manim-community"
+      ],
+      "pairs_with": [
+        "fonttools",
+        "ffmpeg-ffprobe",
+        "resvg"
+      ],
+      "license": "Apache-2.0; the coldtype package requires potracer (GPL-2.0-or-later)",
+      "install": {
+        "macos": "uv tool install coldtype",
+        "check_command": "coldtype --version"
+      },
+      "assessment": {
+        "date": "2026-12-26",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.13.11 (PyPI)",
+        "last_release": "2026-08-10",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Apache-2.0, 0.13.11 released 2026-08-10. Variable-font animation in Python that is not tied to macOS as drawbot is; package source shows viewer-free, all-frame rendering options.",
+        "sources": [
+          "https://raw.githubusercontent.com/coldtype/coldtype/HEAD/packages/coldtype/README.md",
+          "https://raw.githubusercontent.com/coldtype/coldtype/HEAD/LICENSE",
+          "https://pypi.org/pypi/coldtype/json",
+          "https://pypi.org/pypi/coldtype-core/json",
+          "https://pypi.org/pypi/potracer/json"
         ]
       }
     },
@@ -18522,6 +18695,66 @@
       "skill": "skills/rapier/SKILL.md"
     },
     {
+      "id": "rasterio",
+      "name": "Rasterio",
+      "category": "A11. Maps and geodata",
+      "tier": "candidate",
+      "role": "Geospatial rasters as numpy arrays",
+      "official_url": "https://github.com/rasterio/rasterio",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "geospatial",
+        "image-processing"
+      ],
+      "notes": [
+        "2026-12-26: wheels bundle their own GDAL, which can differ from a Homebrew gdal on the same machine, so resampled values may differ between the two. Pin the wheel."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-26",
+      "source": "prospects/inbox/2026-12-22-discovery.md",
+      "summary": "Python library that reads and writes GeoTIFF and other GDAL raster formats as numpy arrays, a window at a time if needed, with reprojection and masking by shape. It puts elevation or satellite pixels straight into a Python scene, with no intermediate image file.",
+      "use_when": [
+        "GeoTIFF heightmap becomes terrain in pyvista or trimesh",
+        "Satellite band needs numpy work before it is drawn"
+      ],
+      "avoid_when": [
+        "File-to-file reprojection or clipping from the shell: use gdal",
+        "Fetching elevation for an area: use elevation-eio",
+        "Reading GeoTIFF in JavaScript: use geotiff-js"
+      ],
+      "pairs_with": [
+        "elevation-eio",
+        "pyvista",
+        "cartopy",
+        "shapely"
+      ],
+      "license": "BSD-3-Clause",
+      "install": {
+        "macos": "uv pip install rasterio (Python 3.12 or later; arm64 wheels need macOS 15 or later)",
+        "check_command": "python -c \"import rasterio; print(rasterio.__version__)\""
+      },
+      "assessment": {
+        "date": "2026-12-26",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.5.2 (PyPI)",
+        "last_release": "2026-09-30",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "BSD-3-Clause, 1.5.2 released 2026-09-30 with arm64 wheels for macOS 15 or later. Gives Python scenes direct access to raster values; gdal and elevation-eio produce files.",
+        "sources": [
+          "https://raw.githubusercontent.com/rasterio/rasterio/HEAD/README.rst",
+          "https://raw.githubusercontent.com/rasterio/rasterio/HEAD/LICENSE.txt",
+          "https://pypi.org/pypi/rasterio/json"
+        ]
+      }
+    },
+    {
       "id": "rawtherapee-cli",
       "name": "RawTherapee CLI",
       "category": "A6. Image processing and colour",
@@ -19726,6 +19959,67 @@
       "skill": "skills/rive-web/SKILL.md"
     },
     {
+      "id": "rocketbox-threejs",
+      "name": "rocketbox-threejs",
+      "category": "A10. 3D assets and interchange",
+      "tier": "candidate",
+      "role": "115 rigged, clothed human avatars as GLB with a three.js loader",
+      "official_url": "https://github.com/ch-bas/rocketbox-threejs",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "model-loading",
+        "3d-rendering"
+      ],
+      "notes": [
+        "2026-12-26: the lead gave 0.2.1; npm has 0.3.0, released 2026-12-24. The repository was two weeks old with one author, so pin the version and vendor the avatar files.",
+        "2026-12-26: the avatars are separate zips on the releases page, not in the npm package. They use meshopt compression and WebP textures, so GLTFLoader needs three's MeshoptDecoder."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-26",
+      "source": "prospects/inbox/2026-12-22-discovery.md",
+      "summary": "Microsoft Rocketbox's 115 rigged human avatars converted to small GLB files at four detail levels, with face blendshapes and visemes, 25 shared animation clips and a TypeScript loader for three.js. It supplies ready clothed adults, children and professions, where three-vrm only loads avatars you already have.",
+      "use_when": [
+        "three-js scene needs believable clothed people without modelling them",
+        "Lip-sync or expression shots that need visemes and ARKit face shapes"
+      ],
+      "avoid_when": [
+        "Avatar already exists as VRM: use three-vrm",
+        "Body shape must be adjusted: use mpfb in Blender",
+        "Neutral posable dummy: use mannequin-js"
+      ],
+      "pairs_with": [
+        "three-js",
+        "react-three-fiber",
+        "gltf-transform"
+      ],
+      "license": "MIT (loader and pipeline); avatars and clips MIT, Copyright 2020 Microsoft",
+      "install": {
+        "macos": "pnpm add rocketbox-threejs three, plus the avatar zips from the releases page",
+        "check_command": "node -p \"require('./node_modules/rocketbox-threejs/package.json').version\""
+      },
+      "assessment": {
+        "date": "2026-12-26",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.3.0 (npm)",
+        "last_release": "2026-12-24",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT for code and avatars, confirmed in both the project and Microsoft's repository. No catalogued tool supplies clothed, rigged people for three.js.",
+        "sources": [
+          "https://raw.githubusercontent.com/ch-bas/rocketbox-threejs/HEAD/README.md",
+          "https://raw.githubusercontent.com/ch-bas/rocketbox-threejs/HEAD/LICENSE",
+          "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/HEAD/LICENSE.md",
+          "https://registry.npmjs.org/rocketbox-threejs"
+        ]
+      }
+    },
+    {
       "id": "rough-js",
       "name": "Rough.js",
       "category": "A1. Creative coding and 2D",
@@ -19874,6 +20168,68 @@
         "last_release": "2024-10-25"
       },
       "skill": "skills/rubber-band/SKILL.md"
+    },
+    {
+      "id": "sam2",
+      "name": "SAM 2",
+      "category": "A6. Image processing and colour",
+      "tier": "candidate",
+      "role": "Object masks carried through a video clip",
+      "official_url": "https://github.com/facebookresearch/sam2",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "computer-vision",
+        "image-sequence-processing"
+      ],
+      "notes": [
+        "2026-12-26: install from the official repository. The PyPI package named sam2 is published by a third party.",
+        "2026-12-26: the README examples use CUDA. Setting SAM2_BUILD_CUDA=0 skips the CUDA extension, but Apple silicon speed and results are unverified.",
+        "2026-12-26: no tagged release was found; the last announced checkpoints, SAM 2.1, date from 2024-09-30. The first prompt, a click or box, must come from a person or another model. Keep the masks as source files, since results can vary by device."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-26",
+      "source": "prospects/inbox/2026-12-23-discovery.md",
+      "summary": "Meta's Segment Anything Model 2, a Python library with checkpoints. Given a click or box on one frame, its video predictor follows that object and returns a mask for every frame; it also segments stills. That makes a per-frame matte from supplied footage.",
+      "use_when": [
+        "Title or graphic must pass behind a moving subject in footage",
+        "Colour or blur change confined to one object through a shot"
+      ],
+      "avoid_when": [
+        "Mask for one still: use segment-anything or rembg",
+        "Person matte in the browser: use mediapipe",
+        "Scene is generated: render it with alpha instead"
+      ],
+      "pairs_with": [
+        "ffmpeg-ffprobe",
+        "opencv-js",
+        "pyscenedetect"
+      ],
+      "license": "Apache-2.0 (code and model checkpoints)",
+      "install": {
+        "macos": "git clone the repository, then SAM2_BUILD_CUDA=0 pip install -e . and run the checkpoint download script",
+        "check_command": "python -c \"import sam2\""
+      },
+      "assessment": {
+        "date": "2026-12-26",
+        "assessed_by": "triage-routine",
+        "version_seen": "SAM 2.1 checkpoints (no tagged release)",
+        "last_release": "2024-09-30",
+        "maintenance": "slow",
+        "verdict": "keep",
+        "rationale": "The README licenses code and checkpoints under Apache-2.0. Nothing catalogued carries a chosen object's mask across frames. Large PyTorch install, and only CUDA is shown in the examples.",
+        "sources": [
+          "https://raw.githubusercontent.com/facebookresearch/sam2/HEAD/README.md",
+          "https://raw.githubusercontent.com/facebookresearch/sam2/HEAD/INSTALL.md",
+          "https://raw.githubusercontent.com/facebookresearch/sam2/HEAD/LICENSE",
+          "https://pypi.org/pypi/sam2/json"
+        ]
+      }
     },
     {
       "id": "satellite-js",
