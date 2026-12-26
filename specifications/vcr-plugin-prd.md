@@ -65,7 +65,7 @@ Audience: Conor first, public later. Going public must be a packaging change, no
 5. **Human-only actions get human-only channels**: approval and resolving a finding.
 6. **Graceful degradation.** The core works without the plugin, the plugin without the review layer, the review layer without an agent.
 7. **Space is a first-class resource.** Every byte VCR writes belongs to a named storage class with a size report and a clear command. Clearing never touches source, findings, approvals or anything else that cannot be regenerated.
-8. **Progressive disclosure carries over.** Tier budgets (16 KB index, 12 KB guide) apply to everything the plugin loads, including `vcr status`.
+8. **Progressive disclosure carries over.** The 12 KB guide budget applies to everything the plugin loads, including `vcr status`.
 9. **Honest evidence.** A ✓ on a catalogue record means "validated in the author's recorded environment". The user's own `vcr doctor` is the only installation fact on their machine (L0-02).
 
 ## 6. Architecture
