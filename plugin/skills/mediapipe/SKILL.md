@@ -1,6 +1,6 @@
 ---
 name: mediapipe
-description: Use MediaPipe Tasks for documented vision pipelines when its model and runtime fit the project. VCR evidence covers one generated image segmented with the CPU ImageSegmenter route only.
+description: Use MediaPipe Tasks to get a person-shaped mask from a still image, as the cutout step before compositing. Load it when a model-based segmentation task fits; use OpenCV.js for classical image processing with no model assets. VCR evidence covers one generated image segmented with the CPU ImageSegmenter route only.
 ---
 
 # MediaPipe
@@ -9,7 +9,8 @@ description: Use MediaPipe Tasks for documented vision pipelines when its model 
 
 ## Use cases and limits
 - MediaPipe Tasks provides task APIs for vision and other media. The VCR fixture exercises one still-image segmentation task, not landmark extraction or video.
-- Evidence is limited to the pinned Python Tasks package, one Apache-2.0 selfie segmentation model, one generated 256×256 silhouette, and CPU execution on macOS arm64.
+- Evidence is limited to MediaPipe 1.2.3 (pinned Python Tasks package), one Apache-2.0 selfie segmentation model, one generated 256×256 silhouette, and CPU execution on macOS arm64 (macOS 26.6, Python 3.15.2). Nothing is claimed for other versions, operating systems or backends.
+- For classical image processing with no model assets, use `opencv-js` instead.
 - Model files have separate licences and hashes. Check the terms for the exact model and assets selected; framework licensing does not grant model rights.
 
 ## Capability map
@@ -28,10 +29,16 @@ MediaPipe is a project Python package, not a machine executable. `vcr doctor` do
 
 ## Smoke test
 ```sh
-cd examples/mediapipe-image-segmentation && ./run.sh
-# expect: JSON reports status="pass", a 256×256 mask, 15,073 figure pixels, and repeatMatches=true
+examples/mediapipe-image-segmentation/run.sh
+# expect: CPU ImageSegmenter returned a 256x256 mask; 15,073 figure pixels in bounds [66,33,192,246], exact repeated raw-mask hash
 ```
-The script downloads the pinned model into ignored `output/`, verifies its SHA-256, generates the input silhouette and compares two CPU inferences to `expected/segment.json`.
+Run it from the repository root. The recorded evidence result is that sentence; the script prints a JSON report with `status="pass"` and `repeatMatches=true`. The script downloads the pinned model into ignored `output/`, verifies its SHA-256, generates the input silhouette and compares two CPU inferences to `expected/segment.json`.
+
+## Recipes
+Both recipes start from the one tested step: `ImageSegmenter` in `IMAGE` mode, CPU delegate, `output_category_mask=True`. In the fixture the category mask is uint8 with the figure labelled `0` and the background `255`, so invert before using it as an alpha channel. Everything after the mask is another tool's evidence, not this fixture's.
+
+- **Photo cutouts for paper collage** (technique `paper-collage`, route `photo-cutouts`): segment the subject, then composite and animate with `sharp` and `anime-js`. Torn or roughened edges, shadows and natural-photo quality are untested; expect hand cleanup.
+- **Layered parallax photo** (technique `parallax-photo`, route `segment-and-three`): segment, split the photo into subject and background layers with `sharp`, then offset the layers in `three-js`. Hair and soft edges, clean-plate filling and layers moved at depth are untested.
 
 ## Troubleshooting
 - A model hash mismatch stops the fixture; do not use the downloaded file until its source and hash are reviewed.
