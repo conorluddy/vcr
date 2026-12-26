@@ -128,6 +128,14 @@ Tier 3 of the catalogue tree: runnable fixtures, loaded one at a time. Each dire
 | `splishsplash-dam-break` | splishsplash | pySPlisHSPlasH 2.19.1, headless 2D DFSPH dam break, 266 particles at fixed 0.002 s: count conserved, inside box, column falls and spreads, centre of mass moves right; partial, reruns and fresh-process seeks not bit-identical at default threads (diagnostic OMP_NUM_THREADS=1 identical); no splashsurf, 3D or coupling (2026-11-24) |
 | `nerfstudio-feasibility` | nerfstudio, colmap | nerfstudio 1.1.5 on macOS arm64 without CUDA (torch 2.15.0): pip install, `ns-process-data` via COLMAP 4.2.1 (flag-rename shim), nerfacto 300 steps on MPS (~0.6 s/step) with checkpoint, train-split renders non-blank; COLMAP registered 2 of 20 synthetic views so run.sh fails its 20-frame check, partial (2026-11-24) |
 | `raea-render` | raea, ffmpeg-ffprobe | raea 0.1.0-checkout built from source at pin 66eb154 (cmake 4.5.1, bun 1.4.2 for the SDK; ~15 min, 19 GB target): bundled hello.tsx renders headlessly to 90 frames 1080x1920 30 fps H.264 MP4 and PNG stills; rerender hashes equal with export cache off, shuffled stills equal sequential; run 1 (no cmake) kept as history; macOS arm64 only (2026-11-24) |
+| `railroad-diagrams-grammar` | railroad-diagrams | grammar to standalone SVG from DSL and KDL, identical bytes; Linux (2026-12-26) |
+| `budoux-phrase-breaks` | budoux | Japanese captions wrapped without splitting 16 hand-marked units, where a plain wrap split two; Linux (2026-12-26) |
+| `bwip-js-qr-roundtrip` | bwip-js | QR as PNG and SVG, PNG decoded by jsQR to the exact link; Linux (2026-12-26) |
+| `shapely-polygon-ops` | shapely | Booleans, inset, outset and a ring checked against formulas, written as SVG; Linux (2026-12-26) |
+| `pretext-line-breaks` | pretext | line breaks equal Chromium's at five widths; canvas reflow, shuffled equals sequential; Linux (2026-12-26) |
+| `griffo-kerned-split` | griffo | letters stay within 1 px of unsplit text, plain split moves 68 px; seeked reveal, shuffled equals sequential; Linux (2026-12-26) |
+| `renderlint-seeked-scene` | renderlint | clipped title and faint note named at the right times; shared role skips later seeks; Linux (2026-12-26) |
+| `node-web-audio-offline` | node-web-audio-api | blocked: needs `libpipewire-0.3` on Linux; ready to run on macOS (2026-12-26) |
 
 The original six were validated on the primary Mac on 2026-10-26; later rows give their own dates. Browser examples use `packages/capture`; their scenes expose `window.__scene = { duration, seek }` and schedule canvas renders on an animation frame.
 

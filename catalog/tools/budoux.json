@@ -15,14 +15,24 @@
     "2026-12-19: lead said 0.10.4 (2026-11-16); npm and PyPI now show 0.11.0 (2026-12-17). A version bump can move breaks, so pin it.",
     "2026-12-19: Korean support not checked."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-26",
+        "hostname": "vm",
+        "version": "0.11.0",
+        "command": "examples/budoux-phrase-breaks/run.sh",
+        "result": "Three sentences split into 6, 6 and 4 phrases and wrapped at 13 characters without splitting any of 16 hand-marked units; a plain 13-character wrap split two of them; repeat parse identical.",
+        "example": "examples/budoux-phrase-breaks",
+        "scope": "Default Japanese model on three short sentences in Node, Linux x86_64. Not Chinese, Thai, HTML output, pixel widths, or a native reader review of the breaks."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-26",
   "source": "prospects/inbox/2026-11-28-discovery.md",
   "summary": "Google's small machine-learned segmenter that splits Japanese, Chinese and Thai text into phrases, so a title or caption wraps between phrases rather than inside a word. JS, Python and Java libraries plus a CLI; the model ships in the package, so breaks are fixed for a pinned version.",
   "use_when": [
@@ -56,5 +66,9 @@
       "https://registry.npmjs.org/budoux",
       "https://pypi.org/pypi/budoux/json"
     ]
-  }
+  },
+  "examples": [
+    "budoux-phrase-breaks"
+  ],
+  "skill": "skills/budoux/SKILL.md"
 }

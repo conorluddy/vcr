@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>@font-face{font-family:"Fixture Inter";src:url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2) format("woff2");font-weight:700}@font-face{font-family:"Fixture Inter";src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2) format("woff2");font-weight:400}
+html,body{margin:0;background:transparent;overflow:hidden}h1{position:absolute;left:90px;top:250px;margin:0;font:700 170px/1.2 "Fixture Inter";white-space:nowrap;color:#f2f2f0;font-variant-ligatures:none}.probe{visibility:hidden}</style></head>
+<body><h1 id="plain" class="probe">AVATAR Type</h1><h1 id="naive" class="probe">AVATAR Type</h1><h1 id="title">AVATAR Type</h1><script type="module">
+import { splitText } from "./node_modules/griffo/dist/index.js";
+await document.fonts.load('700 170px "Fixture Inter"', "AVATAR Type");
+const letters = [..."AVATAR Type"].flatMap((letter, index) => (letter === " " ? [] : [index]));
+const plain = document.getElementById("plain"), naive = document.getElementById("naive");
+const textLeft = (node, index) => { const range = document.createRange(); range.setStart(node, index); range.setEnd(node, index + 1); return range.getBoundingClientRect().left; };
+const reference = letters.map((index) => textLeft(plain.firstChild, index));
+naive.innerHTML = [..."AVATAR Type"].map((letter) => (letter === " " ? " " : '<span style="display:inline-block">' + letter + "</span>")).join("");
+const naiveLeft = [...naive.querySelectorAll("span")].map((span) => span.getBoundingClientRect().left);
+const { chars } = splitText(document.getElementById("title"), { type: "chars" });
+const splitLeft = chars.map((char) => textLeft(char.firstChild, 0));
+window.__probe = { reference, naiveLeft, splitLeft, chars: chars.map((char) => char.textContent).join("") };
+window.__scene = { duration: 2, seek(t) { requestAnimationFrame(() => chars.forEach((char, index) => {
+  const local = Math.min(1, Math.max(0, (t - index * 0.08) / 0.6)), eased = 1 - (1 - local) ** 3;
+  char.style.opacity = String(eased);
+  char.style.transform = "translateY(" + (1 - eased) * 90 + "px)";
+})); } };
+</script></body></html>

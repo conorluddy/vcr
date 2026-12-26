@@ -1,0 +1,20 @@
+{
+  "id": "griffo-kerned-split",
+  "title": "Title split into letters without losing its kerning",
+  "summary": "Griffo splits a 170 px title into letters that stay within 1 px of the unsplit text, where a plain split shifts letters by 68 px; the reveal is seeked from t.",
+  "status": "validated",
+  "tools": [
+    "griffo"
+  ],
+  "run": "./run.sh",
+  "capture": {
+    "scene": "scene.html",
+    "width": 1280,
+    "height": 720,
+    "fps": 15
+  },
+  "validated_on": {
+    "date": "2026-12-26",
+    "hostname": "vm"
+  }
+}

@@ -57,7 +57,7 @@ export function createExample(harnessRoot: string, workspaceRoot: string, exampl
 /** Keeps runtime dependencies (three, animejs, p5) and drops workspace links and repository scripts. */
 function writeStandalonePackage(sourcePath: string, targetPath: string, fallbackName: string): void {
   const original = JSON.parse(readFileSync(sourcePath, "utf8")) as { name?: string; dependencies?: Record<string, string> };
-  const standalone = { name: original.name?.replace(/^@vcr\//, "") ?? fallbackName, private: true, type: "module", dependencies: original.dependencies ?? {} };
+  const standalone = { name: original.name?.replace(/^@vcr\//, "") ?? fallbackName, private: true, type: "module", dependencies: Object.fromEntries(Object.entries(original.dependencies ?? {}).filter(([, version]) => !version.startsWith("workspace:"))) };
   writeFileSync(targetPath, `${JSON.stringify(standalone, null, 2)}\n`);
 }
 

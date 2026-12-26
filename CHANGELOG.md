@@ -6,6 +6,7 @@ One entry per release of the plugin (harness, catalogue and plugin share one ver
 
 - **Removed: the design studio.** `vcr studio` and its subcommands, the `studio` skill, the bundled app and the studio session schemas are gone; the studio continues in its own repository (ADR 0018). `vcr validate` no longer checks `studio/<session>/` folders. A `look:` line already in a video's `brief.md` stays valid, and its path is still checked.
 - Example fonts that several examples share ship once, in `examples/_shared/`; `vcr example create` copies them into the example it creates. Create an example before running it: the plugin's own copy has no font.
+- `vcr example create` leaves out workspace-only packages, so `npm install` works in 36 examples where it failed before.
 - `vcr example create` no longer fails on examples whose `package.json` has no `name`.
 - `pnpm validate` no longer caps the generated index lists at 16 KB (#383).
 

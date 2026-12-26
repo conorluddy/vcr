@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "widths": [
+    {
+      "width": 240,
+      "lines": 13,
+      "same_breaks_as_dom": true,
+      "fits": true
+    },
+    {
+      "width": 320,
+      "lines": 9,
+      "same_breaks_as_dom": true,
+      "fits": true
+    },
+    {
+      "width": 480,
+      "lines": 7,
+      "same_breaks_as_dom": true,
+      "fits": true
+    },
+    {
+      "width": 640,
+      "lines": 5,
+      "same_breaks_as_dom": true,
+      "fits": true
+    },
+    {
+      "width": 900,
+      "lines": 4,
+      "same_breaks_as_dom": true,
+      "fits": true
+    }
+  ],
+  "around_block": {
+    "lines": 6,
+    "every_line_fits_its_own_width": true,
+    "text_kept": true
+  },
+  "frames": 30,
+  "shuffled_matches_sequential": true,
+  "frames_change": true
+}

@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -37,6 +37,15 @@ describe("createExample", () => {
     const outcome = createExample(harness, workspace, "troika-three-text-sync", "vcr");
     if (!outcome.ok) throw new Error(outcome.error.message);
     expect(JSON.parse(readFileSync(join(outcome.value.directory, "package.json"), "utf8"))).toMatchObject({ name: "example-troika-three-text-sync" });
+  });
+
+  test("no created example depends on this workspace, so npm can install it", () => {
+    const workspace = mkdtempSync(join(tmpdir(), "vcr-example-"));
+    for (const exampleId of readdirSync(join(harness, "examples")).filter((id) => existsSync(join(harness, "examples", id, "package.json")))) {
+      const outcome = createExample(harness, workspace, exampleId, "vcr");
+      if (!outcome.ok) throw new Error(outcome.error.message);
+      expect(readFileSync(join(outcome.value.directory, "package.json"), "utf8"), exampleId).not.toContain("workspace:");
+    }
   });
 
   test("never overwrites an existing example", () => {

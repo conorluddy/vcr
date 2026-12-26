@@ -1,0 +1,9 @@
+{
+  "name": "@vcr/example-budoux-phrase-breaks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "budoux": "0.11.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "version": "4.11.4",
+  "png": {
+    "width": 592,
+    "height": 592
+  },
+  "svg_view_box": "0 0 592 592",
+  "quiet_zone_modules": 4,
+  "decoded_equals_input": true,
+  "repeat_png_pixels_identical": true,
+  "call_changes_its_options": true,
+  "repeat_svg_identical": true
+}

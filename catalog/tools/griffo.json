@@ -14,11 +14,21 @@
     "2026-12-26: split after document.fonts.ready and leave autoSplit off during capture. Ligatures are disabled in split text, so a font that relies on them will look different.",
     "2026-12-26: seeking depends on the animation library that moves the pieces; drive them from a paused timeline."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-26",
+        "hostname": "vm",
+        "version": "1.1.1",
+        "command": "examples/griffo-kerned-split/run.sh",
+        "result": "At 170 px the worst letter shift was 0.016 px with Griffo and 67.8 px with a plain inline-block split; 30 frames of a seeked reveal, shuffled equals sequential.",
+        "example": "examples/griffo-kerned-split",
+        "scope": "One Latin title split into characters, Inter 700, Chromium 159.0.8154.112, Linux x86_64. Not words, lines, masks, ligatures, other scripts or the React and Motion entry points."
+      }
+    ]
   },
   "adapter_maturity": "none",
   "checked_at": "2026-12-26",
@@ -56,5 +66,9 @@
       "https://raw.githubusercontent.com/dimicx/griffo/HEAD/LICENSE",
       "https://registry.npmjs.org/griffo"
     ]
-  }
+  },
+  "examples": [
+    "griffo-kerned-split"
+  ],
+  "skill": "skills/griffo/SKILL.md"
 }

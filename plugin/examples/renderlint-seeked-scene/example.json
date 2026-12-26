@@ -1,0 +1,20 @@
+{
+  "id": "renderlint-seeked-scene",
+  "title": "Layout faults found at chosen times in a seeked scene",
+  "summary": "renderlint checks one page seeked to three times: nothing at 0 s, the clipped title at 1 s and the faded note at 2 s. Under one shared role, later seeks are skipped.",
+  "status": "validated",
+  "tools": [
+    "renderlint"
+  ],
+  "run": "./run.sh",
+  "capture": {
+    "scene": "scene.html",
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "validated_on": {
+    "date": "2026-12-26",
+    "hostname": "vm"
+  }
+}

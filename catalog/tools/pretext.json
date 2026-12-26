@@ -15,11 +15,21 @@
     "2026-12-26: in Node every prepare() call throws unless a global OffscreenCanvas with measureText is supplied first. Whether skia-canvas can fill that role was not checked, so plan on the browser route.",
     "2026-12-26: load the web font before prepare(), use a named font rather than system-ui, and set overflow-wrap: break-word on DOM text. It gives no visual order for mixed left-to-right and right-to-left text."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-26",
+        "hostname": "vm",
+        "version": "1.0.0",
+        "command": "examples/pretext-line-breaks/run.sh",
+        "result": "Line breaks equal to the DOM at 240, 320, 480, 640 and 900 px; every line within its limit; text around a block kept every word; 30 canvas frames, shuffled equals sequential.",
+        "example": "examples/pretext-line-breaks",
+        "scope": "One English paragraph in Inter on canvas, Chromium 159.0.8154.112, Linux x86_64. Not bidi, CJK, rich inline text, system fonts, other browsers or Node."
+      }
+    ]
   },
   "adapter_maturity": "none",
   "checked_at": "2026-12-26",
@@ -61,5 +71,9 @@
       "https://registry.npmjs.org/@chenglou/pretext",
       "https://raw.githubusercontent.com/samizdatco/skia-canvas/HEAD/README.md"
     ]
-  }
+  },
+  "examples": [
+    "pretext-line-breaks"
+  ],
+  "skill": "skills/pretext/SKILL.md"
 }

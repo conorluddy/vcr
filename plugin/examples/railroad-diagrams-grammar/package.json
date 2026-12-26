@@ -1,0 +1,9 @@
+{
+  "name": "@vcr/example-railroad-diagrams-grammar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "railroad-diagrams": "4.0.1"
+  }
+}

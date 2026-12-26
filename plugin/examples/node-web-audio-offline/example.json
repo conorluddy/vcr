@@ -1,0 +1,10 @@
+{
+  "id": "node-web-audio-offline",
+  "title": "Tone rendered offline in Node with the Web Audio API",
+  "summary": "Not yet run to completion. Renders one second of a 440 Hz tone with a gain envelope through OfflineAudioContext in Node, checks pitch and level, and writes a WAV.",
+  "status": "not-validated",
+  "tools": [
+    "node-web-audio-api"
+  ],
+  "run": "./run.sh"
+}

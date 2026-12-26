@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>@font-face{font-family:"Fixture Inter";src:url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2) format("woff2");font-weight:700}@font-face{font-family:"Fixture Inter";src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2) format("woff2");font-weight:400}
+html,body{margin:0;background:transparent;overflow:hidden}#probe{position:absolute;left:-9999px;top:0;font:400 28px/40px "Fixture Inter";overflow-wrap:break-word}canvas{display:block}</style></head>
+<body><canvas id="stage" width="1280" height="720"></canvas><div id="probe"></div><script type="module">
+import { layoutNextLineRange, layoutWithLines, materializeLineRange, prepareWithSegments } from "./node_modules/@chenglou/pretext/dist/layout.js";
+const FONT = '400 28px "Fixture Inter"', LINE = 40;
+const TEXT = "A caption block has to stay readable while its box changes size. Lines break at the same words a browser would choose, so the text can reflow on every frame without asking the page to lay itself out again.";
+await document.fonts.load(FONT, TEXT);
+const prepared = prepareWithSegments(TEXT, FONT);
+const context = document.getElementById("stage").getContext("2d");
+const linesAt = (width) => layoutWithLines(prepared, width, LINE).lines;
+/** The lines the browser itself paints at this width, read back word by word. */
+function domLines(width) {
+  const probe = document.getElementById("probe");
+  probe.style.width = width + "px";
+  probe.textContent = TEXT;
+  const node = probe.firstChild, lines = [];
+  let top = null;
+  for (const match of TEXT.matchAll(/\S+/g)) {
+    const range = document.createRange();
+    range.setStart(node, match.index); range.setEnd(node, match.index + match[0].length);
+    const y = Math.round(range.getBoundingClientRect().top);
+    if (y !== top) { lines.push(match[0]); top = y; } else lines[lines.length - 1] += " " + match[0];
+  }
+  return lines;
+}
+/** Text beside a 300 px block for the first four lines, then full width. */
+function aroundBlock() {
+  const lines = []; let cursor = { segmentIndex: 0, graphemeIndex: 0 };
+  while (true) {
+    const width = lines.length < 4 ? 500 : 800;
+    const range = layoutNextLineRange(prepared, width, cursor);
+    if (range === null) return lines;
+    const line = materializeLineRange(prepared, range);
+    lines.push({ text: line.text.trimEnd(), width: line.width, limit: width });
+    cursor = range.end;
+  }
+}
+window.__probe = { widths: [240, 320, 480, 640, 900], compare: (width) => ({ pretext: linesAt(width).map((line) => line.text.trimEnd()), dom: domLines(width), widest: Math.max(...linesAt(width).map((line) => line.width)) }), aroundBlock, text: TEXT };
+window.__scene = { duration: 2, seek(t) { requestAnimationFrame(() => {
+  const width = 900 - 560 * (t / 2); // the box narrows; lines reflow
+  context.clearRect(0, 0, 1280, 720);
+  context.fillStyle = "#16181d"; context.fillRect(100, 60, width + 60, linesAt(width).length * LINE + 60);
+  context.font = FONT; context.fillStyle = "#f2f2f0"; context.textBaseline = "middle";
+  linesAt(width).forEach((line, index) => context.fillText(line.text, 130, 90 + LINE / 2 + index * LINE));
+}); } };
+</script></body></html>

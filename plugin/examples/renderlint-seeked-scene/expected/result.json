@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "rules": {
+    "t0": [],
+    "t1": [
+      "text-clipped"
+    ],
+    "t2": [
+      "contrast"
+    ]
+  },
+  "one_role_finds_nothing_after_the_first_seek": true
+}

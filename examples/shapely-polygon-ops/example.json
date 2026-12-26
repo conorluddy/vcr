@@ -1,0 +1,14 @@
+{
+  "id": "shapely-polygon-ops",
+  "title": "Polygon union, inset, outset and holes with Shapely",
+  "summary": "Shapely combines a square and a disc, insets and outsets, cuts a ring and finds the midpoint of a route; areas match formulas and the shapes are written as SVG.",
+  "status": "validated",
+  "tools": [
+    "shapely"
+  ],
+  "run": "./run.sh",
+  "validated_on": {
+    "date": "2026-12-26",
+    "hostname": "vm"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": "1.1.1",
+  "letters": "AVATARType",
+  "naive_split_moves_a_letter_over_5_px": true,
+  "griffo_keeps_every_letter_within_1_px": true,
+  "frames": 30,
+  "shuffled_matches_sequential": true,
+  "frames_change": true
+}

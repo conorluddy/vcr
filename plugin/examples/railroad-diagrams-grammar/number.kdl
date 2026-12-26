@@ -1,0 +1,10 @@
+sequence {
+	optional skip { terminal "-" }
+	one-or-more { non-terminal "digit" }
+	optional {
+		sequence {
+			terminal "."
+			one-or-more { non-terminal "digit" }
+		}
+	}
+}

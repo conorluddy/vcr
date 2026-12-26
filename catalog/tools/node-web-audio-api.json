@@ -11,7 +11,8 @@
   ],
   "notes": [
     "2026-12-26: the README warns that getChannelData is unreliable in some situations; read samples with copyFromChannel. Writing the buffer to a WAV file is a separate step.",
-    "2026-12-26: on Linux the 2.3.0 prebuilt binary needs libpipewire-0.3 installed, which matters for CI. Whether repeat offline renders match byte for byte was not checked."
+    "2026-12-26: on Linux the 2.3.0 prebuilt binary needs libpipewire-0.3 installed, which matters for CI. Whether repeat offline renders match byte for byte was not checked.",
+    "2026-12-26: evidence blocked on a Linux cloud VM: the binary failed to load without libpipewire-0.3, a system library. The fixture examples/node-web-audio-offline is ready to run on macOS."
   ],
   "documentation_status": "listed-in-prd",
   "installation_status": "unknown",
@@ -55,5 +56,8 @@
       "https://raw.githubusercontent.com/ircam-ismm/node-web-audio-api/HEAD/LICENSE",
       "https://registry.npmjs.org/node-web-audio-api"
     ]
-  }
+  },
+  "examples": [
+    "node-web-audio-offline"
+  ]
 }
