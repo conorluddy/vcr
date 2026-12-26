@@ -1,0 +1,54 @@
+{
+  "id": "cma-open-access-api",
+  "name": "Cleveland Museum of Art Open Access API",
+  "category": "A13. Reference data and asset sources",
+  "tier": "candidate",
+  "role": "CC0 museum artwork with full-size files",
+  "official_url": "https://openaccess-api.clevelandart.org",
+  "automation_route": "remote-api",
+  "capabilities": [
+    "image-processing"
+  ],
+  "notes": [
+    "2026-12-26: openaccess-api.clevelandart.org was unreachable from this session. The licence comes from the official data repository; the cc0 and has_image filters and the share_license_status field are from the lead. Rate limits are unverified.",
+    "2026-12-26: the museum releases images for about 30,000 of more than 61,000 works, so check share_license_status on each record and keep the record JSON with the file."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-26",
+  "source": "prospects/inbox/2026-12-23-discovery.md",
+  "summary": "JSON API and downloadable dataset for the Cleveland Museum of Art's collection. Records link web, print and full-size uncompressed image files, and a search can be limited to CC0 works. The museum waives rights to the data and to the images it releases.",
+  "use_when": [
+    "Large CC0 artwork file for a slow push-in or a print-size still",
+    "Search that must return only CC0 works, without filtering afterwards"
+  ],
+  "avoid_when": [
+    "Crop by URL without downloading the full image: use artic-api",
+    "Broad search over mixed open licences: use openverse-api"
+  ],
+  "pairs_with": [
+    "met-open-access-api",
+    "artic-api",
+    "sharp"
+  ],
+  "license": "Dataset CC0-1.0; images CC0 only where the record says so",
+  "install": {},
+  "assessment": {
+    "date": "2026-12-26",
+    "assessed_by": "triage-routine",
+    "version_seen": "no versioned API; data repository read 2026-12-26",
+    "last_release": "unknown",
+    "maintenance": "unknown",
+    "verdict": "keep",
+    "rationale": "The museum's repository dedicates the data to the public domain and says up to 30,000 images are released on the same terms. Live docs were unreachable, so maintenance could not be judged.",
+    "sources": [
+      "https://raw.githubusercontent.com/ClevelandMuseumArt/openaccess/HEAD/README.md",
+      "https://raw.githubusercontent.com/ClevelandMuseumArt/openaccess/HEAD/LICENSE"
+    ]
+  }
+}

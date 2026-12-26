@@ -1,0 +1,60 @@
+{
+  "id": "rasterio",
+  "name": "Rasterio",
+  "category": "A11. Maps and geodata",
+  "tier": "candidate",
+  "role": "Geospatial rasters as numpy arrays",
+  "official_url": "https://github.com/rasterio/rasterio",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "geospatial",
+    "image-processing"
+  ],
+  "notes": [
+    "2026-12-26: wheels bundle their own GDAL, which can differ from a Homebrew gdal on the same machine, so resampled values may differ between the two. Pin the wheel."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-26",
+  "source": "prospects/inbox/2026-12-22-discovery.md",
+  "summary": "Python library that reads and writes GeoTIFF and other GDAL raster formats as numpy arrays, a window at a time if needed, with reprojection and masking by shape. It puts elevation or satellite pixels straight into a Python scene, with no intermediate image file.",
+  "use_when": [
+    "GeoTIFF heightmap becomes terrain in pyvista or trimesh",
+    "Satellite band needs numpy work before it is drawn"
+  ],
+  "avoid_when": [
+    "File-to-file reprojection or clipping from the shell: use gdal",
+    "Fetching elevation for an area: use elevation-eio",
+    "Reading GeoTIFF in JavaScript: use geotiff-js"
+  ],
+  "pairs_with": [
+    "elevation-eio",
+    "pyvista",
+    "cartopy",
+    "shapely"
+  ],
+  "license": "BSD-3-Clause",
+  "install": {
+    "macos": "uv pip install rasterio (Python 3.12 or later; arm64 wheels need macOS 15 or later)",
+    "check_command": "python -c \"import rasterio; print(rasterio.__version__)\""
+  },
+  "assessment": {
+    "date": "2026-12-26",
+    "assessed_by": "triage-routine",
+    "version_seen": "1.5.2 (PyPI)",
+    "last_release": "2026-09-30",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "BSD-3-Clause, 1.5.2 released 2026-09-30 with arm64 wheels for macOS 15 or later. Gives Python scenes direct access to raster values; gdal and elevation-eio produce files.",
+    "sources": [
+      "https://raw.githubusercontent.com/rasterio/rasterio/HEAD/README.rst",
+      "https://raw.githubusercontent.com/rasterio/rasterio/HEAD/LICENSE.txt",
+      "https://pypi.org/pypi/rasterio/json"
+    ]
+  }
+}

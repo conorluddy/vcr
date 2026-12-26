@@ -47,7 +47,8 @@ Most leads this run came from checking established tools by name against the cat
 - Found via: by-name check against the catalogue and inbox
 
 ### Art Institute of Chicago API (`artic-api`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Artwork data is CC0 except descriptions (CC BY 4.0), with a public-domain flag per artwork. Its IIIF links return a crop or chosen width, which the catalogued Met record does not offer. Live docs unreachable this run.
 - URL: https://api.artic.edu/docs/
 - Role: keyless JSON API for the Art Institute of Chicago's collection. Each artwork record carries `is_public_domain` and an `image_id`; the image is then fetched from the museum's IIIF server at a chosen size or crop.
 - Category: A13. Reference data and asset sources
@@ -62,7 +63,8 @@ Most leads this run came from checking established tools by name against the cat
 - Found via: by-name check against the catalogue and inbox
 
 ### rocketbox-threejs (`rocketbox-threejs`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 0.3.0; avatars are Microsoft Rocketbox, also MIT. 115 clothed, rigged people with face shapes and clips; `three-vrm` ships no avatars and `mannequin-js` is a dummy.
 - URL: https://github.com/ch-bas/rocketbox-threejs (demo https://ch-bas.github.io/rocketbox-threejs/)
 - Role: the 115 rigged human avatars of Microsoft Rocketbox, converted from FBX to `.glb` at four detail levels (about 0.5 to 3 MB each), with face blendshapes and visemes, 25 shared animation clips, and a small loader for three.js. The files are released as zips with an `index.json` of sizes and sha256 sums.
 - Category: A10. 3D assets and interchange
@@ -77,7 +79,8 @@ Most leads this run came from checking established tools by name against the cat
 - Found via: keyword search "glTF" limited to repositories created after 2026-11-15
 
 ### open-diagram (`open-diagram`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 0.6.2; bundled cloud icons have their own terms. Names overlaps and crossed boxes, but `reladraw` already reports both and has evidence and a guide. Revisit when a diagram must be built from JSON or Mermaid and fail on layout faults.
 - URL: https://github.com/lukendeasy/open-diagram (site https://open-diagram.dev)
 - Role: Python package and CLI for architecture diagrams made of panels, tiles, lines and groups. It measures each label from the font file, places the blocks, and fails the build by name when two panels collide or a line runs through a panel. Writes SVG always, and PNG when a Chromium browser is present. Also reads JSON and Mermaid, and has a Rust CLI said to give the same bytes.
 - Category: A4. Vector, typography, diagrams and stills
@@ -92,7 +95,8 @@ Most leads this run came from checking established tools by name against the cat
 - Found via: keyword search "svg" limited to repositories created after 2026-11-15
 
 ### Rasterio (`rasterio`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  BSD-3-Clause, 1.5.2, arm64 wheels for macOS 15 or later. Reads GeoTIFF heightmaps and imagery straight into numpy; `gdal` and `elevation-eio` work file to file.
 - URL: https://github.com/rasterio/rasterio (docs https://rasterio.readthedocs.io)
 - Role: Python library that reads and writes geospatial rasters (GeoTIFF and the other GDAL formats) as numpy arrays, with windowed reads, reprojection, masking by a shape and resampling. Ships the `rio` command.
 - Category: A11. Maps and geodata
@@ -107,7 +111,8 @@ Most leads this run came from checking established tools by name against the cat
 - Found via: by-name check against the catalogue and inbox
 
 ### PyElastica (`pyelastica`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 1.0.0. Simulates flexible rods, which no catalogued tool covers, but no VCR job needs rope or cable physics yet. Revisit when the roadmap names a rope, cable or filament scene.
 - URL: https://github.com/GazzolaLab/PyElastica (site https://www.cosseratrods.org)
 - Role: Python simulator for slender flexible rods (Cosserat rod theory): bending, twisting, stretching, contact and muscle-like forcing, stepped at a fixed timestep with positions collected per step.
 - Category: A8. Physics and simulation
@@ -122,7 +127,8 @@ Most leads this run came from checking established tools by name against the cat
 - Found via: by-name check against the catalogue and inbox
 
 ### Valhalla, Python bindings (`valhalla`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 3.9.3. Computes street routes, but `osmnx` already does so without building a routing graph first. Revisit when the roadmap names isochrones or matching GPS traces to roads.
 - URL: https://github.com/valhalla/valhalla (bindings in `src/bindings/python`)
 - Role: open-source routing engine for OpenStreetMap data. Given a local graph built from an OSM extract, it returns road, cycling or walking routes, isochrones and map-matched GPS traces. The `pyvalhalla` wheel includes the Python API and the executables that build the graph.
 - Category: A11. Maps and geodata
@@ -137,7 +143,8 @@ Most leads this run came from checking established tools by name against the cat
 - Found via: by-name check against the catalogue and inbox
 
 ### wgpu-shadertoy (`wgpu-shadertoy`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  BSD-2-Clause, but the last PyPI release, 0.2.0, dates from 2025-06-08. `glslviewer` and `webgl` already render shaders by time. Revisit when a release after 0.2.0 reaches PyPI.
 - URL: https://github.com/pygfx/shadertoy
 - Role: Python package that runs Shadertoy-format fragment shaders (GLSL pasted as is, or WGSL) on wgpu. With `offscreen=True`, `snapshot(time_float=…, frame=…)` returns one frame for a chosen time; up to four texture channels are supported. Has a CLI.
 - Category: A3. 3D rendering, shaders and effects
@@ -152,7 +159,8 @@ Most leads this run came from checking established tools by name against the cat
 - Found via: by-name check against the catalogue and inbox
 
 ### macosrec (`macosrec`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  GPL-3.0. Records a macOS window in real time and needs a display and screen-recording permission, so it has no headless route and its frames are not repeatable.
 - URL: https://github.com/xenodium/macosrec
 - Role: macOS command-line tool that lists windows with their numbers, takes a screenshot of one window, or records one window to `.mov` or `.gif` (`--record <n> --mov`, then `--save` from another call).
 - Category: A5. Video, capture and delivery
