@@ -80,7 +80,7 @@ Three routes produced this week's leads: topic searches on topics not used befor
 
 ### monobit (`monobit`) — worth cataloguing
 - [x] triage: assess
-  MIT, 0.55.1. Reads period bitmap fonts and writes PNG sheets, BDF or BMFont; catalogued font tools handle outline fonts only.
+  MIT with one LGPL-2.1-or-later module, 0.55.1. Reads period bitmap fonts and writes PNG sheets, BDF or BMFont; catalogued font tools handle outline fonts only.
 - URL: https://github.com/robhagemans/monobit
 - Role: converts and modifies bitmap fonts across dozens of formats (BDF, PSF, Windows `.fon`, Amiga, Apple, Unifont HEX and others), to and from a text format (`yaff`) and to a PNG glyph sheet. `monobit-convert fixed.psf to fixed.png`; `monobit-banner` renders a string in a bitmap font as text blocks. Usable as a Python package.
 - Category: A4. Vector, typography, diagrams and stills

@@ -11396,6 +11396,7 @@
         "math-utilities"
       ],
       "notes": [
+        "2026-12-26: npm 0.4.0 is an ES module package whose scheme files import '../dynamiccolor/dynamic_scheme' without a file extension, which plain Node does not resolve. Bundle it (for example with esbuild) before use in Node or a browser scene; read in the package, not run.",
         "2026-12-26: themeFromSourceColor and themeFromImage are exported in the TypeScript source. themeFromImage takes an HTML image element, so it needs a browser; the seed-colour route is calculation only.",
         "2026-12-26: schemes follow Material Design roles and tone steps, so unedited output can look like a Material app. The repository does not accept outside contributions."
       ],
@@ -11408,7 +11409,7 @@
       "adapter_maturity": "none",
       "checked_at": "2026-12-26",
       "source": "prospects/inbox/2026-12-21-discovery.md",
-      "summary": "Google's colour library behind Material You. From one seed colour it derives tonal palettes and matching light and dark schemes (primary, secondary, tertiary, surfaces and the text colours that sit on them) in the HCT colour space. The TypeScript package is plain calculation.",
+      "summary": "Google's colour library behind Material You. From one seed colour it derives tonal palettes and matching light and dark schemes (primary, secondary, tertiary, surfaces and the text colours that sit on them) in the HCT colour space. The npm package is plain calculation but needs a bundler.",
       "use_when": [
         "Brief names one brand colour and the scene needs a starting set of matching tokens",
         "Over leonardo-contrast-colors when roles must be derived, not just contrast steps"
@@ -11424,8 +11425,8 @@
       ],
       "license": "Apache-2.0",
       "install": {
-        "macos": "pnpm add @material/material-color-utilities",
-        "check_command": "node --input-type=module -e \"import('@material/material-color-utilities')\""
+        "macos": "pnpm add @material/material-color-utilities; bundle before use",
+        "check_command": "node -p \"require('./node_modules/@material/material-color-utilities/package.json').version\""
       },
       "assessment": {
         "date": "2026-12-26",
@@ -12883,7 +12884,7 @@
         "pixel-art"
       ],
       "notes": [
-        "2026-12-26: each bitmap font has its own licence, separate from the tool; check it before using the glyphs. The package also contains code from mkwinfont, dewinfont, OS/2 GPI Font Tools and FONDU under their own notices.",
+        "2026-12-26: the package's yencode.py contains python3-yenc code under LGPL-2.1-or-later, which the README licence section does not list; meet its terms before redistributing. Code from mkwinfont, dewinfont, OS/2 GPI Font Tools and FONDU has its own notices. Each bitmap font also has its own licence.",
         "2026-12-26: the README lists BMFont as a written format, but whether pixijs loads that output was not checked."
       ],
       "documentation_status": "listed-in-prd",
@@ -12909,7 +12910,7 @@
         "maxrects-packer",
         "canvas-2d"
       ],
-      "license": "MIT; includes third-party code under its own notices",
+      "license": "MIT; the yEnc module contains LGPL-2.1-or-later code; other third-party parts under their own notices",
       "install": {
         "macos": "uv tool install monobit (Python 3.9 or later)",
         "check_command": "monobit-convert --help"
@@ -12921,12 +12922,13 @@
         "last_release": "2026-11-19",
         "maintenance": "active",
         "verdict": "keep",
-        "rationale": "MIT, 0.55.1 released 2026-11-19. The CLI converts bitmap font files to PNG and BMFont unattended; the catalogued font tools work on outline fonts.",
+        "rationale": "MIT with one LGPL-2.1-or-later module, 0.55.1 released 2026-11-19. The CLI converts bitmap font files to PNG and BMFont unattended; the catalogued font tools work on outline fonts.",
         "sources": [
           "https://raw.githubusercontent.com/robhagemans/monobit/HEAD/README.md",
           "https://raw.githubusercontent.com/robhagemans/monobit/HEAD/LICENSE",
           "https://raw.githubusercontent.com/robhagemans/monobit/HEAD/pyproject.toml",
-          "https://pypi.org/pypi/monobit/json"
+          "https://pypi.org/pypi/monobit/json",
+          "https://raw.githubusercontent.com/robhagemans/monobit/HEAD/monobit/storage/containerformats/yencode.py"
         ]
       }
     },
@@ -17232,6 +17234,7 @@
         "Text box width animates and lines must reflow on each seek"
       ],
       "avoid_when": [
+        "Headless Node canvas: use canvaskit-skia (Paragraph) or skia-canvas (textWrap)",
         "Whole HTML layout to an image: use satori or plutobook",
         "Glyph outlines or shaping: use opentype-js or harfbuzz",
         "Mixed Arabic and Latin lines drawn on canvas: let the browser lay out DOM text"
@@ -17254,12 +17257,13 @@
         "last_release": "2026-10-14",
         "maintenance": "active",
         "verdict": "keep",
-        "rationale": "MIT, 1.0.0 released 2026-10-14. Gives line text and widths at any width for canvas and SVG drawing in a browser scene; satori and plutobook only lay out whole documents.",
+        "rationale": "MIT, 1.0.0 released 2026-10-14. canvaskit-skia and skia-canvas wrap text inside their own renderers; this gives the same for native browser canvas and SVG scenes, with a different width per line and cheap relayout on each seek.",
         "sources": [
           "https://raw.githubusercontent.com/chenglou/pretext/HEAD/README.md",
           "https://raw.githubusercontent.com/chenglou/pretext/HEAD/LICENSE",
           "https://raw.githubusercontent.com/chenglou/pretext/HEAD/package.json",
-          "https://registry.npmjs.org/@chenglou/pretext"
+          "https://registry.npmjs.org/@chenglou/pretext",
+          "https://raw.githubusercontent.com/samizdatco/skia-canvas/HEAD/README.md"
         ]
       }
     },
@@ -19371,6 +19375,7 @@
       ],
       "notes": [
         "2026-12-26: it jumps finite CSS and Web Animations to their end state before measuring, so a frame partway through such an animation is not what gets checked. Scenes that set styles from t in script should hold their state; not checked.",
+        "2026-12-26: in 0.2.0 the Playwright function skips a page whose URL, title, tags, classes and text match one already checked, and returns no findings. Styles, transforms and the name argument are not compared, so seeks of one scene look identical: pass a different role option for each time, and clear .renderlint/playwright between runs of a plain script.",
         "2026-12-26: for one composition, set a single WxH viewport, one colour scheme, and turn off stress and sweep, which test other widths and longer text. Text inside a canvas cannot be inspected.",
         "2026-12-26: the init command sets up a project for coding agents, which VCR does not need; run the check command alone. Chromium is downloaded once through Playwright. The repository dates from 2026-10-25, so expect change."
       ],
@@ -19383,7 +19388,7 @@
       "adapter_maturity": "none",
       "checked_at": "2026-12-26",
       "source": "prospects/inbox/2026-12-21-discovery.md",
-      "summary": "CLI and Node API that opens a page in headless Chromium and reports visual defects as text or JSON: text clipped or overlapping, overflow, and contrast measured from the pixels behind each glyph, including gradients and images. A function takes an existing Playwright page, so it can check a page already seeked.",
+      "summary": "CLI and Node API that opens a page in headless Chromium and reports visual defects as text or JSON: text clipped or overlapping, overflow, and contrast measured from the pixels behind each glyph, including gradients and images. A function takes an existing Playwright page, so it can check a seeked page if each time gets its own role option.",
       "use_when": [
         "HTML or SVG scene needs a measured check for clipped, colliding or unreadable text",
         "Over color-js when text sits on a gradient or image, not a flat colour"
@@ -19415,7 +19420,8 @@
           "https://raw.githubusercontent.com/ngocanhnckh/renderlint/HEAD/docs/playwright.md",
           "https://raw.githubusercontent.com/ngocanhnckh/renderlint/HEAD/docs/configuration.md",
           "https://raw.githubusercontent.com/ngocanhnckh/renderlint/HEAD/LICENSE",
-          "https://registry.npmjs.org/@yitec/renderlint"
+          "https://registry.npmjs.org/@yitec/renderlint",
+          "https://registry.npmjs.org/@yitec/renderlint/-/renderlint-0.2.0.tgz"
         ]
       }
     },

@@ -11,7 +11,7 @@
     "pixel-art"
   ],
   "notes": [
-    "2026-12-26: each bitmap font has its own licence, separate from the tool; check it before using the glyphs. The package also contains code from mkwinfont, dewinfont, OS/2 GPI Font Tools and FONDU under their own notices.",
+    "2026-12-26: the package's yencode.py contains python3-yenc code under LGPL-2.1-or-later, which the README licence section does not list; meet its terms before redistributing. Code from mkwinfont, dewinfont, OS/2 GPI Font Tools and FONDU has its own notices. Each bitmap font also has its own licence.",
     "2026-12-26: the README lists BMFont as a written format, but whether pixijs loads that output was not checked."
   ],
   "documentation_status": "listed-in-prd",
@@ -37,7 +37,7 @@
     "maxrects-packer",
     "canvas-2d"
   ],
-  "license": "MIT; includes third-party code under its own notices",
+  "license": "MIT; the yEnc module contains LGPL-2.1-or-later code; other third-party parts under their own notices",
   "install": {
     "macos": "uv tool install monobit (Python 3.9 or later)",
     "check_command": "monobit-convert --help"
@@ -49,12 +49,13 @@
     "last_release": "2026-11-19",
     "maintenance": "active",
     "verdict": "keep",
-    "rationale": "MIT, 0.55.1 released 2026-11-19. The CLI converts bitmap font files to PNG and BMFont unattended; the catalogued font tools work on outline fonts.",
+    "rationale": "MIT with one LGPL-2.1-or-later module, 0.55.1 released 2026-11-19. The CLI converts bitmap font files to PNG and BMFont unattended; the catalogued font tools work on outline fonts.",
     "sources": [
       "https://raw.githubusercontent.com/robhagemans/monobit/HEAD/README.md",
       "https://raw.githubusercontent.com/robhagemans/monobit/HEAD/LICENSE",
       "https://raw.githubusercontent.com/robhagemans/monobit/HEAD/pyproject.toml",
-      "https://pypi.org/pypi/monobit/json"
+      "https://pypi.org/pypi/monobit/json",
+      "https://raw.githubusercontent.com/robhagemans/monobit/HEAD/monobit/storage/containerformats/yencode.py"
     ]
   }
 }

@@ -11,6 +11,7 @@
   ],
   "notes": [
     "2026-12-26: it jumps finite CSS and Web Animations to their end state before measuring, so a frame partway through such an animation is not what gets checked. Scenes that set styles from t in script should hold their state; not checked.",
+    "2026-12-26: in 0.2.0 the Playwright function skips a page whose URL, title, tags, classes and text match one already checked, and returns no findings. Styles, transforms and the name argument are not compared, so seeks of one scene look identical: pass a different role option for each time, and clear .renderlint/playwright between runs of a plain script.",
     "2026-12-26: for one composition, set a single WxH viewport, one colour scheme, and turn off stress and sweep, which test other widths and longer text. Text inside a canvas cannot be inspected.",
     "2026-12-26: the init command sets up a project for coding agents, which VCR does not need; run the check command alone. Chromium is downloaded once through Playwright. The repository dates from 2026-10-25, so expect change."
   ],
@@ -23,7 +24,7 @@
   "adapter_maturity": "none",
   "checked_at": "2026-12-26",
   "source": "prospects/inbox/2026-12-21-discovery.md",
-  "summary": "CLI and Node API that opens a page in headless Chromium and reports visual defects as text or JSON: text clipped or overlapping, overflow, and contrast measured from the pixels behind each glyph, including gradients and images. A function takes an existing Playwright page, so it can check a page already seeked.",
+  "summary": "CLI and Node API that opens a page in headless Chromium and reports visual defects as text or JSON: text clipped or overlapping, overflow, and contrast measured from the pixels behind each glyph, including gradients and images. A function takes an existing Playwright page, so it can check a seeked page if each time gets its own role option.",
   "use_when": [
     "HTML or SVG scene needs a measured check for clipped, colliding or unreadable text",
     "Over color-js when text sits on a gradient or image, not a flat colour"
@@ -55,7 +56,8 @@
       "https://raw.githubusercontent.com/ngocanhnckh/renderlint/HEAD/docs/playwright.md",
       "https://raw.githubusercontent.com/ngocanhnckh/renderlint/HEAD/docs/configuration.md",
       "https://raw.githubusercontent.com/ngocanhnckh/renderlint/HEAD/LICENSE",
-      "https://registry.npmjs.org/@yitec/renderlint"
+      "https://registry.npmjs.org/@yitec/renderlint",
+      "https://registry.npmjs.org/@yitec/renderlint/-/renderlint-0.2.0.tgz"
     ]
   }
 }

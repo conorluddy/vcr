@@ -11,6 +11,7 @@
     "math-utilities"
   ],
   "notes": [
+    "2026-12-26: npm 0.4.0 is an ES module package whose scheme files import '../dynamiccolor/dynamic_scheme' without a file extension, which plain Node does not resolve. Bundle it (for example with esbuild) before use in Node or a browser scene; read in the package, not run.",
     "2026-12-26: themeFromSourceColor and themeFromImage are exported in the TypeScript source. themeFromImage takes an HTML image element, so it needs a browser; the seed-colour route is calculation only.",
     "2026-12-26: schemes follow Material Design roles and tone steps, so unedited output can look like a Material app. The repository does not accept outside contributions."
   ],
@@ -23,7 +24,7 @@
   "adapter_maturity": "none",
   "checked_at": "2026-12-26",
   "source": "prospects/inbox/2026-12-21-discovery.md",
-  "summary": "Google's colour library behind Material You. From one seed colour it derives tonal palettes and matching light and dark schemes (primary, secondary, tertiary, surfaces and the text colours that sit on them) in the HCT colour space. The TypeScript package is plain calculation.",
+  "summary": "Google's colour library behind Material You. From one seed colour it derives tonal palettes and matching light and dark schemes (primary, secondary, tertiary, surfaces and the text colours that sit on them) in the HCT colour space. The npm package is plain calculation but needs a bundler.",
   "use_when": [
     "Brief names one brand colour and the scene needs a starting set of matching tokens",
     "Over leonardo-contrast-colors when roles must be derived, not just contrast steps"
@@ -39,8 +40,8 @@
   ],
   "license": "Apache-2.0",
   "install": {
-    "macos": "pnpm add @material/material-color-utilities",
-    "check_command": "node --input-type=module -e \"import('@material/material-color-utilities')\""
+    "macos": "pnpm add @material/material-color-utilities; bundle before use",
+    "check_command": "node -p \"require('./node_modules/@material/material-color-utilities/package.json').version\""
   },
   "assessment": {
     "date": "2026-12-26",

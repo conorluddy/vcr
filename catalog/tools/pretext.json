@@ -30,6 +30,7 @@
     "Text box width animates and lines must reflow on each seek"
   ],
   "avoid_when": [
+    "Headless Node canvas: use canvaskit-skia (Paragraph) or skia-canvas (textWrap)",
     "Whole HTML layout to an image: use satori or plutobook",
     "Glyph outlines or shaping: use opentype-js or harfbuzz",
     "Mixed Arabic and Latin lines drawn on canvas: let the browser lay out DOM text"
@@ -52,12 +53,13 @@
     "last_release": "2026-10-14",
     "maintenance": "active",
     "verdict": "keep",
-    "rationale": "MIT, 1.0.0 released 2026-10-14. Gives line text and widths at any width for canvas and SVG drawing in a browser scene; satori and plutobook only lay out whole documents.",
+    "rationale": "MIT, 1.0.0 released 2026-10-14. canvaskit-skia and skia-canvas wrap text inside their own renderers; this gives the same for native browser canvas and SVG scenes, with a different width per line and cheap relayout on each seek.",
     "sources": [
       "https://raw.githubusercontent.com/chenglou/pretext/HEAD/README.md",
       "https://raw.githubusercontent.com/chenglou/pretext/HEAD/LICENSE",
       "https://raw.githubusercontent.com/chenglou/pretext/HEAD/package.json",
-      "https://registry.npmjs.org/@chenglou/pretext"
+      "https://registry.npmjs.org/@chenglou/pretext",
+      "https://raw.githubusercontent.com/samizdatco/skia-canvas/HEAD/README.md"
     ]
   }
 }

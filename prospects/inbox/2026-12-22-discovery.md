@@ -16,7 +16,7 @@ Most leads this run came from checking established tools by name against the cat
 
 ### Pretext (`pretext`) — strong candidate
 - [x] triage: assess
-  MIT, 1.0.0. Line breaks and widths for a paragraph at a given width, for canvas and SVG scenes; no catalogued tool gives these without laying out a whole page.
+  MIT, 1.0.0. Line breaks and widths per line for native browser canvas and SVG scenes; `canvaskit-skia` and `skia-canvas` wrap text only inside their own renderers.
 - URL: https://github.com/chenglou/pretext (demos https://chenglou.me/pretext/)
 - Role: JavaScript library that measures and lays out multi-line text without the DOM. `prepare(text, font)` segments the text and measures the segments once; `layout(prepared, width, lineHeight)` then returns the height and line count by arithmetic alone, and other calls return the lines themselves for drawing to Canvas, SVG or the DOM. Handles mixed scripts and emoji.
 - Category: A4. Vector, typography, diagrams and stills
