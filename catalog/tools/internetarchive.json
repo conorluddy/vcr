@@ -1,0 +1,59 @@
+{
+  "id": "internetarchive",
+  "name": "Internet Archive CLI (ia)",
+  "category": "A13. Reference data and asset sources",
+  "tier": "candidate",
+  "role": "Search and download archive film and audio",
+  "official_url": "https://github.com/jjjake/internetarchive",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "asset-playback"
+  ],
+  "notes": [
+    "2026-12-26: the README says to install with pip or pipx or from source, and that Homebrew installs are unsupported and often broken. The lead suggested Homebrew.",
+    "2026-12-26: rights are stated per item on archive.org, so read each item's licence field and source before use, and keep its metadata with the file. An upload is not proof of public-domain status.",
+    "2026-12-26: versions up to 5.5.0 have a directory traversal flaw in downloads; use 5.5.1 or later."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-26",
+  "source": "prospects/inbox/2026-12-24-discovery.md",
+  "summary": "Official Python library and ia command for archive.org: search items, read their metadata and download their files. It reaches old film, newsreels, radio and scanned print, where the catalogued asset sources supply stills and licensed audio.",
+  "use_when": [
+    "Documentary or collage piece needs archive film or old recordings",
+    "Item metadata must be saved next to each downloaded file"
+  ],
+  "avoid_when": [
+    "Openly licensed photos or audio, filtered by licence: use openverse-api",
+    "Museum artwork: use met-open-access-api"
+  ],
+  "pairs_with": [
+    "ffmpeg-ffprobe",
+    "pyscenedetect",
+    "openverse-api"
+  ],
+  "license": "AGPL-3.0-only (PyPI); archive items carry their own rights",
+  "install": {
+    "macos": "uv tool install internetarchive (Python 3.10 or later)",
+    "check_command": "ia --version"
+  },
+  "assessment": {
+    "date": "2026-12-26",
+    "assessed_by": "triage-routine",
+    "version_seen": "5.13.0 (PyPI)",
+    "last_release": "2026-11-16",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "AGPL-3.0, 5.13.0 released 2026-11-16. A command an agent can drive for archive film, which no catalogued source is recorded as supplying; openverse-api covers openly licensed audio. Rights checks stay manual.",
+    "sources": [
+      "https://raw.githubusercontent.com/jjjake/internetarchive/HEAD/README.rst",
+      "https://raw.githubusercontent.com/jjjake/internetarchive/HEAD/LICENSE",
+      "https://pypi.org/pypi/internetarchive/json"
+    ]
+  }
+}

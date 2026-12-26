@@ -1,0 +1,61 @@
+{
+  "id": "coacd",
+  "name": "CoACD",
+  "category": "A10. 3D assets and interchange",
+  "tier": "candidate",
+  "role": "Splits a concave mesh into convex collision parts",
+  "official_url": "https://github.com/SarahWeiii/CoACD",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "3d-asset-processing",
+    "physics-simulation"
+  ],
+  "notes": [
+    "2026-12-26: the bundled coacd script needs trimesh, which the package does not install itself. The compiled library contains OpenVDB, which has its own licence; check it before redistributing.",
+    "2026-12-26: input must be a triangle mesh. The search uses a seed; repeat output on macOS was not checked, so save the parts as a source asset.",
+    "2026-12-26: the lead lists a Homebrew formula; it exists at 1.0.14, but the command it installs was not checked."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-26",
+  "source": "prospects/inbox/2026-12-25-discovery.md",
+  "summary": "Python package and command-line program that splits a triangle mesh into a small set of convex pieces while keeping its collision shape. A concavity threshold trades accuracy for fewer parts. The pieces are collision bodies for a physics engine, not geometry to render.",
+  "use_when": [
+    "Cup, ring or 3D letter must collide by its real shape in rapier or jolt-physics-js",
+    "One convex hull makes objects float or miss gaps"
+  ],
+  "avoid_when": [
+    "Simple boxes, spheres or convex shapes: use the physics engine's own colliders",
+    "Reducing triangle count for rendering: use meshoptimizer",
+    "2D shapes: use clipper2 or box2d"
+  ],
+  "pairs_with": [
+    "rapier",
+    "jolt-physics-js",
+    "trimesh"
+  ],
+  "license": "MIT; compiled library includes OpenVDB under its own licence",
+  "install": {
+    "macos": "uv pip install coacd trimesh (Python 3.9 or later; arm64 wheels on PyPI)",
+    "check_command": "python -c \"import coacd, trimesh\""
+  },
+  "assessment": {
+    "date": "2026-12-26",
+    "assessed_by": "triage-routine",
+    "version_seen": "1.0.14 (PyPI, Homebrew)",
+    "last_release": "2026-08-28",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, 1.0.14 released 2026-08-28 with macOS arm64 wheels. Prepares concave meshes for the catalogued physics engines; no catalogued record covers that step.",
+    "sources": [
+      "https://raw.githubusercontent.com/SarahWeiii/CoACD/HEAD/README.md",
+      "https://raw.githubusercontent.com/SarahWeiii/CoACD/HEAD/LICENSE",
+      "https://pypi.org/pypi/coacd/json"
+    ]
+  }
+}
