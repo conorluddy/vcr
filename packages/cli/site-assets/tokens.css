@@ -1,0 +1,251 @@
+/* Site palette and type tokens. Frozen from the VCRStudio design system when it moved out (ADR 0018); edit by hand. */
+
+:root, [data-theme="dark"] {
+  --vcr-ink-0: #0b0c0d;
+  --vcr-ink-1: #0e0f10;
+  --vcr-ink-2: #141516;
+  --vcr-ink-3: #2a2c2e;
+  --vcr-ink-4: #55585b;
+  --vcr-ink-5: #787b7f;
+  --vcr-ink-6: #8d9094;
+  --vcr-ink-7: #a9acaf;
+  --vcr-ink-8: #c9cbcd;
+  --vcr-ink-9: #d9dad7;
+  --vcr-bone: #f2f2f0;
+  --vcr-bone-hover: #ffffff;
+  --vcr-text-primary: var(--vcr-bone);
+  --vcr-text-strong: var(--vcr-ink-9);
+  --vcr-text-body: var(--vcr-ink-8);
+  --vcr-text-secondary: var(--vcr-ink-7);
+  --vcr-text-tertiary: var(--vcr-ink-6);
+  --vcr-text-quiet: var(--vcr-ink-5);
+  --vcr-text-disabled: var(--vcr-ink-4);
+  --vcr-text-on-bone: var(--vcr-ink-1);
+  --vcr-text-segment-unselected: #9a9da1;
+  --vcr-line-subtle: rgba(255, 255, 255, 0.06);
+  --vcr-line: rgba(255, 255, 255, 0.10);
+  --vcr-line-strong: rgba(255, 255, 255, 0.16);
+  --vcr-line-hover: rgba(255, 255, 255, 0.26);
+  --vcr-line-focus: var(--vcr-bone);
+  --vcr-line-panel: rgba(255, 255, 255, 0.09);
+  --vcr-line-divider: rgba(255, 255, 255, 0.07);
+  --vcr-fill-field: rgba(255, 255, 255, 0.03);
+  --vcr-fill-hover: rgba(255, 255, 255, 0.06);
+  --vcr-fill-active: rgba(255, 255, 255, 0.07);
+  --vcr-fill-selected: rgba(255, 255, 255, 0.10);
+  --vcr-fill-off: rgba(255, 255, 255, 0.12);
+  --vcr-signal: var(--vcr-bone);
+  --vcr-signal-amber: #ff6a13;
+  --vcr-signal-phosphor: #c6ff3d;
+  --vcr-surface-device: var(--vcr-ink-0);
+  --vcr-surface-app: var(--vcr-ink-1);
+  --vcr-action-primary: var(--vcr-bone);
+  --vcr-action-primary-hover: var(--vcr-bone-hover);
+  --vcr-glass-bar: rgba(14, 15, 16, 0.68);
+  --vcr-glass-panel: rgba(14, 15, 16, 0.78);
+  --vcr-glass-tip: rgba(14, 15, 16, 0.82);
+  --vcr-glass-sheet: rgba(14, 15, 16, 0.88);
+  --vcr-scrim: rgba(8, 9, 10, 0.45);
+  --vcr-crop-surround: rgba(10, 11, 12, 0.5);
+  --vcr-ground: #0b0c0d;
+  --vcr-desk: #050606;
+  --vcr-artboard-backing: #2a2c2e;
+  --vcr-placeholder: #bcbcbc;
+  --vcr-hatch-ink: rgba(14, 15, 16, 0.85);
+  --vcr-hatch-light: rgba(188, 188, 188, 0.92);
+  --vcr-placeholder-stroke: rgba(14, 15, 16, 0.35);
+  --vcr-ruler-tick: rgba(255, 255, 255, 0.22);
+  --vcr-outline-light: #f2f2f0;
+  --vcr-outline-dark: #0e0f10;
+  --vcr-star-on: var(--vcr-text-primary);
+  --vcr-star-off: var(--vcr-text-quiet);
+  --vcr-shadow-bar: 0 18px 40px -16px rgba(0, 0, 0, 0.45);
+  --vcr-shadow-card: 0 24px 48px -16px rgba(0, 0, 0, 0.45);
+  --vcr-shadow-panel: 0 30px 60px -20px rgba(0, 0, 0, 0.50);
+  --vcr-ring-thumb: 0 0 0 2px rgba(14, 15, 16, 0.8);
+  --vcr-ring-thumb-mobile: 0 0 0 3px rgba(14, 15, 16, 0.8);
+  --vcr-scan-glow: 0 0 14px 3px rgba(242, 242, 240, 0.55);
+}
+
+[data-theme="light"] {
+  --vcr-ink-0: #0b0c0d;
+  --vcr-ink-1: #0e0f10;
+  --vcr-ink-2: #141516;
+  --vcr-ink-3: #2a2c2e;
+  --vcr-ink-4: #55585b;
+  --vcr-ink-5: #787b7f;
+  --vcr-ink-6: #8d9094;
+  --vcr-ink-7: #a9acaf;
+  --vcr-ink-8: #c9cbcd;
+  --vcr-ink-9: #d9dad7;
+  --vcr-bone: #0e0f10;
+  --vcr-bone-hover: #000000;
+  --vcr-text-primary: #0e0f10;
+  --vcr-text-strong: #1c1d1f;
+  --vcr-text-body: #2c2e31;
+  --vcr-text-secondary: #4a4d51;
+  --vcr-text-tertiary: #5a5d61;
+  --vcr-text-quiet: #66696d;
+  --vcr-text-disabled: #a9acaf;
+  --vcr-text-on-bone: #f2f2f0;
+  --vcr-text-segment-unselected: var(--vcr-text-tertiary);
+  --vcr-line-subtle: rgba(14, 15, 16, 0.06);
+  --vcr-line: rgba(14, 15, 16, 0.10);
+  --vcr-line-strong: rgba(14, 15, 16, 0.18);
+  --vcr-line-hover: rgba(14, 15, 16, 0.30);
+  --vcr-line-focus: var(--vcr-bone);
+  --vcr-line-panel: rgba(14, 15, 16, 0.10);
+  --vcr-line-divider: rgba(14, 15, 16, 0.07);
+  --vcr-fill-field: rgba(14, 15, 16, 0.03);
+  --vcr-fill-hover: rgba(14, 15, 16, 0.05);
+  --vcr-fill-active: rgba(14, 15, 16, 0.06);
+  --vcr-fill-selected: rgba(14, 15, 16, 0.08);
+  --vcr-fill-off: rgba(14, 15, 16, 0.10);
+  --vcr-signal: var(--vcr-bone);
+  --vcr-signal-amber: #ff6a13;
+  --vcr-signal-phosphor: #c6ff3d;
+  --vcr-surface-device: var(--vcr-ink-0);
+  --vcr-surface-app: var(--vcr-ink-1);
+  --vcr-action-primary: var(--vcr-bone);
+  --vcr-action-primary-hover: var(--vcr-bone-hover);
+  --vcr-glass-bar: rgba(246, 246, 244, 0.70);
+  --vcr-glass-panel: rgba(246, 246, 244, 0.80);
+  --vcr-glass-tip: rgba(246, 246, 244, 0.86);
+  --vcr-glass-sheet: rgba(246, 246, 244, 0.90);
+  --vcr-scrim: rgba(8, 9, 10, 0.45);
+  --vcr-crop-surround: rgba(10, 11, 12, 0.5);
+  --vcr-ground: #e9e9e6;
+  --vcr-desk: #cfcfcc;
+  --vcr-artboard-backing: #d3d3cf;
+  --vcr-placeholder: #bcbcbc;
+  --vcr-hatch-ink: rgba(14, 15, 16, 0.85);
+  --vcr-hatch-light: rgba(188, 188, 188, 0.92);
+  --vcr-placeholder-stroke: rgba(14, 15, 16, 0.35);
+  --vcr-ruler-tick: rgba(14, 15, 16, 0.22);
+  --vcr-outline-light: #f2f2f0;
+  --vcr-outline-dark: #0e0f10;
+  --vcr-star-on: var(--vcr-text-primary);
+  --vcr-star-off: var(--vcr-text-quiet);
+  --vcr-shadow-bar: 0 18px 40px -16px rgba(0, 0, 0, 0.45);
+  --vcr-shadow-card: 0 24px 48px -16px rgba(0, 0, 0, 0.45);
+  --vcr-shadow-panel: 0 30px 60px -24px rgba(0, 0, 0, 0.25);
+  --vcr-ring-thumb: 0 0 0 2px rgba(14, 15, 16, 0.8);
+  --vcr-ring-thumb-mobile: 0 0 0 3px rgba(14, 15, 16, 0.8);
+  --vcr-scan-glow: 0 0 14px 3px rgba(242, 242, 240, 0.55);
+}
+
+:root {
+  --vcr-space-1: 2px;
+  --vcr-space-2: 4px;
+  --vcr-space-3: 5px;
+  --vcr-space-4: 8px;
+  --vcr-space-5: 10px;
+  --vcr-space-6: 12px;
+  --vcr-space-7: 14px;
+  --vcr-space-8: 16px;
+  --vcr-space-9: 18px;
+  --vcr-space-10: 24px;
+  --vcr-radius-inner: 1px;
+  --vcr-radius-control: 2px;
+  --vcr-radius-panel: 3px;
+  --vcr-radius-card: 4px;
+  --vcr-radius-sheet: 14px;
+  --vcr-font-size-tag: 8px;
+  --vcr-font-size-micro: 8.5px;
+  --vcr-font-size-label: 9px;
+  --vcr-font-size-code: 9.5px;
+  --vcr-font-size-ui: 10px;
+  --vcr-font-size-value-small: 10.5px;
+  --vcr-font-size-hint: 11px;
+  --vcr-font-size-value: 11.5px;
+  --vcr-font-size-body: 12px;
+  --vcr-font-size-mobile-value: 13px;
+  --vcr-font-size-mobile-body: 14px;
+  --vcr-font-size-lead: 15px;
+  --vcr-font-size-mobile-input: 16px;
+  --vcr-font-size-mobile-title: 18px;
+  --vcr-font-size-mobile-heading-2: 20px;
+  --vcr-font-size-title: 22px;
+  --vcr-font-size-mobile-heading-1: 28px;
+  --vcr-font-size-display: 34px;
+  --vcr-tracking-coordinate: 0.06em;
+  --vcr-tracking-unit: 0.08em;
+  --vcr-tracking-tag: 0.1em;
+  --vcr-tracking-ui: 0.12em;
+  --vcr-tracking-label: 0.14em;
+  --vcr-tracking-heading: 0.16em;
+  --vcr-tracking-brand: 0.22em;
+  --vcr-tracking-splash: 0.26em;
+  --vcr-line-height-tight: 1;
+  --vcr-line-height-status: 1.45;
+  --vcr-line-height-hint: 1.5;
+  --vcr-line-height-prose: 1.55;
+  --vcr-height-extra-small: 22px;
+  --vcr-height-small: 28px;
+  --vcr-height-medium: 30px;
+  --vcr-height-footer: 36px;
+  --vcr-height-bar: 40px;
+  --vcr-height-large: 44px;
+  --vcr-height-extra-large: 52px;
+  --vcr-tray-width: 312px;
+  --vcr-export-tray-width: 352px;
+  --vcr-panel-width-wide: 520px;
+  --vcr-popover-width: 372px;
+  --vcr-artboard-padding: 28px;
+  --vcr-tile-padding: 10px;
+  --vcr-outline-width: 1px;
+  --vcr-handle-size: 8px;
+  --vcr-star-gap: 3px;
+  --vcr-blur-small: 12px;
+  --vcr-blur-large: 24px;
+  --vcr-duration-fast: 120ms;
+  --vcr-duration-standard: 200ms;
+  --vcr-duration-sheet: 320ms;
+  --vcr-easing-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --vcr-easing-in: cubic-bezier(0.5, 0, 0.9, 0.4);
+  --vcr-opacity-muted: 0.5;
+  --font-vcr-sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-vcr-mono: "Fragment Mono", ui-monospace, monospace;
+}
+
+.vcr-display { font-family: var(--font-vcr-sans); font-size: 34px; line-height: 1.1; font-weight: 400; letter-spacing: -0.01em; }
+
+.vcr-title { font-family: var(--font-vcr-sans); font-size: 22px; line-height: 1.2; font-weight: 400; letter-spacing: -0.01em; }
+
+.vcr-lead { font-family: var(--font-vcr-sans); font-size: 15px; line-height: 1.45; font-weight: 400; }
+
+.vcr-body { font-family: var(--font-vcr-sans); font-size: 12px; line-height: 1.45; font-weight: 400; }
+
+.vcr-hint { font-family: var(--font-vcr-sans); font-size: 11px; line-height: 1.55; font-weight: 400; }
+
+.vcr-mono-value { font-family: var(--font-vcr-mono); font-size: 11.5px; line-height: 1.3; font-weight: 400; }
+
+.vcr-mono-id { font-family: var(--font-vcr-mono); font-size: 11.5px; line-height: 1.3; font-weight: 400; letter-spacing: 0.06em; }
+
+.vcr-mono-ui { font-family: var(--font-vcr-mono); font-size: 10px; line-height: 1.3; font-weight: 400; letter-spacing: 0.14em; }
+
+.vcr-mono-heading { font-family: var(--font-vcr-mono); font-size: 9px; line-height: 1.3; font-weight: 400; letter-spacing: 0.16em; }
+
+.vcr-mono-label { font-family: var(--font-vcr-mono); font-size: 9px; line-height: 1.3; font-weight: 400; letter-spacing: 0.14em; }
+
+.vcr-mono-meta { font-family: var(--font-vcr-mono); font-size: 9px; line-height: 1.3; font-weight: 400; letter-spacing: 0.12em; }
+
+.vcr-mono-micro { font-family: var(--font-vcr-mono); font-size: 8.5px; line-height: 1.3; font-weight: 400; letter-spacing: 0.14em; }
+
+.vcr-mobile-heading-1 { font-family: var(--font-vcr-sans); font-size: 28px; line-height: 1.15; font-weight: 400; }
+
+.vcr-mobile-heading-2 { font-family: var(--font-vcr-sans); font-size: 20px; line-height: 1.2; font-weight: 400; }
+
+.vcr-mobile-title { font-family: var(--font-vcr-sans); font-size: 18px; line-height: 1.25; font-weight: 400; }
+
+.vcr-mobile-input { font-family: var(--font-vcr-sans); font-size: 16px; line-height: 1.3; font-weight: 400; }
+
+.vcr-mobile-body { font-family: var(--font-vcr-sans); font-size: 14px; line-height: 1.5; font-weight: 400; }
+
+.vcr-mobile-value { font-family: var(--font-vcr-mono); font-size: 13px; line-height: 1.3; font-weight: 400; }
+
+.vcr-mobile-ui { font-family: var(--font-vcr-mono); font-size: 11px; line-height: 1.3; font-weight: 400; letter-spacing: 0.14em; }
+
+.vcr-mobile-label { font-family: var(--font-vcr-mono); font-size: 10.5px; line-height: 1.3; font-weight: 400; letter-spacing: 0.12em; }
+
+.vcr-mobile-micro { font-family: var(--font-vcr-mono); font-size: 9px; line-height: 1.3; font-weight: 400; letter-spacing: 0.14em; }

@@ -106,13 +106,6 @@ describe("vcr CLI", () => {
     expect(stdout).toContain("vcr <command>");
   });
 
-  test("studio feedback --wait exits 3 on timeout, distinct from failure (1) and bad arguments (2)", async () => {
-    const { root: workspace } = createFixtureWorkspace();
-    cpSync(join(root, "packages/studio-session/fixtures/demo-session"), join(workspace, "studio", "demo"), { recursive: true });
-    const run = (...args: string[]) => execFileAsync(process.execPath, ["--import", "tsx", join(root, "packages/cli/src/index.ts"), ...args, "--workspace", workspace], { cwd: root });
-    await expect(run("studio", "feedback", "--session", "demo", "--wait", "--timeout", "0.3")).rejects.toMatchObject({ code: 3 });
-  });
-
   test("an unknown command prints usage and exits 2", async () => {
     await expect(runCli("frobnicate")).rejects.toMatchObject({ code: 2 });
   });

@@ -94,12 +94,14 @@ describe("vcr site build", () => {
     expect(graph.links.map(link => link.relation)).toEqual(expect.arrayContaining(["Uses in a route", "Draws on", "Lists as a pairing"]));
   });
 
-  test("the session links its recorded decision to a visible headline revision", () => {
+  test("the landing page counts the catalogue and leads into it", () => {
     const landing = pages.get(join(outputDirectory, "index.html"))!;
-    expect(landing).toContain("Keep the split layout. Make the event name readable from across the room.");
-    expect(landing).toContain("poster-02-v01.svg");
-    expect(landing).toContain("network.html#tool-svg");
-    expect(pages.get(join(outputDirectory, "library.html"))).toContain('id="skill-studio"');
+    const tools = loadTools(harnessRoot());
+    if (!tools.ok) throw new Error("catalogue failed to load");
+    const proven = tools.value.filter((tool) => tool.tier !== "candidate").length;
+    expect(landing).toContain(`${proven} catalogued tools`);
+    expect(landing).toContain(`${tools.value.length - proven} candidates`);
+    expect(landing).toContain('href="network.html"');
   });
 });
 

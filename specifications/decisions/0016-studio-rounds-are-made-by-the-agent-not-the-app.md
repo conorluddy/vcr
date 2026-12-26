@@ -1,9 +1,10 @@
 ---
 id: ADR-0016
 title: Studio rounds are made by the agent, not the app
-status: accepted
+status: superseded
 date: "2026-12-06"
 prd: PRD-0002
+superseded-by: ADR-0018
 ---
 
 # ADR-0016: Studio rounds are made by the agent, not the app

@@ -3,7 +3,6 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { basename, extname, join, relative } from "node:path";
 import { renderCliReference } from "./commands.js";
-import { ensureStudioBuild } from "./studio.js";
 import { fail, ok, type Result } from "./result.types.js";
 import type { Diagnostic } from "./validate.js";
 
@@ -77,9 +76,6 @@ export function buildPlugin(harnessRoot: string, outputDirectory = join(harnessR
     if (existsSync(join(harnessRoot, "skills", skill, "SKILL.md"))) cpSync(join(harnessRoot, "skills", skill), join(outputDirectory, "skills", skill), { recursive: true });
   }
   cpSync(join(harnessRoot, "agents"), join(outputDirectory, "agents"), { recursive: true });
-  const studio = ensureStudioBuild(harnessRoot, false);
-  if (!studio.ok) return studio;
-  cpSync(studio.value, join(outputDirectory, "apps/studio/dist"), { recursive: true });
   const examplesRoot = join(harnessRoot, "examples");
   cpSync(examplesRoot, join(outputDirectory, "examples"), { recursive: true, filter: (source) => !SKIPPED_DIRECTORIES.has(basename(source)) && !isRepoOnlyExample(examplesRoot, source) });
   writeManifests(outputDirectory, version.value);

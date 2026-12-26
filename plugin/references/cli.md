@@ -28,109 +28,6 @@ Show the harness, workspace and machine roots, and the workspace's per-agent mod
 vcr status --brief
 ```
 
-## `vcr studio [--session slug] [--input file] [--reference file] [--inspiration item-id] [--role fixed|guide] [--print-url] [--port number] [--rebuild] [--serve]`
-
-Serve the design studio locally and open it in the desktop browser
-
-| Flag | Description | Default |
-| --- | --- | --- |
-| `--session slug` | Create or reopen a named studio session |  |
-| `--input file` | Create the session from a JSON session brief (title, direction, required_copy, canvas) |  |
-| `--reference file` | With --input: copy this image into the session's references/ (repeat the flag for more) |  |
-| `--inspiration item-id` | With --input: copy this inspiration-library image into references/ (repeat the flag for more) |  |
-| `--role fixed|guide` | Role for the --reference and --inspiration references: fixed appears unaltered in every variant, guide steers the look (default guide) |  |
-| `--print-url` | Return the local URL without opening a browser |  |
-| `--port number` | Local studio server port (default 5174); one server per workspace |  |
-| `--rebuild` | Rebuild the studio app before serving it |  |
-| `--serve` | Run the studio server in the foreground (started for you by default) |  |
-
-```sh
-vcr studio --session poster-study --input brief.json --reference logo.png --role fixed --inspiration poster-orange
-```
-
-## `vcr studio reference add --session slug [--file path] [--inspiration item-id] [--role fixed|guide] [--note text]`
-
-Copy one image into the session's references/ with its sha256 and provenance; the same file or item twice is a no-op
-
-| Flag | Description | Default |
-| --- | --- | --- |
-| `--session slug` (required) | The studio session |  |
-| `--file path` | An image file to copy (or use --inspiration) |  |
-| `--inspiration item-id` | An inspiration-library image item to copy (or use --file); its own note is carried over |  |
-| `--role fixed|guide` | fixed appears unaltered in every variant; guide steers the look | `guide` |
-| `--note text` | The person's own words about it; never an agent observation |  |
-
-```sh
-vcr studio reference add --session poster-study --file logo.png --role fixed --note "Do not redraw this"
-```
-
-## `vcr studio reference annotate <reference-id> --session slug --note text`
-
-Set the person's own words (verbatim) on a reference added without a note; the same note again writes nothing
-
-| Flag | Description | Default |
-| --- | --- | --- |
-| `--session slug` (required) | The studio session |  |
-| `--note text` (required) | The person's own words about it; never an agent observation |  |
-
-```sh
-vcr studio reference annotate --session poster-study logo --note "Do not redraw this"
-```
-
-## `vcr studio round new --session slug`
-
-Create the next studio round folder in rendering; refused until the latest round is judged. Prints the path (--json: round, path, variants_path)
-
-| Flag | Description | Default |
-| --- | --- | --- |
-| `--session slug` (required) | The studio session |  |
-
-```sh
-vcr studio round new --session poster-study --json
-```
-
-## `vcr studio round ready --session slug --summary text`
-
-Validate the latest rendering round and mark it ready for the person; writes round.json and an empty judgments.json
-
-| Flag | Description | Default |
-| --- | --- | --- |
-| `--session slug` (required) | The studio session |  |
-| `--summary text` (required) | What changed since the last round and why |  |
-
-```sh
-vcr studio round ready --session poster-study --summary "Tightened the grid"
-```
-
-## `vcr studio feedback --session slug [--wait] [--timeout seconds]`
-
-Print the latest judged round (judgments, person note, round summary) as JSON; --wait blocks until a ready round is judged. Exit 0 judged, 1 failure, 2 bad arguments, 3 --wait timed out (run it again)
-
-| Flag | Description | Default |
-| --- | --- | --- |
-| `--session slug` (required) | The studio session |  |
-| `--wait` | Block until the latest ready round is judged |  |
-| `--timeout seconds` | With --wait: give up after this long with a retryable error and exit code 3 | `600` |
-
-```sh
-vcr studio feedback --session poster-study --wait --timeout 900
-```
-
-## `vcr studio pick --session slug --round n --variant id --video project/video`
-
-Record the variant the person chose as the video's look in its brief.md front matter (look:): path, image, tool, settings, round and judgment ids. Idempotent; picking another variant replaces it
-
-| Flag | Description | Default |
-| --- | --- | --- |
-| `--session slug` (required) | The studio session |  |
-| `--round n` (required) | The round the variant is in |  |
-| `--variant id` (required) | The variant id, e.g. v03 |  |
-| `--video project/video` (required) | The video whose brief.md receives the look |  |
-
-```sh
-vcr studio pick --session poster-study --round 2 --variant v03 --video demo/teaser
-```
-
 ## `vcr workspace init`
 
 Make this directory (or --workspace) a VCR workspace; idempotent
@@ -664,7 +561,7 @@ vcr catalog build --check
 
 ## `vcr site build`
 
-Generate the public design workspace site into site/ (ignored): Studio replay, relationship explorer and library Harness repository only.
+Generate the public design workspace site into site/ (ignored): overview, relationship explorer and library Harness repository only.
 
 ```sh
 vcr site build

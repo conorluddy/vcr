@@ -1,7 +1,7 @@
 ---
 id: PRD-0001
 title: Static design exploration
-status: draft
+status: abandoned
 date: "2026-11-27"
 ---
 

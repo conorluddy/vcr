@@ -2,7 +2,7 @@
 // published to GitHub Pages by CI. Pages come from site-pages.ts, graphs from site-graphs.ts.
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { renderSession, renderLibrary, renderExplorer } from "./site-workspace.js";
+import { renderHome, renderLibrary, renderExplorer } from "./site-workspace.js";
 import { dirname, join } from "node:path";
 import { fail, ok, type Result } from "./result.types.js";
 import { buildSiteModel } from "./site-model.js";
@@ -33,7 +33,7 @@ export function buildSite(harnessRoot: string, outputDirectory = join(harnessRoo
   if (!existsSync(assetsSource)) return fail("SITE_ASSETS_MISSING", `${ASSETS_DIRECTORY} is missing; site build runs from the VCR repository only.`);
 
   const pages = new Map<string, string>([
-    ["index.html", renderSession(harnessRoot)],
+    ["index.html", renderHome(model.value)],
     ["tools/index.html", renderCatalogPage(model.value)],
     ["network.html", renderExplorer(model.value)],
     ["library.html", renderLibrary(harnessRoot, model.value)],
