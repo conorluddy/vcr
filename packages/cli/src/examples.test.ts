@@ -32,6 +32,13 @@ describe("createExample", () => {
     expect(outcome.value.nextSteps).toEqual(["(cd examples/native-svg && ./run.sh)"]);
   });
 
+  test("names the package after the example when its package.json has no name", () => {
+    const workspace = mkdtempSync(join(tmpdir(), "vcr-example-"));
+    const outcome = createExample(harness, workspace, "troika-three-text-sync", "vcr");
+    if (!outcome.ok) throw new Error(outcome.error.message);
+    expect(JSON.parse(readFileSync(join(outcome.value.directory, "package.json"), "utf8"))).toMatchObject({ name: "example-troika-three-text-sync" });
+  });
+
   test("never overwrites an existing example", () => {
     const workspace = mkdtempSync(join(tmpdir(), "vcr-example-"));
     createExample(harness, workspace, "three-capture", "vcr");

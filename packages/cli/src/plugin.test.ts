@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, expect, test } from "vitest";
+import { createExample } from "./examples.js";
 import { buildPlugin, listPillarReferences, PLUGIN_MAX_BYTES } from "./plugin.js";
 import { resolveRoots } from "./roots.js";
 
@@ -35,6 +36,22 @@ describe("buildPlugin", () => {
     expect(existsSync(join(directory, "references/INDEX.md"))).toBe(true);
     expect(existsSync(join(directory, "references/research-prompts"))).toBe(false);
     expect(totalBytes).toBeLessThan(PLUGIN_MAX_BYTES);
+  });
+
+  test("repeated example fonts ship once, and example create puts each copy back", () => {
+    const shared = JSON.parse(readFileSync(join(directory, "examples/_shared/files.json"), "utf8")) as Record<string, string>;
+    expect(Object.keys(shared).length).toBeGreaterThan(1);
+    for (const [file, sharedName] of Object.entries(shared)) {
+      expect(existsSync(join(directory, "examples", file)), file).toBe(false);
+      expect(existsSync(join(directory, "examples/_shared", `${sharedName}.OFL.txt`)), sharedName).toBe(true);
+    }
+    const workspace = mkdtempSync(join(tmpdir(), "vcr-shared-"));
+    for (const exampleId of new Set(Object.keys(shared).map((file) => file.split("/")[0]!))) {
+      expect(createExample(directory, workspace, exampleId, "vcr").ok).toBe(true);
+    }
+    for (const file of Object.keys(shared)) {
+      expect(readFileSync(join(workspace, "examples", file)).equals(readFileSync(join(harnessRoot, "examples", file))), file).toBe(true);
+    }
   });
 
   test("ships the exact distribution license and notice files", () => {
