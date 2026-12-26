@@ -1,5 +1,6 @@
 import { cpSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import { restoreSharedFiles } from "./example-shared-files.js";
 import { fail, ok, type Result } from "./result.types.js";
 
 // === TYPES ===
@@ -46,16 +47,17 @@ export function createExample(harnessRoot: string, workspaceRoot: string, exampl
 
   const isHarnessOnly = (name: string) => GENERATED_FILES.has(name) || name.endsWith(".test.ts") || (manifest.capture !== undefined && BROWSER_HARNESS_FILES.has(name));
   cpSync(source, directory, { recursive: true, filter: (path) => !isHarnessOnly(basename(path)) });
-  if (existsSync(join(source, "package.json"))) writeStandalonePackage(join(source, "package.json"), join(directory, "package.json"));
+  restoreSharedFiles(join(harnessRoot, "examples"), exampleId, directory);
+  if (existsSync(join(source, "package.json"))) writeStandalonePackage(join(source, "package.json"), join(directory, "package.json"), `example-${exampleId}`);
   return ok({ directory, isCreated: true, nextSteps });
 }
 
 // === PRIVATE HELPERS ===
 
 /** Keeps runtime dependencies (three, animejs, p5) and drops workspace links and repository scripts. */
-function writeStandalonePackage(sourcePath: string, targetPath: string): void {
-  const original = JSON.parse(readFileSync(sourcePath, "utf8")) as { name: string; dependencies?: Record<string, string> };
-  const standalone = { name: original.name.replace(/^@vcr\//, ""), private: true, type: "module", dependencies: original.dependencies ?? {} };
+function writeStandalonePackage(sourcePath: string, targetPath: string, fallbackName: string): void {
+  const original = JSON.parse(readFileSync(sourcePath, "utf8")) as { name?: string; dependencies?: Record<string, string> };
+  const standalone = { name: original.name?.replace(/^@vcr\//, "") ?? fallbackName, private: true, type: "module", dependencies: original.dependencies ?? {} };
   writeFileSync(targetPath, `${JSON.stringify(standalone, null, 2)}\n`);
 }
 

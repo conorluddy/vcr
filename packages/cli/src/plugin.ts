@@ -1,8 +1,9 @@
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
-import { basename, extname, join, relative } from "node:path";
+import { basename, extname, join, relative, sep } from "node:path";
 import { renderCliReference } from "./commands.js";
+import { shareRepeatedFiles } from "./example-shared-files.js";
 import { fail, ok, type Result } from "./result.types.js";
 import type { Diagnostic } from "./validate.js";
 
@@ -78,6 +79,8 @@ export function buildPlugin(harnessRoot: string, outputDirectory = join(harnessR
   cpSync(join(harnessRoot, "agents"), join(outputDirectory, "agents"), { recursive: true });
   const examplesRoot = join(harnessRoot, "examples");
   cpSync(examplesRoot, join(outputDirectory, "examples"), { recursive: true, filter: (source) => !SKIPPED_DIRECTORIES.has(basename(source)) && !isRepoOnlyExample(examplesRoot, source) });
+  const shippedExamples = join(outputDirectory, "examples");
+  shareRepeatedFiles(shippedExamples, listFiles(shippedExamples).map((file) => file.split(sep).join("/")));
   writeManifests(outputDirectory, version.value);
   writeFileSync(join(outputDirectory, "README.md"), PLUGIN_README);
   const cliReference = renderCliReference();
