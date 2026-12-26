@@ -31,7 +31,7 @@ Four tiers, each sized to one decision. Descend only as far as the task needs.
 
 For cross-catalogue progress and coverage, use `pnpm vcr tools status`; it combines documentation, this machine's installation, validation evidence and adapter maturity. Tool records and machine environment records remain the sources of truth. Run the command when the user asks about catalogue-wide progress, not on every session.
 
-1. Route: read `catalog/INDEX.md` whole (under 16 KB). One line per routable tool; candidates are in `catalog/CANDIDATES.md`, and card-only leads in `catalog/LEADS.md`.
+1. Route: read `catalog/INDEX.md` whole. One line per routable tool; candidates are in `catalog/CANDIDATES.md`, and card-only leads in `catalog/LEADS.md`.
 2. Shortlist: `pnpm vcr tools info <id>` for two or three tools. Summary, use when, avoid when, pairs with, evidence.
 3. Commit: `pnpm vcr tools info <id> --full` loads the operating guide (`skills/<id>/SKILL.md`). One at a time.
 4. Do: `pnpm vcr tools examples <id>`, then open one example directory (or `vcr example create <id>` to copy it into a workspace).

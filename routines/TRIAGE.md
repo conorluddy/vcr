@@ -56,7 +56,7 @@ Follow [catalog/CANDIDATE-INGESTION.md](../catalog/CANDIDATE-INGESTION.md) ยง1โ€
 
 ## 5. Validate
 - `pnpm vcr catalog build && pnpm vcr plugin build`, then `pnpm validate && pnpm test`.
-- If a failure is caused by your change, fix it. If the index or plugin size budget fails, shorten the new summaries or move the last-assessed leads back to untriaged; never raise a budget. If a failure also happens on main, say so in the PR body. If you can't get it green, don't open the PR; report why.
+- If a failure is caused by your change, fix it. If the plugin size budget fails, shorten the new summaries or move the last-assessed leads back to untriaged; never raise a budget. If a failure also happens on main, say so in the PR body. If you can't get it green, don't open the PR; report why.
 
 ## 6. Open, review, merge
 - Branch `triage/<RUN_DATE>` from up-to-date main. Commit: `prospects(triage): <n> leads (<a> assess, <d> defer, <r> retire)`.
