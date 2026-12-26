@@ -15,7 +15,8 @@ Most leads came from comparing the Homebrew formula list with the catalogue and 
 ## Leads
 
 ### nakkash (`nakkash`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT OR Apache-2.0, 1.1.0. Renders scenes held as JSON with no browser and checks legibility and framing first; `hyperframes` checks layout but renders through Chrome, and `ranim` scenes are Rust code.
 - URL: https://github.com/lefinehq/nakkash
 - Role: Rust command that renders motion graphics from a JSON scene file, with no browser. `nakkash check scene.json` reports layers leaving the frame, text too faint or too brief to read, and flashing, each with a suggested fix. `render` writes numbered PNG frames, one chosen frame, or MP4/MOV.
 - Category: A2. Animation and authored assets
@@ -30,7 +31,8 @@ Most leads came from comparing the Homebrew formula list with the catalogue and 
 - Found via: GitHub topic `video`, Rust only
 
 ### EffectCraft CLI (`effectcraft`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT OR Apache-2.0, 0.27.0. Fills the gap left by `natron`, but it is alpha and its README advises against production client work. Revisit when the project drops its alpha status.
 - URL: https://github.com/storytold/effectcraft
 - Role: layer-based compositor in Rust. `effectcraft-cli` edits keyframes and renders a composition from a readable JSON project (`.ecproj`) with no window. The README lists 308 effects, JavaScript expressions, 3D cameras and lights, Lottie import and export, and H.264, ProRes, AV1, WebM, PNG and EXR output.
 - Category: A2. Animation and authored assets
@@ -45,7 +47,8 @@ Most leads came from comparing the Homebrew formula list with the catalogue and 
 - Found via: Homebrew formula list
 
 ### Smelter (`smelter`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  Fails the free-software gate: the repository licence prohibits or limits live-streaming use and bundling in products, although the npm package says MIT. `mlt-melt` composes offline.
 - URL: https://github.com/software-mansion/smelter
 - Role: video and audio compositor driven by React components, from Software Mansion. The Node package exports `OfflineSmelter`, whose `render()` takes a React tree, an output and a duration; MP4 inputs, images, fonts and custom shaders can be registered.
 - Category: A5. Video, capture and delivery
@@ -60,7 +63,8 @@ Most leads came from comparing the Homebrew formula list with the catalogue and 
 - Found via: GitHub topic `video`, Rust only
 
 ### ArgyllCMS (`argyll-cms`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  AGPL-3.0, 3.5.0. Links ICC profiles, which `opencolorio` does not, but VCR has no print or measured-display job. Revisit when a delivery profile or the roadmap names ICC print output.
 - URL: https://www.argyllcms.com/
 - Role: command-line colour management suite. It makes and inspects ICC profiles, links two profiles into a device link or 3D LUT (`collink`), converts images through profiles (`cctiff`) and looks up single colours (`xicclu`).
 - Category: A6. Image processing and colour
@@ -75,7 +79,8 @@ Most leads came from comparing the Homebrew formula list with the catalogue and 
 - Found via: Homebrew formula list
 
 ### CoACD (`coacd`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 1.0.14, macOS arm64 wheel. Splits a concave mesh into convex parts so `rapier` or `jolt-physics-js` can collide it properly; no catalogued tool is recorded for this step.
 - URL: https://github.com/SarahWeiii/CoACD
 - Role: splits a triangle mesh into a small set of convex pieces that keep its collision shape (SIGGRAPH 2022). Python package and command-line program.
 - Category: A10. 3D assets and interchange
@@ -90,7 +95,8 @@ Most leads came from comparing the Homebrew formula list with the catalogue and 
 - Found via: Homebrew formula list
 
 ### VectorCraft CLI (`vectorcraft`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT OR Apache-2.0, 0.27.0, alpha by its own assessment. `inkscape` already converts vector files; reading Affinity documents is the only addition. Revisit when the project drops its alpha status.
 - URL: https://github.com/storytold/vectorcraft
 - Role: vector illustration engine in Rust. `vectorcraft-cli run --in file --export out.pdf` converts without a window, and the same tool offers scripted edits over MCP. The README lists SVG, PDF, PDF-compatible `.ai`, EPS, DXF, PSD and Affinity files as inputs.
 - Category: A4. Vector, typography, diagrams and stills

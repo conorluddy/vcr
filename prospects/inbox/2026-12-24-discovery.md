@@ -15,7 +15,8 @@ All nine leads came from checking established tools by name against the catalogu
 ## Leads
 
 ### node-web-audio-api (`node-web-audio-api`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  BSD-3-Clause, 2.3.0, macOS arm64 binary. Renders a Web Audio graph offline inside Node; `web-audio` and `tone-js` need a browser page.
 - URL: https://github.com/ircam-ismm/node-web-audio-api
 - Role: Web Audio API for Node, from IRCAM, as Node bindings to a Rust implementation. The package ships `OfflineAudioContext` with `startRendering()`, so a Web Audio graph can be rendered to a buffer in Node, with no browser and no sound card. A polyfill entry point (`node-web-audio-api/polyfill.js`) puts the classes on `globalThis` for browser-oriented libraries; the repository has a Tone.js example.
 - Category: A9. Audio, music and speech
@@ -30,7 +31,8 @@ All nine leads came from checking established tools by name against the catalogu
 - Found via: by-name check against the catalogue and inbox
 
 ### AudioSeal (`audioseal`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT for code and weights, 0.2.1. Marks synthetic speech in the signal itself; `trustmark` covers images only and C2PA manifests can be stripped from a file.
 - URL: https://github.com/facebookresearch/audioseal
 - Role: Python library from Meta that adds an inaudible watermark to speech audio and detects it later. The generator returns a watermark signal to add to the waveform, optionally carrying a 16-bit message; the detector gives a probability per sample that the watermark is present, and reads the message back.
 - Category: A12. Captions, accessibility and provenance
@@ -45,7 +47,8 @@ All nine leads came from checking established tools by name against the catalogu
 - Found via: by-name check against the catalogue and inbox
 
 ### DCP-o-matic (`dcp-o-matic`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  GPL-2.0. Makes cinema packages, but no VCR delivery profile targets cinemas and its command-line docs were unreachable. Revisit when a delivery profile or the roadmap names DCP.
 - URL: https://dcpomatic.com (source https://github.com/cth103/dcpomatic)
 - Role: makes a Digital Cinema Package, the format cinemas play, from video, audio and subtitle files. The suite also has a player, a verifier and a KDM creator.
 - Category: A5. Video, capture and delivery
@@ -60,7 +63,8 @@ All nine leads came from checking established tools by name against the catalogu
 - Found via: by-name check against the catalogue and inbox
 
 ### Internet Archive CLI (`internetarchive`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  AGPL-3.0, 5.13.0. Searches and downloads archive film and old recordings with item metadata; no catalogued source supplies film footage. Rights need checking per item. Install from PyPI, not Homebrew.
 - URL: https://github.com/jjjake/internetarchive
 - Role: Python library and `ia` command for archive.org: search items, read their metadata and download their files. Archive.org holds public-domain film, newsreels, audio and scanned print.
 - Category: A13. Reference data and asset sources
@@ -75,7 +79,8 @@ All nine leads came from checking established tools by name against the catalogu
 - Found via: by-name check against the catalogue and inbox
 
 ### Library of Congress API (`loc-gov-api`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Rights are set per item, and the rights and rate-limit pages could not be reached to verify them. `openverse-api` and `met-open-access-api` supply stills meanwhile. Revisit when those loc.gov pages can be read.
 - URL: https://www.loc.gov/apis/json-and-yaml/
 - Role: adding `?fo=json` to a loc.gov search or item address returns it as JSON, with no key. It covers photographs, prints, maps, film and audio. The Free to Use and Reuse sets (`https://www.loc.gov/free-to-use/`) are groups the Library has picked as free of known restrictions.
 - Category: A13. Reference data and asset sources
@@ -90,7 +95,8 @@ All nine leads came from checking established tools by name against the catalogu
 - Found via: by-name check against the catalogue and inbox
 
 ### Map Machine (`map-machine`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, but installed only from Git, and the project calls itself a playground for experiments. `osmnx` and `prettymapp` already draw OSM data. Revisit when a release is published to PyPI.
 - URL: https://github.com/enzet/map-machine
 - Role: Python renderer that draws a detailed static SVG map from OpenStreetMap data for a bounding box or a centre point (`map-machine render -b 2.284,48.860,2.290,48.865`). It has its own icon set, can draw road lanes and trees, and has an isometric building mode (`--buildings isometric`).
 - Category: A11. Maps and geodata
@@ -105,7 +111,8 @@ All nine leads came from checking established tools by name against the catalogu
 - Found via: by-name check against the catalogue and inbox
 
 ### projectM (`projectm`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  LGPL-2.1. The GStreamer plugin that renders to a file has no tagged release and must be built from source; preset licences are mixed. Revisit when gst-projectm tags a release.
 - URL: https://github.com/projectM-visualizer/projectm (GStreamer plugin https://github.com/projectM-visualizer/gst-projectm)
 - Role: open-source library that plays MilkDrop music-visualiser presets. The `gst-projectm` plugin puts it in a GStreamer pipeline, so an audio file goes in and a visualiser video comes out through `gst-launch-1.0`, with preset folder, preset duration, mesh size and frame rate as properties.
 - Category: A3. 3D rendering, shaders and effects
@@ -120,7 +127,8 @@ All nine leads came from checking established tools by name against the catalogu
 - Found via: by-name check against the catalogue and inbox
 
 ### stable-diffusion.cpp (`stable-diffusion-cpp`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT code, rolling builds without version numbers, and model weights with their own terms. `comfyui` covers generated images. Revisit when a numbered release ships and the roadmap names generated imagery.
 - URL: https://github.com/leejet/stable-diffusion.cpp
 - Role: C and C++ program that runs image and video generation models (Stable Diffusion, Flux, Wan and others per the README) from one command, `sd-cli -m model.safetensors -p "prompt"`, with a Metal backend listed.
 - Category: A6. Image processing and colour
@@ -135,7 +143,8 @@ All nine leads came from checking established tools by name against the catalogu
 - Found via: by-name check against the catalogue and inbox
 
 ### Capsize (`capsize`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, core 4.1.4. Trims browser text to cap height, a small sum over metrics that `opentype-js` and `fonttools` already read. Revisit when a typography rule requires cap-height alignment.
 - URL: https://github.com/seek-oss/capsize
 - Role: JavaScript packages that size and trim text by the font's own metrics. `@capsizecss/core` returns the CSS that makes a line of text exactly as tall as its capitals, with a chosen gap between lines; `@capsizecss/metrics` holds the metrics for Google and system fonts.
 - Category: A4. Vector, typography, diagrams and stills

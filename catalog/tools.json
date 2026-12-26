@@ -563,6 +563,64 @@
       "skill": "skills/aubio/SKILL.md"
     },
     {
+      "id": "audioseal",
+      "name": "AudioSeal",
+      "category": "A12. Captions, accessibility and provenance",
+      "tier": "candidate",
+      "role": "Inaudible watermark for synthetic speech",
+      "official_url": "https://github.com/facebookresearch/audioseal",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "audio"
+      ],
+      "notes": [
+        "2026-12-26: the README says the default model suits 16 kHz and 24 kHz audio and, at 48 kHz, most speech. Music and mixed soundtracks are not covered, so mark the narration before mixing.",
+        "2026-12-26: checkpoints download from Hugging Face on first use, so fetch them once and keep them. Survival through a platform's re-encode was not checked."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-26",
+      "source": "prospects/inbox/2026-12-24-discovery.md",
+      "summary": "Python library from Meta that adds an inaudible watermark to speech and detects it later, sample by sample, optionally with a 16-bit message. The mark sits in the waveform, so unlike a C2PA manifest it is not lost when file metadata is removed.",
+      "use_when": [
+        "Synthetic narration should stay identifiable after the file is copied or re-encoded",
+        "Check which part of a recording carries the mark"
+      ],
+      "avoid_when": [
+        "Signed provenance for the delivered file: use c2patool",
+        "Watermark in images: use trustmark"
+      ],
+      "pairs_with": [
+        "kokoro-onnx",
+        "piper",
+        "c2patool"
+      ],
+      "license": "MIT (code and model weights, per the README)",
+      "install": {
+        "macos": "uv pip install audioseal (needs PyTorch; Python 3.10 or later for streaming)",
+        "check_command": "python -c \"import audioseal\""
+      },
+      "assessment": {
+        "date": "2026-12-26",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.2.1 (PyPI)",
+        "last_release": "2026-11-03",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT for code and weights per the README, 0.2.1 released 2026-11-03. The catalogue has an image watermark and signed manifests but nothing that marks speech itself.",
+        "sources": [
+          "https://raw.githubusercontent.com/facebookresearch/audioseal/HEAD/README.md",
+          "https://raw.githubusercontent.com/facebookresearch/audioseal/HEAD/LICENSE",
+          "https://pypi.org/pypi/audioseal/json"
+        ]
+      }
+    },
+    {
       "id": "audiowaveform",
       "name": "audiowaveform",
       "category": "A9. Audio, music and speech",
@@ -2897,6 +2955,67 @@
         "sources": [
           "https://raw.githubusercontent.com/ClevelandMuseumArt/openaccess/HEAD/README.md",
           "https://raw.githubusercontent.com/ClevelandMuseumArt/openaccess/HEAD/LICENSE"
+        ]
+      }
+    },
+    {
+      "id": "coacd",
+      "name": "CoACD",
+      "category": "A10. 3D assets and interchange",
+      "tier": "candidate",
+      "role": "Splits a concave mesh into convex collision parts",
+      "official_url": "https://github.com/SarahWeiii/CoACD",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "3d-asset-processing",
+        "physics-simulation"
+      ],
+      "notes": [
+        "2026-12-26: the bundled coacd script needs trimesh, which the package does not install itself. The compiled library contains OpenVDB, which has its own licence; check it before redistributing.",
+        "2026-12-26: input must be a triangle mesh. The search uses a seed; repeat output on macOS was not checked, so save the parts as a source asset.",
+        "2026-12-26: the lead lists a Homebrew formula; it exists at 1.0.14, but the command it installs was not checked."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-26",
+      "source": "prospects/inbox/2026-12-25-discovery.md",
+      "summary": "Python package and command-line program that splits a triangle mesh into a small set of convex pieces while keeping its collision shape. A concavity threshold trades accuracy for fewer parts. The pieces are collision bodies for a physics engine, not geometry to render.",
+      "use_when": [
+        "Cup, ring or 3D letter must collide by its real shape in rapier or jolt-physics-js",
+        "One convex hull makes objects float or miss gaps"
+      ],
+      "avoid_when": [
+        "Simple boxes, spheres or convex shapes: use the physics engine's own colliders",
+        "Reducing triangle count for rendering: use meshoptimizer",
+        "2D shapes: use clipper2 or box2d"
+      ],
+      "pairs_with": [
+        "rapier",
+        "jolt-physics-js",
+        "trimesh"
+      ],
+      "license": "MIT; compiled library includes OpenVDB under its own licence",
+      "install": {
+        "macos": "uv pip install coacd trimesh (Python 3.9 or later; arm64 wheels on PyPI)",
+        "check_command": "python -c \"import coacd, trimesh\""
+      },
+      "assessment": {
+        "date": "2026-12-26",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.0.14 (PyPI, Homebrew)",
+        "last_release": "2026-08-28",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 1.0.14 released 2026-08-28 with macOS arm64 wheels. Prepares concave meshes for the catalogued physics engines; no catalogued record covers that step.",
+        "sources": [
+          "https://raw.githubusercontent.com/SarahWeiii/CoACD/HEAD/README.md",
+          "https://raw.githubusercontent.com/SarahWeiii/CoACD/HEAD/LICENSE",
+          "https://pypi.org/pypi/coacd/json"
         ]
       }
     },
@@ -9078,6 +9197,65 @@
       "source": "specifications/vcr-prd.md#appendix-a"
     },
     {
+      "id": "internetarchive",
+      "name": "Internet Archive CLI (ia)",
+      "category": "A13. Reference data and asset sources",
+      "tier": "candidate",
+      "role": "Search and download archive film and audio",
+      "official_url": "https://github.com/jjjake/internetarchive",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "asset-playback"
+      ],
+      "notes": [
+        "2026-12-26: the README says to install with pip or pipx or from source, and that Homebrew installs are unsupported and often broken. The lead suggested Homebrew.",
+        "2026-12-26: rights are stated per item on archive.org, so read each item's licence field and source before use, and keep its metadata with the file. An upload is not proof of public-domain status.",
+        "2026-12-26: versions up to 5.5.0 have a directory traversal flaw in downloads; use 5.5.1 or later."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-26",
+      "source": "prospects/inbox/2026-12-24-discovery.md",
+      "summary": "Official Python library and ia command for archive.org: search items, read their metadata and download their files. It reaches old film, newsreels, radio and scanned print, where the catalogued asset sources supply stills and licensed audio.",
+      "use_when": [
+        "Documentary or collage piece needs archive film or old recordings",
+        "Item metadata must be saved next to each downloaded file"
+      ],
+      "avoid_when": [
+        "Openly licensed photos or audio, filtered by licence: use openverse-api",
+        "Museum artwork: use met-open-access-api"
+      ],
+      "pairs_with": [
+        "ffmpeg-ffprobe",
+        "pyscenedetect",
+        "openverse-api"
+      ],
+      "license": "AGPL-3.0-only (PyPI); archive items carry their own rights",
+      "install": {
+        "macos": "uv tool install internetarchive (Python 3.10 or later)",
+        "check_command": "ia --version"
+      },
+      "assessment": {
+        "date": "2026-12-26",
+        "assessed_by": "triage-routine",
+        "version_seen": "5.13.0 (PyPI)",
+        "last_release": "2026-11-16",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "AGPL-3.0, 5.13.0 released 2026-11-16. A command an agent can drive for archive film, which no catalogued source is recorded as supplying; openverse-api covers openly licensed audio. Rights checks stay manual.",
+        "sources": [
+          "https://raw.githubusercontent.com/jjjake/internetarchive/HEAD/README.rst",
+          "https://raw.githubusercontent.com/jjjake/internetarchive/HEAD/LICENSE",
+          "https://pypi.org/pypi/internetarchive/json"
+        ]
+      }
+    },
+    {
       "id": "iris-pse-detection",
       "name": "iris-pse-detection",
       "category": "A12. Captions, accessibility and provenance",
@@ -13621,6 +13799,72 @@
       "skill": "skills/music21/SKILL.md"
     },
     {
+      "id": "nakkash",
+      "name": "nakkash",
+      "category": "A5. Video, capture and delivery",
+      "tier": "candidate",
+      "role": "Motion graphics from a JSON scene, checked before rendering",
+      "official_url": "https://github.com/lefinehq/nakkash",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "video-composition",
+        "video-encoding",
+        "2d-rendering",
+        "timeline-animation",
+        "text-rendering"
+      ],
+      "notes": [
+        "2026-12-26: the lead gave 1.0.1; the changelog and npm SDK show 1.1.0, released 2026-12-25. Its notes say some 1.0.0 scenes draw differently, so pin the version. The project began in November 2026.",
+        "2026-12-26: the GPU path approximates the CPU reference, so leave --gpu off for repeatable frames; repeatability was not checked. Its flash check does not replace iris-pse-detection.",
+        "2026-12-26: nakkash skill install writes agent skills into a project, which VCR does not need."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-26",
+      "source": "prospects/inbox/2026-12-25-discovery.md",
+      "summary": "Rust command that renders a JSON scene to numbered PNG frames, MP4 or MOV with no browser. nakkash check first reports layers leaving the frame, text too faint or brief to read, and flashing, each with a fix, and exits 1 on errors. Small edits are single commands.",
+      "use_when": [
+        "Title card, lower third or social clip that fits a data-driven template",
+        "Many variants of one scene, each checked before it renders"
+      ],
+      "avoid_when": [
+        "Scene needs DOM, CSS or three.js: use VCR's browser capture with playwright",
+        "Scene logic belongs in Rust code: use ranim",
+        "Flash safety screening: use iris-pse-detection"
+      ],
+      "pairs_with": [
+        "ffmpeg-ffprobe",
+        "iris-pse-detection"
+      ],
+      "license": "MIT OR Apache-2.0; prebuilt binaries embed Inter (OFL-1.1)",
+      "install": {
+        "macos": "cargo install --locked nakkash (Rust 1.92 or later), or the Apple silicon binary from GitHub Releases",
+        "check_command": "nakkash --help"
+      },
+      "assessment": {
+        "date": "2026-12-26",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.1.0 (changelog; npm SDK)",
+        "last_release": "2026-12-25",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT OR Apache-2.0, 1.1.0 released 2026-12-25. JSON scenes, checks and rendering in one binary with no browser; hyperframes also checks layout and contrast but needs Chrome. Very young, so candidate only.",
+        "sources": [
+          "https://raw.githubusercontent.com/lefinehq/nakkash/HEAD/README.md",
+          "https://raw.githubusercontent.com/lefinehq/nakkash/HEAD/docs/guide/getting-started.md",
+          "https://raw.githubusercontent.com/lefinehq/nakkash/HEAD/CHANGELOG.md",
+          "https://raw.githubusercontent.com/lefinehq/nakkash/HEAD/LICENSE-MIT",
+          "https://registry.npmjs.org/@nakkash/sdk",
+          "https://registry.npmjs.org/hyperframes"
+        ]
+      }
+    },
+    {
       "id": "natron",
       "name": "Natron",
       "category": "A7. Native applications and procedural tools",
@@ -13891,6 +14135,65 @@
         ]
       },
       "skill": "skills/node-av/SKILL.md"
+    },
+    {
+      "id": "node-web-audio-api",
+      "name": "node-web-audio-api",
+      "category": "A9. Audio, music and speech",
+      "tier": "candidate",
+      "role": "Web Audio graphs rendered inside Node",
+      "official_url": "https://github.com/ircam-ismm/node-web-audio-api",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "audio"
+      ],
+      "notes": [
+        "2026-12-26: the README warns that getChannelData is unreliable in some situations; read samples with copyFromChannel. Writing the buffer to a WAV file is a separate step.",
+        "2026-12-26: on Linux the 2.3.0 prebuilt binary needs libpipewire-0.3 installed, which matters for CI. Whether repeat offline renders match byte for byte was not checked."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-26",
+      "source": "prospects/inbox/2026-12-24-discovery.md",
+      "summary": "Web Audio API for Node from IRCAM, bound to a Rust engine. OfflineAudioContext renders an oscillator, buffer and effect graph to samples with no browser, page or sound card. A polyfill entry point supports libraries that expect browser globals, with a Tone.js example.",
+      "use_when": [
+        "Synthesised music or effects built in the same Node script that assembles the video",
+        "Web Audio code exists and driving a browser page only for sound is wasteful"
+      ],
+      "avoid_when": [
+        "Sound is already part of a browser scene: use web-audio or tone-js",
+        "Filter, trim or loudness work on files: use sox or ffmpeg-ffprobe"
+      ],
+      "pairs_with": [
+        "tone-js",
+        "ffmpeg-ffprobe",
+        "sox"
+      ],
+      "license": "BSD-3-Clause",
+      "install": {
+        "macos": "pnpm add node-web-audio-api (Node 22 or later; prebuilt for Apple silicon)",
+        "check_command": "node --input-type=module -e \"import('node-web-audio-api')\""
+      },
+      "assessment": {
+        "date": "2026-12-26",
+        "assessed_by": "triage-routine",
+        "version_seen": "2.3.0 (npm)",
+        "last_release": "2026-11-23",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "BSD-3-Clause, 2.3.0 released 2026-11-23 with a macOS arm64 binary. The repository includes an offline rendering example; the catalogued Web Audio routes run in a browser.",
+        "sources": [
+          "https://raw.githubusercontent.com/ircam-ismm/node-web-audio-api/HEAD/README.md",
+          "https://raw.githubusercontent.com/ircam-ismm/node-web-audio-api/HEAD/examples/offline.js",
+          "https://raw.githubusercontent.com/ircam-ismm/node-web-audio-api/HEAD/LICENSE",
+          "https://registry.npmjs.org/node-web-audio-api"
+        ]
+      }
     },
     {
       "id": "ntsc-rs",
