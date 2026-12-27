@@ -96,7 +96,7 @@ Three leads are in the accessibility gap area (seizurecheck, suba, go-608), and 
 
 ### LikeC4 (`likec4`) — worth cataloguing
 - [x] triage: assess
-  MIT, 1.62.0. Keeps an overview and its close-ups consistent from one model, with PNG and JSON export; `d2`, `graphviz` and `mermaid-cli` describe one diagram per file.
+  MIT, 1.62.0. Draws every view from one element model, so names and links stay consistent, with PNG and JSON export. `d2` can hold several boards in a file, but its layers do not share a model.
 - URL: https://github.com/likec4/likec4 (docs: https://likec4.dev)
 - Role: describes a software system once in text and derives several diagrams from it. `likec4 export png -o ./assets` writes stills, and `likec4 gen d2` or `gen dot` writes sources for other tools.
 - Category: A4. Vector, typography, diagrams and stills
@@ -144,7 +144,7 @@ Three leads are in the accessibility gap area (seizurecheck, suba, go-608), and 
 
 ### go-608 (`go-608`) — niche-keep-in-mind
 - [x] triage: defer
-  MIT, 0.9.0. Puts 608 captions inside a video, which nothing catalogued does, but no VCR delivery target asks for them. Revisit when a delivery profile or brief names embedded CTA-608 captions.
+  MIT, 0.9.0. Puts 608 captions inside a video, which nothing catalogued does. X Media Studio accepts them, but also takes an SRT sidecar, so nothing needs them yet. Revisit when a delivery target requires embedded 608 with no sidecar option.
 - URL: https://github.com/Eyevinn/go-608
 - Role: Go library and tools for CTA-608 broadcast captions. `go608-inject` puts WebVTT, SRT or SCC captions into the video stream of an MP4, `go608-extract` takes them out, and `go608-info` prints the decoded screen.
 - Category: A12. Captions, accessibility and provenance
@@ -160,7 +160,7 @@ Three leads are in the accessibility gap area (seizurecheck, suba, go-608), and 
 
 ### SRT Equalizer (`srt-equalizer`) — niche-keep-in-mind
 - [x] triage: retire
-  MIT, 0.1.13. Splits cues in proportion to text length; `whisper-cpp` (--max-len, --split-on-word) and `whisperx` (--max_line_width) limit cue length at the source with real timing.
+  MIT, 0.1.13. Splits an SRT by text length, not speech. `whisper-cpp` (--max-len, --split-on-word) and `whisperx` (--max_line_width with --max_line_count) limit cues at transcription with real timing; neither re-splits an existing SRT.
 - URL: https://github.com/peterk/srt_equalizer
 - Role: Python module that splits long subtitle lines into shorter cues and shares the time between them. `equalize_srt_file("in.srt", "out.srt", 42)` sets the maximum length, with greedy, halving or punctuation-aware splitting.
 - Category: A12. Captions, accessibility and provenance

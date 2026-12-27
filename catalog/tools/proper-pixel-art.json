@@ -12,7 +12,7 @@
   ],
   "notes": [
     "2026-12-27: the README says it works best on images already close to a grid and that the colour count usually needs a few tries. Repeatability was not checked.",
-    "2026-12-27: MP4 output uses libx264 through PyAV, whose wheels the README says ship a GPL build of FFmpeg. Prefer PNG or GIF output, or encode with ffmpeg.",
+    "2026-12-27: GIF and MP4 input writes only GIF (the default, one global palette) or MP4 (libx264 at CRF 1), not a PNG sequence. The README notes that PyAV wheels ship a GPL build of FFmpeg, which matters when redistributing a bundled app.",
     "2026-12-27: it does not clear rights in the source image; several of the README's examples are game assets."
   ],
   "documentation_status": "listed-in-prd",

@@ -24,7 +24,7 @@
   "adapter_maturity": "none",
   "checked_at": "2026-12-27",
   "source": "prospects/inbox/2026-12-27-discovery.md",
-  "summary": "Command-line checker for flashes, saturated-red flashes and striped patterns in a finished video or animated image. It gives a separate pass or fail for WCAG 2.3.1, the Trace 2024 proposal, ISO 9241-391, ITU-R BT.1702-3, Ofcom and NHK/JBA, with time, measured value and limit for each failure. Writes HTML and JSON reports; exit codes separate pass, fail and no verdict. Reads SDR and HDR.",
+  "summary": "Command-line checker for luminance and red flashes in a finished video or animated image, SDR or HDR. Gives a separate pass or fail for WCAG 2.3.1, the Trace 2024 proposal, ISO 9241-391, ITU-R BT.1702-3, Ofcom and NHK/JBA, with time, measured value and limit for each failure. All but WCAG and Trace also check striped patterns. Writes HTML and JSON reports; exit codes separate pass, fail and no verdict.",
   "use_when": [
     "A finding must name the rule set, time and limit that a flash broke",
     "A second opinion on iris-pse-detection results, or a reference for a flash analyser",
@@ -33,7 +33,8 @@
   "avoid_when": [
     "A broadcaster requires a certificate from a listed test device: this gives none",
     "Claiming a video is safe: a pass is advisory and needs human review",
-    "Per-frame flash data from Python: iris-pse-detection"
+    "Per-frame flash data from Python: iris-pse-detection",
+    "Judging striped patterns from a WCAG or Trace pass: those two rule sets do not check them"
   ],
   "pairs_with": [
     "iris-pse-detection",

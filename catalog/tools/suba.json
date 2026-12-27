@@ -12,7 +12,9 @@
   "notes": [
     "2026-12-27: the README's comparison with ffsubsync and alass is the author's own and was not repeated. Its shortest test video is 12 minutes, so behaviour on short VCR clips is unknown.",
     "2026-12-27: the terms of the optional Whisper weights were not checked. Without the whisper extra it aligns on speech timing alone.",
-    "2026-12-27: it drops lines for footage the video no longer has and reports how many; review them. It refuses files that reach less than 70% of the runtime unless --min-coverage is lowered."
+    "2026-12-27: it drops lines for footage the video no longer has and reports how many; review them. It refuses files that reach less than 70% of the runtime unless --min-coverage is lowered.",
+    "2026-12-27: PyAV (av) is a required dependency; the proper-pixel-art README says its wheels ship a GPL build of FFmpeg, which matters when redistributing. --no-pyav only changes how audio is decoded.",
+    "2026-12-27: the README says it refused a file with 80 lines spread across a feature film, and that a jump of less than a second is treated as uneven timing, not as a cut."
   ],
   "documentation_status": "listed-in-prd",
   "installation_status": "unknown",
@@ -31,6 +33,7 @@
   ],
   "avoid_when": [
     "One constant offset on a short clip: ffsubsync",
+    "Few cues, or a trim under a second: it may refuse the file or not see a cut",
     "Captions made from a known script: align the words with whisperx or echogarden",
     "Checking caption limits: caption-checker"
   ],
@@ -40,7 +43,7 @@
     "pysubs2",
     "whisperx"
   ],
-  "license": "Apache-2.0 (code); optional Whisper weights not checked",
+  "license": "Apache-2.0 (code); required PyAV wheels bundle a GPL FFmpeg build; optional Whisper weights not checked",
   "install": {
     "macos": "uv tool install suba (Python 3.12 or later, FFmpeg); add --with openai-whisper for word matching",
     "check_command": "suba --help"
@@ -56,7 +59,9 @@
     "sources": [
       "https://raw.githubusercontent.com/xy3/suba/HEAD/README.md",
       "https://raw.githubusercontent.com/xy3/suba/HEAD/LICENSE",
-      "https://pypi.org/pypi/suba/json"
+      "https://pypi.org/pypi/suba/json",
+      "https://raw.githubusercontent.com/xy3/suba/HEAD/pyproject.toml",
+      "https://raw.githubusercontent.com/KennethJAllen/proper-pixel-art/HEAD/README.md"
     ]
   }
 }
