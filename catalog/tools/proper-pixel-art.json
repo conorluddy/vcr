@@ -1,0 +1,62 @@
+{
+  "id": "proper-pixel-art",
+  "name": "Proper Pixel Art",
+  "category": "A6. Image processing and colour",
+  "tier": "candidate",
+  "role": "Recovers true-resolution pixel art from noisy, enlarged images",
+  "official_url": "https://github.com/KennethJAllen/proper-pixel-art",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "image-processing",
+    "pixel-art"
+  ],
+  "notes": [
+    "2026-12-27: the README says it works best on images already close to a grid and that the colour count usually needs a few tries. Repeatability was not checked.",
+    "2026-12-27: MP4 output uses libx264 through PyAV, whose wheels the README says ship a GPL build of FFmpeg. Prefer PNG or GIF output, or encode with ffmpeg.",
+    "2026-12-27: it does not clear rights in the source image; several of the README's examples are game assets."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-27",
+  "source": "prospects/inbox/2026-12-27-discovery.md",
+  "summary": "Python CLI (ppa) and library that finds the hidden, often uneven pixel grid in a pixel-art-style image and writes one clean pixel per cell. It can limit the palette, make the background transparent and scale up by whole pixels. For GIF and MP4 input it fixes one grid and palette from sampled frames, so frames stay consistent.",
+  "use_when": [
+    "Generated or re-compressed pixel art has blurred, uneven pixels and must be made clean",
+    "Over sharp or imagemagick when the source grid is unknown or irregular",
+    "A pixel-art GIF or clip needs one stable grid and palette"
+  ],
+  "avoid_when": [
+    "Drawing new sprites from a recipe: pixelbolt",
+    "Plain nearest-neighbour scaling of clean pixel art: sharp or imagemagick",
+    "Photos: the tool expects an image already in pixel-art style"
+  ],
+  "pairs_with": [
+    "pixelbolt",
+    "sharp",
+    "ffmpeg-ffprobe"
+  ],
+  "license": "MIT; PyAV wheels bundle a GPL FFmpeg build",
+  "install": {
+    "macos": "uv tool install proper-pixel-art (Python 3.11 or later)",
+    "check_command": "ppa --version"
+  },
+  "assessment": {
+    "date": "2026-12-27",
+    "assessed_by": "triage-routine",
+    "version_seen": "2.0.0 (PyPI)",
+    "last_release": "2026-10-10",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, 2.0.0 released 2026-10-10. Repairs an uneven pixel grid, which fixed-grid resizers cannot do and pixelbolt does not attempt. Useful when pixel-art imagery is generated or supplied at poor quality.",
+    "sources": [
+      "https://raw.githubusercontent.com/KennethJAllen/proper-pixel-art/HEAD/README.md",
+      "https://raw.githubusercontent.com/KennethJAllen/proper-pixel-art/HEAD/LICENSE",
+      "https://pypi.org/pypi/proper-pixel-art/json"
+    ]
+  }
+}
