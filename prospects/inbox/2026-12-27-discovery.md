@@ -8,7 +8,7 @@ searches_used: 36
 ---
 # Discovery leads — 2026-12-27
 
-Summary line: 11 leads (0 in new categories).
+Summary line: 10 leads (0 in new categories).
 
 Three leads are in the accessibility gap area (seizurecheck, suba, go-608), and srt-equalizer is a caption utility. The provenance, map, simulation and device-capture searches gave no lead. No lead is revisited.
 
@@ -149,21 +149,6 @@ Three leads are in the accessibility gap area (seizurecheck, suba, go-608), and 
 - Caveats: the README describes fragmented MP4 input, so an ordinary MP4 may need remuxing first (unverified). 608 has a small character set and 32 columns. Useful only when a broadcaster or platform asks for embedded captions.
 - Found via: GitHub topic `closed-captions`
 
-### AniCraft CLI (`anicraft`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
-- URL: https://github.com/storytold/anicraft (site: https://getartcraft.com/apps/anicraft)
-- Role: 2D vector animation editor in Rust with a stage, keyframes and tweens. Homebrew describes `anicraft-cli` as a headless tool and MCP server to inspect, render and export animations. The application exports PNG sequences, SVG frames, sprite sheets, GIF and Lottie.
-- Category: A2. Animation and authored assets
-- Gap vs neighbours: `synfig` renders existing projects from the command line but is not driven by an agent. This also imports Flash `.fla` and `.xfl` files, which nothing catalogued does.
-- Route: native-cli-or-scripting
-- Licence: MIT OR Apache-2.0 (Homebrew; GitHub shows Apache-2.0)
-- Version: 0.3.0 (Homebrew; date unverified). 0.4.0 is a pre-release of 2026-12-20.
-- Stars: 736
-- Last push: 2026-12-27
-- Install: `brew install anicraft-cli`
-- Caveats: early alpha, created 2026-10-14. The CLI's render command, and which of the application's exports it supports, were not confirmed (unverified). MP4 and WebM need a separate FFmpeg. From the publisher of EffectCraft, FilmCraft and three other tools already in the inbox, so triage may prefer to prove one of those first.
-- Found via: Homebrew formula list
-
 ### SRT Equalizer (`srt-equalizer`) — niche-keep-in-mind
 - [ ] triage: assess | defer | retire
 - URL: https://github.com/peterk/srt_equalizer
@@ -190,7 +175,7 @@ Three leads are in the accessibility gap area (seizurecheck, suba, go-608), and 
 - TrixiParticles.jl, SPHExample, MPM-Geomechanics, poly-mpm — particle solvers for research; `splishsplash` and `phiflow` cover the use
 - DART (`dartsim`) — robotics physics library; `jolt-physics-js`, `rapier` and `pymunk` cover the use
 - cuvista — GPL-3.0 video stabiliser; no macOS build was confirmed
-- lightcraft-cli, photocraft-cli, soundcraft-cli — photo, image and audio tools from the AniCraft publisher; `rawtherapee-cli`, `imagemagick` and `sox` cover the use
+- lightcraft-cli, photocraft-cli, soundcraft-cli — photo, image and audio tools from the EffectCraft publisher (inbox); `rawtherapee-cli`, `imagemagick` and `sox` cover the use
 - caesiumclt — Apache-2.0 image compression; `oxipng`, `libwebp` and `libavif` cover the use
 - lcdf-typetools — GPL-2.0 OpenType tools; `fonttools` and `harfbuzz` cover the use
 - netlistsvg — SVG schematics from yosys netlists; an input that VCR does not have
@@ -210,6 +195,6 @@ Three leads are in the accessibility gap area (seizurecheck, suba, go-608), and 
 - `headless-renderer` and the contact-sheet, reduced-motion and deterministic-render description searches gave no lead.
 - The Homebrew list was filtered by keyword and compared with the catalogue and inbox. It shows formulae not seen before, not only those added this week.
 - Seeds: none. The reverse-dependency and stargazer-overlap routes were skipped, because per-repository GitHub API endpoints are outside this session's repository scope. Changelog Nightly was not checked.
-- Details come from npm, PyPI, Homebrew, pkg.go.dev and project sites. For seizurecheck, Geneva and AniCraft they also come from public GitHub pages read through a page summariser.
+- Details come from npm, PyPI, Homebrew, pkg.go.dev and project sites. For seizurecheck and Geneva they also come from public GitHub pages read through a page summariser.
 - Nothing was installed or run. Capabilities are as stated by each project.
 - Dedupe: names were searched across `catalog/tools`, `catalog/retired`, `catalog/LEADS.md`, `catalog/CANDIDATES.md` and every inbox digest on main. No discovery pull request was open.
