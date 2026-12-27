@@ -1,6 +1,6 @@
 ---
 name: webgpu
-description: Use WebGPU when browser work needs modern GPU pipelines or compute shaders and the target environment exposes an adapter. This guide covers a WGSL compute dispatch and mapped buffer readback using Chromium SwiftShader.
+description: Use WebGPU when browser work needs modern GPU pipelines or compute shaders and the target environment exposes an adapter. Not for work that must render on any machine or headless without an adapter (use webgl), nor for scene graphs (use three-js). Covers a WGSL compute dispatch and mapped buffer readback using Chromium SwiftShader.
 ---
 
 # WebGPU
@@ -26,11 +26,11 @@ WebGPU is a native browser API; there is no package to install and `vcr doctor` 
 ## Smoke test
 
 ```sh
-./run.sh
+vcr example create webgpu-map-async && examples/webgpu-map-async/run.sh
 # expect: pass; WebGPU adapter architecture swiftshader; 3 mapped reads equal [0.5,3.5,-5.5,1.25,11,-4,7.25,0.125]; hashes match
 ```
 
-Run from the repository root with `vcr tools examples webgpu` to locate the fixture. The exact browser version, adapter, features and numeric outputs are retained in `expected/metrics.json`; adapter feature lists may change across Chromium builds.
+The fixture is `examples/webgpu-map-async` (`vcr tools examples webgpu` lists it); run it from the repository root. The exact browser version, adapter, features and numeric outputs are retained in `expected/metrics.json`; adapter feature lists may change across Chromium builds.
 
 ## Troubleshooting
 
