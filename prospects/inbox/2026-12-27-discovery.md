@@ -15,7 +15,8 @@ Three leads are in the accessibility gap area (seizurecheck, suba, go-608), and 
 ## Leads
 
 ### seizurecheck (`seizurecheck`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0, 0.7.1. Gives a verdict per named flash standard with JSON output, which `iris-pse-detection` does not claim; a possible reference for roadmap item #145. Three weeks old, so evidence must come first.
 - URL: https://github.com/martinfrancois/seizurecheck
 - Role: checks a video or animated image for flashes that can trigger seizures, and gives a pass or fail for each of six rule sets: WCAG 2.3.1, the Trace Center 2024 proposal, ISO 9241-391, ITU-R BT.1702-3, Ofcom and NHK/JBA. `seizurecheck video.mp4 --json report.json` writes a machine-readable report.
 - Category: A12. Captions, accessibility and provenance
@@ -30,7 +31,8 @@ Three leads are in the accessibility gap area (seizurecheck, suba, go-608), and 
 - Found via: GitHub topic `photosensitive-epilepsy`
 
 ### ArchLang (`archlang`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 1.80.0 on npm. Dimensioned floor plans from text, with machine-readable errors; no catalogued diagram tool knows rooms, walls or openings.
 - URL: https://github.com/ChanMeng666/archlang (docs: https://archlang.uk)
 - Role: a text language for floor plans. `archlang compile plan.arch -o plan.svg --json` writes a dimensioned plan as SVG, PNG, DXF or PDF and reports geometry errors.
 - Category: A4. Vector, typography, diagrams and stills
@@ -45,7 +47,8 @@ Three leads are in the accessibility gap area (seizurecheck, suba, go-608), and 
 - Found via: GitHub topic `text-to-diagram`
 
 ### svg2lottie (`svg2lottie`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 0.3.1, under three weeks old. VCR renders SVG and CSS motion directly, and text, gradients and masks are unsupported. Revisit when a brief or the roadmap names Lottie as a delivery format.
 - URL: https://github.com/XueHua-s/svg2lottie
 - Role: compiles an SVG with CSS keyframes into Lottie JSON. `npx svg2lottie pulse.svg --fps 30 --strict -o pulse.json` fails instead of writing a file when an element is unsupported.
 - Category: A2. Animation and authored assets
@@ -60,7 +63,8 @@ Three leads are in the accessibility gap area (seizurecheck, suba, go-608), and 
 - Found via: GitHub topic `svg-animation`
 
 ### suba (`suba`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0, 0.8.4. Retimes captions across cut or added scenes, which the `ffsubsync` record lists as a case it cannot fix. Short clips are untested.
 - URL: https://github.com/xy3/suba
 - Role: retimes an existing subtitle file to match a video. `suba subs.srt movie.mkv -o fixed.srt` handles a constant offset, slow drift, frame-rate changes and removed scenes, and reads and writes SRT, WebVTT and ASS.
 - Category: A12. Captions, accessibility and provenance
@@ -75,7 +79,8 @@ Three leads are in the accessibility gap area (seizurecheck, suba, go-608), and 
 - Found via: GitHub topic `subtitles`
 
 ### pyo (`pyo`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  LGPL-3.0-or-later, 1.1.0. `csound` and `supercollider` already render scripted synthesis offline; one Python script is the only addition. Revisit when the roadmap names synthesis from Python.
 - URL: https://github.com/belangeo/pyo (docs: https://belangeo.github.io/pyo/)
 - Role: Python module, written in C, for synthesis, filters, granulation and other signal processing. Its server has an `offline` mode that writes a sound file as fast as possible.
 - Category: A9. Audio, music and speech
@@ -90,7 +95,8 @@ Three leads are in the accessibility gap area (seizurecheck, suba, go-608), and 
 - Found via: GitHub search `topic:signal-processing audio`
 
 ### LikeC4 (`likec4`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 1.62.0. Draws every view from one element model, so names and links stay consistent, with PNG and JSON export. `d2` can hold several boards in a file, but its layers do not share a model.
 - URL: https://github.com/likec4/likec4 (docs: https://likec4.dev)
 - Role: describes a software system once in text and derives several diagrams from it. `likec4 export png -o ./assets` writes stills, and `likec4 gen d2` or `gen dot` writes sources for other tools.
 - Category: A4. Vector, typography, diagrams and stills
@@ -105,7 +111,8 @@ Three leads are in the accessibility gap area (seizurecheck, suba, go-608), and 
 - Found via: Homebrew formula list
 
 ### Proper Pixel Art (`proper-pixel-art`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 2.0.0. Recovers an uneven pixel grid in generated or poor-quality pixel art; `pixelbolt` only draws new sprites, and `sharp` and `imagemagick` resize on a fixed grid.
 - URL: https://github.com/KennethJAllen/proper-pixel-art
 - Role: finds the underlying grid in a noisy, enlarged pixel-art image and writes it at true resolution. `ppa input.png -c 16 -s 4 -t` limits the palette, scales by whole pixels and makes the background transparent. GIF and MP4 input also work.
 - Category: A6. Image processing and colour
@@ -120,7 +127,8 @@ Three leads are in the accessibility gap area (seizurecheck, suba, go-608), and 
 - Found via: GitHub topic `generative-art`
 
 ### Geneva (`geneva`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, bundled FFmpeg LGPL, 1.7.0, three months old. ADR 0001 keeps composition in-house, and `hyperframes` already covers HTML to video. Revisit when the roadmap names a browser-free HTML renderer.
 - URL: https://github.com/geneva-render/geneva (site: https://genevarender.com)
 - Role: command-line video editor in Rust. An edit is a JSON document, and titles are HTML and CSS drawn by its own layout engine with no browser. `geneva render` makes the video, and `geneva explain <code>` describes an error.
 - Category: A5. Video, capture and delivery
@@ -135,7 +143,8 @@ Three leads are in the accessibility gap area (seizurecheck, suba, go-608), and 
 - Found via: GitHub search `topic:video-editing cli`
 
 ### go-608 (`go-608`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 0.9.0. Puts 608 captions inside a video, which nothing catalogued does. X Media Studio accepts them, but also takes an SRT sidecar, so nothing needs them yet. Revisit when a delivery target requires embedded 608 with no sidecar option.
 - URL: https://github.com/Eyevinn/go-608
 - Role: Go library and tools for CTA-608 broadcast captions. `go608-inject` puts WebVTT, SRT or SCC captions into the video stream of an MP4, `go608-extract` takes them out, and `go608-info` prints the decoded screen.
 - Category: A12. Captions, accessibility and provenance
@@ -150,7 +159,8 @@ Three leads are in the accessibility gap area (seizurecheck, suba, go-608), and 
 - Found via: GitHub topic `closed-captions`
 
 ### SRT Equalizer (`srt-equalizer`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: retire
+  MIT, 0.1.13. Splits an SRT by text length, not speech. `whisper-cpp` (--max-len, --split-on-word) and `whisperx` (--max_line_width with --max_line_count) limit cues at transcription with real timing; neither re-splits an existing SRT.
 - URL: https://github.com/peterk/srt_equalizer
 - Role: Python module that splits long subtitle lines into shorter cues and shares the time between them. `equalize_srt_file("in.srt", "out.srt", 42)` sets the maximum length, with greedy, halving or punctuation-aware splitting.
 - Category: A12. Captions, accessibility and provenance
