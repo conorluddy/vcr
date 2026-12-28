@@ -1,0 +1,74 @@
+{
+  "id": "mapcast",
+  "name": "mapcast",
+  "category": "A11. Maps and geodata",
+  "tier": "candidate",
+  "role": "Renders country-highlight map videos from a JSON scene",
+  "official_url": "https://github.com/21prnv/mapcast",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "geospatial",
+    "data-visualisation",
+    "video-encoding"
+  ],
+  "notes": [
+    "2026-12-28: first published in October 2026 and still at 0.1.1, with no commit after 2026-11-02.",
+    "2026-12-28: borders come from the Natural Earth master branch, not a pinned version, so a cleared cache can change them. Imagery and flags are also downloaded on first use.",
+    "2026-12-28: disputed borders follow the highlighted country's official view by default. Set pov to default for a neutral view, and check this for each brief.",
+    "2026-12-28: video frames are captured as JPEG at quality 95 before H.264 encoding; only PNG stills avoid that step. The source shows no alpha output.",
+    "2026-12-28: the imagery credit is printed after each render. Sentinel-2 imagery is CC BY 4.0 and must be credited: the satellite basemap uses it above zoom 8, and the sentinel basemap at every zoom.",
+    "2026-12-28: data maps accept country names only, and a state with the flag style gets a plain fill and a warning."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-28",
+  "source": "prospects/inbox/2026-12-28-discovery.md",
+  "summary": "Node CLI that turns a short JSON scene into a map clip: countries traced, filled, flagged or coloured by data, or states traced and filled, over satellite imagery or a parchment map. Camera moves include a push-in, a globe dive and flights between countries. It writes MP4, GIF, PNG or JPEG, --at renders one moment as a still, and mapcast schema prints the scene format.",
+  "use_when": [
+    "An explainer needs a country highlight or globe dive with no scene code: over three-globe",
+    "A choropleth clip with legend and labels from a few country values",
+    "A flight between named countries over satellite imagery"
+  ],
+  "avoid_when": [
+    "Routes, arrows, districts or custom basemaps, which it lacks: deck-gl, flowmap-gl or d3",
+    "State-level data maps, which it does not colour: d3 or deck-gl",
+    "A map layer with alpha for compositing: d3 or three-globe through playwright",
+    "Street-level or custom-styled maps: maplibre-native or chiitiler"
+  ],
+  "pairs_with": [
+    "ffmpeg-ffprobe",
+    "playwright"
+  ],
+  "license": "MIT (code); Natural Earth and Blue Marble public domain; Sentinel-2 imagery CC BY 4.0; fonts OFL-1.1",
+  "install": {
+    "macos": "pnpm dlx mapcast (Node 20 or later; FFmpeg for video; downloads Chromium on first run)",
+    "check_command": "pnpm dlx mapcast schema"
+  },
+  "assessment": {
+    "date": "2026-12-28",
+    "assessed_by": "triage-routine",
+    "version_seen": "0.1.1 (npm)",
+    "last_release": "2026-10-31",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, 0.1.1 released 2026-10-31. One command goes from a scene file to a finished map clip; the catalogued globe and map layers need a scene written around them. Two months old, so pin it and check repeatability first.",
+    "sources": [
+      "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/README.md",
+      "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/LICENSE",
+      "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/NOTICE.md",
+      "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/CHANGELOG.md",
+      "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/package.json",
+      "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/skills/mapcast/SKILL.md",
+      "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/src/render.js",
+      "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/src/scene.js",
+      "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/src/tiles.js",
+      "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/src/geo.js",
+      "https://registry.npmjs.org/mapcast"
+    ]
+  }
+}
