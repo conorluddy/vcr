@@ -1,0 +1,9 @@
+{
+  "id": "xyzrender-molecule-turn",
+  "title": "Molecule stills and a fixed-canvas turn with xyzrender",
+  "summary": "xyzrender draws molecules from coordinates; atom places, colours, depth order and bonds are checked against separate rotation maths and hand-written bond lists, still and turning.",
+  "status": "validated",
+  "validated_on": { "date": "2026-12-28", "hostname": "vm" },
+  "tools": ["xyzrender"],
+  "run": "./run.sh"
+}
