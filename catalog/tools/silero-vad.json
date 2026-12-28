@@ -13,16 +13,29 @@
     "2026-12-25: the lead suggests the onnx-cpu extra avoids PyTorch, but PyPI metadata for 6.3 lists torch as a required dependency and the package imports it at load. The ONNX files ship in the package, so a torch-free wrapper would be custom work.",
     "2026-12-25: span boundaries depend on threshold and silence settings, so record them. Agreement between the TorchScript and ONNX models is unverified.",
     "2026-12-25: with return_seconds=True the 6.3 source rounds to one decimal place by default; raise time_resolution, or divide sample indices by the rate, to avoid that. Boundaries are still approximate: the default window is 512 samples (32 ms at 16 kHz) and speech_pad_ms adds 30 ms per side.",
-    "2026-12-25: without those extras, decode with ffmpeg and pass a 1-D float32 tensor. whisper.cpp also documents VAD, so compare it before installing PyTorch only for speech spans; its span output was not assessed here."
+    "2026-12-25: without those extras, decode with ffmpeg and pass a 1-D float32 tensor. whisper.cpp also documents VAD, so compare it before installing PyTorch only for speech spans; its span output was not assessed here.",
+    "2026-12-28: Fixture silero-speech-spans is partial (6.3, Linux x86_64). TorchScript, ONNX and sequence ONNX agree to the sample, which settles the 2026-12-25 question. Faint phrase ends are cut over noise, and int16 samples, a NaN or a wrong rate give wrong spans with no error.",
+    "2026-12-28: A torch-free wrapper is about 40 lines (torch_free.py in the fixture) and gives the same spans with onnxruntime and numpy. The 6.3 sequence module calls itself torch-free, but importing it still needs PyTorch.",
+    "2026-12-28: On Linux x86_64 the PyPI install pulls CUDA packages of over 2 GB; the fixture used the conda-forge CPU build. The wheel ships one MIT LICENSE that does not name the weights or the training data. whisper.cpp's VAD is still not compared."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-28",
+        "hostname": "vm",
+        "version": "6.3",
+        "command": "examples/silero-speech-spans/run.sh",
+        "result": "PARTIAL, 10 of 12 checks pass. Synthetic narration (8 phrases at known positions): over silence, room floor and a music bed 20 and 10 dB down, 8/8 phrases found once, starts -38 to +26 ms, ends -46 to +93 ms. No spans in white or pink noise, silence or music alone; 300-500 ms pauses separated; 14/14 words found; TorchScript, ONNX, sequence ONNX and a torch-free ONNX run give identical spans; repeat identical. Failed: pink noise 20 and 10 dB down (one phrase end 113 and 145 ms early, limit 83); 8 kHz (same, and one phrase split over music). torch 2.15.0 CPU (conda-forge), onnxruntime 1.32.0, Python 3.13.18.",
+        "example": "examples/silero-speech-spans",
+        "scope": "Synthetic English speech, Linux x86_64, CPU: spans fit caption limits over silence and music; ends over noise and 8 kHz input fail. No accuracy claim on real voices; nobody listened; no macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-25",
+  "checked_at": "2026-12-28",
   "source": "prospects/inbox/2026-12-20-discovery.md",
   "summary": "Pre-trained voice activity detector with a Python API: get_speech_timestamps() takes 8 or 16 kHz mono samples and returns the start and end of each speech span, in samples unless return_seconds=True. The model of about 2 MB ships in the package. It answers where someone is speaking without transcribing.",
   "use_when": [
@@ -56,5 +69,9 @@
       "https://raw.githubusercontent.com/snakers4/silero-vad/HEAD/LICENSE",
       "https://pypi.org/pypi/silero-vad/json"
     ]
-  }
+  },
+  "examples": [
+    "silero-speech-spans"
+  ],
+  "skill": "skills/silero-vad/SKILL.md"
 }
