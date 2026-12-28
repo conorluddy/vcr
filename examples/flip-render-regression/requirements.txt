@@ -1,0 +1,4 @@
+# Installed into output/venv by run.sh.
+flip-evaluator==1.7
+numpy==2.5.5
+pillow==13.0.0
