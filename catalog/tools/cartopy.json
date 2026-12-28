@@ -12,16 +12,29 @@
   ],
   "notes": [
     "2026-12-19: triage confirmed Cartopy 0.26.0 (2026-09-17) on PyPI, BSD-3-Clause, Python >= 3.11, with a macOS arm64 wheel. Assessed alongside the pygmt lead, which was deferred.",
-    "2026-12-19: unverified: Natural Earth data download and caching path, and whether PNG or SVG output is byte-stable across runs with pinned fonts and versions."
+    "2026-12-19: unverified: Natural Earth data download and caching path, and whether PNG or SVG output is byte-stable across runs with pinned fonts and versions.",
+    "2026-12-28: both points left unverified on 2026-12-19 were tested. Natural Earth files come unpinned from naturalearth.s3.amazonaws.com into $XDG_DATA_HOME/cartopy (or ~/.local/share/cartopy); CARTOPY_DATA_DIR is read first, so pinned copies work offline, and missing data with no network raises URLError. PNG bytes repeat across processes; SVG only with svg.hashsalt set and the date removed.",
+    "2026-12-28: default lines are up to 10 pixels off on a 960x540 globe until the projection's threshold is lowered, ax.plot markers snap to whole pixels, and a segment passing behind the globe is joined straight across. See the guide.",
+    "2026-12-28: correction: the wheel needs no system library, but Shapely's wheel bundles GEOS (LGPL-2.1) and pyproj's bundles PROJ (MIT-style)."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-28",
+        "hostname": "vm",
+        "version": "0.26.0",
+        "command": "examples/cartopy-projection-frames/run.sh",
+        "result": "8 globe and 3 flat 960x540 frames: 0 wrong land/ocean pixels (about 40,000 judged per globe), coast within 1.03 px, route within 1.25 px with threshold lowered, patch markers within 0.003 px, 40 random views within 0.42% of expected land area, PNG and SVG bytes equal in two processes, drawn with sockets blocked. KNOWN FAIL: default route up to 10.2 px off, ax.plot markers up to 0.99 px off, a segment passing behind the globe joined straight across it.",
+        "example": "examples/cartopy-projection-frames",
+        "scope": "110m land, coast, route and markers on orthographic, equirectangular, Mercator and Mollweide PNGs, Linux x86_64. Default lines, markers and hidden segments failed. No 50m check, movie or macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-28",
   "source": "prospects/inbox/2026-12-02-discovery.md",
   "summary": "Python library that adds map projections, reprojection and Natural Earth coastlines and borders to Matplotlib, writing PNG, SVG or PDF one figure per call. Its strength is sharing axes, fonts and style with a Matplotlib chart, from a wheel with no system library.",
   "use_when": [
@@ -37,9 +50,9 @@
     "mapshaper",
     "elevation-eio"
   ],
-  "license": "BSD-3-Clause; Natural Earth data public domain (per lead, not checked)",
+  "license": "BSD-3-Clause (shipped LICENSE); Shapely dependency bundles GEOS, LGPL-2.1. Natural Earth data public domain (per lead, terms page not reachable)",
   "install": {
-    "macos": "uv pip install cartopy in a venv (Python >= 3.11; arm64 wheel on PyPI)",
+    "macos": "uv pip install cartopy==0.26.0 in a venv (Python >= 3.11; arm64 wheel on PyPI, not run by VCR)",
     "check_command": "python -c \"import cartopy; print(cartopy.__version__)\""
   },
   "assessment": {
@@ -54,5 +67,9 @@
       "https://github.com/SciTools/cartopy",
       "https://pypi.org/pypi/cartopy/json"
     ]
-  }
+  },
+  "skill": "skills/cartopy/SKILL.md",
+  "examples": [
+    "cartopy-projection-frames"
+  ]
 }
