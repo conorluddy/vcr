@@ -1,0 +1,70 @@
+{
+  "id": "mutracer",
+  "name": "MuTracer",
+  "category": "A3. 3D rendering, shaders and effects",
+  "tier": "candidate",
+  "role": "Path traces a Three.js scene in the browser",
+  "official_url": "https://github.com/pissang/mutracer",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "ray-tracing",
+    "3d-rendering",
+    "shaders"
+  ],
+  "notes": [
+    "2026-12-28: under three months old on npm. 0.4.0 moved the Three.js adapter to @meimu/mutracer/three, which breaks older imports.",
+    "2026-12-28: the docs call offline sample sequences deterministic, and say WebGPU and WebGL 2 can differ in rounding. Neither was checked here.",
+    "2026-12-28: the denoiser works on each image separately, so an animated sequence may flicker; the docs read here do not address this.",
+    "2026-12-28: speed and WebGPU support in headless Chromium are unknown. The published timing (64 samples at 1080p in about 12 s) is the author's own, on an M4 Max.",
+    "2026-12-28: the retired react-three-gpu-pathtracer record was dropped because Blender and POV-Ray give path-traced frames through a CLI. This one must show that keeping the Three.js scene is worth the browser route."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-28",
+  "source": "prospects/inbox/2026-12-28-discovery.md",
+  "summary": "TypeScript path tracer for the browser that converts an existing Three.js scene and follows its edits. converge() renders a fixed number of samples, then the image exports as PNG or float pixels. It covers OpenPBR materials, MaterialX files, depth of field, dispersion and transparent backgrounds. WebGPU is the main backend; WebGL 2 is a fallback without the Open Image Denoise filter.",
+  "use_when": [
+    "A finished Three.js scene needs real reflections, glass or soft light without a rebuild",
+    "A browser scene uses MaterialX or OpenPBR materials and needs a high-quality still"
+  ],
+  "avoid_when": [
+    "Long animated sequences or heavy scenes: blender",
+    "A Python or command-line path tracer: mitsuba-3 or pov-ray",
+    "Fast frames where rasterised light is enough: three-js with postprocessing"
+  ],
+  "pairs_with": [
+    "three-js",
+    "playwright",
+    "materialx"
+  ],
+  "license": "MIT (code); bundled Open Image Denoise weights and adapted OpenPBR code Apache-2.0",
+  "install": {
+    "macos": "pnpm add @meimu/mutracer three",
+    "check_command": "pnpm ls @meimu/mutracer"
+  },
+  "assessment": {
+    "date": "2026-12-28",
+    "assessed_by": "triage-routine",
+    "version_seen": "0.4.0 (npm)",
+    "last_release": "2026-11-18",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, 0.4.0 released 2026-11-18. It path traces a Three.js scene as it stands, while blender, mitsuba-3 and pov-ray need it rebuilt or exported. Headless speed and repeatability decide its worth, so test those first.",
+    "sources": [
+      "https://raw.githubusercontent.com/pissang/mutracer/HEAD/README.md",
+      "https://raw.githubusercontent.com/pissang/mutracer/HEAD/LICENSE",
+      "https://raw.githubusercontent.com/pissang/mutracer/HEAD/CHANGELOG.md",
+      "https://raw.githubusercontent.com/pissang/mutracer/HEAD/THIRD_PARTY_NOTICES.md",
+      "https://raw.githubusercontent.com/pissang/mutracer/HEAD/llms.txt",
+      "https://raw.githubusercontent.com/pissang/mutracer/HEAD/docs/getting-started.md",
+      "https://raw.githubusercontent.com/pissang/mutracer/HEAD/docs/api.md",
+      "https://raw.githubusercontent.com/pissang/mutracer/HEAD/docs/sampling.md",
+      "https://registry.npmjs.org/@meimu/mutracer"
+    ]
+  }
+}

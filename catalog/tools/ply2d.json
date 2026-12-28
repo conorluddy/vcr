@@ -1,0 +1,66 @@
+{
+  "id": "ply2d",
+  "name": "ply2d",
+  "category": "A1. Creative coding and 2D",
+  "tier": "candidate",
+  "role": "Turns 3D models into rotatable stacked-slice pixel art",
+  "official_url": "https://github.com/danielwh2/ply2d",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "pixel-art",
+    "2d-rendering",
+    "3d-asset-processing"
+  ],
+  "notes": [
+    "2026-12-28: first published on npm on 2026-12-17. The main-branch README says 0.1.1 imports .glb, .obj and .vox mirrored and back to front, and changes GLB colours; a fix is on main but not on npm. Check any lettering on a model.",
+    "2026-12-28: automatic sprite-sheet frame sizes also change after 0.1.1, so pin the version with the generated sheet.",
+    "2026-12-28: autoSpin, explode and createLoop run in real time. A VCR scene should set yaw from its own clock with setPose and render; that route was read in the type definitions, not run."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-28",
+  "source": "prospects/inbox/2026-12-28-discovery.md",
+  "summary": "TypeScript library and CLI for sprite stacking. ply2d convert turns a GLB, OBJ, MagicaVoxel or Aseprite file into a strip of slices, a JSON manifest and, on request, a turntable sprite sheet at N directions. The library draws the stack on a plain 2D canvas with outlines, cel shading and a shadow at any angle, with no WebGL and no runtime dependencies.",
+  "use_when": [
+    "A 3D model should appear as chunky pixel art that can turn: over pixelbolt, which draws flat",
+    "A turntable sprite sheet is needed from a GLB or .vox file",
+    "A 2D canvas scene needs small rotating props without a WebGL context"
+  ],
+  "avoid_when": [
+    "A flat sprite authored from scratch: pixelbolt",
+    "Voxel scenes as SVG: heerich",
+    "Converting voxel files to meshes: vengi",
+    "Perspective, full-frame 3D or PBR materials: three-js"
+  ],
+  "pairs_with": [
+    "canvas-2d",
+    "playwright",
+    "pixelbolt",
+    "vengi"
+  ],
+  "license": "MIT",
+  "install": {
+    "macos": "pnpm add ply2d (Node 20 or later)",
+    "check_command": "pnpm ls ply2d"
+  },
+  "assessment": {
+    "date": "2026-12-28",
+    "assessed_by": "triage-routine",
+    "version_seen": "0.1.1 (npm)",
+    "last_release": "2026-12-17",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, 0.1.1 released 2026-12-17. No catalogued tool turns a mesh or voxel model into rotatable pixel art, and the CLI writes plain PNG sheets. Eleven days old on npm with a known mirrored-import fault, so retest at the next release.",
+    "sources": [
+      "https://raw.githubusercontent.com/danielwh2/ply2d/HEAD/README.md",
+      "https://raw.githubusercontent.com/danielwh2/ply2d/HEAD/LICENSE",
+      "https://registry.npmjs.org/ply2d",
+      "https://registry.npmjs.org/ply2d/-/ply2d-0.1.1.tgz"
+    ]
+  }
+}

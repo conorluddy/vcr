@@ -15,7 +15,8 @@ Two leads are in the maps gap area (ezu, mapcast), and Partio is a file utility 
 ## Leads
 
 ### ezu (`ezu`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT or Apache-2.0, 0.15.0. Paints vector tiles as watercolour or pencil maps from a CPU-only CLI; no catalogued map renderer has a brush engine. For stills, not continuous zoom.
 - URL: https://github.com/reearth/ezu (docs: https://reearth.github.io/ezu/)
 - Role: renders MVT and PMTiles vector tiles as painted maps (watercolour, ink wash, pencil) on the CPU. `ezu bbox --style style.json --bbox <min_lng,min_lat,max_lng,max_lat> --zoom 12 --out map.png` stitches an area into one image, and `ezu translate` converts a MapLibre style.
 - Category: A11. Maps and geodata
@@ -30,7 +31,8 @@ Two leads are in the maps gap area (ezu, mapcast), and Partio is a file utility 
 - Found via: GitHub topic `pmtiles`
 
 ### mapcast (`mapcast`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 0.1.1. One command turns a JSON scene into a country-highlight, choropleth or globe clip; `three-globe`, `deck-gl` and `flowmap-gl` need a scene written around them. Two months old, so evidence must come first.
 - URL: https://github.com/21prnv/mapcast
 - Role: renders animated map explainers from a JSON scene: highlighted countries and states, choropleths, a globe dive and flights between countries. `npx mapcast render scene.json -o out.mp4` makes the video, and `--at 1.2` renders the frame at that time.
 - Category: A11. Maps and geodata
@@ -45,7 +47,8 @@ Two leads are in the maps gap area (ezu, mapcast), and Partio is a file utility 
 - Found via: GitHub topic `globe`
 
 ### MuTracer (`mutracer`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 0.4.0. Path traces an existing Three.js scene in the browser; `blender`, `mitsuba-3` and `pov-ray` need it rebuilt or exported. Headless speed is unknown, and the retired `react-three-gpu-pathtracer` sets the bar.
 - URL: https://github.com/pissang/mutracer (site: https://mutracer.meimu-studio.com)
 - Role: physically based path tracer for the browser. It converts a Three.js scene, follows its edits, and refines each frame with `converge()`. It supports OpenPBR materials, MaterialX import, depth of field, transparent backgrounds and PNG export.
 - Category: A3. 3D rendering, shaders and effects
@@ -60,7 +63,8 @@ Two leads are in the maps gap area (ezu, mapcast), and Partio is a file utility 
 - Found via: GitHub topic `wgpu`
 
 ### FrameVelo (`framevelo`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Apache-2.0, 0.6.0, not on npm. Capture depends on `drawElementImage`, a Chrome Origin Trial API, and Linux runs only its unit tests. `playwright` already covers capture. Revisit when `drawElementImage` ships in stable Chrome without a trial.
 - URL: https://github.com/gnipbao/framevelo
 - Role: faster capture for HTML, Canvas and WebGL pages that expose `seek(t)`. Frames stay on the GPU and go to the hardware encoder through WebCodecs. `framevelo render project/ -o film.mp4` also takes HyperFrames projects.
 - Category: A5. Video, capture and delivery
@@ -75,7 +79,8 @@ Two leads are in the maps gap area (ezu, mapcast), and Partio is a file utility 
 - Found via: GitHub topic `webcodecs`
 
 ### ply2d (`ply2d`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 0.1.1. Turns a GLB, OBJ or voxel model into rotatable pixel art and turntable sheets; `pixelbolt` draws flat sprites only. Eleven days old on npm, and 0.1.1 imports models mirrored (fixed on main).
 - URL: https://github.com/danielwh2/ply2d (site: https://sprite-stacking.dev)
 - Role: turns 3D models into stacked-slice pixel art. `npx ply2d convert model.glb -o out --resolution 36 --colors 32 --sheet 16` writes slices, a manifest and a 16-direction turntable sprite sheet, and the library draws them on a plain 2D canvas.
 - Category: A1. Creative coding and 2D
@@ -90,7 +95,8 @@ Two leads are in the maps gap area (ezu, mapcast), and Partio is a file utility 
 - Found via: GitHub topic `isometric`
 
 ### fcvvdp (`fcvvdp`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Apache-2.0, 0.4.1. Same metric as the catalogued `colorvideovdp`, without PyTorch, but it must be built from source with Zig 0.17. Revisit when a Homebrew formula or macOS binary is released.
 - URL: https://github.com/halidecx/fcvvdp
 - Role: C version of the ColorVideoVDP perceptual quality metric. `fcvvdp -m fhd -j reference.y4m distorted.y4m` compares two videos or stills for a chosen display, including HDR displays, and prints JSON.
 - Category: A5. Video, capture and delivery
@@ -105,7 +111,8 @@ Two leads are in the maps gap area (ezu, mapcast), and Partio is a file utility 
 - Found via: GitHub topic `image-compression`
 
 ### GEGL (`gegl`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  LGPL and GPL, 0.4.72 in Homebrew. `gimp-batch`, `g-mic` and `imagemagick` already cover scripted filters; a saved XML graph is the main addition. Revisit when a brief or the roadmap names a GEGL-only operation.
 - URL: https://www.gegl.org/ (repository: https://gitlab.gnome.org/GNOME/gegl)
 - Role: the image-processing engine inside GIMP, with its own command. `gegl composition.xml -o composition.png` renders a saved graph, and `gegl in.png -o out.png -- <operation> property=value` applies filters in a chain.
 - Category: A6. Image processing and colour
@@ -120,7 +127,8 @@ Two leads are in the maps gap area (ezu, mapcast), and Partio is a file utility 
 - Found via: Homebrew formula list
 
 ### Partio (`partio`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  BSD-3-Clause style licence, 1.20.0. Converts particle caches between formats, but no VCR job moves baked particles between tools yet. Revisit when the roadmap names particle-cache interchange.
 - URL: https://github.com/wdas/partio (site: https://www.disneyanimation.com/open-source/partio/)
 - Role: C++ library from Walt Disney Animation Studios, with Python bindings, that reads and writes particle files. `partconvert` changes the format and `partinfo` lists the contents.
 - Category: A8. Physics and simulation

@@ -5451,6 +5451,78 @@
       }
     },
     {
+      "id": "ezu",
+      "name": "ezu",
+      "category": "A11. Maps and geodata",
+      "tier": "candidate",
+      "role": "Renders vector tiles as painted map stills on the CPU",
+      "official_url": "https://github.com/reearth/ezu",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "geospatial",
+        "2d-rendering",
+        "effects"
+      ],
+      "notes": [
+        "2026-12-28: pre-1.0, and its changelog says a minor version may carry a breaking change. Pin the version with each style.",
+        "2026-12-28: the docs call a tile a function of style, parameters, tile id, source data and seed. That is the project's own statement and was not checked here.",
+        "2026-12-28: the example watercolour style reads a hosted Protomaps basemap. Pass a local archive with --pmtiles to pin the data. OpenStreetMap data needs attribution.",
+        "2026-12-28: reearth.github.io was unreachable, so the CLI reference and determinism page were read from their source in the repository."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-28",
+      "source": "prospects/inbox/2026-12-28-discovery.md",
+      "summary": "Rust CLI that turns vector tiles (MVT or PMTiles) into painted maps: watercolour, pencil, risograph or stained glass. A style is a JSON graph of brush and image operations. ezu bbox stitches an area at one zoom level and ezu frame renders a set pixel size, to PNG, WebP or raw RGBA. It needs no GPU or browser, and can convert a MapLibre style.",
+      "use_when": [
+        "A map still should look hand-painted: over maplibre-native, mapnik or chiitiler",
+        "Labels and strokes must cross tile edges without seams on a large map plate",
+        "Your own tippecanoe .pmtiles needs a drawn look with no network access"
+      ],
+      "avoid_when": [
+        "Continuous zoom, which it does not target: maplibre-native",
+        "An exact match to MapLibre output: chiitiler or maplibre-native",
+        "Raised buildings or terrain in 3D: footprints render flat, so use deck-gl",
+        "A quick flat poster map of one place: prettymapp"
+      ],
+      "pairs_with": [
+        "tippecanoe",
+        "ffmpeg-ffprobe",
+        "sharp"
+      ],
+      "license": "MIT OR Apache-2.0 (code); map data keeps its own licence",
+      "install": {
+        "macos": "brew install reearth/tap/ezu (or cargo install ezu-cli)",
+        "check_command": "ezu --version"
+      },
+      "assessment": {
+        "date": "2026-12-28",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.15.0 (changelog, crates.io index, Homebrew tap)",
+        "last_release": "2026-11-10",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT or Apache-2.0, 0.15.0 released 2026-11-10. It has a brush engine, which no catalogued map renderer has, and a CPU-only CLI. It suits stills with a camera move over them, not continuous zoom.",
+        "sources": [
+          "https://raw.githubusercontent.com/reearth/ezu/HEAD/README.md",
+          "https://raw.githubusercontent.com/reearth/ezu/HEAD/LICENSE-MIT",
+          "https://raw.githubusercontent.com/reearth/ezu/HEAD/LICENSE-APACHE",
+          "https://raw.githubusercontent.com/reearth/ezu/HEAD/CHANGELOG.md",
+          "https://raw.githubusercontent.com/reearth/ezu/HEAD/docs/src/content/docs/reference/cli.mdx",
+          "https://raw.githubusercontent.com/reearth/ezu/HEAD/docs/src/content/docs/concepts/tiles-and-determinism.mdx",
+          "https://raw.githubusercontent.com/reearth/ezu/HEAD/docs/src/content/docs/guides/what-is-ezu.mdx",
+          "https://raw.githubusercontent.com/reearth/ezu/HEAD/crates/ezu/examples/styles/watercolor.json",
+          "https://index.crates.io/ez/u-/ezu-cli",
+          "https://raw.githubusercontent.com/reearth/homebrew-tap/HEAD/Formula/ezu.rb"
+        ]
+      }
+    },
+    {
       "id": "f3d",
       "name": "f3d",
       "category": "A3. 3D rendering, shaders and effects",
@@ -11694,6 +11766,77 @@
       "skill": "skills/mannequin-js/SKILL.md"
     },
     {
+      "id": "mapcast",
+      "name": "mapcast",
+      "category": "A11. Maps and geodata",
+      "tier": "candidate",
+      "role": "Renders country-highlight map videos from a JSON scene",
+      "official_url": "https://github.com/21prnv/mapcast",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "geospatial",
+        "data-visualisation",
+        "video-encoding"
+      ],
+      "notes": [
+        "2026-12-28: first published in October 2026 and still at 0.1.1, with no commit after 2026-11-02.",
+        "2026-12-28: borders come from the Natural Earth master branch, not a pinned version, so a cleared cache can change them. Imagery and flags are also downloaded on first use.",
+        "2026-12-28: disputed borders follow the highlighted country's official view by default. Set pov to default for a neutral view, and check this for each brief.",
+        "2026-12-28: video frames are captured as JPEG at quality 95 before H.264 encoding; only PNG stills avoid that step. The source shows no alpha output.",
+        "2026-12-28: the imagery credit is printed after each render. Sentinel-2 imagery, used above zoom 8, is CC BY 4.0 and must be credited."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-28",
+      "source": "prospects/inbox/2026-12-28-discovery.md",
+      "summary": "Node CLI that turns a short JSON scene into a map clip: countries or states traced, filled, flagged or coloured by data, over satellite imagery or a parchment map. Camera moves include a push-in, a globe dive and flights between countries. It writes MP4, GIF, PNG or JPEG, --at renders one moment as a still, and mapcast schema prints the scene format.",
+      "use_when": [
+        "An explainer needs a country highlight or globe dive with no scene code: over three-globe",
+        "A choropleth clip with legend and labels from a few country values",
+        "A flight between named countries over satellite imagery"
+      ],
+      "avoid_when": [
+        "Routes, arrows, districts or custom basemaps, which it lacks: deck-gl, flowmap-gl or d3",
+        "A map layer with alpha for compositing: d3 or three-globe through playwright",
+        "Street-level or custom-styled maps: maplibre-native or chiitiler"
+      ],
+      "pairs_with": [
+        "ffmpeg-ffprobe",
+        "playwright"
+      ],
+      "license": "MIT (code); Natural Earth and Blue Marble public domain; Sentinel-2 imagery CC BY 4.0; fonts OFL-1.1",
+      "install": {
+        "macos": "pnpm dlx mapcast (Node 20 or later; FFmpeg for video; downloads Chromium on first run)",
+        "check_command": "pnpm dlx mapcast schema"
+      },
+      "assessment": {
+        "date": "2026-12-28",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.1.1 (npm)",
+        "last_release": "2026-10-31",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 0.1.1 released 2026-10-31. One command goes from a scene file to a finished map clip; the catalogued globe and map layers need a scene written around them. Two months old, so pin it and check repeatability first.",
+        "sources": [
+          "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/README.md",
+          "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/LICENSE",
+          "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/NOTICE.md",
+          "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/CHANGELOG.md",
+          "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/package.json",
+          "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/skills/mapcast/SKILL.md",
+          "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/src/render.js",
+          "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/src/tiles.js",
+          "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/src/geo.js",
+          "https://registry.npmjs.org/mapcast"
+        ]
+      }
+    },
+    {
       "id": "maplibre-native",
       "name": "MapLibre Native",
       "category": "A11. Maps and geodata",
@@ -14033,6 +14176,76 @@
         "last_release": "2026-10-28"
       },
       "skill": "skills/music21/SKILL.md"
+    },
+    {
+      "id": "mutracer",
+      "name": "MuTracer",
+      "category": "A3. 3D rendering, shaders and effects",
+      "tier": "candidate",
+      "role": "Path traces a Three.js scene in the browser",
+      "official_url": "https://github.com/pissang/mutracer",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "ray-tracing",
+        "3d-rendering",
+        "shaders"
+      ],
+      "notes": [
+        "2026-12-28: under three months old on npm. 0.4.0 moved the Three.js adapter to @meimu/mutracer/three, which breaks older imports.",
+        "2026-12-28: the docs call offline sample sequences deterministic, and say WebGPU and WebGL 2 can differ in rounding. Neither was checked here.",
+        "2026-12-28: the denoiser works on each image separately, so an animated sequence may flicker; the docs read here do not address this.",
+        "2026-12-28: speed and WebGPU support in headless Chromium are unknown. The published timing (64 samples at 1080p in about 12 s) is the author's own, on an M4 Max.",
+        "2026-12-28: the retired react-three-gpu-pathtracer record was dropped because Blender and POV-Ray give path-traced frames through a CLI. This one must show that keeping the Three.js scene is worth the browser route."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-28",
+      "source": "prospects/inbox/2026-12-28-discovery.md",
+      "summary": "TypeScript path tracer for the browser that converts an existing Three.js scene and follows its edits. converge() renders a fixed number of samples, then the image exports as PNG or float pixels. It covers OpenPBR materials, MaterialX files, depth of field, dispersion and transparent backgrounds. WebGPU is the main backend; WebGL 2 is a fallback without the Open Image Denoise filter.",
+      "use_when": [
+        "A finished Three.js scene needs real reflections, glass or soft light without a rebuild",
+        "A browser scene uses MaterialX or OpenPBR materials and needs a high-quality still"
+      ],
+      "avoid_when": [
+        "Long animated sequences or heavy scenes: blender",
+        "A Python or command-line path tracer: mitsuba-3 or pov-ray",
+        "Fast frames where rasterised light is enough: three-js with postprocessing"
+      ],
+      "pairs_with": [
+        "three-js",
+        "playwright",
+        "materialx"
+      ],
+      "license": "MIT (code); bundled Open Image Denoise weights and adapted OpenPBR code Apache-2.0",
+      "install": {
+        "macos": "pnpm add @meimu/mutracer three",
+        "check_command": "pnpm ls @meimu/mutracer"
+      },
+      "assessment": {
+        "date": "2026-12-28",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.4.0 (npm)",
+        "last_release": "2026-11-18",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 0.4.0 released 2026-11-18. It path traces a Three.js scene as it stands, while blender, mitsuba-3 and pov-ray need it rebuilt or exported. Headless speed and repeatability decide its worth, so test those first.",
+        "sources": [
+          "https://raw.githubusercontent.com/pissang/mutracer/HEAD/README.md",
+          "https://raw.githubusercontent.com/pissang/mutracer/HEAD/LICENSE",
+          "https://raw.githubusercontent.com/pissang/mutracer/HEAD/CHANGELOG.md",
+          "https://raw.githubusercontent.com/pissang/mutracer/HEAD/THIRD_PARTY_NOTICES.md",
+          "https://raw.githubusercontent.com/pissang/mutracer/HEAD/llms.txt",
+          "https://raw.githubusercontent.com/pissang/mutracer/HEAD/docs/getting-started.md",
+          "https://raw.githubusercontent.com/pissang/mutracer/HEAD/docs/api.md",
+          "https://raw.githubusercontent.com/pissang/mutracer/HEAD/docs/sampling.md",
+          "https://registry.npmjs.org/@meimu/mutracer"
+        ]
+      }
     },
     {
       "id": "nakkash",
@@ -17617,6 +17830,72 @@
       "checked_at": null,
       "source": "prospects/inbox/2026-11-19-discovery.md",
       "skill": "skills/plutobook/SKILL.md"
+    },
+    {
+      "id": "ply2d",
+      "name": "ply2d",
+      "category": "A1. Creative coding and 2D",
+      "tier": "candidate",
+      "role": "Turns 3D models into rotatable stacked-slice pixel art",
+      "official_url": "https://github.com/danielwh2/ply2d",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "pixel-art",
+        "2d-rendering",
+        "3d-asset-processing"
+      ],
+      "notes": [
+        "2026-12-28: first published on npm on 2026-12-17. The main-branch README says 0.1.1 imports .glb, .obj and .vox mirrored and back to front, and changes GLB colours; a fix is on main but not on npm. Check any lettering on a model.",
+        "2026-12-28: automatic sprite-sheet frame sizes also change after 0.1.1, so pin the version with the generated sheet.",
+        "2026-12-28: autoSpin, explode and createLoop run in real time. A VCR scene should set yaw from its own clock with setPose and render; that route was read in the type definitions, not run."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-28",
+      "source": "prospects/inbox/2026-12-28-discovery.md",
+      "summary": "TypeScript library and CLI for sprite stacking. ply2d convert turns a GLB, OBJ, MagicaVoxel or Aseprite file into a strip of slices, a JSON manifest and, on request, a turntable sprite sheet at N directions. The library draws the stack on a plain 2D canvas with outlines, cel shading and a shadow at any angle, with no WebGL and no runtime dependencies.",
+      "use_when": [
+        "A 3D model should appear as chunky pixel art that can turn: over pixelbolt, which draws flat",
+        "A turntable sprite sheet is needed from a GLB or .vox file",
+        "A 2D canvas scene needs small rotating props without a WebGL context"
+      ],
+      "avoid_when": [
+        "A flat sprite authored from scratch: pixelbolt",
+        "Voxel scenes as SVG: heerich",
+        "Converting voxel files to meshes: vengi",
+        "Perspective, full-frame 3D or PBR materials: three-js"
+      ],
+      "pairs_with": [
+        "canvas-2d",
+        "playwright",
+        "pixelbolt",
+        "vengi"
+      ],
+      "license": "MIT",
+      "install": {
+        "macos": "pnpm add ply2d (Node 20 or later)",
+        "check_command": "pnpm ls ply2d"
+      },
+      "assessment": {
+        "date": "2026-12-28",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.1.1 (npm)",
+        "last_release": "2026-12-17",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 0.1.1 released 2026-12-17. No catalogued tool turns a mesh or voxel model into rotatable pixel art, and the CLI writes plain PNG sheets. Eleven days old on npm with a known mirrored-import fault, so retest at the next release.",
+        "sources": [
+          "https://raw.githubusercontent.com/danielwh2/ply2d/HEAD/README.md",
+          "https://raw.githubusercontent.com/danielwh2/ply2d/HEAD/LICENSE",
+          "https://registry.npmjs.org/ply2d",
+          "https://registry.npmjs.org/ply2d/-/ply2d-0.1.1.tgz"
+        ]
+      }
     },
     {
       "id": "pngquant",
