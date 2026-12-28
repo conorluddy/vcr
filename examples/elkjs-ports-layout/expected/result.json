@@ -1,0 +1,119 @@
+{
+  "elkjs": "0.12.2",
+  "passed": {
+    "pipeline_geometry": true,
+    "random_geometry": true,
+    "wrong_inputs_caught": true,
+    "repeat_identical": false,
+    "repeat_identical_ignoring_counter": true,
+    "forced_order_kept": false,
+    "forced_order_kept_without_greedy_switch": true
+  },
+  "pipeline": {
+    "nodes": 13,
+    "ports": 23,
+    "routes": 12,
+    "routes_not_relative_to_root": [
+      "e.enter: author",
+      "e.shots: author",
+      "e.voice: author",
+      "e.frames: frames",
+      "e.video: render",
+      "e.mixed: render"
+    ],
+    "failures": []
+  },
+  "random_nested": {
+    "graphs": 60,
+    "routes": 773,
+    "routes_not_relative_to_root": 261,
+    "failing_graphs": {
+      "inputs_kept": 0,
+      "siblings_clear": 0,
+      "children_inside": 0,
+      "ports_on_side": 0,
+      "routes_meet_ports": 0,
+      "routes_axis_aligned": 0,
+      "routes_clear": 0,
+      "matches_root_mode": 0
+    }
+  },
+  "wrong_inputs_fail": {
+    "routes_read_from_where_declared": [
+      "routes_meet_ports",
+      "routes_clear"
+    ],
+    "node_moved_onto_sibling": [
+      "siblings_clear",
+      "routes_meet_ports",
+      "routes_clear"
+    ],
+    "node_moved_onto_route": [
+      "siblings_clear",
+      "children_inside",
+      "ports_on_side",
+      "routes_clear"
+    ],
+    "polyline_routing": [
+      "routes_axis_aligned"
+    ]
+  },
+  "one_node_added": {
+    "graphs": 60,
+    "default": {
+      "with_in_layer_swap": 36,
+      "with_cross_layer_swap": 19,
+      "with_overlap": 0,
+      "median_jump_px": 71,
+      "median_largest_jump_px": 198,
+      "largest_jump_px": 512
+    },
+    "model_order": {
+      "with_in_layer_swap": 36,
+      "with_cross_layer_swap": 19,
+      "with_overlap": 0,
+      "median_jump_px": 62,
+      "median_largest_jump_px": 193,
+      "largest_jump_px": 524
+    },
+    "forced_model_order": {
+      "with_in_layer_swap": 7,
+      "with_cross_layer_swap": 19,
+      "with_overlap": 0,
+      "median_jump_px": 36,
+      "median_largest_jump_px": 175,
+      "largest_jump_px": 536
+    },
+    "forced_model_order_no_greedy_switch": {
+      "with_in_layer_swap": 0,
+      "with_cross_layer_swap": 19,
+      "with_overlap": 0,
+      "median_jump_px": 30,
+      "median_largest_jump_px": 172,
+      "largest_jump_px": 539
+    },
+    "interactive": {
+      "with_in_layer_swap": 0,
+      "with_cross_layer_swap": 6,
+      "with_overlap": 0,
+      "median_jump_px": 41,
+      "median_largest_jump_px": 143,
+      "largest_jump_px": 306
+    },
+    "interactive_with_placement": {
+      "with_in_layer_swap": 0,
+      "with_cross_layer_swap": 6,
+      "with_overlap": 0,
+      "median_jump_px": 30,
+      "median_largest_jump_px": 160,
+      "largest_jump_px": 340
+    }
+  },
+  "pipeline_loop": {
+    "default_leftmost": "assets",
+    "model_order_leftmost": "brief"
+  },
+  "misspelt_option_silently_ignored": true,
+  "layout_changes_its_input": true,
+  "reversed_node_list_changes_layout": 25
+}
