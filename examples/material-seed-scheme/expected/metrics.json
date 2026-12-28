@@ -1,0 +1,872 @@
+{
+  "version": "0.4.0",
+  "runtime_dependencies": 0,
+  "licence_first_line": "Apache License",
+  "checks": {
+    "plain_node_fails_and_bundle_loads": true,
+    "stated_contrast_2021": false,
+    "stated_contrast_2025": false,
+    "readable_by_default_2021": true,
+    "readable_by_default_2025": true,
+    "readable_by_default_theme_from_source_color": true,
+    "wrong_input_is_caught": true,
+    "two_measures_agree": true,
+    "tones_match_l_star": true,
+    "hct_round_trip": true,
+    "quantiser_runs_in_node": true
+  },
+  "loading": {
+    "plain_node": {
+      "loaded": false,
+      "code": "ERR_MODULE_NOT_FOUND"
+    },
+    "under_tsx": "loads",
+    "extensionless_imports": [
+      "dynamiccolor/color_spec_2025.js -> ./dynamic_color",
+      "scheme/scheme_content.js -> ../dynamiccolor/dynamic_scheme",
+      "scheme/scheme_expressive.js -> ../dynamiccolor/dynamic_scheme",
+      "scheme/scheme_fidelity.js -> ../dynamiccolor/dynamic_scheme",
+      "scheme/scheme_fruit_salad.js -> ../dynamiccolor/dynamic_scheme",
+      "scheme/scheme_monochrome.js -> ../dynamiccolor/dynamic_scheme",
+      "scheme/scheme_neutral.js -> ../dynamiccolor/dynamic_scheme",
+      "scheme/scheme_rainbow.js -> ../dynamiccolor/dynamic_scheme",
+      "scheme/scheme_tonal_spot.js -> ../dynamiccolor/dynamic_scheme",
+      "scheme/scheme_vibrant.js -> ../dynamiccolor/dynamic_scheme"
+    ]
+  },
+  "seeds": 90,
+  "spec_2021": {
+    "by_level": {
+      "0": {
+        "pairs": 46980,
+        "met": 43680,
+        "capped": 3300,
+        "short": 0,
+        "min_measured": 4.51
+      },
+      "1": {
+        "pairs": 46980,
+        "met": 20648,
+        "capped": 26332,
+        "short": 0,
+        "min_measured": 7.01
+      },
+      "-1": {
+        "pairs": 46980,
+        "met": 46980,
+        "capped": 0,
+        "short": 0,
+        "min_measured": 3
+      },
+      "0.5": {
+        "pairs": 46980,
+        "met": 32218,
+        "capped": 14759,
+        "short": 3,
+        "min_measured": 5.15
+      }
+    },
+    "largest_shortfall": 0.005,
+    "short_pairs": {
+      "onSurface on surfaceDim, level 0.5, light": {
+        "count": 2,
+        "variants": "fruitSalad vibrant",
+        "worst": 0.005
+      },
+      "onSurfaceVariant on surfaceBright, level 0.5, dark": {
+        "count": 1,
+        "variants": "expressive",
+        "worst": 0
+      }
+    },
+    "worst": [
+      {
+        "seed": "#99cc33",
+        "variant": "vibrant",
+        "mode": "light",
+        "level": 0.5,
+        "role": "onSurface",
+        "background": "surfaceDim",
+        "text": "#0f1307",
+        "surface": "#c4c8b5",
+        "stated": 11,
+        "measured": 10.995
+      },
+      {
+        "seed": "#99cc33",
+        "variant": "fruitSalad",
+        "mode": "light",
+        "level": 0.5,
+        "role": "onSurface",
+        "background": "surfaceDim",
+        "text": "#0f1307",
+        "surface": "#c4c8b5",
+        "stated": 11,
+        "measured": 10.995
+      },
+      {
+        "seed": "#33cc66",
+        "variant": "expressive",
+        "mode": "dark",
+        "level": 0.5,
+        "role": "onSurfaceVariant",
+        "background": "surfaceBright",
+        "text": "#cfe0d5",
+        "surface": "#3e4741",
+        "stated": 7,
+        "measured": 7
+      }
+    ],
+    "unreadable_at_level_0": {
+      "named_background": 0,
+      "any_surface": 0
+    },
+    "stated": {
+      "onBackground": {
+        "0": 3,
+        "1": 7,
+        "-1": 3,
+        "0.5": 4.5
+      },
+      "onSurface": {
+        "0": 7,
+        "1": 21,
+        "-1": 4.5,
+        "0.5": 11
+      },
+      "onSurfaceVariant": {
+        "0": 4.5,
+        "1": 11,
+        "-1": 3,
+        "0.5": 7
+      },
+      "inverseOnSurface": {
+        "0": 7,
+        "1": 21,
+        "-1": 4.5,
+        "0.5": 11
+      },
+      "inversePrimary": {
+        "0": 4.5,
+        "1": 7,
+        "-1": 3,
+        "0.5": 7
+      },
+      "primary": {
+        "0": 4.5,
+        "1": 7,
+        "-1": 3,
+        "0.5": 7
+      },
+      "onPrimary": {
+        "0": 7,
+        "1": 21,
+        "-1": 4.5,
+        "0.5": 11
+      },
+      "onPrimaryContainer": {
+        "0": 4.5,
+        "1": 11,
+        "-1": 3,
+        "0.5": 7
+      },
+      "secondary": {
+        "0": 4.5,
+        "1": 7,
+        "-1": 3,
+        "0.5": 7
+      },
+      "onSecondary": {
+        "0": 7,
+        "1": 21,
+        "-1": 4.5,
+        "0.5": 11
+      },
+      "onSecondaryContainer": {
+        "0": 4.5,
+        "1": 11,
+        "-1": 3,
+        "0.5": 7
+      },
+      "tertiary": {
+        "0": 4.5,
+        "1": 7,
+        "-1": 3,
+        "0.5": 7
+      },
+      "onTertiary": {
+        "0": 7,
+        "1": 21,
+        "-1": 4.5,
+        "0.5": 11
+      },
+      "onTertiaryContainer": {
+        "0": 4.5,
+        "1": 11,
+        "-1": 3,
+        "0.5": 7
+      },
+      "error": {
+        "0": 4.5,
+        "1": 7,
+        "-1": 3,
+        "0.5": 7
+      },
+      "onError": {
+        "0": 7,
+        "1": 21,
+        "-1": 4.5,
+        "0.5": 11
+      },
+      "onErrorContainer": {
+        "0": 4.5,
+        "1": 11,
+        "-1": 3,
+        "0.5": 7
+      },
+      "onPrimaryFixed": {
+        "0": 7,
+        "1": 21,
+        "-1": 4.5,
+        "0.5": 11
+      },
+      "onPrimaryFixedVariant": {
+        "0": 4.5,
+        "1": 11,
+        "-1": 3,
+        "0.5": 7
+      },
+      "onSecondaryFixed": {
+        "0": 7,
+        "1": 21,
+        "-1": 4.5,
+        "0.5": 11
+      },
+      "onSecondaryFixedVariant": {
+        "0": 4.5,
+        "1": 11,
+        "-1": 3,
+        "0.5": 7
+      },
+      "onTertiaryFixed": {
+        "0": 7,
+        "1": 21,
+        "-1": 4.5,
+        "0.5": 11
+      },
+      "onTertiaryFixedVariant": {
+        "0": 4.5,
+        "1": 11,
+        "-1": 3,
+        "0.5": 7
+      }
+    }
+  },
+  "spec_2025": {
+    "by_level": {
+      "0": {
+        "pairs": 16560,
+        "met": 16372,
+        "capped": 188,
+        "short": 0,
+        "min_measured": 4.51
+      },
+      "1": {
+        "pairs": 16560,
+        "met": 8451,
+        "capped": 8105,
+        "short": 4,
+        "min_measured": 7.1
+      },
+      "-1": {
+        "pairs": 16560,
+        "met": 16353,
+        "capped": 206,
+        "short": 1,
+        "min_measured": 4.51
+      },
+      "0.5": {
+        "pairs": 16560,
+        "met": 11114,
+        "capped": 5446,
+        "short": 0,
+        "min_measured": 4.62
+      }
+    },
+    "largest_shortfall": 0.038,
+    "short_pairs": {
+      "inversePrimary on inverseSurface, level 1, light": {
+        "count": 4,
+        "variants": "expressive tonalSpot",
+        "worst": 0.038
+      },
+      "onPrimary on primary, level -1, dark": {
+        "count": 1,
+        "variants": "expressive",
+        "worst": 0.001
+      }
+    },
+    "worst": [
+      {
+        "seed": "#000000",
+        "variant": "tonalSpot",
+        "mode": "light",
+        "level": 1,
+        "role": "inversePrimary",
+        "background": "inverseSurface",
+        "text": "#f9afc5",
+        "surface": "#130d0e",
+        "stated": 11,
+        "measured": 10.962
+      },
+      {
+        "seed": "#ff55ff",
+        "variant": "expressive",
+        "mode": "light",
+        "level": 1,
+        "role": "inversePrimary",
+        "background": "inverseSurface",
+        "text": "#faa8f2",
+        "surface": "#190818",
+        "stated": 11,
+        "measured": 10.969
+      },
+      {
+        "seed": "#0055aa",
+        "variant": "tonalSpot",
+        "mode": "light",
+        "level": 1,
+        "role": "inversePrimary",
+        "background": "inverseSurface",
+        "text": "#abc4f5",
+        "surface": "#0d0e12",
+        "stated": 11,
+        "measured": 10.973
+      },
+      {
+        "seed": "#aa0055",
+        "variant": "tonalSpot",
+        "mode": "light",
+        "level": 1,
+        "role": "inversePrimary",
+        "background": "inverseSurface",
+        "text": "#faafc3",
+        "surface": "#130d0e",
+        "stated": 11,
+        "measured": 10.979
+      },
+      {
+        "seed": "#ffeb3b",
+        "variant": "expressive",
+        "mode": "dark",
+        "level": -1,
+        "role": "onPrimary",
+        "background": "primary",
+        "text": "#252100",
+        "surface": "#aa9f4d",
+        "stated": 6,
+        "measured": 5.999
+      }
+    ],
+    "unreadable_at_level_0": {
+      "named_background": 0,
+      "any_surface": 0
+    },
+    "stated": {
+      "onBackground": {
+        "0": 11,
+        "1": 21,
+        "-1": 11,
+        "0.5": 21
+      },
+      "onSurface": {
+        "0": 11,
+        "1": 21,
+        "-1": 11,
+        "0.5": 21
+      },
+      "onSurfaceVariant": {
+        "0": 6,
+        "1": 11,
+        "-1": 6,
+        "0.5": 7
+      },
+      "inverseOnSurface": {
+        "0": 7,
+        "1": 21,
+        "-1": 7,
+        "0.5": 11
+      },
+      "inversePrimary": {
+        "0": 6,
+        "1": 11,
+        "-1": 6,
+        "0.5": 7
+      },
+      "primary": {
+        "0": 4.5,
+        "1": 11,
+        "-1": 4.5,
+        "0.5": 7
+      },
+      "onPrimary": {
+        "0": 6,
+        "1": 11,
+        "-1": 6,
+        "0.5": 7
+      },
+      "onPrimaryContainer": {
+        "0": 6,
+        "1": 11,
+        "-1": 6,
+        "0.5": 7
+      },
+      "secondary": {
+        "0": 4.5,
+        "1": 11,
+        "-1": 4.5,
+        "0.5": 7
+      },
+      "onSecondary": {
+        "0": 6,
+        "1": 11,
+        "-1": 6,
+        "0.5": 7
+      },
+      "onSecondaryContainer": {
+        "0": 6,
+        "1": 11,
+        "-1": 6,
+        "0.5": 7
+      },
+      "tertiary": {
+        "0": 4.5,
+        "1": 11,
+        "-1": 4.5,
+        "0.5": 7
+      },
+      "onTertiary": {
+        "0": 6,
+        "1": 11,
+        "-1": 6,
+        "0.5": 7
+      },
+      "onTertiaryContainer": {
+        "0": 6,
+        "1": 11,
+        "-1": 6,
+        "0.5": 7
+      },
+      "error": {
+        "0": 4.5,
+        "1": 11,
+        "-1": 4.5,
+        "0.5": 7
+      },
+      "onError": {
+        "0": 6,
+        "1": 11,
+        "-1": 6,
+        "0.5": 7
+      },
+      "onErrorContainer": {
+        "0": 4.5,
+        "1": 11,
+        "-1": 4.5,
+        "0.5": 7
+      },
+      "onPrimaryFixed": {
+        "0": 7,
+        "1": 21,
+        "-1": 7,
+        "0.5": 11
+      },
+      "onPrimaryFixedVariant": {
+        "0": 4.5,
+        "1": 11,
+        "-1": 4.5,
+        "0.5": 7
+      },
+      "onSecondaryFixed": {
+        "0": 7,
+        "1": 21,
+        "-1": 7,
+        "0.5": 11
+      },
+      "onSecondaryFixedVariant": {
+        "0": 4.5,
+        "1": 11,
+        "-1": 4.5,
+        "0.5": 7
+      },
+      "onTertiaryFixed": {
+        "0": 7,
+        "1": 21,
+        "-1": 7,
+        "0.5": 11
+      },
+      "onTertiaryFixedVariant": {
+        "0": 4.5,
+        "1": 11,
+        "-1": 4.5,
+        "0.5": 7
+      }
+    }
+  },
+  "theme_from_source_color": {
+    "pairs": 2880,
+    "below_4_5": 0,
+    "min_measured": 5.44
+  },
+  "wrong_input": {
+    "pairs": 270,
+    "short": 270
+  },
+  "distinct_pairs_measured_twice": 101279,
+  "tones": {
+    "samples": 9696,
+    "max_error": 0.248,
+    "at": "hue 0 chroma 0 tone 8 #181818"
+  },
+  "hct": {
+    "colours": 4913,
+    "exact": 4913,
+    "max_channel_error": 0
+  },
+  "drift": {
+    "themeFromSourceColor": {
+      "primary_delta_e": {
+        "light": {
+          "median": 25.2,
+          "max": 51
+        },
+        "dark": {
+          "median": 21.9,
+          "max": 74.2
+        }
+      },
+      "container_delta_e": {
+        "light": {
+          "median": 25,
+          "max": 87
+        },
+        "dark": {
+          "median": 31.9,
+          "max": 60.7
+        }
+      },
+      "seeds_whose_hex_is_the_primary_container": {
+        "light": 1,
+        "dark": 0
+      },
+      "seeds_whose_hex_is_in_any_role": {
+        "light": 4,
+        "dark": 3
+      }
+    },
+    "monochrome": {
+      "primary_delta_e": {
+        "light": {
+          "median": 56,
+          "max": 101.8
+        },
+        "dark": {
+          "median": 38,
+          "max": 100
+        }
+      },
+      "container_delta_e": {
+        "light": {
+          "median": 43.8,
+          "max": 69.8
+        },
+        "dark": {
+          "median": 32.4,
+          "max": 79.7
+        }
+      },
+      "seeds_whose_hex_is_the_primary_container": {
+        "light": 0,
+        "dark": 0
+      },
+      "seeds_whose_hex_is_in_any_role": {
+        "light": 2,
+        "dark": 2
+      }
+    },
+    "neutral": {
+      "primary_delta_e": {
+        "light": {
+          "median": 30.5,
+          "max": 51.3
+        },
+        "dark": {
+          "median": 26.3,
+          "max": 71.5
+        }
+      },
+      "container_delta_e": {
+        "light": {
+          "median": 29.3,
+          "max": 86.3
+        },
+        "dark": {
+          "median": 37.8,
+          "max": 61.3
+        }
+      },
+      "seeds_whose_hex_is_the_primary_container": {
+        "light": 0,
+        "dark": 0
+      },
+      "seeds_whose_hex_is_in_any_role": {
+        "light": 2,
+        "dark": 1
+      }
+    },
+    "tonalSpot": {
+      "primary_delta_e": {
+        "light": {
+          "median": 27.1,
+          "max": 51
+        },
+        "dark": {
+          "median": 21.4,
+          "max": 74.2
+        }
+      },
+      "container_delta_e": {
+        "light": {
+          "median": 25.1,
+          "max": 86.9
+        },
+        "dark": {
+          "median": 33.5,
+          "max": 60.7
+        }
+      },
+      "seeds_whose_hex_is_the_primary_container": {
+        "light": 0,
+        "dark": 0
+      },
+      "seeds_whose_hex_is_in_any_role": {
+        "light": 2,
+        "dark": 1
+      }
+    },
+    "vibrant": {
+      "primary_delta_e": {
+        "light": {
+          "median": 26.4,
+          "max": 51
+        },
+        "dark": {
+          "median": 21.9,
+          "max": 74.2
+        }
+      },
+      "container_delta_e": {
+        "light": {
+          "median": 26,
+          "max": 87
+        },
+        "dark": {
+          "median": 32.4,
+          "max": 60.7
+        }
+      },
+      "seeds_whose_hex_is_the_primary_container": {
+        "light": 0,
+        "dark": 0
+      },
+      "seeds_whose_hex_is_in_any_role": {
+        "light": 2,
+        "dark": 1
+      }
+    },
+    "expressive": {
+      "primary_delta_e": {
+        "light": {
+          "median": 51.1,
+          "max": 75.9
+        },
+        "dark": {
+          "median": 54.3,
+          "max": 80
+        }
+      },
+      "container_delta_e": {
+        "light": {
+          "median": 46.7,
+          "max": 93.3
+        },
+        "dark": {
+          "median": 55.4,
+          "max": 82
+        }
+      },
+      "seeds_whose_hex_is_the_primary_container": {
+        "light": 0,
+        "dark": 0
+      },
+      "seeds_whose_hex_is_in_any_role": {
+        "light": 2,
+        "dark": 1
+      }
+    },
+    "fidelity": {
+      "primary_delta_e": {
+        "light": {
+          "median": 22.9,
+          "max": 46.3
+        },
+        "dark": {
+          "median": 25.6,
+          "max": 70.4
+        }
+      },
+      "container_delta_e": {
+        "light": {
+          "median": 0,
+          "max": 10.6
+        },
+        "dark": {
+          "median": 0,
+          "max": 8.2
+        }
+      },
+      "seeds_whose_hex_is_the_primary_container": {
+        "light": 76,
+        "dark": 66
+      },
+      "seeds_whose_hex_is_in_any_role": {
+        "light": 77,
+        "dark": 67
+      }
+    },
+    "content": {
+      "primary_delta_e": {
+        "light": {
+          "median": 22.9,
+          "max": 46.3
+        },
+        "dark": {
+          "median": 25.6,
+          "max": 70.4
+        }
+      },
+      "container_delta_e": {
+        "light": {
+          "median": 0,
+          "max": 10.6
+        },
+        "dark": {
+          "median": 0,
+          "max": 8.2
+        }
+      },
+      "seeds_whose_hex_is_the_primary_container": {
+        "light": 76,
+        "dark": 66
+      },
+      "seeds_whose_hex_is_in_any_role": {
+        "light": 77,
+        "dark": 67
+      }
+    },
+    "rainbow": {
+      "primary_delta_e": {
+        "light": {
+          "median": 26.5,
+          "max": 51
+        },
+        "dark": {
+          "median": 21.9,
+          "max": 74.2
+        }
+      },
+      "container_delta_e": {
+        "light": {
+          "median": 25,
+          "max": 87
+        },
+        "dark": {
+          "median": 32.4,
+          "max": 60.7
+        }
+      },
+      "seeds_whose_hex_is_the_primary_container": {
+        "light": 0,
+        "dark": 0
+      },
+      "seeds_whose_hex_is_in_any_role": {
+        "light": 2,
+        "dark": 1
+      }
+    },
+    "fruitSalad": {
+      "primary_delta_e": {
+        "light": {
+          "median": 34.9,
+          "max": 52.5
+        },
+        "dark": {
+          "median": 32.4,
+          "max": 74.1
+        }
+      },
+      "container_delta_e": {
+        "light": {
+          "median": 33.1,
+          "max": 88.4
+        },
+        "dark": {
+          "median": 41.2,
+          "max": 62.5
+        }
+      },
+      "seeds_whose_hex_is_the_primary_container": {
+        "light": 0,
+        "dark": 0
+      },
+      "seeds_whose_hex_is_in_any_role": {
+        "light": 2,
+        "dark": 1
+      }
+    }
+  },
+  "quantiser": {
+    "mostly_brand_blue": "#0057b8",
+    "mostly_orange": "#ff6a13",
+    "all_mid_grey": "#4285f4",
+    "red_at_alpha_254": "#4285f4",
+    "theme_from_image": "ReferenceError: document is not defined"
+  },
+  "silent": {
+    "contrast_level_omitted": {
+      "on_primary_container_omitted": "#ffffff",
+      "on_primary_container_level_0": "#2a4678",
+      "identical_to_level_1": true
+    },
+    "hex_strings": {
+      "#e4002b": "#e4002b",
+      "#e4002bff": "#002bff",
+      "not-a-colour": "throws unexpected hex not-a-colour",
+      "tomato": "#000000",
+      "orange": "#000a00"
+    },
+    "grey_seed_808080_primary": {
+      "themeFromSourceColor": "#006874",
+      "monochrome": "#000000",
+      "neutral": "#516164",
+      "tonalSpot": "#006874",
+      "vibrant": "#006874",
+      "expressive": "#765b00",
+      "fidelity": "#5b5c5c",
+      "content": "#5b5c5c",
+      "rainbow": "#006874",
+      "fruitSalad": "#006d41"
+    },
+    "spec_2025_on_content_runs_as": "2021"
+  }
+}
