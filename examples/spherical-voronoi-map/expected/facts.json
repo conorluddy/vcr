@@ -1,0 +1,289 @@
+{
+  "checks": {
+    "cell-nearest": true,
+    "find-nearest": true,
+    "areas": true,
+    "vertices": true,
+    "delaunay": true,
+    "drawn": true,
+    "dense": true,
+    "regional": true,
+    "repeat": true,
+    "contour": true
+  },
+  "wrongInputsRejected": {
+    "swapped": true,
+    "reversed": true,
+    "bent": true
+  },
+  "cities": {
+    "sites": 50,
+    "cells": 50,
+    "cellWrong": 0,
+    "findWrong": 0,
+    "selfCheck": true,
+    "triangles": 96
+  },
+  "awkwardSets": {
+    "one": {
+      "sites": 1,
+      "cells": 1,
+      "cellsRight": true,
+      "d3FillsRight": true,
+      "findRight": true,
+      "selfCheckPasses": true
+    },
+    "two": {
+      "sites": 2,
+      "cells": 2,
+      "cellsRight": true,
+      "d3FillsRight": true,
+      "findRight": true,
+      "selfCheckPasses": true
+    },
+    "three": {
+      "sites": 3,
+      "cells": 3,
+      "cellsRight": true,
+      "d3FillsRight": true,
+      "findRight": true,
+      "selfCheckPasses": true
+    },
+    "four": {
+      "sites": 4,
+      "cells": 4,
+      "cellsRight": true,
+      "d3FillsRight": true,
+      "findRight": true,
+      "selfCheckPasses": true
+    },
+    "equator": {
+      "sites": 12,
+      "cells": 12,
+      "cellsRight": false,
+      "d3FillsRight": false,
+      "findRight": true,
+      "selfCheckPasses": false
+    },
+    "meridian": {
+      "sites": 6,
+      "cells": 6,
+      "cellsRight": false,
+      "d3FillsRight": false,
+      "findRight": true,
+      "selfCheckPasses": false
+    },
+    "parallel": {
+      "sites": 12,
+      "cells": 12,
+      "cellsRight": false,
+      "d3FillsRight": false,
+      "findRight": true,
+      "selfCheckPasses": false
+    },
+    "cubeCorners": {
+      "sites": 8,
+      "cells": 8,
+      "cellsRight": true,
+      "d3FillsRight": true,
+      "findRight": true,
+      "selfCheckPasses": true
+    },
+    "grid": {
+      "sites": 60,
+      "cells": 60,
+      "cellsRight": true,
+      "d3FillsRight": false,
+      "findRight": true,
+      "selfCheckPasses": false
+    },
+    "gridNudged": {
+      "sites": 60,
+      "cells": 60,
+      "cellsRight": true,
+      "d3FillsRight": true,
+      "findRight": true,
+      "selfCheckPasses": true
+    },
+    "equatorNudged": {
+      "sites": 12,
+      "cells": 12,
+      "cellsRight": true,
+      "d3FillsRight": true,
+      "findRight": true,
+      "selfCheckPasses": true
+    },
+    "parallelNudged": {
+      "sites": 12,
+      "cells": 12,
+      "cellsRight": true,
+      "d3FillsRight": false,
+      "findRight": true,
+      "selfCheckPasses": false
+    },
+    "oppositePair": {
+      "sites": 2,
+      "cells": 2,
+      "cellsRight": false,
+      "d3FillsRight": false,
+      "findRight": true,
+      "selfCheckPasses": true
+    },
+    "townTwoKm": {
+      "sites": 9,
+      "cells": 9,
+      "cellsRight": true,
+      "d3FillsRight": true,
+      "findRight": true,
+      "selfCheckPasses": true
+    },
+    "streetTwoHundredMetres": {
+      "sites": 9,
+      "cells": 9,
+      "cellsRight": false,
+      "d3FillsRight": false,
+      "findRight": true,
+      "selfCheckPasses": true
+    },
+    "octahedron": {
+      "sites": 6,
+      "cells": 6,
+      "cellsRight": true,
+      "d3FillsRight": true,
+      "findRight": true,
+      "selfCheckPasses": true
+    },
+    "firstTwice": {
+      "sites": 51,
+      "cells": 51,
+      "cellsRight": false,
+      "d3FillsRight": false,
+      "findRight": false,
+      "selfCheckPasses": false
+    },
+    "laterTwice": {
+      "sites": 51,
+      "cells": 50,
+      "cellsRight": true,
+      "d3FillsRight": true,
+      "findRight": true,
+      "selfCheckPasses": false
+    },
+    "firstNearlyTwice": {
+      "sites": 51,
+      "cells": 51,
+      "cellsRight": false,
+      "d3FillsRight": false,
+      "findRight": false,
+      "selfCheckPasses": false
+    },
+    "firstAndTenMetresAway": {
+      "sites": 51,
+      "cells": 51,
+      "cellsRight": true,
+      "d3FillsRight": true,
+      "findRight": true,
+      "selfCheckPasses": true
+    },
+    "antimeridianTwice": {
+      "sites": 52,
+      "cells": 52,
+      "cellsRight": false,
+      "d3FillsRight": false,
+      "findRight": false,
+      "selfCheckPasses": false
+    },
+    "poleTwice": {
+      "sites": 52,
+      "cells": 51,
+      "cellsRight": true,
+      "d3FillsRight": true,
+      "findRight": true,
+      "selfCheckPasses": false
+    }
+  },
+  "traps": {
+    "empty": {
+      "sites": 0,
+      "cells": 0,
+      "nullCells": 0,
+      "sphereAreas": 0
+    },
+    "duplicateOfFirst": {
+      "sites": 51,
+      "cells": 51,
+      "nullCells": 0,
+      "sphereAreas": 0.975372
+    },
+    "duplicateOfFirstFind": 22,
+    "twiceAndAnother": "throws TypeError: Cannot read properties of undefined (reading 'forEach')",
+    "threeCopies": {
+      "sites": 3,
+      "cells": 0,
+      "nullCells": 0,
+      "sphereAreas": 0
+    },
+    "invalid": {
+      "nan": {
+        "kept": false,
+        "findIndex": 21,
+        "readFromInput": "Beijing",
+        "readFromValid": "Tokyo"
+      },
+      "null": {
+        "kept": true,
+        "findIndex": 22,
+        "readFromInput": "Tokyo",
+        "readFromValid": "Tokyo"
+      },
+      "strings": {
+        "kept": false,
+        "findIndex": 21,
+        "readFromInput": "Beijing",
+        "readFromValid": "Tokyo"
+      },
+      "empty": {
+        "kept": false,
+        "findIndex": 21,
+        "readFromInput": "Beijing",
+        "readFromValid": "Tokyo"
+      },
+      "infinite": {
+        "kept": false,
+        "findIndex": 21,
+        "readFromInput": "Beijing",
+        "readFromValid": "Tokyo"
+      },
+      "latitude140": {
+        "kept": true,
+        "findIndex": 22,
+        "readFromInput": "Tokyo",
+        "readFromValid": "Tokyo"
+      },
+      "longitude540": {
+        "kept": true,
+        "findIndex": 22,
+        "readFromInput": "Tokyo",
+        "readFromValid": "Tokyo"
+      }
+    },
+    "radius": {
+      "nearestIs": "Tokyo",
+      "none": "Tokyo",
+      "zero": "Tokyo",
+      "fiveRadiansFromFarAway": "Dakar",
+      "fiveDegreesInRadiansFromFarAway": "undefined",
+      "fiveDegreesInRadiansNearTokyo": "Tokyo",
+      "nanCoordinates": "Tokyo",
+      "tokyoIndex": 21
+    },
+    "findAfterSmallerData": "throws TypeError: Cannot read properties of undefined (reading '0')",
+    "findAfterFreshInstance": "Stockholm",
+    "winding": {
+      "firstCellRing": "clockwise",
+      "cellShareOfSphere": 0.008,
+      "reversedShareOfSphere": 0.992,
+      "reversedContainsItsCity": false
+    }
+  }
+}
