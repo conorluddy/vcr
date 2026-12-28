@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>
+@font-face{font-family:"Reference Caveat";src:url(node_modules/tegaki/dist/fonts/caveat/caveat.ttf) format("truetype")}
+html,body{margin:0;background:transparent;overflow:hidden}
+.box{position:absolute;left:110px;top:260px;width:1060px;font-size:150px;line-height:200px;color:#1b2a49}
+#reference{font-family:"Reference Caveat";visibility:hidden}
+</style>
+<script type="importmap">{"imports":{"tegaki/core":"./node_modules/tegaki/dist/core/index.mjs","tegaki/shaper-harfbuzz":"./node_modules/tegaki/dist/shaper-harfbuzz/index.mjs","tegaki/fonts/caveat":"./node_modules/tegaki/dist/fonts/caveat/bundle.mjs","harfbuzzjs":"./node_modules/harfbuzzjs/dist/index.mjs"}}</script></head>
+<body><div class="box"><div id="title"></div></div><div class="box" id="reference"></div><script type="module">
+import { TegakiEngine, variationPlugin } from "tegaki/core";
+import harfbuzzShaper from "tegaki/shaper-harfbuzz";
+import caveat from "tegaki/fonts/caveat";
+
+const TEXT = "A river in winter", START = 0.2, WRITE = 3.2, DURATION = 4;
+const at = (progress) => ({ mode: "controlled", unit: "progress", value: Math.min(1, Math.max(0, progress)) });
+const base = { text: TEXT, font: caveat, time: at(0), seed: 0, quality: { clipText: 2 } };
+
+TegakiEngine.registerShaper(harfbuzzShaper);
+await Promise.all([TegakiEngine.preload(caveat), document.fonts.load('150px "Reference Caveat"', TEXT)]);
+const title = document.getElementById("title"), reference = document.getElementById("reference");
+const engine = new TegakiEngine(title, base);
+window.__scene = { duration: DURATION, seek(t) { engine.update({ time: at((t - START) / WRITE) }); } };
+
+// === Probes used only by capture.ts ===
+const pixels = (canvas) => { const d = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data; let hash = 2166136261, ink = 0; for (let i = 0; i < d.length; i += 1) { hash = Math.imul(hash ^ d[i], 16777619); if (i % 4 === 3) ink += d[i]; } return { hash: hash >>> 0, ink }; };
+const settle = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 0))));
+/** Draws once in a throwaway engine and reads its canvas. */
+async function drawOnce(options) {
+  const box = document.createElement("div"); box.className = "box"; box.style.visibility = "hidden"; const inner = document.createElement("div"); box.append(inner); document.body.append(box);
+  const other = new TegakiEngine(inner, { ...base, ...options }); await settle();
+  const read = { ...pixels(other.canvas), hasStrokes: other.timeline.entries.map((entry) => entry.hasGlyph) };
+  other.destroy(); box.remove(); return read;
+}
+window.__probe = {
+  duration: () => engine.duration,
+  async synchronous(t) { window.__scene.seek(t); const now = pixels(engine.canvas); await settle(); const later = pixels(engine.canvas); return now.hash === later.hash && now.ink > 0; },
+  letters() { // the browser's own letter boxes
+    reference.textContent = TEXT; const node = reference.firstChild;
+    return [...TEXT].map((char, index) => { const range = document.createRange(); range.setStart(node, index); range.setEnd(node, index + 1); const box = range.getBoundingClientRect(); return { char, index, left: box.left, right: box.right }; }).filter((letter) => letter.char !== " ");
+  },
+  metrics() { const c = document.createElement("canvas").getContext("2d"); c.font = '150px "Reference Caveat"'; const m = c.measureText("x"); return { baseline: 260 + 100 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2, xHeight: m.actualBoundingBoxAscent }; },
+  showReference(text, dx) { title.style.visibility = "hidden"; reference.style.visibility = "visible"; reference.style.transform = `translateX(${dx}px)`; reference.textContent = text; },
+  showTitle(options) { reference.style.visibility = "hidden"; title.style.visibility = "visible"; engine.update({ ...base, time: at(1), ...options }); },
+  /** Tags the dot of every "i" used here with the bundle's own "defer" priority. */
+  tagDots() { const font = structuredClone(caveat); for (const entry of engine.timeline.entries) if (entry.char === "i") font.glyphDataById[entry.glyphId].s[0].r = -1; engine.update({ font }); },
+  useDefaultClock() { reference.style.visibility = "hidden"; title.style.visibility = "visible"; engine.update({ time: null }); engine.restart(); },
+  unknownFamily() { try { engine.update({ font: "Inter" }); return "no error"; } catch (error) { return error.message; } },
+  async missingCharacter(text) { return { before: await drawOnce({ text, time: at(0.9) }), after: await drawOnce({ text, time: at(1) }) }; },
+  async seeds() { const draw = (seed) => drawOnce({ time: at(1), seed, plugins: [variationPlugin()] }); const [a, b, c] = [await draw(7), await draw(7), await draw(8)]; return { same_seed_same_ink: a.hash === b.hash, other_seed_differs: a.hash !== c.hash }; },
+  async noShaper() { TegakiEngine.registerShaper(null); engine.update({ ...base, time: at(1), shaper: false }); engine.update({ shaper: true }); await settle(); },
+  async showSvg(url) { title.style.visibility = reference.style.visibility = "hidden"; document.getElementById("svg")?.remove(); const holder = document.createElement("div"); holder.id = "svg"; holder.style.cssText = "position:absolute;left:110px;top:260px"; holder.innerHTML = await (await fetch(url)).text(); document.body.append(holder); await settle(); const svg = holder.querySelector("svg"); return { css: svg.getAnimations({ subtree: true }).length, smil: svg.querySelectorAll("animate,set").length }; },
+  seekSvg(t) { const svg = document.querySelector("#svg svg"); svg.pauseAnimations(); svg.setCurrentTime(t); for (const animation of svg.getAnimations({ subtree: true })) { animation.pause(); animation.currentTime = t * 1000; } },
+};
+</script></body></html>

@@ -1,0 +1,12 @@
+{
+  "name": "vcr-example-recast-crowd-bake",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "recast-navigation": "0.44.0"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5",
+    "tsx": "4.23.15"
+  }
+}

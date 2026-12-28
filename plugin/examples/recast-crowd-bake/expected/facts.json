@@ -1,0 +1,79 @@
+{
+  "agents": 12,
+  "frames": 721,
+  "framesExpected": 721,
+  "checks": {
+    "navmesh-area": "pass",
+    "arrive": "pass",
+    "outside-boxes": "pass",
+    "body-clearance": "pass",
+    "on-floor": "pass",
+    "keep-apart": "pass",
+    "route-solo": "fail",
+    "route-crowd": "pass",
+    "arrive-any-order": "fail",
+    "repeat": "pass",
+    "gap-safe": "pass"
+  },
+  "wrongInputs": {
+    "separationWeight 1 fails arrive": true,
+    "navmesh without boxes fails outside-boxes": true,
+    "navmesh without boxes fails body-clearance": true,
+    "default walkableRadius fails body-clearance": true,
+    "overlaid solo runs fail keep-apart": true
+  },
+  "resultChangesWith": {
+    "one 1/30 s step per frame": true,
+    "uneven steps with the same total": true,
+    "agents added in reverse order": true,
+    "interpolated mode, one call per frame": true,
+    "interpolated mode, uneven calls": true
+  },
+  "interpolatedPositionFrozenWhenElapsedIsWholeSteps": true,
+  "boxTopsAreWalkable": true,
+  "openGapsRoundedUpRadius": {
+    "cell 0.05": [
+      0.7,
+      0.8,
+      0.9,
+      1,
+      1.2
+    ],
+    "cell 0.1": [
+      0.8,
+      0.9,
+      1,
+      1.2
+    ],
+    "cell 0.2": [
+      1.2
+    ]
+  },
+  "openGapsDefaultRadius": {
+    "cell 0.1": [
+      0.4,
+      0.5,
+      0.7,
+      0.8,
+      0.9,
+      1,
+      1.2
+    ],
+    "cell 0.2": [
+      0.4,
+      0.5,
+      0.7,
+      0.8,
+      0.9,
+      1,
+      1.2
+    ]
+  },
+  "unreachableGoal": {
+    "requestAccepted": true,
+    "computePathSuccess": true,
+    "routeEndsShortOfGoal": true,
+    "stopsOnNearSide": true,
+    "offFloorRequestAccepted": false
+  }
+}

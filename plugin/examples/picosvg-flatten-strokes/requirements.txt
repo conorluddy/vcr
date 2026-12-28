@@ -1,0 +1,10 @@
+# Installed into output/venv by run.sh. picosvg is the tool under test; its three dependencies are pinned too.
+picosvg==0.23.0
+skia-pathops==0.9.2
+lxml==6.2.1
+absl-py==2.5.1
+# Checkers only: resvg 0.51.0 rasteriser, path areas, pixel arithmetic, contact sheet.
+resvg_py==0.6.0
+fonttools==4.68.0
+numpy==2.5.5
+pillow==13.0.0

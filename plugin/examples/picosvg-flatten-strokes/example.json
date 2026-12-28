@@ -1,0 +1,8 @@
+{
+  "id": "picosvg-flatten-strokes",
+  "title": "Stroked SVG artwork flattened to filled paths with picosvg",
+  "summary": "picosvg turns strokes, dashes, clips, transforms and use into filled paths that match the source in resvg and match area formulas; translucent stroked shapes change and masks, filters and markers can vanish silently.",
+  "status": "not-validated",
+  "tools": ["picosvg"],
+  "run": "./run.sh"
+}
