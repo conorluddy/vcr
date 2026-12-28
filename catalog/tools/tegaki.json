@@ -12,16 +12,29 @@
     "text-rendering"
   ],
   "notes": [
-    "2026-12-19: the CLI emits CSS-animated SVG only, which is not seekable as a file; frame capture would use the renderer in controlled time. Fonts beyond the bundled ones need a bundle made in the web studio; scripting that step is unverified."
+    "2026-12-19: the CLI emits CSS-animated SVG only, which is not seekable as a file; frame capture would use the renderer in controlled time. Fonts beyond the bundled ones need a bundle made in the web studio; scripting that step is unverified.",
+    "2026-12-28: corrects the note above. CLI SVGs are seekable when placed inline in a page: once is SMIL (pauseAnimations, setCurrentTime) and loop is CSS keyframes (Web Animations API). Inside an <img> is untested.",
+    "2026-12-28: register the harfbuzz shaper (peer dependency harfbuzzjs) for Caveat; without it the finished title does not match the font. Caveat writes the dot of i before its stem, because no glyph is tagged for deferral; ems-allure, italianno and tillana write the stem first.",
+    "2026-12-28: the library plays on the page clock unless time is controlled, and seed \"random\" uses Math.random. The npm package bundles HarfBuzz as WASM for its CLI without shipping HarfBuzz's MIT notice."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-28",
+        "hostname": "vm",
+        "version": "1.1.0",
+        "command": "examples/tegaki-write-on/run.sh",
+        "result": "60 frames, shuffled equals sequential; first frame empty; no pixel lost alpha; 14 letters in reading order; finished frame overlaps Chromium's text 0.939 (1 px shift: 0.835). Failed: 3 of 3 i-dots drawn before their stems, not after the word. Inline CLI SVGs seek exactly.",
+        "example": "examples/tegaki-write-on",
+        "scope": "One Latin line in Caveat with HarfBuzz shaper, Chromium 159.0.8154.112, Linux x86_64; not macOS, wrapping, other scripts, adapters or studio. Failed: i-dot order."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-28",
   "source": "prospects/inbox/2026-12-13-discovery.md",
   "summary": "Turns text set in a font into stroke-by-stroke handwriting animation, through a JS renderer (React, Svelte, Vue, Solid, plain core) or an SVG-only CLI. A controlled time mode makes a frame seekable by time, and a fixed default seed keeps strokes the same between processes.",
   "use_when": [
@@ -37,9 +50,9 @@
     "harfbuzz",
     "playwright"
   ],
-  "license": "MIT",
+  "license": "MIT; bundled fonts OFL-1.1, Hershey Script under its own terms",
   "install": {
-    "macos": "pnpm add tegaki (CLI via npx tegaki)",
+    "macos": "pnpm add tegaki harfbuzzjs (CLI via npx tegaki)",
     "check_command": "npx tegaki --help"
   },
   "assessment": {
@@ -55,5 +68,9 @@
       "https://registry.npmjs.org/tegaki",
       "https://github.com/gkurt/tegaki/blob/main/AGENTS.md"
     ]
-  }
+  },
+  "examples": [
+    "tegaki-write-on"
+  ],
+  "skill": "skills/tegaki/SKILL.md"
 }

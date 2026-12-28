@@ -1,0 +1,16 @@
+{
+  "name": "@vcr/example-tegaki-write-on",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "harfbuzzjs": "1.6.4",
+    "tegaki": "1.1.0"
+  },
+  "devDependencies": {
+    "@vcr/capture": "workspace:*",
+    "playwright": "1.64.1",
+    "sharp": "0.35.5",
+    "tsx": "4.23.15"
+  }
+}
