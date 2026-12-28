@@ -1,0 +1,227 @@
+{
+  "jsfxr": "1.4.1",
+  "sounds": {
+    "tick": {
+      "samples": 3252,
+      "format": true,
+      "length": true,
+      "pitch": true,
+      "shape": true,
+      "peak": true,
+      "clean": true
+    },
+    "confirm": {
+      "samples": 21251,
+      "format": true,
+      "length": true,
+      "pitch": true,
+      "shape": true,
+      "peak": true,
+      "clean": true
+    },
+    "soft": {
+      "samples": 28251,
+      "format": true,
+      "length": true,
+      "pitch": true,
+      "shape": true,
+      "peak": true,
+      "clean": true
+    },
+    "buzz": {
+      "samples": 20002,
+      "format": true,
+      "length": true,
+      "pitch": true,
+      "shape": true,
+      "peak": true,
+      "clean": true
+    },
+    "ping": {
+      "samples": 29002,
+      "format": true,
+      "length": true,
+      "pitch": true,
+      "shape": true,
+      "peak": true,
+      "clean": true
+    },
+    "hiss": {
+      "samples": 58001,
+      "format": true,
+      "length": true,
+      "shape": true,
+      "peak": false,
+      "clean": true
+    },
+    "swell": {
+      "samples": 29002,
+      "format": true,
+      "length": true,
+      "pitch": true,
+      "shape": true,
+      "peak": true,
+      "envelope": true,
+      "clean": true
+    }
+  },
+  "known_fail": [
+    "hiss.peak"
+  ],
+  "wrong_input": {
+    "pitch_parameter_off_by_0_003": {
+      "rejected": true,
+      "failed": [
+        "pitch",
+        "shape"
+      ]
+    },
+    "sustain_off_by_0_01": {
+      "rejected": true,
+      "failed": [
+        "length"
+      ]
+    },
+    "triangle_for_saw": {
+      "rejected": true,
+      "failed": [
+        "shape"
+      ]
+    },
+    "noise_pitch_off_by_0_02": {
+      "rejected": true,
+      "failed": [
+        "shape",
+        "peak"
+      ]
+    },
+    "rendered_at_48000": {
+      "rejected": true,
+      "failed": [
+        "format",
+        "pitch",
+        "shape",
+        "peak",
+        "clean"
+      ]
+    }
+  },
+  "random": {
+    "files_identical_across_processes": true,
+    "unseeded_noise_repeats": false,
+    "unseeded_square_repeats": true,
+    "seeded_noise_repeats": true,
+    "other_seed_same_noise": false,
+    "random_restored": true,
+    "random_restored_after_throw": true,
+    "preset_repeats_unseeded": false,
+    "preset_repeats_seeded": true
+  },
+  "rates": {
+    "bits_16": {
+      "codec": "pcm_s16le",
+      "rate": 44100,
+      "pitch_ok": true,
+      "length_ok": true,
+      "every_sample_full_scale": false
+    },
+    "bits_8": {
+      "codec": "pcm_u8",
+      "rate": 44100,
+      "pitch_ok": true,
+      "length_ok": true,
+      "every_sample_full_scale": false
+    },
+    "hz_22050": {
+      "codec": "pcm_s16le",
+      "rate": 22050,
+      "pitch_ok": true,
+      "length_ok": true,
+      "every_sample_full_scale": false
+    },
+    "hz_11025": {
+      "codec": "pcm_s16le",
+      "rate": 11025,
+      "pitch_ok": true,
+      "length_ok": true,
+      "every_sample_full_scale": false
+    },
+    "hz_48000": {
+      "codec": "pcm_s16le",
+      "rate": 48000,
+      "pitch_ok": false,
+      "length_ok": false,
+      "every_sample_full_scale": true
+    },
+    "hz_32000": {
+      "codec": "pcm_s16le",
+      "rate": 32000,
+      "pitch_ok": false,
+      "length_ok": false,
+      "every_sample_full_scale": false
+    },
+    "ffmpeg_resampled_48000": {
+      "codec": "pcm_s16le",
+      "rate": 48000,
+      "pitch_ok": true,
+      "length_ok": true,
+      "every_sample_full_scale": false
+    }
+  },
+  "levels": {
+    "default_params_volume": 0.5,
+    "default_params_bits": 8,
+    "sine_at_default_volume_clips": true,
+    "evened_peak_within_0_1_db": true,
+    "tick_integrated_loudness_unmeasurable": true
+  },
+  "traps": {
+    "zero_sustain_8bit_starts_full_scale": true,
+    "zero_decay_8bit_ends_full_scale": true,
+    "zero_sustain_16bit_peak_is_full_scale": false,
+    "limit_above_start_samples": 0,
+    "limit_mid_sound_cuts_early_and_ends_loud": true,
+    "low_pass_closed_is_silent": true,
+    "missing_volume_is_silent": true,
+    "missing_decay": "never returned",
+    "complete_object": "returned",
+    "bad_waveform_name": {
+      "threw": "ERROR: Bad wave type: NaN",
+      "is_error_object": false
+    },
+    "same_effect_same_pitch_twice": false,
+    "narrow_pulse_dc_over_a_tenth_of_peak": true,
+    "high_pass_brings_dc_under_a_twentieth": true,
+    "base58_string": {
+      "codec": "pcm_u8",
+      "clips": true,
+      "keeps_volume": false
+    },
+    "to_buffer_16bit": {
+      "is_array": true,
+      "entries_per_sample": 2,
+      "has_riff_header": false
+    },
+    "tone_preset_ends_full_scale": "40 of 40"
+  },
+  "cli": {
+    "json_on_stdin_equals_library": true,
+    "noise_repeats": false,
+    "json_without_format_fields": {
+      "exit": 0,
+      "codec": "pcm_u8"
+    },
+    "name_without_wav": {
+      "exit": 1
+    },
+    "base58": {
+      "codec": "pcm_u8",
+      "rate": 44100,
+      "length_ok": true,
+      "pitch_ok": true
+    },
+    "truncated_base58": {
+      "exit": 1
+    }
+  }
+}
