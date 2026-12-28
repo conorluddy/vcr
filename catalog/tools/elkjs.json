@@ -10,16 +10,27 @@
     "diagram-generation"
   ],
   "notes": [
-    "2026-12-19: layout stability between runs and versions is unverified; a layout that shifts when one node is added would make animated transitions jump. The Node worker path needs the separate web-worker package."
+    "2026-12-19: layout stability between runs and versions is unverified; a layout that shifts when one node is added would make animated transitions jump. The Node worker path needs the separate web-worker package.",
+    "2026-12-28: tested in examples/elkjs-ports-layout. Repeat runs give the same coordinates, but not the same JSON: a `$H` counter grows with each call. Adding one node moves existing nodes under every setting tried; feeding previous positions to the INTERACTIVE strategies caused the fewest swaps (6 of 60 graphs, against 36 in-column and 19 between-column by default). Stability between versions is still untested."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-28",
+        "hostname": "vm",
+        "version": "0.12.2",
+        "command": "examples/elkjs-ports-layout/run.sh",
+        "result": "Pipeline graph (13 nodes, 23 ports, 12 routes) and 60 random nested graphs (773 routes): 0 failures of overlap, containment, port side, route ends, axis alignment or node crossing; 4 of 4 wrong inputs caught. KNOWN FAIL: repeat JSON differs by a `$H` counter (coordinates identical over 11 runs); forced model order swapped nodes in 7 of 60 graphs, 0 with the greedy switch off. Adding a node: median jump 71 px default, 30 px best.",
+        "example": "examples/elkjs-ports-layout",
+        "scope": "Layered orthogonal coordinates for nested graphs with ports, Node 22, Linux x86_64. Known fails: raw JSON repeat, forced order. Not labels, workers, other algorithms, macOS or motion."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-28",
   "source": "prospects/inbox/2026-12-13-discovery.md",
   "summary": "Eclipse Layout Kernel compiled to JavaScript: takes a JSON graph of nodes, ports and edges and returns positions and edge routes, leaving drawing to the caller. Handles ports and nested nodes, which DOT layouts do poorly.",
   "use_when": [
@@ -52,5 +63,9 @@
       "https://github.com/kieler/elkjs",
       "https://registry.npmjs.org/elkjs"
     ]
-  }
+  },
+  "skill": "skills/elkjs/SKILL.md",
+  "examples": [
+    "elkjs-ports-layout"
+  ]
 }

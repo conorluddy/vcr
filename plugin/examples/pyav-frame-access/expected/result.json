@@ -1,0 +1,48 @@
+{
+  "version": "19.1.0",
+  "stream": {
+    "codec_name": "h264",
+    "width": 320,
+    "height": 180,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30000/1001",
+    "avg_frame_rate": "30000/1001",
+    "nb_read_frames": "100",
+    "color_space": "bt709",
+    "color_transfer": "bt709",
+    "color_primaries": "bt709",
+    "color_range": "tv"
+  },
+  "moov_before_mdat": true,
+  "timestamps_exact": true,
+  "keyframes": [
+    0,
+    48,
+    96
+  ],
+  "has_b_frames": true,
+  "shuffled_fetch_correct": 100,
+  "same_bytes_as_system_ffmpeg": 100,
+  "system_ffmpeg_numbers_correct": 100,
+  "naive_seek_wrong": 97,
+  "naive_seek_returns_previous_keyframe": true,
+  "unflushed_loses_tail": true,
+  "colour_planes_match_bt709": true,
+  "colour_rgb_within_4": true,
+  "default_conversion_ignores_bt709_tags": true,
+  "dropped_frame_wrong_numbers": true,
+  "float_rate_rejected": true,
+  "bundled_ffmpeg": {
+    "ffmpeg": "9.1",
+    "reports_itself_as": "LGPL version 3 or later",
+    "enable_gpl_flag": false,
+    "ships": [
+      "libx264",
+      "libx265"
+    ],
+    "licence_files_in_wheel": [
+      "AUTHORS.rst",
+      "LICENSE.txt"
+    ]
+  }
+}

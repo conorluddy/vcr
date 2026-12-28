@@ -5192,16 +5192,27 @@
         "diagram-generation"
       ],
       "notes": [
-        "2026-12-19: layout stability between runs and versions is unverified; a layout that shifts when one node is added would make animated transitions jump. The Node worker path needs the separate web-worker package."
+        "2026-12-19: layout stability between runs and versions is unverified; a layout that shifts when one node is added would make animated transitions jump. The Node worker path needs the separate web-worker package.",
+        "2026-12-28: tested in examples/elkjs-ports-layout. Repeat runs give the same coordinates, but not the same JSON: a `$H` counter grows with each call. Adding one node moves existing nodes under every setting tried; feeding previous positions to the INTERACTIVE strategies caused the fewest swaps (6 of 60 graphs, against 36 in-column and 19 between-column by default). Stability between versions is still untested."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "0.12.2",
+            "command": "examples/elkjs-ports-layout/run.sh",
+            "result": "Pipeline graph (13 nodes, 23 ports, 12 routes) and 60 random nested graphs (773 routes): 0 failures of overlap, containment, port side, route ends, axis alignment or node crossing; 4 of 4 wrong inputs caught. KNOWN FAIL: repeat JSON differs by a `$H` counter (coordinates identical over 11 runs); forced model order swapped nodes in 7 of 60 graphs, 0 with the greedy switch off. Adding a node: median jump 71 px default, 30 px best.",
+            "example": "examples/elkjs-ports-layout",
+            "scope": "Layered orthogonal coordinates for nested graphs with ports, Node 22, Linux x86_64. Known fails: raw JSON repeat, forced order. Not labels, workers, other algorithms, macOS or motion."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-13-discovery.md",
       "summary": "Eclipse Layout Kernel compiled to JavaScript: takes a JSON graph of nodes, ports and edges and returns positions and edge routes, leaving drawing to the caller. Handles ports and nested nodes, which DOT layouts do poorly.",
       "use_when": [
@@ -5234,7 +5245,11 @@
           "https://github.com/kieler/elkjs",
           "https://registry.npmjs.org/elkjs"
         ]
-      }
+      },
+      "skill": "skills/elkjs/SKILL.md",
+      "examples": [
+        "elkjs-ports-layout"
+      ]
     },
     {
       "id": "essentia",
@@ -8526,16 +8541,29 @@
         "math-utilities"
       ],
       "notes": [
-        "2026-12-19: GitHub API was unreachable; tag v4.5.0 confirmed with git ls-remote."
+        "2026-12-19: GitHub API was unreachable; tag v4.5.0 confirmed with git ls-remote.",
+        "2026-12-28: axis order is a silent trap: latLngToCell takes lat, lng, but GeoJSON output and input are lng, lat. Swapped values are accepted without an error, even a latitude of -140.",
+        "2026-12-28: cellToBoundary(cell, true) is counterclockwise; reverse each ring for d3-geo, which otherwise reads it as the whole globe minus the cell.",
+        "2026-12-28: 'stable multi-resolution cells' holds for ids, not outlines: children do not tile their parent. In the fixture 204 of 3,000 points rolled up to a parent whose outline does not contain them."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "4.5.0",
+            "command": "examples/h3-js-hex-aggregation/run.sh",
+            "result": "Node 22.24.0: 5,000 of 5,000 points inside their own cell and no neighbour by d3.geoContains; d3 recount matches 287 cells; 5,882 res 2 areas within 1.1e-12 of d3.geoArea; 315-cell fill equals centre-in-polygon; two processes byte-identical; swapped lat/lng rejected (0 of 3,000 inside); map inspected.",
+            "example": "examples/h3-js-hex-aggregation",
+            "scope": "Point tallies, boundaries, areas and polygon fill at res 2 to 4 in Node, drawn as SVG with d3-geo, Linux x86_64; not macOS, a browser, deck.gl or three-globe layers, compaction or speed."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-15-discovery.md",
       "summary": "JavaScript build of Uber's H3 hexagonal global grid for Node and the browser: lat/lon to cell, cell to boundary, polygon fill, rings and resolution changes. Pure functions, so hex aggregations are repeatable inputs for deck-gl H3 layers or a three-globe scene.",
       "use_when": [
@@ -8571,7 +8599,11 @@
           "https://raw.githubusercontent.com/uber/h3-js/master/LICENSE",
           "https://github.com/uber/h3-js"
         ]
-      }
+      },
+      "examples": [
+        "h3-js-hex-aggregation"
+      ],
+      "skill": "skills/h3-js/SKILL.md"
     },
     {
       "id": "halftone-converter",
@@ -8729,16 +8761,30 @@
         "typography"
       ],
       "notes": [
-        "2026-12-19: shaping determinism for a pinned font and wasm build is expected but unverified."
+        "2026-12-19: shaping determinism for a pinned font and wasm build is expected but unverified.",
+        "2026-12-28: determinism confirmed for 1.6.4 in Node: 50 repeats and a second process gave identical output.",
+        "2026-12-28: WOFF2 bytes load without an error but give a face with 0 characters; decompress to TTF or OTF first. @fontsource ships WOFF2 only.",
+        "2026-12-28: guessSegmentProperties sets Arabic-Indic digits right-to-left, so a number inside Arabic comes out reversed unless the caller splits the runs and sets direction.",
+        "2026-12-28: the old check command failed because the package does not export package.json; the command now reads the file."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "1.6.4",
+            "command": "examples/harfbuzzjs-complex-shaping/run.sh",
+            "result": "4 strings: glyph placement and width equal fontkit 3.1.1; width within 0.02 px of Chromium at 1000 px; outlines differ on 0 to 0.73% of ink pixels, against 80 to 92% unshaped. 50 repeats and a second process identical.",
+            "example": "examples/harfbuzzjs-complex-shaping",
+            "scope": "Arabic, Devanagari and Latin in three static fonts, Node 22, Linux x86_64; checked in Chromium 159.0.8154.112. Not bidi, fallback, variable fonts, browser build or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-06-discovery.md",
       "summary": "Official WebAssembly build of HarfBuzz for Node and the browser: load a font, shape a buffer, read glyph ids, advances, offsets and outlines. It gives correct complex-script shaping inside a canvas, SVG or WebGL scene without spawning hb-shape.",
       "use_when": [
@@ -8758,7 +8804,7 @@
       "license": "MIT (npm); upstream HarfBuzz Old MIT",
       "install": {
         "macos": "pnpm add harfbuzzjs",
-        "check_command": "node -e \"console.log(require('harfbuzzjs/package.json').version)\""
+        "check_command": "node -p \"JSON.parse(require('fs').readFileSync('node_modules/harfbuzzjs/package.json')).version\""
       },
       "assessment": {
         "date": "2026-12-19",
@@ -8773,7 +8819,11 @@
           "https://raw.githubusercontent.com/harfbuzz/harfbuzzjs/main/README.md",
           "https://registry.npmjs.org/harfbuzzjs"
         ]
-      }
+      },
+      "examples": [
+        "harfbuzzjs-complex-shaping"
+      ],
+      "skill": "skills/harfbuzzjs/SKILL.md"
     },
     {
       "id": "hdrify",
@@ -9707,16 +9757,29 @@
         "typography"
       ],
       "notes": [
-        "2026-12-19: renders asynchronously; whether output matches native libass pixel for pixel, or across GPUs, is unverified. Needs OffscreenCanvas, Web Workers and WASM. Redistributing the LGPL parts needs review."
+        "2026-12-19: renders asynchronously; whether output matches native libass pixel for pixel, or across GPUs, is unverified. Needs OffscreenCanvas, Web Workers and WASM. Redistributing the LGPL parts needs review.",
+        "2026-12-28: fixture run. manualRender's promise means the worker has drawn, not that the page shows it: the first caption after load was captured blank until the scene did a warm-up draw. A manualRender made while another runs resolves before its frame is drawn. @vcr/capture's captureFrames (and vcr capture) do not await seek, so capture needs its own loop.",
+        "2026-12-28: ink boxes equal native libass 0.17.1 but pixels do not (up to 8 of 255 on edges). Runs single-threaded without isolation headers. Worker needs a bundler (esbuild).",
+        "2026-12-28: the package ships only an MIT LICENSE file; the WASM's LGPL/FTL terms are named only in package.json. It also imports rvfc-polyfill 1.0.8, which is GPL-3.0, so review licences before publishing a bundle. Rendered frames are unaffected."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "2.5.41",
+            "command": "examples/jassub-seeked-captions/run.sh",
+            "result": "77 of 77 frames showed the cues the script gives; rectangle at x 420-520, y 200-250; \\move centre exact in 20 frames; fade alpha within 0.5 of 255; ink boxes equal native libass 0.17.1 (edge coverage differs by up to 8 of 255); no ink with the font withheld; 75 shuffled frames equal sequential. Unawaited capture on a slowed worker showed the old caption.",
+            "example": "examples/jassub-seeked-captions",
+            "scope": "One Latin ASS track, no borders, blur or karaoke, own await loop, single-threaded, Chromium 159.0.8154.112, Linux x86_64. Not macOS, captureFrames, video, other fonts or browsers."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-16-discovery.md",
       "summary": "libass compiled to WASM, running in a web worker and drawing ASS/SSA subtitles to a canvas. `manualRender({ mediaTime, width, height })` draws the track at a caller-chosen time, so a browser scene can show styled ASS captions on its own canvas with the libass engine.",
       "use_when": [
@@ -9732,7 +9795,7 @@
         "pysubs2",
         "playwright"
       ],
-      "license": "MIT (wrapper, GitHub LICENSE); npm declares LGPL-2.1-or-later AND (FTL OR GPL-2.0-or-later) AND MIT, ISC, Zlib, BSL-1.0 and others for the bundled WASM",
+      "license": "MIT (wrapper, shipped LICENSE); package.json declares LGPL-2.1-or-later AND (FTL OR GPL-2.0-or-later) AND MIT, ISC, Zlib, BSL-1.0 and others for the bundled WASM; runtime dependency rvfc-polyfill is GPL-3.0",
       "install": {
         "macos": "pnpm add jassub",
         "check_command": "node -e \"require.resolve('jassub')\""
@@ -9750,7 +9813,11 @@
           "https://raw.githubusercontent.com/ThaUnknown/jassub/HEAD/README.md",
           "https://raw.githubusercontent.com/ThaUnknown/jassub/HEAD/LICENSE"
         ]
-      }
+      },
+      "skill": "skills/jassub/SKILL.md",
+      "examples": [
+        "jassub-seeked-captions"
+      ]
     },
     {
       "id": "jimp",
@@ -18886,16 +18953,28 @@
       ],
       "notes": [
         "2026-12-19: triaged from documentation only; nothing installed or run.",
-        "2026-12-19: lead said 19.0.2 (2026-10-21); PyPI now shows 19.1.0 (2026-12-12). The wheel's FFmpeg differs from Homebrew's, so encoder availability can differ; the bundled FFmpeg licence (LGPL or GPL) is unverified."
+        "2026-12-19: lead said 19.0.2 (2026-10-21); PyPI now shows 19.1.0 (2026-12-12). The wheel's FFmpeg differs from Homebrew's, so encoder availability can differ; the bundled FFmpeg licence (LGPL or GPL) is unverified.",
+        "2026-12-28: correction, licence checked in the Linux x86_64 wheel (FFmpeg 9.1). libavcodec reports \"LGPL version 3 or later\" without --enable-gpl, but the wheel ships and enables libx264 and libx265, both GPL; pyav-ffmpeg patches FFmpeg's configure to allow it. No licence texts for the bundled libraries are included. Review before redistributing the wheel.",
+        "2026-12-28: traps shown by the fixture: seek() lands on the previous keyframe, so decode forward to the target pts; skipping the final encode() flush silently drops tail frames; RGB to yuv420p defaults to the BT.601 matrix even when the stream is tagged BT.709."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "19.1.0",
+            "command": "examples/pyav-frame-access/run.sh",
+            "result": "100 NumPy frames encoded at 30000/1001 with exact timestamps; 100/100 shuffled fetches correct and byte-identical to system ffmpeg 6.1.1. Naive seek wrong 97/100; no flush kept 59/100; explicit BT.709 conversion within 0.44 code values, the default (BT.601) up to 40 off in RGB. Clip missing frame 40 failed for 60 frames as intended.",
+            "example": "examples/pyav-frame-access",
+            "scope": "libx264 yuv420p MP4 encode and exact frame access, closed GOP 48 with B-frames, PyAV 19.1.0 wheel, Python 3.13, Linux x86_64. Not audio, filters, alpha, other codecs or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-11-28-discovery.md",
       "summary": "Python bindings to FFmpeg's libraries that decode and encode in-process, giving frames as NumPy arrays with exact timestamps; wheels bundle their own FFmpeg. It is the Python counterpart of node-av, avoiding shell-outs and pipes.",
       "use_when": [
@@ -18911,7 +18990,7 @@
         "typed-ffmpeg",
         "node-av"
       ],
-      "license": "BSD-3-Clause (bindings); bundled FFmpeg in wheels has its own licence, unverified",
+      "license": "BSD-3-Clause (bindings); wheel bundles FFmpeg 9.1, self-reported LGPL-3.0-or-later, plus GPL libx264 and libx265",
       "install": {
         "macos": "pip install av in a Python 3.12+ venv (macOS arm64 wheels on PyPI)",
         "check_command": "python -c \"import av; print(av.__version__)\""
@@ -18928,7 +19007,11 @@
           "https://github.com/PyAV-Org/PyAV",
           "https://pypi.org/pypi/av/json"
         ]
-      }
+      },
+      "examples": [
+        "pyav-frame-access"
+      ],
+      "skill": "skills/pyav/SKILL.md"
     },
     {
       "id": "pygfx",
@@ -21436,16 +21519,29 @@
         "2026-12-25: the 0.23 source uses the Matplotlib backend when Matplotlib is importable and native SVG otherwise, so the default varies by machine; call schemdraw.use(\"svg\") to pin SVG, which saves SVG only. SVG label metrics without the svgmath extra are unverified.",
         "2026-12-25: Drawing defaults to show=True, which opens the result in a desktop viewer; pass show=False for unattended runs.",
         "2026-12-25: the documentation site was unreachable; the README and the 0.23 source package were read instead.",
-        "2026-12-25: the canvas is fitted to the current contents, so an element-by-element build changes size at each step; reuse the final drawing's viewBox, or reveal elements inside the finished SVG."
+        "2026-12-25: the canvas is fitted to the current contents, so an element-by-element build changes size at each step; reuse the final drawing's viewBox, or reveal elements inside the finished SVG.",
+        "2026-12-28: tested with 0.23. With Matplotlib installed, an unpinned script drew through it; schemdraw.use(\"svg\") gave the same bytes with and without it. show=False opened no viewer.",
+        "2026-12-28: SVG label widths are estimated per character. Ordinary labels fitted, but runs of w, @ or W at the edge overflowed the viewBox by 4 to 11 units. The default font is written as \"sans\", not a CSS generic name, so set a font and embed it.",
+        "2026-12-28: SVG nodes carry no ids and labels are written after lines, so a reveal inside the finished SVG must work out each node's step; the example does this."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "0.23",
+            "command": "examples/schemdraw-circuit-build/run.sh",
+            "result": "Independent SVG reader recovered 5 symbols and all 4 hand-typed nets; loop closed; R1 moved 1.8 units failed as it should. 5 labels matched; bytes repeated. 9 viewBoxes in 13 steps moved the source up to 582 px; 0 px with the final viewBox, frames identical to an in-SVG reveal. 3 of 11 wide probe labels overflowed by over 2 units.",
+            "example": "examples/schemdraw-circuit-build",
+            "scope": "One RC and op-amp circuit, SVG backend, 13-step reveal in Chromium 159.0.8154.112, Linux x86_64. Not timing diagrams, logic, flowcharts, svgmath text, other renderers or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-20-discovery.md",
       "summary": "Python package that draws circuit schematics by placing elements one after another in code, and also makes digital timing diagrams, state machines and flowcharts. It writes SVG natively, or other formats through Matplotlib. Because placement is sequential code, a circuit can be redrawn with one more element per step.",
       "use_when": [
@@ -21479,7 +21575,11 @@
           "https://raw.githubusercontent.com/cdelker/schemdraw/HEAD/LICENSE.txt",
           "https://pypi.org/pypi/schemdraw/json"
         ]
-      }
+      },
+      "examples": [
+        "schemdraw-circuit-build"
+      ],
+      "skill": "skills/schemdraw/SKILL.md"
     },
     {
       "id": "scrcpy",

@@ -1,0 +1,12 @@
+{
+  "name": "vcr-example-elkjs-ports-layout",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "elkjs": "0.12.2"
+  },
+  "devDependencies": {
+    "sharp": "0.35.3",
+    "tsx": "4.23.15"
+  }
+}

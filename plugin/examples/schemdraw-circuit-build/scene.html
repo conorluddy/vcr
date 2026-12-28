@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>
+html,body{margin:0;overflow:hidden;background:#fff}
+#stage,#stage>svg,#stage>img{position:absolute;left:0;top:0;width:1280px;height:720px}
+</style></head><body><div id="stage"></div><script type="module">
+const stage = document.getElementById("stage");
+const load = async (path) => (await fetch(path)).text();
+// `show` swaps in any other SVG so capture.ts can compare it with the reveal in the same frame.
+window.__show = async (path, asImage) => {
+  stage.innerHTML = asImage ? `<img src="${path}">` : await load(path);
+  if (asImage) await stage.firstChild.decode();
+  await document.fonts.ready;
+  const source = stage.querySelector("circle");
+  if (!source) return null;
+  const box = source.getBoundingClientRect();
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2, width: box.width };
+};
+// Ink beyond the viewBox, per side, in SVG units: redraw with a wide border and scan the pixels.
+window.__overflow = async (path) => {
+  const markup = await load(path), border = 60, scale = 4;
+  const [x, y, w, h] = markup.match(/viewBox="([^"]+)"/)[1].split(" ").map(Number);
+  const wide = [w + 2 * border, h + 2 * border];
+  const grown = markup.replace(/viewBox="[^"]+"/, `viewBox="${x - border} ${y - border} ${wide.join(" ")}"`)
+    .replace(/ width="[^"]+"/, ` width="${wide[0] * scale}"`).replace(/ height="[^"]+"/, ` height="${wide[1] * scale}"`);
+  const image = new Image();
+  image.src = URL.createObjectURL(new Blob([grown], { type: "image/svg+xml" }));
+  await image.decode();
+  const canvas = Object.assign(document.createElement("canvas"), { width: Math.ceil(wide[0] * scale), height: Math.ceil(wide[1] * scale) });
+  const context = canvas.getContext("2d");
+  context.drawImage(image, 0, 0);
+  const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+  let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
+  for (let i = 3, n = 0; i < data.length; i += 4, n++) if (data[i] > 64) {
+    const px = n % canvas.width, py = Math.floor(n / canvas.width);
+    left = Math.min(left, px); right = Math.max(right, px + 1); top = Math.min(top, py); bottom = Math.max(bottom, py + 1);
+  }
+  const past = (value) => Math.max(0, Math.round(value * 100) / 100);
+  return { left: past(border - left / scale), top: past(border - top / scale), right: past(right / scale - border - w), bottom: past(bottom / scale - border - h) };
+};
+const tagged = await load("output/circuit-tagged.svg");
+stage.innerHTML = tagged;
+const parts = [...stage.querySelectorAll("[data-step]")];
+await document.fonts.load('14px "VCR Inter"', "1.6 kΩ");
+await document.fonts.ready;
+window.__scene = { duration: 13 / 4, seek(t) {
+  const step = Math.floor(t * 4 + 1e-6);
+  for (const part of parts) part.style.visibility = Number(part.dataset.step) <= step ? "visible" : "hidden";
+} };
+</script></body></html>

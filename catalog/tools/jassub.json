@@ -11,16 +11,29 @@
     "typography"
   ],
   "notes": [
-    "2026-12-19: renders asynchronously; whether output matches native libass pixel for pixel, or across GPUs, is unverified. Needs OffscreenCanvas, Web Workers and WASM. Redistributing the LGPL parts needs review."
+    "2026-12-19: renders asynchronously; whether output matches native libass pixel for pixel, or across GPUs, is unverified. Needs OffscreenCanvas, Web Workers and WASM. Redistributing the LGPL parts needs review.",
+    "2026-12-28: fixture run. manualRender's promise means the worker has drawn, not that the page shows it: the first caption after load was captured blank until the scene did a warm-up draw. A manualRender made while another runs resolves before its frame is drawn. @vcr/capture's captureFrames (and vcr capture) do not await seek, so capture needs its own loop.",
+    "2026-12-28: ink boxes equal native libass 0.17.1 but pixels do not (up to 8 of 255 on edges). Runs single-threaded without isolation headers. Worker needs a bundler (esbuild).",
+    "2026-12-28: the package ships only an MIT LICENSE file; the WASM's LGPL/FTL terms are named only in package.json. It also imports rvfc-polyfill 1.0.8, which is GPL-3.0, so review licences before publishing a bundle. Rendered frames are unaffected."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-28",
+        "hostname": "vm",
+        "version": "2.5.41",
+        "command": "examples/jassub-seeked-captions/run.sh",
+        "result": "77 of 77 frames showed the cues the script gives; rectangle at x 420-520, y 200-250; \\move centre exact in 20 frames; fade alpha within 0.5 of 255; ink boxes equal native libass 0.17.1 (edge coverage differs by up to 8 of 255); no ink with the font withheld; 75 shuffled frames equal sequential. Unawaited capture on a slowed worker showed the old caption.",
+        "example": "examples/jassub-seeked-captions",
+        "scope": "One Latin ASS track, no borders, blur or karaoke, own await loop, single-threaded, Chromium 159.0.8154.112, Linux x86_64. Not macOS, captureFrames, video, other fonts or browsers."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-28",
   "source": "prospects/inbox/2026-12-16-discovery.md",
   "summary": "libass compiled to WASM, running in a web worker and drawing ASS/SSA subtitles to a canvas. `manualRender({ mediaTime, width, height })` draws the track at a caller-chosen time, so a browser scene can show styled ASS captions on its own canvas with the libass engine.",
   "use_when": [
@@ -36,7 +49,7 @@
     "pysubs2",
     "playwright"
   ],
-  "license": "MIT (wrapper, GitHub LICENSE); npm declares LGPL-2.1-or-later AND (FTL OR GPL-2.0-or-later) AND MIT, ISC, Zlib, BSL-1.0 and others for the bundled WASM",
+  "license": "MIT (wrapper, shipped LICENSE); package.json declares LGPL-2.1-or-later AND (FTL OR GPL-2.0-or-later) AND MIT, ISC, Zlib, BSL-1.0 and others for the bundled WASM; runtime dependency rvfc-polyfill is GPL-3.0",
   "install": {
     "macos": "pnpm add jassub",
     "check_command": "node -e \"require.resolve('jassub')\""
@@ -54,5 +67,9 @@
       "https://raw.githubusercontent.com/ThaUnknown/jassub/HEAD/README.md",
       "https://raw.githubusercontent.com/ThaUnknown/jassub/HEAD/LICENSE"
     ]
-  }
+  },
+  "skill": "skills/jassub/SKILL.md",
+  "examples": [
+    "jassub-seeked-captions"
+  ]
 }

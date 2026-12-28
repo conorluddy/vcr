@@ -1,0 +1,173 @@
+{
+  "version": "0.23",
+  "parts": [
+    "capacitor",
+    "ground",
+    "opamp",
+    "resistor",
+    "source"
+  ],
+  "nets": [
+    [
+      "capacitor.a",
+      "opamp.+",
+      "resistor.b"
+    ],
+    [
+      "capacitor.b",
+      "ground.a",
+      "source.a"
+    ],
+    [
+      "opamp.-",
+      "opamp.out"
+    ],
+    [
+      "resistor.a",
+      "source.b"
+    ]
+  ],
+  "nets_match_hand_netlist": true,
+  "loop_closes_without_the_source": true,
+  "junction_dots_on_a_connection": true,
+  "resistor_moved_1_8_units": {
+    "nets_match_hand_netlist": false,
+    "loop_closes": false,
+    "nets": [
+      [
+        "capacitor.a",
+        "opamp.+"
+      ],
+      [
+        "capacitor.b",
+        "ground.a",
+        "source.a"
+      ],
+      [
+        "opamp.-",
+        "opamp.out"
+      ],
+      [
+        "resistor.a"
+      ],
+      [
+        "resistor.b"
+      ],
+      [
+        "source.b"
+      ]
+    ]
+  },
+  "texts": [
+    "C1\n100 nF",
+    "R1\n1.6 kΩ",
+    "U1",
+    "Vin",
+    "Vout"
+  ],
+  "texts_match": true,
+  "same_bytes_in_a_new_process": true,
+  "same_bytes_without_matplotlib": true,
+  "backend_when_not_pinned": "matplotlib",
+  "backend_when_not_pinned_without_matplotlib": "svg",
+  "viewer_opened": {
+    "show=True": 1,
+    "show=False": 0
+  },
+  "steps": [
+    "V1",
+    "R1",
+    "C1",
+    "return",
+    "ground",
+    "node",
+    "tap",
+    "U1",
+    "feedback up",
+    "feedback over",
+    "feedback down",
+    "output",
+    "output pin"
+  ],
+  "viewboxes": [
+    [
+      -49.8,
+      -112.6,
+      72.4,
+      117.2
+    ],
+    [
+      -49.8,
+      -153.2,
+      162.4,
+      157.8
+    ],
+    [
+      -49.8,
+      -153.2,
+      218.0,
+      157.8
+    ],
+    [
+      -49.8,
+      -153.2,
+      218.0,
+      157.8
+    ],
+    [
+      -49.8,
+      -153.2,
+      218.0,
+      180.8
+    ],
+    [
+      -49.8,
+      -153.2,
+      218.0,
+      180.8
+    ],
+    [
+      -49.8,
+      -153.2,
+      234.4,
+      180.8
+    ],
+    [
+      -49.8,
+      -180.1,
+      357.3,
+      207.7
+    ],
+    [
+      -49.8,
+      -193.6,
+      357.3,
+      221.2
+    ],
+    [
+      -49.8,
+      -193.6,
+      357.3,
+      221.2
+    ],
+    [
+      -49.8,
+      -193.6,
+      357.3,
+      221.2
+    ],
+    [
+      -49.8,
+      -193.6,
+      393.3,
+      221.2
+    ],
+    [
+      -49.8,
+      -193.6,
+      432.3,
+      221.2
+    ]
+  ],
+  "distinct_viewboxes": 9
+}

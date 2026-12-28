@@ -1,0 +1,20 @@
+[Script Info]
+; Hand-written fixture at 25 fps: every cue time is a whole number of frames.
+ScriptType: v4.00+
+PlayResX: 640
+PlayResY: 360
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Lower,Archivo Black,34,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,20,20,24,1
+Style: Note,Archivo Black,28,&H0000FFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:01.00,Lower,,0,0,0,,Captions land on time
+Dialogue: 0,0:00:00.60,0:00:01.40,Note,,0,0,0,,{\pos(40,40)}Placed at 40, 40
+Dialogue: 0,0:00:01.60,0:00:02.40,Note,,0,0,0,,{\an5\1c&HFFFF00&\move(160,180,480,180)}Sliding
+Dialogue: 0,0:00:02.40,0:00:03.00,Note,,0,0,0,,{\pos(420,200)\1c&H0000FF&\fad(400,0)\p1}m 0 0 l 100 0 100 50 0 50{\p0}
+Dialogue: 0,0:00:08.04,0:00:08.24,Note,,0,0,0,,{\pos(40,40)}Frame 201

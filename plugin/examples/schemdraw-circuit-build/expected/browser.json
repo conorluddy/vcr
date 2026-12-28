@@ -1,0 +1,16 @@
+{
+  "frames": 13,
+  "distinct_frames": 13,
+  "shuffled_matches_sequential": true,
+  "source_moves_over_100_px_when_each_step_is_refitted": true,
+  "source_moves_px_with_final_viewbox": 0,
+  "redrawn_steps_equal_revealed_steps": true,
+  "standalone_image_equals_inline": true,
+  "embedded_font_changes_the_image": true,
+  "circuit_labels_inside_canvas": true,
+  "probe_labels_past_the_canvas_by_over_2_units": [
+    "WWWWWWWW",
+    "wwwwwwww",
+    "@@@@@@@@"
+  ]
+}

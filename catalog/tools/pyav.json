@@ -13,16 +13,28 @@
   ],
   "notes": [
     "2026-12-19: triaged from documentation only; nothing installed or run.",
-    "2026-12-19: lead said 19.0.2 (2026-10-21); PyPI now shows 19.1.0 (2026-12-12). The wheel's FFmpeg differs from Homebrew's, so encoder availability can differ; the bundled FFmpeg licence (LGPL or GPL) is unverified."
+    "2026-12-19: lead said 19.0.2 (2026-10-21); PyPI now shows 19.1.0 (2026-12-12). The wheel's FFmpeg differs from Homebrew's, so encoder availability can differ; the bundled FFmpeg licence (LGPL or GPL) is unverified.",
+    "2026-12-28: correction, licence checked in the Linux x86_64 wheel (FFmpeg 9.1). libavcodec reports \"LGPL version 3 or later\" without --enable-gpl, but the wheel ships and enables libx264 and libx265, both GPL; pyav-ffmpeg patches FFmpeg's configure to allow it. No licence texts for the bundled libraries are included. Review before redistributing the wheel.",
+    "2026-12-28: traps shown by the fixture: seek() lands on the previous keyframe, so decode forward to the target pts; skipping the final encode() flush silently drops tail frames; RGB to yuv420p defaults to the BT.601 matrix even when the stream is tagged BT.709."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-28",
+        "hostname": "vm",
+        "version": "19.1.0",
+        "command": "examples/pyav-frame-access/run.sh",
+        "result": "100 NumPy frames encoded at 30000/1001 with exact timestamps; 100/100 shuffled fetches correct and byte-identical to system ffmpeg 6.1.1. Naive seek wrong 97/100; no flush kept 59/100; explicit BT.709 conversion within 0.44 code values, the default (BT.601) up to 40 off in RGB. Clip missing frame 40 failed for 60 frames as intended.",
+        "example": "examples/pyav-frame-access",
+        "scope": "libx264 yuv420p MP4 encode and exact frame access, closed GOP 48 with B-frames, PyAV 19.1.0 wheel, Python 3.13, Linux x86_64. Not audio, filters, alpha, other codecs or macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-28",
   "source": "prospects/inbox/2026-11-28-discovery.md",
   "summary": "Python bindings to FFmpeg's libraries that decode and encode in-process, giving frames as NumPy arrays with exact timestamps; wheels bundle their own FFmpeg. It is the Python counterpart of node-av, avoiding shell-outs and pipes.",
   "use_when": [
@@ -38,7 +50,7 @@
     "typed-ffmpeg",
     "node-av"
   ],
-  "license": "BSD-3-Clause (bindings); bundled FFmpeg in wheels has its own licence, unverified",
+  "license": "BSD-3-Clause (bindings); wheel bundles FFmpeg 9.1, self-reported LGPL-3.0-or-later, plus GPL libx264 and libx265",
   "install": {
     "macos": "pip install av in a Python 3.12+ venv (macOS arm64 wheels on PyPI)",
     "check_command": "python -c \"import av; print(av.__version__)\""
@@ -55,5 +67,9 @@
       "https://github.com/PyAV-Org/PyAV",
       "https://pypi.org/pypi/av/json"
     ]
-  }
+  },
+  "examples": [
+    "pyav-frame-access"
+  ],
+  "skill": "skills/pyav/SKILL.md"
 }

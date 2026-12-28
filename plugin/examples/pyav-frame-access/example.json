@@ -1,0 +1,14 @@
+{
+  "id": "pyav-frame-access",
+  "title": "Write numbered frames to an encoder and read exact frame N back with PyAV",
+  "summary": "PyAV encodes 100 NumPy frames to H.264 at 30000/1001 fps, then fetches every frame in shuffled order; system ffmpeg confirms timestamps, pixels and colour, and four common mistakes are shown failing.",
+  "status": "validated",
+  "tools": [
+    "pyav"
+  ],
+  "run": "./run.sh",
+  "validated_on": {
+    "date": "2026-12-28",
+    "hostname": "vm"
+  }
+}
