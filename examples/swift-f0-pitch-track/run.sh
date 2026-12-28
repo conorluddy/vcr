@@ -2,6 +2,7 @@
 # Builds the venv, scores SwiftF0 on synthesised audio, and diffs the verdicts against expected/.
 set -euo pipefail
 cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
 NAME=swift-f0-pitch-track
 if ! cmp -s requirements.txt output/venv/requirements.txt; then
   rm -rf output/venv && mkdir -p output

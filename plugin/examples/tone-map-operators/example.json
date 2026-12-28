@@ -1,0 +1,10 @@
+{
+  "id": "tone-map-operators",
+  "title": "Tone-mapping operators from npm strings, judged against published formulae",
+  "summary": "glsl-tone-map and wgsl-tone-map strings run on an HDR ramp and colours in raw WebGL2 and WebGPU, read back as floats and compared with formulae written from other sources and with three.js's own shader code.",
+  "status": "not-validated",
+  "tools": [
+    "shaders-tone-map"
+  ],
+  "run": "./run.sh"
+}

@@ -1,0 +1,77 @@
+{
+  "versions": {
+    "glsl-tone-map": "3.0.0",
+    "wgsl-tone-map": "2.0.0"
+  },
+  "colours": 6144,
+  "compile": {
+    "webgl2_failures": [],
+    "webgl1_failures": [],
+    "all_14_glsl_together": "ok",
+    "all_14_wgsl_together_errors": 0,
+    "clash_with_three_tonemapping_chunk": [
+      "acesHill"
+    ],
+    "files_differing_from_strings": []
+  },
+  "operators_matching_reference": [
+    "aces",
+    "acesHill",
+    "agx",
+    "filmic",
+    "gt7",
+    "hejl",
+    "lottes",
+    "neutral",
+    "reinhard",
+    "reinhard2",
+    "uchimura",
+    "uncharted2",
+    "agxHdr"
+  ],
+  "operators_missing_reference_tolerance": [
+    "gt7Hdr"
+  ],
+  "operators_without_reference": [
+    "reinhardJodie",
+    "unreal"
+  ],
+  "control_every_wrong_reference_misses": true,
+  "control_changed_constant_fails": true,
+  "three_mismatches": [],
+  "wgsl_mismatches": [],
+  "control_wrong_port_fails": true,
+  "scalar_mismatches": [],
+  "repeat_identical": true,
+  "same_name_different_picture": {
+    "acesHill_vs_three_at_exposure_1": true,
+    "agx_vs_three_at_exposure_1": true,
+    "gt7_vs_filament_scaling": true
+  },
+  "gt7_at_input_over_2_5_equals_filament": true,
+  "unreal_is_display_encoded": true,
+  "outputs_above_1": [
+    "hejl",
+    "lottes",
+    "reinhard2",
+    "reinhardJodie",
+    "uncharted2",
+    "unreal"
+  ],
+  "exposure_after_differs_from_before": true,
+  "wrong_primaries": {
+    "grey_within_1_level": true,
+    "colour_off_by_10_levels_or_more": true
+  },
+  "negative_input": {
+    "treated_as_zero_by": [
+      "agx",
+      "filmic"
+    ],
+    "minus_half_becomes_white_in": [
+      "aces",
+      "hejl",
+      "unreal"
+    ]
+  }
+}

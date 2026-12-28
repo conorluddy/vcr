@@ -3949,18 +3949,31 @@
         "data-visualisation"
       ],
       "notes": [
-        "2026-12-19: maintenance is active on commits only; the last npm release is 2024-05-17."
+        "2026-12-19: maintenance is active on commits only; the last npm release is 2024-05-17.",
+        "2026-12-28: cells and find() were right for 50 cities, 1,000 random sites and regional sets, poles and antimeridian included. Silent failures: sites all on one circle, a repeat of the first site, one place given as both 180 and -180, and regular grids, whose cells have corners on a pole that make d3-geo flood a flat map. Deduplicate, nudge grids by 0.01 degrees and run the guide's check.",
+        "2026-12-28: the upstream README says find()'s radius is in degrees and a miss returns null; 2.1.0 takes radians and returns undefined. Invalid coordinates are dropped silently, which shifts find()'s indices.",
+        "2026-12-28: licences read from shipped files: package and d3 dependencies ISC, robust-predicates Unlicense. No TypeScript types exist, in the package or on npm."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "2.1.0",
+            "command": "examples/spherical-voronoi-map/run.sh",
+            "result": "50 cities in Node 22.24.0: 0 of 104,910 samples in a wrong cell or given a wrong find() answer against brute-force distance; cell areas and corners within 1e-14 of SciPy 1.18.1 and summing to 4 pi; 96 Delaunay triangles equal Qhull's; 0 wrong pixels on a flat map and four globes; 1,000 random, 14 European and 9 Irish sites also right; contour caps 0.998 of true area. Wrong with no error: sites on one circle, first site repeated, 180 and -180 for one place, 30-degree grid (d3-geo fill).",
+            "example": "examples/spherical-voronoi-map",
+            "scope": "50 cities, 1,000 random and regional sites; cells and find() in Node, drawn by d3-geo as SVG, Linux x86_64. Distinct, non-symmetric sites only. Not macOS, browser or three-globe."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-12-discovery.md",
-      "summary": "D3 module for Voronoi cells, Delaunay triangulation, contours and nearest-point search on the sphere, returned as GeoJSON for any d3-geo projection. Unlike planar d3-delaunay, cells stay correct across the antimeridian and poles.",
+      "summary": "D3 module for Voronoi cells, Delaunay triangulation, contours and nearest-point search on the sphere, returned as GeoJSON for any d3-geo projection. Unlike planar d3-delaunay, cells stay correct across the antimeridian and poles, for distinct sites not laid out in a regular grid or ring.",
       "use_when": [
         "Catchment or nearest-city cells on a globe or world map, drawn with d3 projections",
         "Tessellating points for a three-globe scene where planar Voronoi breaks at the poles"
@@ -3973,7 +3986,7 @@
         "d3",
         "three-globe"
       ],
-      "license": "ISC",
+      "license": "ISC (package and d3 dependencies); transitive robust-predicates is Unlicense",
       "install": {
         "macos": "pnpm add d3-geo-voronoi",
         "check_command": "node -e \"require.resolve('d3-geo-voronoi')\""
@@ -3990,7 +4003,11 @@
           "https://github.com/Fil/d3-geo-voronoi",
           "https://registry.npmjs.org/d3-geo-voronoi"
         ]
-      }
+      },
+      "skill": "skills/d3-geo-voronoi/SKILL.md",
+      "examples": [
+        "spherical-voronoi-map"
+      ]
     },
     {
       "id": "dawn-node-webgpu",
@@ -12224,21 +12241,35 @@
         "2026-12-19: Documentation assessed only; nothing installed or run.",
         "2026-12-19: Lead named markmap-cli 0.18.13 and said static SVG export was unverified; the README now documents @markmap/cli 1.1.2 (npm, 2026-12-01) with --svg and --png, and SVG or PNG export in Node.",
         "2026-12-19: Expand and collapse transitions run on real time in @markmap/view; a seeked-clock route is undocumented, so only static frames are in scope.",
-        "2026-12-19: Whether the npm package name for the command is @markmap/cli alone or still markmap-cli is not confirmed."
+        "2026-12-19: Whether the npm package name for the command is @markmap/cli alone or still markmap-cli is not confirmed.",
+        "2026-12-28: `@markmap/cli` is the maintained package; `markmap-cli` 0.18.13 has the same publisher and repository and is marked deprecated, \"Replaced by @markmap/* in 1.0.0\". 1.2.1 was published the day it was tested.",
+        "2026-12-28: ran 1.2.1 on Linux x86_64 (examples/markmap-outline-states). No browser, no network. Layouts are `tree`, `two-sided` and `org-chart`; the summary said radial, which the command rejects with a warning.",
+        "2026-12-28: the exported SVG is a black rectangle in resvg and sharp until its CSS variables are replaced, and it names system fonts without embedding any. Picture size and label positions change when an item is added; `data-node-id` does not.",
+        "2026-12-28: licences read from the installed packages: MIT, ISC, BSD-3-Clause, Apache-2.0, BlueOak-1.0.0 and WTFPL (d3-flextree); the @napi-rs/canvas binary adds MPL-2.0 crates. `format` 0.2.2 declares none in package.json. No GPL or LGPL."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "1.2.1 (@markmap/cli); Chromium 159.0.8154.112 as reference",
+            "command": "examples/markmap-outline-states/run.sh",
+            "result": "Partial. Six outline states: all 75 labels once and under the right parent, read from geometry in Chromium against a separate line parser; no overlaps or clipping; PNG label ink within 0.5 px of Chromium in the measured font; 12 of 12 files byte-identical in a second process; no network. A moved item and swapped labels were both caught. KNOWN FAIL: picture size changes and only 41 of 55 kept labels stay within 1 px between states (6 of 55 in a shared viewBox); the SVG embeds no font and overran its lines by 10.5 px in Inter; resvg and sharp draw it black until CSS variables are replaced.",
+            "example": "examples/markmap-outline-states",
+            "scope": "CLI outline to SVG and PNG stills, Linux x86_64. SVG needs colours and font replaced outside a browser; states shift. Not themes, org-chart, transitions or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-08-discovery.md",
-      "summary": "Turns a Markdown outline into a tree or radial mind map, with a CLI that writes an offline HTML page, SVG or PNG. It gives an outline-to-mind-map look the graph layout tools do not; animated expand and collapse runs on real time, so only static frames are in scope.",
+      "summary": "Turns a Markdown outline into a tree, two-sided or org-chart mind map, with a CLI that writes an offline HTML page, SVG or PNG without a browser. It gives an outline-to-mind-map look the graph layout tools do not. Each outline state is a separate still, and positions shift between states.",
       "use_when": [
         "Mind map still from a Markdown outline, e.g. a topic overview beat",
-        "Several outline states rendered as successive static SVG frames"
+        "Several outline states as stills to cut between"
       ],
       "avoid_when": [
         "Flowcharts, sequences or graphs: use mermaid-cli or d2",
@@ -12249,9 +12280,9 @@
         "mermaid-cli",
         "d2"
       ],
-      "license": "MIT (GitHub and npm)",
+      "license": "MIT (shipped licence file)",
       "install": {
-        "macos": "pnpm add -D @markmap/cli",
+        "macos": "pnpm add -D @markmap/cli@1.2.1",
         "check_command": "pnpm exec markmap --version"
       },
       "assessment": {
@@ -12267,7 +12298,11 @@
           "https://raw.githubusercontent.com/markmap/markmap/master/README.md",
           "https://registry.npmjs.org/@markmap/cli"
         ]
-      }
+      },
+      "skill": "skills/markmap/SKILL.md",
+      "examples": [
+        "markmap-outline-states"
+      ]
     },
     {
       "id": "material-color-utilities",
@@ -21539,16 +21574,29 @@
         "math-utilities"
       ],
       "notes": [
-        "2026-12-25: SGP4 accuracy falls with distance from the element-set epoch; store the TLE or OMM text with the project and do not present positions as precise. The package is ESM only and also ships a WASM bulk propagator, which was not assessed."
+        "2026-12-25: SGP4 accuracy falls with distance from the element-set epoch; store the TLE or OMM text with the project and do not present positions as precise. The package is ESM only and also ships a WASM bulk propagator, which was not assessed.",
+        "2026-12-28: twoline2satrec checks nothing. A bad checksum is accepted, one stray space before line 2 put the ISS 7.4 km off, and swapped or indented lines give NaN with error 0. Check the text before loading it.",
+        "2026-12-28: element age is never reported. One real ISS set was 1822 km off a newer set after 23.1 days, and still returned a position at 20 years. A decayed satellite can return positions again after an error, and communityDecayCheckEnabled missed one of the two cases tried.",
+        "2026-12-28: a plain esbuild browser bundle fails because the WASM loaders import node:module and node:worker_threads; mark node:* external and output ESM. The WASM bulk propagator itself is still untested."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "7.2.0",
+            "command": "examples/satellite-ground-track/run.sh",
+            "result": "667 published SGP4 rows matched within 1.2e-7 km (158 near-earth, 509 deep-space); 33 sets at 233 times within 7.5e-9 km of Python sgp4 2.27 with the same error codes. By Date: 0.36 m; latitude and longitude within 0.0000055 degrees of own formulae and 0.0011 of Skyfield 1.55. OMM equals TLE. 6798 shuffled calls and 24 shuffled Chromium 159.0.8154.112 frames identical; dots within 0.16 px. Track breaks match crossings of 180 degrees (ISS 14 a day).",
+            "example": "examples/satellite-ground-track",
+            "scope": "JS propagator, geodetic, look angles and a bundled canvas scene, Node 22 and Chromium, Linux x86_64. Matches SGP4, not real positions. Not macOS, WASM bulk, Doppler, shadow, ECF velocity."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-19-discovery.md",
       "summary": "JavaScript SGP4/SDP4 propagator. Given a TLE or OMM element set and a time, it returns inertial, Earth-fixed and geodetic positions plus look angles. It computes numbers only; the scene draws them. Position is a function of the time passed in, which suits seekable orbit arcs and ground tracks.",
       "use_when": [
@@ -21565,7 +21613,7 @@
         "three-js",
         "d3"
       ],
-      "license": "MIT",
+      "license": "MIT (no dependencies)",
       "install": {
         "macos": "pnpm add satellite.js",
         "check_command": "node --input-type=module -e \"await import('satellite.js')\""
@@ -21583,7 +21631,11 @@
           "https://raw.githubusercontent.com/shashwatak/satellite-js/HEAD/LICENSE.md",
           "https://registry.npmjs.org/satellite.js"
         ]
-      }
+      },
+      "skill": "skills/satellite-js/SKILL.md",
+      "examples": [
+        "satellite-ground-track"
+      ]
     },
     {
       "id": "satori",
@@ -22088,20 +22140,32 @@
         "colour-management"
       ],
       "notes": [
-        "2026-12-19: GPU float precision varies by device; the unreal operator has gamma 2.2 baked in per the lead (README not re-read)."
+        "2026-12-19: GPU float precision varies by device; the unreal operator has gamma 2.2 baked in per the lead (README not re-read).",
+        "2026-12-28: only unreal returns display-encoded colour; the others return linear light and need an sRGB encode, filmic included.",
+        "2026-12-28: agx is Godot's AgX, not Three.js's (up to 0.086 apart), and acesHill lacks Three.js's 1/0.6 exposure, so the same name can give a different picture. reinhardJodie and unreal have no independent reference in the fixture."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "glsl-tone-map 3.0.0, wgsl-tone-map 2.0.0",
+            "command": "examples/tone-map-operators/run.sh",
+            "result": "Partial. On 6144 HDR colours read back as 32-bit floats, 12 of 14 GLSL operators match outside formulae, 10 read from other projects and 2 derived (11 within 0.0000009, gt7 0.00039); every wrong reference misses by 0.038 or more. reinhard, filmic, acesHill and neutral also match three.js 0.186.1. WGSL matches GLSL within 0.000037. KNOWN FAIL: gt7Hdr at peak 4 is 0.00253 off against a limit of 0.002, from 32-bit rounding. reinhardJodie and unreal have no reference.",
+            "example": "examples/tone-map-operators",
+            "scope": "12 of 14 operators against outside formulae (2 derived) in WebGL2, WGSL parity; SwiftShader Chromium 159, Linux x86_64. Not reinhardJodie, unreal, mediump, hardware GPUs or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-14-discovery.md",
       "summary": "Fourteen tone-mapping operators (ACES fits, AgX, Khronos PBR Neutral, GT7, Reinhard, Uchimura and others) as matching GLSL and WGSL ports, shipped as npm ES module strings. Gives the same curve in raw webgl and webgpu shaders when a scene mixes renderers.",
       "use_when": [
-        "The same AgX or PBR Neutral curve in raw webgl, regl, webgpu or typegpu shaders",
+        "The same Godot-style AgX or PBR Neutral curve in raw webgl, regl, webgpu or typegpu shaders",
         "Tone mapping in glslviewer or glslify pipelines outside Three.js"
       ],
       "avoid_when": [
@@ -22116,8 +22180,8 @@
       ],
       "license": "MIT",
       "install": {
-        "macos": "pnpm add glsl-tone-map or pnpm add wgsl-tone-map",
-        "check_command": "node -e \"require.resolve('glsl-tone-map')\""
+        "macos": "pnpm add glsl-tone-map@3.0.0 (WebGL) or pnpm add wgsl-tone-map@2.0.0 (WebGPU)",
+        "check_command": "node -e \"require.resolve('glsl-tone-map');require.resolve('wgsl-tone-map')\""
       },
       "assessment": {
         "date": "2026-12-19",
@@ -22132,7 +22196,11 @@
           "https://registry.npmjs.org/glsl-tone-map",
           "https://registry.npmjs.org/wgsl-tone-map"
         ]
-      }
+      },
+      "skill": "skills/shaders-tone-map/SKILL.md",
+      "examples": [
+        "tone-map-operators"
+      ]
     },
     {
       "id": "shapely",
@@ -23651,16 +23719,30 @@
       ],
       "notes": [
         "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
-        "2026-12-19: Arc length is numeric with a tolerance; nested group transform handling is unverified."
+        "2026-12-19: Arc length is numeric with a tolerance; nested group transform handling is unverified.",
+        "2026-12-28: licences read from the installed wheels: svgpathtools MIT, svgwrite MIT, NumPy and SciPy BSD-3-Clause. The SciPy Linux wheel bundles the GCC runtime (GPL-3.0 with runtime exception) and libquadmath (LGPL-2.1-or-later).",
+        "2026-12-28: corrects the 2026-12-19 note: with SciPy the error setting changed nothing and length matched closed forms; without SciPy it matters. Document.paths() applies nested group transforms, svg2paths does not. Tilted arcs under a stretch and arcs under an x-y swap come out wrong without an error.",
+        "2026-12-28: path.point(T) is not even in distance; use path.point(path.ilength(s)). unit_tangent at a zero-length handle can point backwards without an error.",
+        "2026-12-28: check_command now prints the installed version."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "1.8.0",
+            "command": "examples/path-constant-speed/run.sh",
+            "result": "11 paths, 61 even distances each: length, point and tangent within 1e-6 units of separate integration and four formulas; steps on a lopsided cubic even to 1.0002 (8.34 with even T). KNOWN FAIL: Chromium arc lengths differ by up to 0.014% (formula sides with the tool), tangent reversed at a zero-length handle in 4 of 8 directions, 9 of 20 file elements wrong, missing or started elsewhere, and a crop across a repeated segment.",
+            "example": "examples/path-constant-speed",
+            "scope": "Length, point and tangent by distance on 11 paths, one SVG file, simple crossings, Linux x86_64, Chromium 159. Reversed tangents, some arcs in groups and shapes failed; no movie, no macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-11-30-discovery.md",
       "summary": "Python library that parses SVG paths into line, Bézier and arc segments and evaluates points, tangents, arc length and inverse arc length, intersections and splits, then writes SVG back. It is the Python counterpart of svg-path-commander for constant-speed motion along a path.",
       "use_when": [
@@ -23679,7 +23761,7 @@
       "license": "MIT (LICENSE.txt; LICENSE2.txt is MIT for bundled parser code)",
       "install": {
         "macos": "uv pip install svgpathtools (numpy, scipy, svgwrite)",
-        "check_command": "python -c \"import svgpathtools\""
+        "check_command": "python -c \"from importlib.metadata import version; import svgpathtools; print(version('svgpathtools'))\""
       },
       "assessment": {
         "date": "2026-12-19",
@@ -23693,7 +23775,11 @@
           "https://github.com/mathandy/svgpathtools",
           "https://pypi.org/pypi/svgpathtools/json"
         ]
-      }
+      },
+      "skill": "skills/svgpathtools/SKILL.md",
+      "examples": [
+        "path-constant-speed"
+      ]
     },
     {
       "id": "svt-av1",
@@ -23783,32 +23869,46 @@
       ],
       "notes": [
         "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
-        "2026-12-19: Lead said the weights licence was unverified; model.onnx is in the MIT-licensed repository. PyPI lists no licence classifier. Multi-thread determinism is unverified; the benchmark is the author's own."
+        "2026-12-19: Lead said the weights licence was unverified; model.onnx is in the MIT-licensed repository. PyPI lists no licence classifier. Multi-thread determinism is unverified; the benchmark is the author's own.",
+        "2026-12-28: Fixture swift-f0-pitch-track is partial (0.3.0, Linux x86_64). Speech-range synthetic voice passes; steady notes around C5 to D#5 over a faint noise floor are reported an octave up at about 0.85 confidence, where librosa pyin is right.",
+        "2026-12-28: Weights: the wheel ships one MIT LICENSE alongside model.onnx and does not name the weights. The author's swift-f0-training README gives the training data set as CC BY-NC-SA 4.0, research use; a person should decide if that matters for commercial work. PyPI metadata does carry License-Expression: MIT. The [audio] extra adds LGPL-2.1 code (soxr, and libsndfile inside soundfile).",
+        "2026-12-28: Determinism checked: identical bytes over calls, processes and 1, 2 and 4 threads on one machine. Range: a 30 Hz tone is reported as voiced 60 Hz, so out-of-range input is not always rejected."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "0.3.0",
+            "command": "examples/swift-f0-pitch-track/run.sh",
+            "result": "PARTIAL, 8 of 12 checks pass. Voice line (107-301 Hz, 14 s): 593/593 voiced frames within 50 cents, median 1.9 cents, 0/202 false voiced, time offset 0 ms. Melody (36 s): 89.9 % within 50 cents, 10.1 % an octave up on steady C5 and D5, 0/361 false voiced, offset 0 ms also after 30 s. Failed: pitch, octave, 30 fps picture samples (89.6 %), out-of-range (30 Hz tone voiced at 60 Hz). 48-2080 Hz tones pass; bytes identical over 2 processes and 1, 2, 4 threads; pyin has no octave errors on the same files. onnxruntime 1.32.0, Python 3.13.18.",
+            "example": "examples/swift-f0-pitch-track",
+            "scope": "Synthetic voice and melody only, Linux x86_64: speech-range pitch, voicing and timing pass; steady C5/D5 octave jumps and out-of-range rejection fail. No real recordings, nobody listened, no macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-01-discovery.md",
       "summary": "Small CNN pitch (F0) tracker in Python with only ONNX Runtime and numpy as hard dependencies and a bundled model; returns pitch, confidence and voicing per 16 ms frame, with CSV, MIDI and note-segment export. A learned alternative to aubio and librosa pyin for pitch-driven motion.",
       "use_when": [
-        "Draw a voice or melody line on screen from per-frame pitch, over aubiopitch",
+        "Draw a speaking-range voice line on screen from per-frame pitch, over aubiopitch",
         "Need pitch without PyTorch: bundled ONNX model"
       ],
       "avoid_when": [
         "Need onsets or beats: aubio or beat-this",
-        "Pitch outside 47 to 2094 Hz"
+        "Pitch outside 47 to 2094 Hz",
+        "Held notes around C5 to D#5 without vibrato: check against librosa pyin"
       ],
       "pairs_with": [
         "aubio",
         "librosa",
         "mido"
       ],
-      "license": "MIT (repository LICENSE covers code and the bundled model.onnx)",
+      "license": "MIT (one LICENSE in the wheel that also holds model.onnx; training data set is CC BY-NC-SA 4.0 per the author's training repository)",
       "install": {
         "macos": "uv pip install \"swift-f0[audio]\"",
         "check_command": "python -c \"import swift_f0\""
@@ -23825,7 +23925,11 @@
           "https://github.com/lars76/swift-f0",
           "https://pypi.org/pypi/swift-f0/json"
         ]
-      }
+      },
+      "skill": "skills/swift-f0/SKILL.md",
+      "examples": [
+        "swift-f0-pitch-track"
+      ]
     },
     {
       "id": "syncalong",

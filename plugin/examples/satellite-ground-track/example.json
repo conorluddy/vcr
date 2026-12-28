@@ -1,0 +1,14 @@
+{
+  "id": "satellite-ground-track",
+  "title": "Satellite ground tracks from stored element sets with satellite.js",
+  "summary": "Four satellites' ground tracks as a pure function of time: matches the published SGP4 vectors, Python sgp4 and Skyfield, any seek order gives the same frames, tracks split at 180 degrees. Records what malformed elements return.",
+  "status": "validated",
+  "tools": [
+    "satellite-js"
+  ],
+  "run": "./run.sh",
+  "validated_on": {
+    "date": "2026-12-28",
+    "hostname": "vm"
+  }
+}

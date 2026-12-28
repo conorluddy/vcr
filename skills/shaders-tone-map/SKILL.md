@@ -25,8 +25,8 @@ description: Add a tone-mapping operator (AgX, Khronos PBR Neutral, ACES fits, G
 
 ## Install and doctor
 ```sh
-npm install glsl-tone-map@3.0.0   # WebGL
-npm install wgsl-tone-map@2.0.0   # WebGPU
+pnpm add glsl-tone-map@3.0.0   # WebGL
+pnpm add wgsl-tone-map@2.0.0   # WebGPU
 ```
 `vcr doctor` does not check npm packages. Both ask for Node 26; the fixture ran on 22.
 

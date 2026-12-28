@@ -1,0 +1,8 @@
+{
+  "id": "path-constant-speed",
+  "title": "Constant-speed marker along SVG paths with svgpathtools",
+  "summary": "svgpathtools finds the point and tangent at a distance along a path; checked against Chromium's getPointAtLength, closed forms and separate numeric integration.",
+  "status": "not-validated",
+  "tools": ["svgpathtools"],
+  "run": "./run.sh"
+}
