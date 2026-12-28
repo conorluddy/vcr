@@ -1,0 +1,3 @@
+# Installed into output/venv by run.sh.
+av==19.1.0
+numpy==2.5.5
