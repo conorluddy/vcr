@@ -14,16 +14,29 @@
   ],
   "notes": [
     "2026-12-26: the README calls the library alpha quality with an API that may change; pin the version. Its potrace effect imports potracer, a GPL library installed with coldtype; meet its terms before redistributing an environment.",
-    "2026-12-26: coldtype opens a viewer window by default. The coldtype-core 0.13.11 source defines --no-viewer (-nv), --all (-a) for every frame, --save-renders (-sv), --cpu-render (-cpu) and --output-folder (-of). They were read, not run, so prove the exact combination and that it exits first."
+    "2026-12-26: coldtype opens a viewer window by default. The coldtype-core 0.13.11 source defines --no-viewer (-nv), --all (-a) for every frame, --save-renders (-sv), --cpu-render (-cpu) and --output-folder (-of). They were read, not run, so prove the exact combination and that it exits first.",
+    "2026-12-28: CLI flags run. `-nv 1 -a -of DIR` with fmt=\"svg\" works with no display and exits by itself; -nv needs a value. Without -a it never exits. It exits 0 when the script raises, leaving frames out, so plain Python (SVGPen.Composite) is the safer route.",
+    "2026-12-28: correction, licences: besides potracer (GPLv2+), coldtype requires easing-functions (GPL 3.0, loaded by every import coldtype) and exrex (AGPLv3+, only used by two bundled tools). The CLI loads potrace at start-up when Skia is importable. The wheels carry no licence file, and coldtype-core ships a demo font marked all rights reserved.",
+    "2026-12-28: skia-python 144.1 needs the system library libEGL.so.1. Without it Coldtype silently writes SVG in place of PNG. Axis values run 0 to 1, so wght=700 gives the maximum; a missing font given as a string is replaced by a bundled one."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-28",
+        "hostname": "vm",
+        "version": "0.13.11",
+        "command": "examples/coldtype-variable-word/run.sh",
+        "result": "25 SVG frames, weight 100 to 900 with tracking: outlines within 0.021 font units of fontTools' instances, steps with kerning exact, SVG points within 0.051 px; shuffled, second process and CLI byte-identical. resvg against FreeType overlap over 0.98 on 4 of 5 frames; hairline frame 0 scored 0.968 (KNOWN FAIL), and 0.969 with Coldtype taken out. Wrong inputs rejected. CLI exits 0 with 24 of 25 files when a frame raises.",
+        "example": "examples/coldtype-variable-word",
+        "scope": "SVG frames of one word in Inter variable, no display, Python 3.13, Linux x86_64. Hairline pixel check failed. Not Skia PNG or PDF (libEGL missing), viewer, video, other fonts or macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-26",
+  "checked_at": "2026-12-28",
   "source": "prospects/inbox/2026-12-23-discovery.md",
   "summary": "Python library for programmatic typography. A script returns vector text for each frame, with variable-font axes, tracking, rotation and per-glyph transforms as plain arguments, drawn through Skia or written as SVG. It is built for animated display type rather than captions or layout.",
   "use_when": [
@@ -40,7 +53,7 @@
     "ffmpeg-ffprobe",
     "resvg"
   ],
-  "license": "Apache-2.0; the coldtype package requires potracer (GPL-2.0-or-later)",
+  "license": "Apache-2.0 (repository); requires potracer (GPL-2.0-or-later), easing-functions (GPL-3.0) and exrex (AGPL-3.0-or-later)",
   "install": {
     "macos": "uv tool install coldtype",
     "check_command": "coldtype --version"
@@ -60,5 +73,9 @@
       "https://pypi.org/pypi/coldtype-core/json",
       "https://pypi.org/pypi/potracer/json"
     ]
-  }
+  },
+  "examples": [
+    "coldtype-variable-word"
+  ],
+  "skill": "skills/coldtype/SKILL.md"
 }

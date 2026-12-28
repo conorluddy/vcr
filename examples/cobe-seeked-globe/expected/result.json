@@ -1,0 +1,81 @@
+{
+  "cobe": "2.2.1",
+  "clock": {
+    "onRenderCalls": 0,
+    "animationFrameRequests": 0,
+    "picture_unchanged_after_500ms": true
+  },
+  "markers": {
+    "near_side": 25,
+    "near_side_within_1px": 25,
+    "far_side": 17,
+    "far_side_with_pixels": 0,
+    "rim_not_judged": 6,
+    "control_swapped_coordinates_passes": false
+  },
+  "flat_map": {
+    "cities": 8,
+    "within_1_5px": 8
+  },
+  "arcs": {
+    "ends_checked": 6,
+    "ends_within_3px": 6,
+    "pixels_at_progress_0": 0,
+    "half_stops_within_2px_of_middle": true,
+    "segment_touches_neither_end": true,
+    "progress_1_2_runs_past_the_end": true
+  },
+  "land": {
+    "globe_drawn_when_create_returns": true,
+    "land_pixels_when_create_returns": 0,
+    "land_after_wait": true,
+    "inland_points_with_land": "8 of 8",
+    "ocean_points_with_land": "0 of 6"
+  },
+  "canvas_readback_has_picture": {
+    "default": {
+      "same_task": true,
+      "after_two_frames": false
+    },
+    "preserve_drawing_buffer": {
+      "same_task": true,
+      "after_two_frames": true
+    }
+  },
+  "dom_label": {
+    "within_2px_of_marker": true,
+    "in_screenshot": true,
+    "in_canvas_pixels": false,
+    "opacity_near_side": 1,
+    "opacity_far_side": 0,
+    "visible_variable_near_side": "N",
+    "css_transition_still_running_after_seek": true
+  },
+  "pixel_ratio": {
+    "canvas_at_2": [
+      1920,
+      1080
+    ],
+    "marker_moves_under_1px": true,
+    "canvas_after_update_to_1": [
+      1920,
+      1080
+    ]
+  },
+  "accepted_but_wrong": {
+    "arc_height_alone_redraws_arcs": false,
+    "arc_height_sent_with_arcs_is_one_update_late": true,
+    "arc_of_80_degrees_clears_globe": true,
+    "arc_of_144_degrees_clears_globe": false,
+    "opposite_ends_with_id_throws": true,
+    "opposite_ends_without_id_throws": false,
+    "offset_100_moves_globe_px": 50
+  },
+  "frame_order": {
+    "frames": 30,
+    "distinct_frames": 30,
+    "shuffled_matches_sequential": true,
+    "control_stepping_phi_per_call_matches": false,
+    "first_frame_has_land": true
+  }
+}

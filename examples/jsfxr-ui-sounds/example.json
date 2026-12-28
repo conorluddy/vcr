@@ -1,0 +1,8 @@
+{
+  "id": "jsfxr-ui-sounds",
+  "title": "Interface sounds rendered from stored jsfxr parameters",
+  "summary": "Seven interface sounds stored as jsfxr parameters render in Node to repeatable 16-bit WAVs whose pitch, length, waveform, envelope and peak match the sfxr formulas; 48 kHz output and other silent traps are recorded.",
+  "status": "not-validated",
+  "tools": ["jsfxr"],
+  "run": "./run.sh"
+}

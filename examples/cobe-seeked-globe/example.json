@@ -1,0 +1,10 @@
+{
+  "id": "cobe-seeked-globe",
+  "title": "cobe dotted globe driven by the requested time",
+  "summary": "A cobe globe turns, draws an arc and unrolls to a flat map from seek time; any frame order matches, markers and arc ends sit where d3-geo puts them, and inputs cobe accepts but gets wrong are recorded.",
+  "status": "validated",
+  "tools": ["cobe"],
+  "run": "./run.sh",
+  "capture": { "scene": "scene.html", "width": 960, "height": 540, "fps": 10 },
+  "validated_on": { "date": "2026-12-28", "hostname": "vm" }
+}

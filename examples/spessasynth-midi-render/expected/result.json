@@ -1,0 +1,114 @@
+{
+  "spessasynth_core": "4.4.16",
+  "notes": [
+    [
+      "a3",
+      0.5,
+      220
+    ],
+    [
+      "c4",
+      1,
+      261.626
+    ],
+    [
+      "e4",
+      1.5,
+      329.628
+    ],
+    [
+      "a4-over-tempo",
+      2,
+      440
+    ],
+    [
+      "c5-off-grid",
+      2.660938,
+      523.251
+    ],
+    [
+      "v40",
+      3.40625,
+      440
+    ],
+    [
+      "v80",
+      4.15625,
+      440
+    ],
+    [
+      "v120",
+      4.90625,
+      440
+    ],
+    [
+      "left",
+      5.65625,
+      440
+    ],
+    [
+      "right",
+      6.40625,
+      440
+    ],
+    [
+      "bend",
+      7.15625,
+      440
+    ],
+    [
+      "program-1",
+      8.65625,
+      440
+    ],
+    [
+      "a2-last",
+      9.40625,
+      110
+    ]
+  ],
+  "checks": {
+    "1 format, frame count and peak": true,
+    "2 onsets within 5 ms, dry and wet": true,
+    "3 pitch within 3 cents, dry and wet": true,
+    "4 wrong tempo map rejected": true,
+    "5 wrong input fails exactly where it is wrong": true,
+    "6 velocity follows the SoundFont curve": true,
+    "7 pan": true,
+    "8 held to note-off, then the bank's release rate": true,
+    "9 pitch bend": true,
+    "10 program change picks the other waveform": true,
+    "11 same bytes in one process and across processes, dry and wet": true,
+    "12 onsets and pitch at 44 100 Hz": true
+  },
+  "observations": {
+    "randomPan": {
+      "sameProcessEqual": false,
+      "freshProcessesEqual": true
+    },
+    "skipToFirstNoteOnDefault": {
+      "firstSoundAtS": 0,
+      "withItOffS": 0.5
+    },
+    "noBank": {
+      "peak": 0,
+      "warnings": []
+    },
+    "missingProgram": {
+      "playedInstead": "program 0",
+      "programsInBank": [
+        0,
+        1
+      ],
+      "warnings": []
+    },
+    "notAwaitingReadyWithSf2Same": true,
+    "stopAtMidiDuration": {
+      "durationIsLastNoteOff": true
+    },
+    "block4096LateNotes": true,
+    "normalizeDefaultPeaksEqual": true,
+    "overloadClipsSilently": true,
+    "pooledBuffer": "threw"
+  }
+}

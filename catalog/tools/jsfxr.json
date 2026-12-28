@@ -11,18 +11,29 @@
   ],
   "notes": [
     "2026-12-19: licence is the Unlicense per the repository's UNLICENSE file; the npm 1.4.1 metadata has no licence field. npm declares an sfxr-to-wav bin whose usage was not read.",
-    "2026-12-19: sfxr.js fills the noise waveform buffer with Math.random() during synthesis and presets call Math.random(), so noise sounds are not reproducible unless Math.random is seeded or replaced; store serialised parameters, not preset names. Default output 8-bit, 44.1 kHz."
+    "2026-12-19: sfxr.js fills the noise waveform buffer with Math.random() during synthesis and presets call Math.random(), so noise sounds are not reproducible unless Math.random is seeded or replaced; store serialised parameters, not preset names. Default output 8-bit, 44.1 kHz.",
+    "2026-12-28: evidence run on 1.4.1. sample_rate 48000 and 32000 are accepted but wrong (every sample at full scale; pitch and length off); render at 44100 and resample. toBuffer returns headerless bytes, not a WAV: use toWave's dataURI. sfxr-to-wav takes JSON on stdin or a base58 string, which drops volume, rate and bit depth."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-28",
+        "hostname": "vm",
+        "version": "1.4.1",
+        "command": "examples/jsfxr-ui-sounds/run.sh",
+        "result": "Seven stored sounds, 44.1 kHz 16-bit, decoded by FFmpeg 6.1.1: length within 2 samples and pitch within 0.15 cents of the sfxr formulas, harmonics within 0.2 dB, tonal peaks within 0.11 dB, nothing clipped, byte-identical across two processes with Math.random seeded. Known fail: noise peaked 0.11 dB above the formula (0.06 to 0.30 dB over 40 seeds). Five wrong inputs rejected. sample_rate 48000 put every sample at full scale. Waveform sheet inspected; not listened to.",
+        "example": "examples/jsfxr-ui-sounds",
+        "scope": "Stored square, triangle, saw, sine, noise params to WAV; Linux x86_64, Node 22, not macOS. Noise peak check failed. No listening, filter, vibrato, flanger or browser."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-28",
   "source": "prospects/inbox/2026-12-02-discovery.md",
-  "summary": "JavaScript port of the sfxr generator: about twenty numbers, or a preset such as click or blipSelect, become a WAV buffer or data URI in Node or the browser. Its strength is short interface sounds stored as scene data with no samples to license.",
+  "summary": "JavaScript port of the sfxr generator: about twenty numbers, or a preset such as click or blipSelect, become a WAV data URI in Node or the browser. Its strength is short interface sounds stored as scene data with no samples to license.",
   "use_when": [
     "Make clicks, blips and whooshes from stored parameters in Node, over writing a sox or csound patch per sound"
   ],
@@ -54,5 +65,9 @@
       "https://raw.githubusercontent.com/chr15m/jsfxr/master/sfxr.js",
       "https://registry.npmjs.org/jsfxr"
     ]
-  }
+  },
+  "examples": [
+    "jsfxr-ui-sounds"
+  ],
+  "skill": "skills/jsfxr/SKILL.md"
 }

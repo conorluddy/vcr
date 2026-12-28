@@ -251,6 +251,34 @@ importers:
         specifier: 0.4.0
         version: 0.4.0
 
+  examples/cobe-seeked-globe:
+    dependencies:
+      '@fontsource/inter':
+        specifier: 6.0.0
+        version: 6.0.0
+      cobe:
+        specifier: 2.2.1
+        version: 2.2.1
+    devDependencies:
+      '@types/d3-geo':
+        specifier: 3.1.1
+        version: 3.1.1
+      '@vcr/capture':
+        specifier: workspace:*
+        version: link:../../packages/capture
+      d3-geo:
+        specifier: 3.1.2
+        version: 3.1.2
+      playwright:
+        specifier: 1.64.1
+        version: 1.64.1
+      sharp:
+        specifier: 0.35.5
+        version: 0.35.5(@types/node@26.6.5)
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   examples/colorjs-conversions:
     dependencies:
       colorjs.io:
@@ -436,6 +464,40 @@ importers:
       tsx:
         specifier: ^4.23.15
         version: 4.23.15
+
+  examples/fontkit-locale-coverage:
+    dependencies:
+      '@fontsource-variable/recursive':
+        specifier: 5.3.0
+        version: 5.3.0
+      '@fontsource/inter':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@fontsource/noto-sans-arabic':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@fontsource/noto-sans-devanagari':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@fontsource/noto-sans-jp':
+        specifier: 5.3.1
+        version: 5.3.1
+      fontkit:
+        specifier: 3.1.1
+        version: 3.1.1
+      harfbuzzjs:
+        specifier: 1.6.4
+        version: 1.6.4
+    devDependencies:
+      sharp:
+        specifier: 0.35.5
+        version: 0.35.5(@types/node@26.6.5)
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+      wawoff2:
+        specifier: 2.0.1
+        version: 2.0.1
 
   examples/fontsource-pinned-inter:
     dependencies:
@@ -706,6 +768,16 @@ importers:
         specifier: 1.1.2
         version: 1.1.2
 
+  examples/jsfxr-ui-sounds:
+    dependencies:
+      jsfxr:
+        specifier: 1.4.1
+        version: 1.4.1
+    devDependencies:
+      sharp:
+        specifier: 0.35.5
+        version: 0.35.5(@types/node@26.6.5)
+
   examples/konva-capture:
     dependencies:
       '@vcr/capture':
@@ -790,6 +862,31 @@ importers:
       mapshaper:
         specifier: 0.8.13
         version: 0.8.13(@types/geojson@7946.0.16)(@types/node@26.6.5)
+
+  examples/material-seed-scheme:
+    dependencies:
+      '@fontsource/inter':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@material/material-color-utilities':
+        specifier: 0.4.0
+        version: 0.4.0
+      colorjs.io:
+        specifier: 0.7.1
+        version: 0.7.1
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      sharp:
+        specifier: 0.35.5
+        version: 0.35.5(@types/node@26.6.5)
+    devDependencies:
+      playwright:
+        specifier: 1.64.1
+        version: 1.64.1
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
 
   examples/mathjax-tex-svg:
     dependencies:
@@ -1511,6 +1608,19 @@ importers:
         version: link:../../packages/capture
       tsx:
         specifier: ^4.23.15
+        version: 4.23.15
+
+  examples/spessasynth-midi-render:
+    dependencies:
+      spessasynth_core:
+        specifier: 4.4.16
+        version: 4.4.16
+    devDependencies:
+      sharp:
+        specifier: 0.35.5
+        version: 0.35.5(@types/node@26.6.5)
+      tsx:
+        specifier: 4.23.15
         version: 4.23.15
 
   examples/splat-transform-convert:
@@ -3992,6 +4102,9 @@ packages:
 
   '@marijn/find-cluster-break@1.0.4':
     resolution: {integrity: sha512-Wy0V7+SGUjnF9/TkiM1hKVDPj7jKXduPNboMVtHTA8dySMURWqfg/JZ9E2Sq8JgSJmkl7k7Qe9FLeMSrSraWmQ==}
+
+  '@material/material-color-utilities@0.4.0':
+    resolution: {integrity: sha512-dlq6VExJReb8dhjj3a/yTigr3ncNwoFmL5Iy2ENtbDX03EmNeOEdZ+vsaGrj7RTuO+mB7L58II4LCsl4NpM8uw==}
 
   '@math.gl/core@4.1.0':
     resolution: {integrity: sha512-FrdHBCVG3QdrworwrUSzXIaK+/9OCRLscxI2OUy6sLOHyHgBMyfnEGs99/m3KNvs+95BsnQLWklVfpKfQzfwKA==}
@@ -6766,6 +6879,9 @@ packages:
     resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
     engines: {node: '>=6'}
 
+  cobe@2.2.1:
+    resolution: {integrity: sha512-TgNskAOz68oxr13K7DuUsjMIT/Hg8karfTzT+vMoofpWST+C7iXNXilmsor8IlsVnN2tMEoS0eDDkk/iOPdJ4g==}
+
   code-fns@0.8.2:
     resolution: {integrity: sha512-3VVeq3cnWxWiWKFLsVo+XWsOXBSW2gAx2uv0ViETLNmNuygEPHlCeDAv/Zy7xXqPgXtgLZyvIJZmx+ojTgOIGA==}
 
@@ -8891,6 +9007,10 @@ packages:
     engines: {node: '>=6'}
     hasBin: true
 
+  jsfxr@1.4.1:
+    resolution: {integrity: sha512-Xbamo2dpLF5B+ssyv6TUEIoHJ/KRt4SRK2J3JOOmUG+45XBjkGKTjR/KOyQ9sqjrx/uea/UTWI0+p5pOVm1bUw==}
+    hasBin: true
+
   json-buffer@3.0.0:
     resolution: {integrity: sha512-CuUqjv0FUZIdXkHPI8MezCnFCdaTAacej1TZYulLoAg1h/PhwkdXFN4V/gzY4g+fMBCOV2xF+rp7t2XD2ns/NQ==}
 
@@ -10973,6 +11093,9 @@ packages:
     resolution: {integrity: sha512-3dFcH2QtQNhtvUUc09TxoaEK4WG03B9Z57krFG9jocrKykKGu35BhIkWr0vgEAxZZomEWkeluff69y/EbYzP4Q==}
     hasBin: true
 
+  spessasynth_core@4.4.16:
+    resolution: {integrity: sha512-2/wq9pcn5ER2/wQxVThX6ARBjL3saMR5SSSD5pGyf5huU/ywbqTRpMWTpNgAtnLtR81OebBQRmInHQZWU2dsSg==}
+
   splaytree@3.2.4:
     resolution: {integrity: sha512-8Fy9uIWy1HeLj+z3P9miHqxFjKGP5UFWgoaS9SsXv3Eto6MQWU7iReJX4asWCITAUMe0RQMh9irmksob+nTskw==}
     engines: {node: '>=18.20 || >=20'}
@@ -11014,6 +11137,10 @@ packages:
   statuses@2.0.2:
     resolution: {integrity: sha512-DvEy55V3DB7uknRo+4iOGT5fP1slR8wQohVdknigZPMpMstaKJQWhwiYBACJE3Ul2pTnATihhBYnRhZQHGBiRw==}
     engines: {node: '>= 0.8'}
+
+  stb-vorbis@0.0.8:
+    resolution: {integrity: sha512-Ie2aMUt/su9FkfDefNy0Zmbx1U3/UO8MQU0vpdPfrymgGL4DaWXt17aT6KX7ZjrpLHicij4x+e3pTtGQEP3duw==}
+    engines: {node: '>=18'}
 
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
@@ -14402,6 +14529,8 @@ snapshots:
 
   '@marijn/find-cluster-break@1.0.4': {}
 
+  '@material/material-color-utilities@0.4.0': {}
+
   '@math.gl/core@4.1.0':
     dependencies:
       '@math.gl/types': 4.1.0
@@ -17099,6 +17228,8 @@ snapshots:
   clone@2.1.2: {}
 
   clsx@2.1.1: {}
+
+  cobe@2.2.1: {}
 
   code-fns@0.8.2:
     dependencies:
@@ -19899,6 +20030,8 @@ snapshots:
 
   jsesc@3.1.0: {}
 
+  jsfxr@1.4.1: {}
+
   json-buffer@3.0.0:
     optional: true
 
@@ -22336,6 +22469,11 @@ snapshots:
       commander: 14.0.3
       wicked-good-xpath: 1.3.0
 
+  spessasynth_core@4.4.16:
+    dependencies:
+      fflate: 0.8.3
+      stb-vorbis: 0.0.8
+
   splaytree@3.2.4: {}
 
   split2@4.2.0: {}
@@ -22375,6 +22513,8 @@ snapshots:
   stats.js@0.17.0: {}
 
   statuses@2.0.2: {}
+
+  stb-vorbis@0.0.8: {}
 
   std-env@4.3.0: {}
 

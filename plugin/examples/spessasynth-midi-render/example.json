@@ -1,0 +1,9 @@
+{
+  "id": "spessasynth-midi-render",
+  "title": "spessasynth_core offline MIDI render",
+  "summary": "Renders a hand-written MIDI file with a hand-written SF2 bank to WAV in Node, checking onsets, pitches, velocity, pan, bend and byte-identical repeats.",
+  "status": "validated",
+  "validated_on": { "date": "2026-12-28", "hostname": "vm" },
+  "tools": ["spessasynth-core"],
+  "run": "./run.sh"
+}

@@ -1,0 +1,126 @@
+{
+  "frames": 25,
+  "outlines_within_1_unit": 25,
+  "steps_within_1_unit": 25,
+  "kerned_pairs_in_every_frame": true,
+  "svg_points_within_quarter_px": 25,
+  "raster_size": [
+    960,
+    240
+  ],
+  "pixel_overlap_above_0.98": {
+    "0": false,
+    "6": true,
+    "12": true,
+    "18": true,
+    "24": true
+  },
+  "same_shortfall_without_coldtype": {
+    "0": true,
+    "6": false,
+    "12": false,
+    "18": false,
+    "24": false
+  },
+  "wrong_input_rejected": {
+    "outline_one_frame_late": "24 of 24",
+    "kerning_off": "25 of 25",
+    "pixels_three_frames_late": "4 of 4"
+  },
+  "shuffled_same_bytes": 25,
+  "second_process_same_bytes": true,
+  "cli": {
+    "exit": 0,
+    "files": 25,
+    "same_bytes_as_api": 25
+  },
+  "check_command": [
+    0,
+    "0.13.11"
+  ],
+  "version": "0.13.11",
+  "trap_nv_without_value": {
+    "exit": 2,
+    "files": 0
+  },
+  "trap_without_all": {
+    "exit": "still running",
+    "files": 1
+  },
+  "trap_script_raises": {
+    "exit": 0,
+    "files": 24,
+    "error_printed": true
+  },
+  "trap_script_cannot_load": {
+    "exit": 0,
+    "files": 0,
+    "error_printed": true
+  },
+  "api_script_raises": {
+    "exit": 1,
+    "error_printed": true
+  },
+  "trap_png_without_skia": {
+    "exit": 0,
+    "suffixes": [
+      ".svg"
+    ],
+    "says_not_installed": true
+  },
+  "trap_r_svg_without_fmt": {
+    "exit": 0,
+    "suffixes": [
+      ".png"
+    ],
+    "content_is_svg": true
+  },
+  "trap_scale_2_on_svg": {
+    "exit": 0,
+    "unchanged": 25
+  },
+  "silent": {
+    "wght=700": 900.0,
+    "wght=700, scaleVariations=False": 700,
+    "wgth=0.9 (misspelt)": 400.0,
+    "wdth=0.9 (font has no such axis)": {
+      "wght": 400.0
+    },
+    "font='/no/such/font.ttf'": "RecMono-CasualItalic.ttf",
+    "glyphs for 'Wж'": [
+      "W",
+      ".notdef"
+    ]
+  },
+  "Font(missing) raises": "FontNotFoundException",
+  "tu_100_adds": {
+    "em_thousandths": 48.8,
+    "font_units": 100.0,
+    "units_per_em": 2048
+  },
+  "gradient_svg": {
+    "same_bytes_twice": false,
+    "same_after_removing_ids": true
+  },
+  "loads": {
+    "import coldtype": [
+      "easing_functions",
+      "bidi"
+    ],
+    "CLI module, no Skia": [
+      "easing_functions",
+      "bidi"
+    ],
+    "CLI module, Skia stand-in": [
+      "potrace",
+      "easing_functions",
+      "bidi"
+    ]
+  },
+  "licence_metadata": {
+    "potracer": "GPLv2+",
+    "easing-functions": "GPL 3.0",
+    "exrex": "AGPLv3+"
+  },
+  "coldtype_wheels_carry_licence_file": false
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@vcr/example-fontkit-locale-coverage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/recursive": "5.3.0",
+    "@fontsource/inter": "6.0.0",
+    "@fontsource/noto-sans-arabic": "6.0.0",
+    "@fontsource/noto-sans-devanagari": "6.0.0",
+    "@fontsource/noto-sans-jp": "5.3.1",
+    "fontkit": "3.1.1",
+    "harfbuzzjs": "1.6.4"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5",
+    "tsx": "4.23.15",
+    "wawoff2": "2.0.1"
+  }
+}

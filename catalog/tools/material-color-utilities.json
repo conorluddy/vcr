@@ -13,18 +13,32 @@
   "notes": [
     "2026-12-26: npm 0.4.0 is an ES module package whose scheme files import '../dynamiccolor/dynamic_scheme' without a file extension, which plain Node does not resolve. Bundle it (for example with esbuild) before use in Node or a browser scene; read in the package, not run.",
     "2026-12-26: themeFromSourceColor and themeFromImage are exported in the TypeScript source. themeFromImage takes an HTML image element, so it needs a browser; the seed-colour route is calculation only.",
-    "2026-12-26: schemes follow Material Design roles and tone steps, so unedited output can look like a Material app. The repository does not accept outside contributions."
+    "2026-12-26: schemes follow Material Design roles and tone steps, so unedited output can look like a Material app. The repository does not accept outside contributions.",
+    "2026-12-28: run confirms plain Node fails with ERR_MODULE_NOT_FOUND (10 extensionless imports, 0.4.0). An esbuild bundle needs no plugin, and tsx loads the package unbundled, so TypeScript run through tsx does not need the bundle.",
+    "2026-12-28: no runtime dependencies; every shipped source file carries an Apache-2.0 header and nothing in the package is GPL, LGPL or AGPL.",
+    "2026-12-28: primary is not the brand colour. SchemeContent and SchemeFidelity put the exact seed in primaryContainer for most seeds; the other variants and themeFromSourceColor do not keep it.",
+    "2026-12-28: sourceColorFromImageBytes runs on raw RGBA pixels in Node; only themeFromImage and sourceColorFromImage need a browser."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-28",
+        "hostname": "vm",
+        "version": "0.4.0",
+        "command": "examples/material-seed-scheme/run.sh",
+        "result": "90 seeds, 9 variants, light and dark, 4 contrast levels. Default level: lowest text contrast 4.51:1. KNOWN FAIL: 3 of 187,920 pairs (2021 spec) and 5 of 66,240 (2025 spec) miss the library's stated ratio, by at most 0.038. HCT round trip exact for 4,913 colours; tones within 0.248 L*. SchemeContent keeps the seed hex in primaryContainer for 76 of 90 seeds (light). Node 22.24.0.",
+        "example": "examples/material-seed-scheme",
+        "scope": "Linux x86_64, Node: WCAG 2 contrast of scheme text roles from final hex. Fails its own stated ratio in 8 of 254,160 pairs. No APCA, themeFromImage, watch platform or macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-26",
+  "checked_at": "2026-12-28",
   "source": "prospects/inbox/2026-12-21-discovery.md",
-  "summary": "Google's colour library behind Material You. From one seed colour it derives tonal palettes and matching light and dark schemes (primary, secondary, tertiary, surfaces and the text colours that sit on them) in the HCT colour space. The npm package is plain calculation but needs a bundler.",
+  "summary": "Google's colour library behind Material You. From one seed colour it derives tonal palettes and matching light and dark schemes (primary, secondary, tertiary, surfaces and the text colours that sit on them) in the HCT colour space. The npm package is plain calculation, but plain Node needs it bundled.",
   "use_when": [
     "Brief names one brand colour and the scene needs a starting set of matching tokens",
     "Over leonardo-contrast-colors when roles must be derived, not just contrast steps"
@@ -40,7 +54,7 @@
   ],
   "license": "Apache-2.0",
   "install": {
-    "macos": "pnpm add @material/material-color-utilities; bundle before use",
+    "macos": "pnpm add @material/material-color-utilities; bundle before use in plain Node (tsx loads it as is)",
     "check_command": "node -p \"require('./node_modules/@material/material-color-utilities/package.json').version\""
   },
   "assessment": {
@@ -58,5 +72,9 @@
       "https://raw.githubusercontent.com/material-foundation/material-color-utilities/HEAD/LICENSE",
       "https://registry.npmjs.org/@material/material-color-utilities"
     ]
-  }
+  },
+  "skill": "skills/material-color-utilities/SKILL.md",
+  "examples": [
+    "material-seed-scheme"
+  ]
 }

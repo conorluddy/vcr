@@ -1,0 +1,57 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>cobe globe driven by the requested time</title>
+<style>
+  @font-face { font-family: Inter; font-weight: 600; src: url("./node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2"); }
+  html, body { margin: 0; background: #0b1220; }
+  #stage { position: relative; width: 960px; height: 540px; overflow: hidden; }
+  canvas { width: 960px; height: 540px; display: block; }
+  /* No CSS transition here: it would run on the page clock, not on seek time. */
+  .label { position: absolute; bottom: anchor(top); left: anchor(right); margin: 0 0 6px 6px; font: 600 20px/1 Inter; color: #fff; }
+  #new-york { position-anchor: --cobe-new-york; left: auto; right: anchor(left); margin: 0 6px 6px 0; opacity: var(--cobe-visible-new-york, 0); }
+  #london { position-anchor: --cobe-london; opacity: var(--cobe-visible-london, 0); }
+</style>
+<div id="stage">
+  <div><canvas id="globe"></canvas></div>
+  <div class="label" id="new-york">New York</div>
+  <div class="label" id="london">London</div>
+</div>
+<script type="module">
+  import { createLoadedGlobe, viewCentredOn } from "./globe.js";
+
+  const NEW_YORK = [40.7128, -74.006];
+  const LONDON = [51.5074, -0.1278];
+  const ramp = (t, start, end) => Math.min(1, Math.max(0, (t - start) / (end - start)));
+  const smooth = (x) => x * x * (3 - 2 * x);
+
+  /** Everything that moves, as a pure function of seconds. */
+  function stateAt(t) {
+    return {
+      ...viewCentredOn(-95 + 75 * (t / 3), 15 + 10 * (t / 3)),
+      flatten: smooth(ramp(t, 2, 2.8)),
+      arcs: [{ from: NEW_YORK, to: LONDON, progress: smooth(ramp(t, 0.3, 1.5)) }],
+    };
+  }
+
+  await document.fonts.load("600 20px Inter", "New York London");
+  const globe = await createLoadedGlobe(document.getElementById("globe"), {
+    width: 960, height: 540, devicePixelRatio: 1,
+    mapSamples: 16000, mapBrightness: 6, dark: 0, diffuse: 1.2,
+    shading: 0, baseColor: [0.09, 0.15, 0.26], mapColor: [0.45, 0.66, 0.86], glowColor: [0, 0, 0],
+    markerColor: [1, 0.72, 0.2], markerElevation: 0.02, markerSurface: 0,
+    arcColor: [1, 0.72, 0.2], arcWidth: 1.5, arcHeight: 0.25,
+    markers: [{ location: NEW_YORK, size: 0.05, id: "new-york" }, { location: LONDON, size: 0.05, id: "london" }],
+    ...stateAt(0),
+  });
+
+  let accumulated = 0;
+  window.__scene = {
+    duration: 3,
+    seek(t) {
+      const state = stateAt(t);
+      // Wrong on purpose, only when the control asks: the README's own `phi += 0.01` per call.
+      if (window.__accumulate) state.phi = accumulated += 0.01;
+      globe.update(state);
+    },
+  };
+</script>

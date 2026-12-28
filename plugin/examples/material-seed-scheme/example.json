@@ -1,0 +1,8 @@
+{
+  "id": "material-seed-scheme",
+  "title": "Material light and dark schemes from one brand colour, contrast re-measured from the final hex",
+  "summary": "90 seeds, 9 variants, light and dark, 4 contrast levels: every text role is at least 4.5:1 by default, but 8 of 254,160 pairs miss the library's own stated number by up to 0.038. Primary is not the brand colour. Partial.",
+  "status": "not-validated",
+  "tools": ["material-color-utilities"],
+  "run": "./run.sh"
+}
