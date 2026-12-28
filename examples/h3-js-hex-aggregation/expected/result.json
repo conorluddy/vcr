@@ -1,0 +1,100 @@
+{
+  "version": "4.5.0",
+  "membership": {
+    "island_points": 3000,
+    "island_inside_own_cell": 3000,
+    "island_inside_a_neighbour": 0,
+    "global_points": 2000,
+    "global_inside_own_cell": 2000,
+    "global_inside_a_neighbour": 0
+  },
+  "tallies": {
+    "drawn_cells": 287,
+    "sum": 3000,
+    "recount_matches": true,
+    "one_point_moved_is_rejected": true
+  },
+  "svg": {
+    "paths": 287,
+    "points_inside_drawn_path": 3000
+  },
+  "areas": {
+    "res2_cells": 5882,
+    "agree_with_d3_to_1e_6": true,
+    "sum_is_whole_globe_to_1e_9": true
+  },
+  "fill": {
+    "cells": 315,
+    "equals_centre_test": true,
+    "without_lagoon_is_rejected": true,
+    "outline_polygons": 1,
+    "outline_rings": 2,
+    "outline_area_is_sum_of_cells": true,
+    "points_on_island_in_cells_outside_fill": 45
+  },
+  "wide_box": {
+    "cells": 748,
+    "equals_planar_test": true,
+    "cells_by_great_circle_edges": 705
+  },
+  "repeat": {
+    "second_process_identical": true,
+    "shuffled_points_same_tallies": true
+  },
+  "trap_axis_order": {
+    "swapped_points_inside_own_cell": 0,
+    "latitude_minus_140": "accepted"
+  },
+  "trap_winding": {
+    "unreversed_ring_is_globe_minus_cell": true
+  },
+  "trap_antimeridian": {
+    "crossing_cells": 8,
+    "areas_agree_with_d3": true,
+    "d3_path_pieces_each": [
+      2
+    ],
+    "box_cells": 499,
+    "box_equals_unwrapped_planar_test": true
+  },
+  "trap_pentagons": [
+    {
+      "res": 3,
+      "count": 12,
+      "by_scan": 12,
+      "neighbours": [
+        5
+      ],
+      "boundary_vertices": [
+        10
+      ],
+      "points": 2400,
+      "points_filed_in_a_pentagon": 2400,
+      "inside_own_cell": 2400
+    },
+    {
+      "res": 4,
+      "count": 12,
+      "by_scan": 12,
+      "neighbours": [
+        5
+      ],
+      "boundary_vertices": [
+        5
+      ],
+      "points": 2400,
+      "points_filed_in_a_pentagon": 1349,
+      "inside_own_cell": 2400
+    }
+  ],
+  "trap_parent_child": {
+    "points": 3000,
+    "filed_under_a_different_parent": 204,
+    "all_of_those_are_outside_the_drawn_parent": true,
+    "totals_equal": true,
+    "coarse_cells_with_a_different_tally": 36,
+    "coarse_cells": 57,
+    "children": 7,
+    "children_with_a_corner_outside_parent": 6
+  }
+}
