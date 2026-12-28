@@ -1,0 +1,10 @@
+{
+  "id": "coldtype-variable-word",
+  "title": "Animate a word's font weight and tracking per frame with Coldtype, headless",
+  "summary": "Coldtype writes 25 SVG frames of a word going from weight 100 to 900. Outlines and spacing match fontTools' static instances and frames repeat byte for byte; the thinnest frame misses a pixel check. Silent failures are shown.",
+  "status": "not-validated",
+  "tools": [
+    "coldtype"
+  ],
+  "run": "./run.sh"
+}
