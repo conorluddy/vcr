@@ -10,18 +10,29 @@
     "audio"
   ],
   "notes": [
-    "2026-12-19: whether two offline renders are bit-identical (chorus and reverb modulation) is unverified; output will not match fluidsynth sample for sample."
+    "2026-12-19: whether two offline renders are bit-identical (chorus and reverb modulation) is unverified; output will not match fluidsynth sample for sample.",
+    "2026-12-28: answers the note above. Renders were byte-identical within a process and across processes, with default reverb and chorus and with effects off. The exception is GS random pan, whose generator is shared by the module: a second render in one process differs, fresh processes agree. `audioToWav` is marked for removal in 4.5.0; use `AudioFiles.writeWAV`. The package depends on `stb-vorbis` at `latest`, so pin it with a lockfile. The check command works."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-28",
+        "hostname": "vm",
+        "version": "4.4.16",
+        "command": "examples/spessasynth-midi-render/run.sh",
+        "result": "Hand-written 13-note MIDI with a tempo change and hand-written SF2 bank to 48 kHz stereo 16-bit WAV in Node 22.24.0: onsets 0.5 to 4.3 ms late, pitch within 0.7 cents (full bend 2.0 cents flat), velocity steps within 0.07 dB of the SF2 curve, hard pan silent on the other side. Four renders each with effects off and on byte-identical, two in one process and two in fresh ones. A wrong key and a late note failed exactly those checks.",
+        "example": "examples/spessasynth-midi-render",
+        "scope": "Offline SF2 MIDI render to 16-bit WAV: timing, pitch, velocity, pan, bend, repeatability on Linux x86_64 only; synthetic bank, no listening, no SF3/DLS, drums or browser."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-28",
   "source": "prospects/inbox/2026-12-17-discovery.md",
-  "summary": "TypeScript library that reads and writes MIDI and SF2/SF3/DLS banks and synthesises MIDI offline to sample buffers; `audioToWav` writes the WAV. Runs in Node with no native install, and the same engine runs in a browser through spessasynth_lib.",
+  "summary": "TypeScript library that reads and writes MIDI and SF2/SF3/DLS banks and synthesises MIDI offline to sample buffers; `AudioFiles.writeWAV` writes the WAV (`audioToWav` is its deprecated old name). Runs in Node with no native install, and the same engine runs in a browser through spessasynth_lib.",
   "use_when": [
     "Render MIDI to WAV inside a Node pipeline without installing fluidsynth",
     "Need the same synth in a browser scene and in the offline render"
@@ -36,7 +47,7 @@
     "pretty-midi",
     "tone-js"
   ],
-  "license": "Apache-2.0 (code); sound banks are supplied separately and carry their own licences",
+  "license": "Apache-2.0 (code, with BSD-3-Clause parts from OpenMPT); sound banks are supplied separately and carry their own licences",
   "install": {
     "macos": "pnpm add spessasynth_core",
     "check_command": "node -e \"require.resolve('spessasynth_core')\""
@@ -54,5 +65,9 @@
       "https://raw.githubusercontent.com/spessasus/spessasynth_core/HEAD/README.md",
       "https://raw.githubusercontent.com/spessasus/spessasynth_core/HEAD/LICENSE"
     ]
-  }
+  },
+  "skill": "skills/spessasynth-core/SKILL.md",
+  "examples": [
+    "spessasynth-midi-render"
+  ]
 }
