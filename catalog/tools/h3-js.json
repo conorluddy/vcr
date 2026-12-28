@@ -11,16 +11,29 @@
     "math-utilities"
   ],
   "notes": [
-    "2026-12-19: GitHub API was unreachable; tag v4.5.0 confirmed with git ls-remote."
+    "2026-12-19: GitHub API was unreachable; tag v4.5.0 confirmed with git ls-remote.",
+    "2026-12-28: axis order is a silent trap: latLngToCell takes lat, lng, but GeoJSON output and input are lng, lat. Swapped values are accepted without an error, even a latitude of -140.",
+    "2026-12-28: cellToBoundary(cell, true) is counterclockwise; reverse each ring for d3-geo, which otherwise reads it as the whole globe minus the cell.",
+    "2026-12-28: 'stable multi-resolution cells' holds for ids, not outlines: children do not tile their parent. In the fixture 204 of 3,000 points rolled up to a parent whose outline does not contain them."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-28",
+        "hostname": "vm",
+        "version": "4.5.0",
+        "command": "examples/h3-js-hex-aggregation/run.sh",
+        "result": "Node 22.24.0: 5,000 of 5,000 points inside their own cell and no neighbour by d3.geoContains; d3 recount matches 287 cells; 5,882 res 2 areas within 1.1e-12 of d3.geoArea; 315-cell fill equals centre-in-polygon; two processes byte-identical; swapped lat/lng rejected (0 of 3,000 inside); map inspected.",
+        "example": "examples/h3-js-hex-aggregation",
+        "scope": "Point tallies, boundaries, areas and polygon fill at res 2 to 4 in Node, drawn as SVG with d3-geo, Linux x86_64; not macOS, a browser, deck.gl or three-globe layers, compaction or speed."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-28",
   "source": "prospects/inbox/2026-12-15-discovery.md",
   "summary": "JavaScript build of Uber's H3 hexagonal global grid for Node and the browser: lat/lon to cell, cell to boundary, polygon fill, rings and resolution changes. Pure functions, so hex aggregations are repeatable inputs for deck-gl H3 layers or a three-globe scene.",
   "use_when": [
@@ -56,5 +69,9 @@
       "https://raw.githubusercontent.com/uber/h3-js/master/LICENSE",
       "https://github.com/uber/h3-js"
     ]
-  }
+  },
+  "examples": [
+    "h3-js-hex-aggregation"
+  ],
+  "skill": "skills/h3-js/SKILL.md"
 }
