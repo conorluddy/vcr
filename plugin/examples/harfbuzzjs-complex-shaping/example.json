@@ -1,0 +1,14 @@
+{
+  "id": "harfbuzzjs-complex-shaping",
+  "title": "Arabic, Devanagari and kerned Latin shaped in Node",
+  "summary": "harfbuzzjs shapes four strings in Node; glyph placement equals fontkit's and the SVG outlines match Chromium's own text, while unshaped glyphs do not. Bidi, line breaks and fallback stay with the caller.",
+  "status": "validated",
+  "tools": [
+    "harfbuzzjs"
+  ],
+  "run": "./run.sh",
+  "validated_on": {
+    "date": "2026-12-28",
+    "hostname": "vm"
+  }
+}

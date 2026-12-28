@@ -1,0 +1,10 @@
+{
+  "id": "elkjs-ports-layout",
+  "title": "Nested graph with ports laid out by elkjs",
+  "summary": "elkjs places nested nodes with fixed ports and routes orthogonal edges; the fixture checks the returned coordinates with its own geometry, then measures how far existing nodes jump when one node is added.",
+  "status": "not-validated",
+  "tools": [
+    "elkjs"
+  ],
+  "run": "./run.sh"
+}

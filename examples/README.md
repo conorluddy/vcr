@@ -136,6 +136,12 @@ Tier 3 of the catalogue tree: runnable fixtures, loaded one at a time. Each dire
 | `griffo-kerned-split` | griffo | letters stay within 1 px of unsplit text, plain split moves 68 px; seeked reveal, shuffled equals sequential; Linux (2026-12-26) |
 | `renderlint-seeked-scene` | renderlint | clipped title and faint note named at the right times; shared role skips later seeks; Linux (2026-12-26) |
 | `node-web-audio-offline` | node-web-audio-api | blocked: needs `libpipewire-0.3` on Linux; ready to run on macOS (2026-12-26) |
+| `elkjs-ports-layout` | elkjs | partial: nested graphs with ports laid out and checked by independent geometry on 61 graphs; known fails: `$H` counter in repeat JSON, forced order; node jumps measured when one is added; Linux (2026-12-28) |
+| `h3-js-hex-aggregation` | h3-js | seeded points counted into H3 cells and drawn as SVG; membership, tallies, areas and fill checked with d3, plus axis order, winding, antimeridian, pentagon and parent/child traps; Linux (2026-12-28) |
+| `harfbuzzjs-complex-shaping` | harfbuzzjs | Arabic, Devanagari and kerned Latin shaped in Node: placement equals fontkit's and SVG outlines match Chromium's text; bidi, line breaks and fallback stay with the caller; Linux (2026-12-28) |
+| `jassub-seeked-captions` | jassub | ASS captions drawn at the seeked time: exact on/off frames, placement and fade as scripted, ink boxes equal to native libass, any frame order the same; shows what must be awaited; Linux (2026-12-28) |
+| `pyav-frame-access` | pyav | 100 NumPy frames encoded in-process at 30000/1001; shuffled fetch of frame N byte-identical to system ffmpeg; seek, flush and BT.601-default traps shown; Linux (2026-12-28) |
+| `schemdraw-circuit-build` | schemdraw | RC and op-amp circuit whose hand-typed netlist is read back from the SVG; 13-step reveal stays still with the final viewBox; Linux (2026-12-28) |
 
 The original six were validated on the primary Mac on 2026-10-26; later rows give their own dates. Browser examples use `packages/capture`; their scenes expose `window.__scene = { duration, seek }` and schedule canvas renders on an animation frame.
 

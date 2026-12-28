@@ -1,0 +1,4 @@
+# Installed into output/venv by run.sh. Matplotlib is here only to prove the backend must be pinned.
+schemdraw==0.23
+matplotlib==3.11.2
+pillow==13.0.0
