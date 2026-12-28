@@ -1,0 +1,113 @@
+{
+  "harfbuzzjs": "1.6.4",
+  "harfbuzz": "15.0.0",
+  "cases": [
+    {
+      "id": "arabic-marks",
+      "characters": 21,
+      "glyph_ids": "352 77 345 60 352 292 18 344 70 344 49 3 345 74 11 344 71 344 341 36 72 8",
+      "width_units": 4937,
+      "unshaped_width_units": 7147,
+      "repeats_identical": true,
+      "shaped": {
+        "equals_fontkit": true,
+        "width_equals_chromium": true,
+        "pixels_equal_chromium": true
+      },
+      "control_unshaped": {
+        "equals_fontkit": false,
+        "width_equals_chromium": false,
+        "pixels_equal_chromium": false
+      },
+      "control_no_offsets": {
+        "equals_fontkit": false,
+        "width_equals_chromium": true,
+        "pixels_equal_chromium": false
+      }
+    },
+    {
+      "id": "arabic-plain",
+      "characters": 13,
+      "glyph_ids": "77 72 9 48 72 9 290 19 3 9 290 16 27 31 79",
+      "width_units": 4818,
+      "unshaped_width_units": 6831,
+      "repeats_identical": true,
+      "shaped": {
+        "equals_fontkit": true,
+        "width_equals_chromium": true,
+        "pixels_equal_chromium": true
+      },
+      "control_unshaped": {
+        "equals_fontkit": false,
+        "width_equals_chromium": false,
+        "pixels_equal_chromium": false
+      },
+      "control_no_offsets": {
+        "equals_fontkit": false,
+        "width_equals_chromium": true,
+        "pixels_equal_chromium": false
+      }
+    },
+    {
+      "id": "devanagari",
+      "characters": 24,
+      "glyph_ids": "89 538 300 80 2 538 83 446 30 71 636 2 55 79 499",
+      "width_units": 6596,
+      "unshaped_width_units": 8951,
+      "repeats_identical": true,
+      "shaped": {
+        "equals_fontkit": true,
+        "width_equals_chromium": true,
+        "pixels_equal_chromium": true
+      },
+      "control_unshaped": {
+        "equals_fontkit": false,
+        "width_equals_chromium": false,
+        "pixels_equal_chromium": false
+      },
+      "control_no_offsets": {
+        "equals_fontkit": true,
+        "width_equals_chromium": true,
+        "pixels_equal_chromium": true
+      }
+    },
+    {
+      "id": "latin",
+      "characters": 13,
+      "glyph_ids": "1 53 1 47 1 45 282 127 188 103 107",
+      "width_units": 5929,
+      "unshaped_width_units": 6504,
+      "repeats_identical": true,
+      "shaped": {
+        "equals_fontkit": true,
+        "width_equals_chromium": true,
+        "pixels_equal_chromium": true
+      },
+      "control_unshaped": {
+        "equals_fontkit": false,
+        "width_equals_chromium": false,
+        "pixels_equal_chromium": false
+      },
+      "control_no_offsets": {
+        "equals_fontkit": true,
+        "width_equals_chromium": true,
+        "pixels_equal_chromium": true
+      }
+    }
+  ],
+  "caller_must_do": {
+    "bidi_one_buffer_matches_chromium": false,
+    "bidi_one_buffer_width_matches": true,
+    "bidi_caller_split_matches_chromium": true,
+    "missing_letters_glyph_ids": [
+      0,
+      0,
+      0
+    ],
+    "newline": {
+      "glyphs": 7,
+      "any_vertical_move": false
+    },
+    "raw_woff2_characters": 0
+  }
+}
