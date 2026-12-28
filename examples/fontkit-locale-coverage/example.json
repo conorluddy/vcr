@@ -1,0 +1,10 @@
+{
+  "id": "fontkit-locale-coverage",
+  "title": "Can this font set this string? fontkit against fontTools and HarfBuzz",
+  "summary": "fontkit reads TTF, WOFF and WOFF2 exactly as fontTools does and reports missing letters as HarfBuzz does for 2287 of 2288 string and file pairs; it says yes to six Vietnamese letters that HarfBuzz rejects. One @fontsource file under-reports its family.",
+  "status": "not-validated",
+  "tools": [
+    "fontkit"
+  ],
+  "run": "./run.sh"
+}

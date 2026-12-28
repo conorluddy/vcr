@@ -1,0 +1,40 @@
+{
+  "families": {
+    "inter": { "dir": "@fontsource/inter", "main": "inter-latin-400-normal.woff2" },
+    "arabic": { "dir": "@fontsource/noto-sans-arabic", "main": "noto-sans-arabic-arabic-400-normal.woff2" },
+    "devanagari": { "dir": "@fontsource/noto-sans-devanagari", "main": "noto-sans-devanagari-devanagari-400-normal.woff2" },
+    "japanese": { "dir": "@fontsource/noto-sans-jp", "main": "noto-sans-jp-japanese-400-normal.woff2" }
+  },
+  "variable": {
+    "file": "@fontsource-variable/recursive/files/recursive-latin-full-normal.woff2",
+    "instances": {
+      "half-mono": { "MONO": 0.5, "CASL": 0.5, "wght": 650, "slnt": -7, "CRSV": 0.5 },
+      "sans-bold": { "MONO": 0, "CASL": 0, "wght": 700, "slnt": 0, "CRSV": 0.5 }
+    },
+    "wrong": { "MONO": 0.5, "CASL": 0.5, "wght": 700, "slnt": -7, "CRSV": 0.5 }
+  },
+  "strings": [
+    { "id": "en", "locale": "en", "text": "Typography, 50% off" },
+    { "id": "fr", "locale": "fr", "text": "Où est l’œuvre ? 5 €" },
+    { "id": "pl", "locale": "pl", "text": "Zażółć gęślą jaźń" },
+    { "id": "tr", "locale": "tr", "text": "İstanbul ışığı" },
+    { "id": "vi-composed", "locale": "vi", "text": "Tiếng Việt" },
+    { "id": "vi-decomposed", "locale": "vi", "text": "Tie\u0302\u0301ng Vie\u0323\u0302t" },
+    { "id": "fr-decomposed", "locale": "fr", "text": "Franc\u0327ais" },
+    { "id": "el", "locale": "el", "text": "Καλημέρα" },
+    { "id": "ru", "locale": "ru", "text": "Здравствуйте" },
+    { "id": "ar", "locale": "ar", "text": "مرحبًا بالعالم" },
+    { "id": "fa-zwnj", "locale": "fa", "text": "می\u200cخواهم" },
+    { "id": "hi", "locale": "hi", "text": "क्षत्रिय नमस्ते" },
+    { "id": "ja", "locale": "ja", "text": "東京へようこそ" },
+    { "id": "ja-above-ffff", "locale": "ja", "text": "𠮷野家" },
+    { "id": "ja-variant", "locale": "ja", "text": "葛\udb40\udd00城" },
+    { "id": "emoji-zwj", "locale": "en", "text": "Hi 👩\u200d💻" }
+  ],
+  "sheet": [
+    { "family": "inter", "characters": ["A", "g", "é", "€", "ł", "ệ", "Ж", "あ"] },
+    { "family": "arabic", "characters": ["ع", "م", "پ", "٣", "؟", "A", "ש", "あ"] },
+    { "family": "devanagari", "characters": ["क", "श", "ॐ", "३", "₹", "A", "ع", "あ"] },
+    { "family": "japanese", "characters": ["東", "あ", "A", "ł", "辻", "𠮷", "Ж", "ع"] }
+  ]
+}
