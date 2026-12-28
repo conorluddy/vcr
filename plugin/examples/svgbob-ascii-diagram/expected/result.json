@@ -1,0 +1,172 @@
+{
+  "version": "svgbob 0.7.6",
+  "diagrams": {
+    "state-1": {
+      "canvas": "264x64",
+      "joins": 60,
+      "arrowheads": 1,
+      "letters": 11,
+      "joinsMatch": "pass",
+      "arrowheadsMatch": "pass",
+      "lettersMatch": "pass"
+    },
+    "state-2": {
+      "canvas": "264x144",
+      "joins": 88,
+      "arrowheads": 2,
+      "letters": 17,
+      "joinsMatch": "pass",
+      "arrowheadsMatch": "pass",
+      "lettersMatch": "pass"
+    },
+    "state-3": {
+      "canvas": "424x144",
+      "joins": 156,
+      "arrowheads": 4,
+      "letters": 25,
+      "joinsMatch": "pass",
+      "arrowheadsMatch": "pass",
+      "lettersMatch": "pass"
+    },
+    "nested": {
+      "canvas": "280x192",
+      "joins": 202,
+      "arrowheads": 3,
+      "letters": 25,
+      "joinsMatch": "pass",
+      "arrowheadsMatch": "pass",
+      "lettersMatch": "pass"
+    }
+  },
+  "judgeRejects": {
+    "lineCharacterRemoved": true,
+    "shiftedOneColumn": true,
+    "arrowReversed": true,
+    "stateShiftedOneColumn": true
+  },
+  "states": {
+    "earlierPixelsIdentical": "KNOWN FAIL",
+    "earlierInkStillInPlace": "pass",
+    "changedPixels": [
+      "4 px, by at most 16/255",
+      "4 px, by at most 16/255"
+    ],
+    "canvas": [
+      "264x64",
+      "264x144",
+      "424x144"
+    ],
+    "elements": [
+      "1 rect, 5 line",
+      "1 rect, 10 line",
+      "2 rect, 16 line"
+    ]
+  },
+  "arrowTipToNextShape": [
+    "horizontal 3 px",
+    "vertical 7 px"
+  ],
+  "repeat": "pass",
+  "sharpShapes": "pass",
+  "labels": {
+    "pre-render": "reads \"pre render\"; 1 rect, 1 line",
+    "snake_case": "reads \"snake case\"; 1 rect, 1 line",
+    "--flag": "reads \"flag\"; 1 rect, 1 line",
+    "a/b test": "reads \"a b test\"; 1 rect, 1 line",
+    "and/or": "reads \"and or\"; 1 rect, 1 line",
+    "http://a.b/c": "reads \"http:  a.b c\"; 1 rect, 3 line",
+    "v2.0": "kept",
+    "Node.js": "kept",
+    "wait...": "kept",
+    "f(x)": "reads \"f x\"; 1 rect, 2 path",
+    "foo (bar)": "reads \"foo  bar\"; 1 rect, 2 path",
+    "5 * 3": "kept",
+    "*new*": "kept",
+    "todo": "kept",
+    "o": "kept",
+    "v": "kept",
+    "a - b": "reads \"a   b\"; 1 rect, 1 line",
+    "a -> b": "reads \"a    b\"; 1 rect, 1 line, 1 polygon",
+    "a|b": "reads \"a b\"; 1 rect, 1 line",
+    "C++": "reads \"C\"; 1 rect, 1 line",
+    "1+1": "kept",
+    "it's": "kept",
+    "x^2": "kept",
+    "~user": "reads \"user\"; 1 rect, 1 line",
+    "a=b": "reads \"a b\"; 1 rect, 2 line",
+    "key: value": "kept",
+    "[ok]": "kept",
+    "#1": "kept",
+    "A & B": "kept",
+    "1 < 2": "kept",
+    "x_1": "reads \"x 1\"; 1 rect, 1 line",
+    "a,b": "kept",
+    "say `hi`": "kept",
+    "!": "kept",
+    "X": "kept",
+    "O": "kept",
+    "100%": "kept"
+  },
+  "quotedLabelsBroken": [],
+  "cases": {
+    "plainBox": "64x64: \"abc\"@2,1; 1 rect",
+    "quotedStartsAtTheQuote": "80x64: \"abc\"@2,1; 1 rect",
+    "quotedEscapedQuote": "88x64: \"a\\\\\\\"b\"@2,1; 1 rect",
+    "quotedUnclosed": "72x64: \"\\\"a\"@2,1 \"b\"@5,1; 1 rect, 1 line",
+    "quotedPastTheRightEdge": "24x32: \"ab\"@0,0 \"a label at the far right\"@3,0; no shapes",
+    "tabInsteadOfSpaces": "80x64: \"abc\"@2,1; 4 line",
+    "tabAfterText": "72x48: \"a\"@0,0 \"b\"@2,0 \"abcdefgh\"@0,1; no shapes",
+    "crlf": "64x64: \"abc\"@2,1; 1 rect",
+    "trailingSpaces": "64x64: \"abc\"@2,1; 1 rect",
+    "byteOrderMark": "72x64: \"﻿\"@0,0 \"abc\"@2,1; 4 line",
+    "boxDrawing": "64x64: \"abc\"@2,1; 1 rect",
+    "boxDrawingRound": "64x64: \"abc\"@2,1; 1 rect",
+    "boxDrawingDouble": "64x64: \"abc\"@2,1; 2 rect",
+    "unicodeArrow": "96x32: \"a\"@0,0 \"b\"@6,0 \"→\"@8,0 \"c\"@10,0; 1 line, 1 polygon",
+    "cjkTwoCellsWide": "88x64: \"日\"@2,1 \"本\"@4,1 \"語\"@6,1; 1 rect",
+    "cjkCountedAsOne": "88x64: \"日\"@2,1 \"本\"@4,1 \"語\"@6,1; 4 line",
+    "cjkQuoted": "128x64: \"日本語\"@2,1; 4 line",
+    "cjkThenLatin": "112x64: \"日\"@2,1 \"本\"@4,1 \"語\"@6,1 \"abc\"@8,1; 1 rect",
+    "emojiTwoCellsWide": "80x64: \"👍\"@2,1 \"ok\"@5,1; 1 rect",
+    "emojiFamily": "104x64: \"👩\"@2,1 \"‍\"@4,1 \"💻\"@5,1 \"ok\"@8,1; 4 line",
+    "accentComposed": "72x64: \"café\"@2,1; 1 rect",
+    "accentCombining": "80x64: \"café\"@2,1; 4 line",
+    "labelOnALine": "112x32: \"pen\"@3,0 \"v2\"@8,0; 3 line, 1 polygon",
+    "labelTightInABox": "40x64: \"ox\"@1,1; 1 rect",
+    "labelTightWithoutTopAndBottom": "40x32: \"ok\"@1,0; 2 line",
+    "empty": "16x32: no text; no shapes",
+    "blankLines": "16x32: no text; no shapes",
+    "legendWithoutTag": "48x64: \"a\"@2,1; 1 rect",
+    "legendTagged": "72x64: no text; 1 rect",
+    "legendTypo": "72x64: no text; 1 rect"
+  },
+  "quotedLabelOverflowsCanvas": true,
+  "longLabel": {
+    "Test Mono 14px": "last character 11.6 px off, first outside its cell: #17, crosses the box wall",
+    "Test Iosevka 14px": "last character -29.0 px off, first outside its cell: #3, stays inside the box wall",
+    "Test Iosevka 16px": "last character 0.0 px off, first outside its cell: none, stays inside the box wall",
+    "Test Inter 14px": "last character -33.7 px off, first outside its cell: #2, stays inside the box wall"
+  },
+  "options": {
+    "defaultFontFamily": "Iosevka Fixed, monospace",
+    "fontEmbedded": false,
+    "hasViewBox": false,
+    "scale2": "canvas 264x64 to 528x128, text 14px to 14px, stroke 2 to 2",
+    "scale2WithFontSize28AndStroke4": "text boxes double with the drawing",
+    "inlineSvgWithCssWidth1000": "an 88 px line is 88 px",
+    "inlineSvgWithViewBoxAddedAndCssWidth1056": "an 88 px line is 352 px",
+    "twoInlineSvgsRedThenBlue": [
+      "rgb(0, 0, 255)",
+      "rgb(0, 0, 255)"
+    ],
+    "coloursReachTheStyle": true,
+    "legendTagFill": "rgb(255, 0, 0)",
+    "unknownColour": "exit 0",
+    "fractionalFontSize": "exit 1, Illegal value for argument font-size: invalid digit found in string",
+    "missingInput": "exit 1, Failed to open input file output/no-such-file.bob: No such file or directory (os error 2)",
+    "buildSubcommand": "exit 1"
+  },
+  "knownFailures": [
+    "earlier pixels identical between states"
+  ]
+}

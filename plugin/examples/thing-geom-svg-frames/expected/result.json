@@ -1,0 +1,127 @@
+{
+  "checks": {
+    "measures": true,
+    "resample_spacing": true,
+    "resample_count": false,
+    "clip_convex": true,
+    "offset_circle_rect": true,
+    "offset_polygon": false,
+    "inputs_unchanged": false,
+    "frames_pure": true,
+    "css_strings_parsed_like_chromium": true,
+    "svg_geometry": true,
+    "svg_pixels": true,
+    "colour_grid": true
+  },
+  "controls": {
+    "measures_rejects_1_percent_larger_shapes": true,
+    "resample_rejects_corner_points_as_even": true,
+    "clip_rejects_concave_clip": true,
+    "repeat_check_rejects_a_frame_that_offsets_a_shared_polygon": true,
+    "frames_differ_over_time": true,
+    "svg_geometry_rejects_next_frames_numbers": true,
+    "svg_pixels_rejects_hue_15_degrees_off": true,
+    "colour_grid_rejects_degrees_as_turns": true
+  },
+  "facts": {
+    "resample_num_with_one_extra_point": {
+      "closed_square": 97,
+      "open_square": 100,
+      "of": 198,
+      "smallest": 10,
+      "sliced_to_num_still_wrong": 0
+    },
+    "clip": {
+      "cases": 400,
+      "overlapping": 354,
+      "separate_pieces_joined_into_one_ring": 0
+    },
+    "offset_polygon_area": {
+      "square": {
+        "thing": 13027.6,
+        "clipper2": 14400,
+        "error_percent": 9.5
+      },
+      "hexagon": {
+        "thing": 9347.1,
+        "clipper2": 9841.6,
+        "error_percent": 5
+      }
+    },
+    "functions_that_change_their_input": [
+      "offset"
+    ],
+    "colours_in_grid": 1861
+  },
+  "traps": {
+    "concave_clip": {
+      "thing": {
+        "rings": 1,
+        "area": 2500
+      },
+      "clipper2_rings": 1,
+      "clipper2_area": 3900
+    },
+    "subject_cut_in_two": {
+      "thing": {
+        "rings": 1,
+        "area": 2400
+      },
+      "clipper2_rings": 2
+    },
+    "attribute_lost_by": [
+      "offset circle",
+      "asPolygon complexPolygon"
+    ],
+    "clipped_circle_area_ratio": {
+      "default_samples": 0.984,
+      "samples_180": 1
+    },
+    "rounded_rect_after_rotate": {
+      "type": "poly",
+      "points": 4
+    },
+    "rect_constructor_changes_size_argument": true,
+    "polygons_from_one_point_list_share_points": true,
+    "precision_after_throw_inside_prec_0": {
+      "threw": true,
+      "one_third": "0"
+    },
+    "matrix_error_px_at_1920x1080": {
+      "default_precision": 0.469,
+      "precision_6": 0.001
+    },
+    "nan_point_written": "<polygon points=\"NaN,0 1,1 0,1\"/>",
+    "text_default": "<text x=\"1\" y=\"2\">a<b & c</text>",
+    "text_escaped": "<text x=\"1\" y=\"2\">a&lt;b &amp; c</text>",
+    "rotate_attribute_90": "<g transform=\"rotate(5156.620)\"></g>",
+    "rotate_attribute_half_pi": "<g transform=\"rotate(90)\"></g>",
+    "full_circle_arc": "<path d=\"M50,0A50,50,0,1,1,50,-0.000\"/>",
+    "offset_ellipse": "unsupported operation: missing implementation for: \"ellipse\"",
+    "oklch_mix_350_to_20_degrees": 185,
+    "oklch_hue_250": {
+      "degrees": "#e7729b",
+      "turns": "#4ba3f7"
+    },
+    "convert_with_null_output_changes_input": true,
+    "out_of_gamut": "#00d600",
+    "nan_colour": "#008080",
+    "linear_rgb": {
+      "linear_rgb_1_half_0": [
+        255,
+        188,
+        0
+      ],
+      "srgb_1_half_0": [
+        255,
+        128,
+        0
+      ]
+    },
+    "out_of_gamut_result_oklch": [
+      0.76,
+      0.26,
+      142.5
+    ]
+  }
+}

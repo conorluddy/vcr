@@ -1,0 +1,70 @@
+{
+  "checks": {
+    "data": true,
+    "formulae": true,
+    "land": true,
+    "coast": true,
+    "route": true,
+    "route-default": false,
+    "marker": true,
+    "marker-default": false,
+    "sweep": true,
+    "behind": false,
+    "behind-dense": true,
+    "repeat": true
+  },
+  "wrong_inputs_rejected": {
+    "globe turned by 1 degree": true,
+    "marker longitude and latitude swapped": true,
+    "route drawn as PlateCarree": true,
+    "map flooded with land": true
+  },
+  "land_rings": 128,
+  "traps": {
+    "cartopy_download_equals_pinned": true,
+    "offline_with_cache": {
+      "error": null,
+      "png_written": true
+    },
+    "offline_without_data": {
+      "error": "URLError",
+      "png_written": false
+    },
+    "cache_truncated-shp": {
+      "error": "ShapefileException",
+      "png_written": false
+    },
+    "cache_missing-shx": {
+      "error": "ShapefileException",
+      "png_written": false
+    },
+    "no_transform_on_globe_draws_at_frame_centre": true,
+    "far_side_marker_hidden": true,
+    "far_side_text_hidden": true,
+    "pacific_route_crosses_greenwich": {
+      "PlateCarree": true,
+      "PlateCarree, second longitude +360": false,
+      "Geodetic": false
+    },
+    "parallel_with_hidden_ends_drawn": false,
+    "parallel_with_hidden_ends_every_2_degrees_drawn": true,
+    "box_170_to_-170_PlateCarree_percent_of_map": 21,
+    "box_170_to_190_PlateCarree_percent_of_map": 1,
+    "box_Geodetic_anticlockwise_percent_of_map": 1,
+    "box_Geodetic_clockwise_percent_of_map": 98,
+    "polar_cap_PlateCarree_percent_of_map": 0,
+    "polar_cap_Geodetic_anticlockwise_percent_of_map": 11,
+    "polar_cap_Geodetic_clockwise_percent_of_map": 89,
+    "set_extent_170_to_-170_gives": [
+      -170,
+      170
+    ],
+    "set_extent_map_width_in_480_px_frame": 405,
+    "size_with_set_extent": [
+      480,
+      270
+    ],
+    "tight_changes_frame_size": true,
+    "default_svg_repeats": false
+  }
+}

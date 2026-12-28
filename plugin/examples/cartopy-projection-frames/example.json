@@ -1,0 +1,8 @@
+{
+  "id": "cartopy-projection-frames",
+  "title": "Projected map frames with Cartopy",
+  "summary": "Cartopy draws coastlines, a great-circle route and markers on a turning globe and three flat maps; pixels are checked against separate projection formulae and a point-in-polygon test.",
+  "status": "not-validated",
+  "tools": ["cartopy"],
+  "run": "./run.sh"
+}

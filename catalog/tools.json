@@ -2443,16 +2443,29 @@
       ],
       "notes": [
         "2026-12-19: triage confirmed Cartopy 0.26.0 (2026-09-17) on PyPI, BSD-3-Clause, Python >= 3.11, with a macOS arm64 wheel. Assessed alongside the pygmt lead, which was deferred.",
-        "2026-12-19: unverified: Natural Earth data download and caching path, and whether PNG or SVG output is byte-stable across runs with pinned fonts and versions."
+        "2026-12-19: unverified: Natural Earth data download and caching path, and whether PNG or SVG output is byte-stable across runs with pinned fonts and versions.",
+        "2026-12-28: both points left unverified on 2026-12-19 were tested. Natural Earth files come unpinned from naturalearth.s3.amazonaws.com into $XDG_DATA_HOME/cartopy (or ~/.local/share/cartopy); CARTOPY_DATA_DIR is read first, so pinned copies work offline, and missing data with no network raises URLError. PNG bytes repeat across processes; SVG only with svg.hashsalt set and the date removed.",
+        "2026-12-28: default lines are up to 10 pixels off on a 960x540 globe until the projection's threshold is lowered, ax.plot markers snap to whole pixels, and a segment passing behind the globe is joined straight across. See the guide.",
+        "2026-12-28: correction: the wheel needs no system library, but Shapely's wheel bundles GEOS (LGPL-2.1) and pyproj's bundles PROJ (MIT-style)."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "0.26.0",
+            "command": "examples/cartopy-projection-frames/run.sh",
+            "result": "8 globe and 3 flat 960x540 frames: 0 wrong land/ocean pixels (about 40,000 judged per globe), coast within 1.03 px, route within 1.25 px with threshold lowered, patch markers within 0.003 px, 40 random views within 0.42% of expected land area, PNG and SVG bytes equal in two processes, drawn with sockets blocked. KNOWN FAIL: default route up to 10.2 px off, ax.plot markers up to 0.99 px off, a segment passing behind the globe joined straight across it.",
+            "example": "examples/cartopy-projection-frames",
+            "scope": "110m land, coast, route and markers on orthographic, equirectangular, Mercator and Mollweide PNGs, Linux x86_64. Default lines, markers and hidden segments failed. No 50m check, movie or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-02-discovery.md",
       "summary": "Python library that adds map projections, reprojection and Natural Earth coastlines and borders to Matplotlib, writing PNG, SVG or PDF one figure per call. Its strength is sharing axes, fonts and style with a Matplotlib chart, from a wheel with no system library.",
       "use_when": [
@@ -2468,9 +2481,9 @@
         "mapshaper",
         "elevation-eio"
       ],
-      "license": "BSD-3-Clause; Natural Earth data public domain (per lead, not checked)",
+      "license": "BSD-3-Clause (shipped LICENSE); Shapely dependency bundles GEOS, LGPL-2.1. Natural Earth data public domain (per lead, terms page not reachable)",
       "install": {
-        "macos": "uv pip install cartopy in a venv (Python >= 3.11; arm64 wheel on PyPI)",
+        "macos": "uv pip install cartopy==0.26.0 in a venv (Python >= 3.11; arm64 wheel on PyPI, not run by VCR)",
         "check_command": "python -c \"import cartopy; print(cartopy.__version__)\""
       },
       "assessment": {
@@ -2485,7 +2498,11 @@
           "https://github.com/SciTools/cartopy",
           "https://pypi.org/pypi/cartopy/json"
         ]
-      }
+      },
+      "skill": "skills/cartopy/SKILL.md",
+      "examples": [
+        "cartopy-projection-frames"
+      ]
     },
     {
       "id": "ccapture-js",
@@ -3893,25 +3910,40 @@
         "typography"
       ],
       "notes": [
-        "2026-12-19: glyph measurement goes through the canvas backend; whether skia-canvas can stand in for the canvas package is unverified."
+        "2026-12-19: glyph measurement goes through the canvas backend; whether skia-canvas can stand in for the canvas package is unverified.",
+        "2026-12-28: skia-canvas 4.0.1 and @napi-rs/canvas 1.2.1 both stand in for the canvas package; clouds from either had no overlap when drawn in Chromium. skia-canvas matched Chromium's own layout word for word, @napi-rs/canvas did not. canvas 3.2.3 is untested: pnpm skips its build script, so it does not load.",
+        "2026-12-28: silent failures in 2.0.1: a late or misspelt font is measured in a fallback and words overlap; words that do not fit return null; input is not sorted, and smallest first dropped the two biggest words; overflow is on by default; sizes are truncated. 1.x code (start, timeInterval) does not work.",
+        "2026-12-28: place() and erase() change one word without moving the rest; laying out again moves many. Animating text size in Chromium made some frames depend on capture order, so the example keeps sizes fixed while words move.",
+        "2026-12-28: licences read from shipped files: d3-cloud BSD-3-Clause with no dependencies and its own types; skia-canvas and @napi-rs/canvas MIT, but their platform binaries ship no licence file."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "2.0.1",
+            "command": "examples/word-cloud-layout/run.sh",
+            "result": "65 words of Inter Bold, level and turned, 5 seeds, measured by @napi-rs/canvas 1.2.1, skia-canvas 4.0.1 and Chromium 159.0.8154.112: all words placed in 30 layouts, 0 shared and 0 clipped glyph pixels with each word drawn alone in Chromium, on canvas and as SVG, also at 0.5, 1.5 and 3 times the size. Same bytes from two processes. Adding and enlarging a word moved none of the other 64. 37 scene frames match in shuffled order. A late font gave 2,311 shared pixels.",
+            "example": "examples/word-cloud-layout",
+            "scope": "Text clouds of 65 words in one Latin font, laid out in Node 22 and Chromium, drawn in Chromium, Linux x86_64. Not macOS, node-canvas, image sprites or emoji and CJK drawing."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-13-discovery.md",
       "summary": "Word-cloud layout that places words by size and rotation without overlap using sprite masks, and returns positions for canvas or SVG to draw. A .random(fn) hook replaces the unseeded default, so layouts can be repeated.",
       "use_when": [
-        "Word clouds whose words fly in or re-sort between two layouts in a scene",
+        "Word clouds whose words fly in, grow, or re-sort between two layouts in a scene",
         "Placement coordinates only, drawn by d3, svg or a canvas scene"
       ],
       "avoid_when": [
         "A static chart from a spec: vl-convert has a word-cloud transform",
-        "Repeatable output without passing a seeded .random(fn): the default is unseeded"
+        "Repeatable output without passing a seeded .random(fn): the default is unseeded",
+        "Text whose characters the shipped font lacks: it is measured in a fallback without warning"
       ],
       "pairs_with": [
         "d3",
@@ -3919,7 +3951,7 @@
       ],
       "license": "BSD-3-Clause",
       "install": {
-        "macos": "pnpm add d3-cloud canvas (ESM-only, Node 20+, needs a canvas implementation)",
+        "macos": "pnpm add d3-cloud (ESM only, Node 20+; laying out in Node also needs skia-canvas or @napi-rs/canvas)",
         "check_command": "node -e \"import('d3-cloud')\""
       },
       "assessment": {
@@ -3934,7 +3966,11 @@
           "https://github.com/jasondavies/d3-cloud",
           "https://registry.npmjs.org/d3-cloud"
         ]
-      }
+      },
+      "skill": "skills/d3-cloud/SKILL.md",
+      "examples": [
+        "word-cloud-layout"
+      ]
     },
     {
       "id": "d3-geo-voronoi",
@@ -22450,16 +22486,29 @@
         "2026-12-25: the lead suggests the onnx-cpu extra avoids PyTorch, but PyPI metadata for 6.3 lists torch as a required dependency and the package imports it at load. The ONNX files ship in the package, so a torch-free wrapper would be custom work.",
         "2026-12-25: span boundaries depend on threshold and silence settings, so record them. Agreement between the TorchScript and ONNX models is unverified.",
         "2026-12-25: with return_seconds=True the 6.3 source rounds to one decimal place by default; raise time_resolution, or divide sample indices by the rate, to avoid that. Boundaries are still approximate: the default window is 512 samples (32 ms at 16 kHz) and speech_pad_ms adds 30 ms per side.",
-        "2026-12-25: without those extras, decode with ffmpeg and pass a 1-D float32 tensor. whisper.cpp also documents VAD, so compare it before installing PyTorch only for speech spans; its span output was not assessed here."
+        "2026-12-25: without those extras, decode with ffmpeg and pass a 1-D float32 tensor. whisper.cpp also documents VAD, so compare it before installing PyTorch only for speech spans; its span output was not assessed here.",
+        "2026-12-28: Fixture silero-speech-spans is partial (6.3, Linux x86_64). TorchScript, ONNX and sequence ONNX agree to the sample, which settles the 2026-12-25 question. Faint phrase ends are cut over noise, and int16 samples, a NaN or a wrong rate give wrong spans with no error.",
+        "2026-12-28: A torch-free wrapper is about 40 lines (torch_free.py in the fixture) and gives the same spans with onnxruntime and numpy. The 6.3 sequence module calls itself torch-free, but importing it still needs PyTorch.",
+        "2026-12-28: On Linux x86_64 the PyPI install pulls CUDA packages of over 2 GB; the fixture used the conda-forge CPU build. The wheel ships one MIT LICENSE that does not name the weights or the training data. whisper.cpp's VAD is still not compared."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "6.3",
+            "command": "examples/silero-speech-spans/run.sh",
+            "result": "PARTIAL, 10 of 12 checks pass. Synthetic narration (8 phrases at known positions): over silence, room floor and a music bed 20 and 10 dB down, 8/8 phrases found once, starts -38 to +26 ms, ends -46 to +93 ms. No spans in white or pink noise, silence or music alone; 300-500 ms pauses separated; 14/14 words found; TorchScript, ONNX, sequence ONNX and a torch-free ONNX run give identical spans; repeat identical. Failed: pink noise 20 and 10 dB down (one phrase end 113 and 145 ms early, limit 83); 8 kHz (same, and one phrase split over music). torch 2.15.0 CPU (conda-forge), onnxruntime 1.32.0, Python 3.13.18.",
+            "example": "examples/silero-speech-spans",
+            "scope": "Synthetic English speech, Linux x86_64, CPU: spans fit caption limits over silence and music; ends over noise and 8 kHz input fail. No accuracy claim on real voices; nobody listened; no macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-20-discovery.md",
       "summary": "Pre-trained voice activity detector with a Python API: get_speech_timestamps() takes 8 or 16 kHz mono samples and returns the start and end of each speech span, in samples unless return_seconds=True. The model of about 2 MB ships in the package. It answers where someone is speaking without transcribing.",
       "use_when": [
@@ -22493,7 +22542,11 @@
           "https://raw.githubusercontent.com/snakers4/silero-vad/HEAD/LICENSE",
           "https://pypi.org/pypi/silero-vad/json"
         ]
-      }
+      },
+      "examples": [
+        "silero-speech-spans"
+      ],
+      "skill": "skills/silero-vad/SKILL.md"
     },
     {
       "id": "skia-canvas",
@@ -23585,18 +23638,30 @@
       ],
       "notes": [
         "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
-        "2026-12-19: Lead gave cargo install svgbob_cli; homebrew-core also packages it. Output determinism and styling beyond CSS are unverified."
+        "2026-12-19: Lead gave cargo install svgbob_cli; homebrew-core also packages it. Output determinism and styling beyond CSS are unverified.",
+        "2026-12-28: The fixture ran 0.7.6 on Linux x86_64. The cargo binary is svgbob_cli, so the old check (svgbob --version) failed on it; the check now tries both names. Output repeats byte for byte.",
+        "2026-12-28: Bare labels containing - _ / ( ) | = ~ and some + become drawing; double quotes prevent it, but a quoted label is left out of the canvas width. --scale does not scale text or strokes, although --help says it does. No font is embedded and there is no viewBox."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "0.7.6",
+            "command": "examples/svgbob-ascii-diagram/run.sh",
+            "result": "Partial. In four diagrams all 60, 88, 156 and 202 joined cell edges, 10 arrowheads and 78 label characters matched an independent reading of the text in Chromium 159.0.8154.112; wrong inputs were rejected. Repeat runs were identical, also without a network. Earlier ink stayed in place across three states, but 4 corner pixels per step changed by 16/255 when a box gained a line (KNOWN FAIL). sharp 0.35.5 and resvg 0.47.0 drew the same shapes; resvg dropped the labels in the default font. 15 of 37 bare labels lost characters to drawing, 0 of 37 when quoted.",
+            "example": "examples/svgbob-ascii-diagram",
+            "scope": "ASCII boxes, arrows and labels to SVG in place, plus three growing states; Linux x86_64 only. States not pixel-identical at box corners. No curves, circles, circuits, library or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-11-30-discovery.md",
-      "summary": "Rust CLI and library that converts ASCII-art diagrams into SVG, keeping the author's exact character layout (svgbob in.bob -o out.svg). Suits terminal-flavoured explainer graphics an agent sketches as plain text.",
+      "summary": "Rust CLI and library that converts ASCII-art diagrams into SVG, keeping the author's exact character layout (svgbob_cli in.bob -o out.svg). Suits terminal-flavoured explainer graphics an agent sketches as plain text.",
       "use_when": [
         "Keep a hand-drawn text layout exactly, over d2 or mermaid-cli which lay out for you",
         "Turn an ASCII sketch from docs or a README into a clean SVG still"
@@ -23612,8 +23677,8 @@
       ],
       "license": "Apache-2.0",
       "install": {
-        "macos": "brew install svgbob (installs svgbob_cli with an svgbob symlink)",
-        "check_command": "svgbob --version"
+        "macos": "brew install svgbob (installs svgbob_cli with an svgbob symlink), or cargo install --locked svgbob_cli --version 0.7.6 (binary svgbob_cli)",
+        "check_command": "svgbob_cli --version || svgbob --version"
       },
       "assessment": {
         "date": "2026-12-19",
@@ -23628,7 +23693,11 @@
           "https://crates.io/api/v1/crates/svgbob_cli",
           "https://raw.githubusercontent.com/Homebrew/homebrew-core/main/Formula/s/svgbob.rb"
         ]
-      }
+      },
+      "skill": "skills/svgbob/SKILL.md",
+      "examples": [
+        "svgbob-ascii-diagram"
+      ]
     },
     {
       "id": "svgo",
@@ -24372,8 +24441,8 @@
       "category": "A1. Creative coding and 2D",
       "tier": "candidate",
       "role": "DOM-free geometry to SVG",
-      "official_url": "https://github.com/thi-ng/umbrella",
-      "repository_url": "https://github.com/thi-ng/umbrella",
+      "official_url": "https://codeberg.org/thi.ng/umbrella",
+      "repository_url": "https://codeberg.org/thi.ng/umbrella",
       "automation_route": "library-or-runtime",
       "capabilities": [
         "generative-2d",
@@ -24384,24 +24453,37 @@
         "2026-12-19: Documentation assessed only; nothing installed or run.",
         "2026-12-19: Scoped to @thi.ng/geom, @thi.ng/hiccup-svg and @thi.ng/color; the monorepo has about 215 independently versioned packages, and the rest are not assessed.",
         "2026-12-19: Lead said @thi.ng/geom 8.3.39 (2026-12-07); npm latest is 8.3.41 (2026-12-16).",
-        "2026-12-19: Randomness goes through @thi.ng/random with explicit seeds; per-package determinism is unverified."
+        "2026-12-19: Randomness goes through @thi.ng/random with explicit seeds; per-package determinism is unverified.",
+        "2026-12-28: The GitHub README says the project moved to https://codeberg.org/thi.ng/umbrella and that the GitHub repository is a read-only mirror to be deleted; npm metadata names Codeberg. URLs updated; Codeberg itself was not reachable from the test machine.",
+        "2026-12-28: Not a small dependency: the three packages bring 45 @thi.ng packages (3.4 MB). All declare Apache-2.0; @thi.ng/sparse ships no licence file. Caret ranges float to releases days old.",
+        "2026-12-28: offset is right for circles and rects; on polygons it overwrites the input and gives the wrong size. clipConvex needs a convex clip shape. Use clipper2 for both jobs."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "8.3.41",
+            "command": "examples/thing-geom-svg-frames/run.sh",
+            "result": "geom 8.3.41, hiccup-svg 5.6.26, color 5.8.36, Chromium 159.0.8154.112. 9 checks pass: areas 1.6e-16, spacing 3.2e-12, 400 convex clips within 0.0012 of Clipper2, 24 frames identical shuffled and in a second process, SVG geometry within 0.003 px, 1861 OKLCH colours within 1/255 of Chromium. 3 fail: polygon offset 9.5% off, it overwrites its input, and resample num gives one extra point for 97 of 198 counts.",
+            "example": "examples/thing-geom-svg-frames",
+            "scope": "SVG frames from geom, hiccup-svg, color in Node 22, Linux x86_64. Fails: polygon offset, resample count. Not 3D, gradients, themes, tessellation, macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-08-discovery.md",
-      "summary": "TypeScript monorepo whose geom, hiccup-svg and color packages give pure-function 2D geometry (shapes, sampling, offsets, clipping), colour and SVG serialisation in Node with no DOM. A frame can be a function of t that returns SVG text for resvg, or plotter paths for vpype.",
+      "summary": "TypeScript monorepo whose geom, hiccup-svg and color packages give 2D geometry (shapes, sampling, convex clipping), colour and SVG serialisation in Node with no DOM. A frame can be a function of t that returns SVG text for resvg, or plotter paths for vpype.",
       "use_when": [
         "Frame as a pure function of t returning SVG text in Node, no browser or canvas",
-        "Shape sampling, offsets and clipping plus palettes in one dependency-light TypeScript stack"
+        "Shape sampling, convex clipping and OKLCH colours from one TypeScript family"
       ],
       "avoid_when": [
-        "Polygon booleans only: use clipper2",
+        "Polygon offsets, booleans or concave clips: use clipper2",
         "Data-bound charts and scales: use d3"
       ],
       "pairs_with": [
@@ -24409,9 +24491,9 @@
         "vpype",
         "svg"
       ],
-      "license": "Apache-2.0 (GitHub and npm)",
+      "license": "Apache-2.0",
       "install": {
-        "macos": "pnpm add @thi.ng/geom @thi.ng/hiccup-svg @thi.ng/color",
+        "macos": "pnpm add @thi.ng/geom@8.3.41 @thi.ng/hiccup-svg@5.6.26 @thi.ng/color@5.8.36",
         "check_command": "node -e \"import('@thi.ng/geom').then(()=>console.log('ok'))\""
       },
       "assessment": {
@@ -24427,7 +24509,11 @@
           "https://registry.npmjs.org/@thi.ng/geom",
           "https://registry.npmjs.org/@thi.ng/hiccup-svg"
         ]
-      }
+      },
+      "skill": "skills/thi-ng-umbrella/SKILL.md",
+      "examples": [
+        "thing-geom-svg-frames"
+      ]
     },
     {
       "id": "thorvg",
@@ -27314,16 +27400,29 @@
       ],
       "notes": [
         "2026-12-25: built-in animation is GIF only. For a frame sequence the source offers a rotation argument (rot= in render(), --rot on the CLI) and orient=False; expect the canvas to be refitted per angle, so frames need a fixed canvas and scale. The loop is unverified in VCR.",
-        "2026-12-25: documentation site was unreachable, so the CLI and API were read from the README and the 0.4.1 source package. PyPI has 0.4.1 while the newest git tag seen was v0.4.0."
+        "2026-12-25: documentation site was unreachable, so the CLI and API were read from the README and the 0.4.1 source package. PyPI has 0.4.1 while the newest git tag seen was v0.4.0.",
+        "2026-12-28: the plain rot= loop does refit the canvas (12 sizes, scale off by a factor of 1.18). Putting fixed_span and fixed_center in the config, a dict in Python or a JSON file for --config, holds canvas and scale; those two keys were found in the source. orient=False or --no-orient is also needed.",
+        "2026-12-28: --bohr is ignored for XYZ files, bond orders go wrong without a warning when hydrogens are missing, and only the first frame of a file is drawn.",
+        "2026-12-28: installs CairoSVG (LGPL-3.0, used for PDF and as PNG fallback) and RDKit, whose wheel ships only its packager's MIT licence."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "0.4.1",
+            "command": "examples/xyzrender-molecule-turn/run.sh",
+            "result": "pass: 48 frames of two molecules within 0.050 px of separate rotation maths; canvas 800x800 and radii constant with fixed_span and fixed_center, against 12 canvas sizes and a 1.18 scale change without; 0 of 580 atom centres and 0 of 459 overlap points wrong; bonds of 8 molecules as listed; SDF same as XYZ; PNGs repeat across processes; sharp and Chromium within 0.14% of resvg.",
+            "example": "examples/xyzrender-molecule-turn",
+            "scope": "Small-molecule stills and a fixed-canvas SVG/PNG turn from XYZ, one SDF; Linux x86_64, Chromium 159. No proteins, crystals, surfaces, trajectories, GIF quality, movie or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-19-discovery.md",
       "summary": "Python CLI and library that draws molecules and proteins from XYZ, SDF, PDB, mmCIF, CIF, cube and quantum-chemistry files as vector SVG, plus PNG, PDF, TIFF and GIF. It infers bonds and orientation from the geometry, so one command gives a depth-cued structure with no viewer setup; atom labels are opt-in flags.",
       "use_when": [
@@ -27339,10 +27438,10 @@
         "svgo",
         "svg"
       ],
-      "license": "MIT",
+      "license": "MIT; its required dependency CairoSVG is LGPL-3.0",
       "install": {
         "macos": "uv tool install xyzrender (Python 3.10 or later); CIF input needs \"xyzrender[cif]\", SMILES needs \"xyzrender[smi]\"",
-        "check_command": "xyzrender --help"
+        "check_command": "xyzrender --version"
       },
       "assessment": {
         "date": "2026-12-25",
@@ -27357,7 +27456,11 @@
           "https://raw.githubusercontent.com/aligfellow/xyzrender/HEAD/LICENSE",
           "https://pypi.org/pypi/xyzrender/json"
         ]
-      }
+      },
+      "skill": "skills/xyzrender/SKILL.md",
+      "examples": [
+        "xyzrender-molecule-turn"
+      ]
     },
     {
       "id": "zpup",

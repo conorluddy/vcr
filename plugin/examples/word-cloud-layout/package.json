@@ -1,0 +1,16 @@
+{
+  "name": "vcr-example-word-cloud-layout",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource/inter": "6.0.0",
+    "@napi-rs/canvas": "1.2.1",
+    "d3-cloud": "2.0.1",
+    "skia-canvas": "4.0.1"
+  },
+  "devDependencies": {
+    "@vcr/capture": "workspace:*",
+    "playwright": "1.64.1",
+    "tsx": "4.23.15"
+  }
+}

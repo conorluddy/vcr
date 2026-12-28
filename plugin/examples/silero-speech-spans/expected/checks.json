@@ -1,0 +1,14 @@
+{
+ "clean": true,
+ "noise": false,
+ "music": true,
+ "rejects": true,
+ "pauses": true,
+ "short_words": true,
+ "models_agree": true,
+ "rate_8k": false,
+ "repeat": true,
+ "seconds": true,
+ "torch_free": true,
+ "controls_fail": true
+}

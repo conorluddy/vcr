@@ -1,0 +1,10 @@
+{
+  "id": "word-cloud-layout",
+  "title": "Word cloud positions judged by glyph pixels",
+  "summary": "Seeded d3-cloud layouts of 65 words from three canvas backends, each word drawn alone in Chromium and tested for shared or clipped pixels, plus a scene that re-sorts the cloud and the inputs that fail silently.",
+  "status": "validated",
+  "tools": ["d3-cloud"],
+  "run": "./run.sh",
+  "capture": { "scene": "scene.html", "width": 1280, "height": 720, "fps": 30 },
+  "validated_on": { "date": "2026-12-28", "hostname": "vm" }
+}

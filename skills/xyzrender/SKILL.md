@@ -36,7 +36,7 @@ Compare `load(path).graph.edges(data="bond_order")` with a bond list you trust. 
 python3.12 -m venv .venv && .venv/bin/pip install xyzrender==0.4.1
 .venv/bin/xyzrender --version
 ```
-It also installs CairoSVG (LGPL-3.0). `vcr doctor` checks for the command.
+Also installs CairoSVG (LGPL-3.0). `vcr doctor` checks it.
 
 ## Smoke test
 ```sh
