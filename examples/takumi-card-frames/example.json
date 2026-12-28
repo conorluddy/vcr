@@ -1,0 +1,10 @@
+{
+  "id": "takumi-card-frames",
+  "title": "Text-heavy grid card and CSS animation frames without a browser",
+  "summary": "Takumi renders a grid card with English and Arabic text where Chromium puts every box and word, and any animation frame alone by time; its animated WebP samples a third of frames 1 ms earlier.",
+  "status": "not-validated",
+  "tools": [
+    "takumi"
+  ],
+  "run": "./run.sh"
+}

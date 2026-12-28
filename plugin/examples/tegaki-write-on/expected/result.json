@@ -1,0 +1,60 @@
+{
+  "versions": {
+    "tegaki": "1.1.0",
+    "harfbuzzjs": "1.6.4"
+  },
+  "frames": 60,
+  "shuffled_matches_sequential": true,
+  "render_done_when_update_returns": true,
+  "first_frame_empty": true,
+  "held_frames_identical": true,
+  "ink_only_grows": true,
+  "finished_matches_static_text": true,
+  "letters_in_reading_order": true,
+  "letters_checked": 14,
+  "bare_strokes_match_static_text": true,
+  "without_shaper_matches_static_text": false,
+  "dots_after_their_word": false,
+  "dots": {
+    "checked": 3,
+    "before_their_own_stem": true,
+    "after_their_word_once_tagged": true,
+    "caveat_glyphs_tagged_as_deferred": 0,
+    "bundled_fonts_with_stem_first": [
+      "ems-allure",
+      "italianno",
+      "tillana"
+    ]
+  },
+  "family_without_bundle": "TegakiEngine: no bundle registered for \"Inter\". Call TegakiEngine.registerBundle() first.",
+  "missing_character": {
+    "has_strokes": false,
+    "blank_until_the_end": true,
+    "written_character_is_not": true
+  },
+  "seeds": {
+    "same_seed_same_ink": true,
+    "other_seed_differs": true
+  },
+  "cli": {
+    "once": {
+      "css_animations": false,
+      "smil_animations": true,
+      "shuffled_matches_sequential": true,
+      "times_differ": true
+    },
+    "loop": {
+      "css_animations": true,
+      "smil_animations": false,
+      "shuffled_matches_sequential": true,
+      "times_differ": true
+    }
+  },
+  "wrong_inputs_fail": {
+    "text_moved_1px": true,
+    "other_title": true,
+    "frames_reversed": true,
+    "letters_backwards": true,
+    "default_clock": true
+  }
+}

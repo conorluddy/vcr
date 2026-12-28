@@ -1,0 +1,113 @@
+{
+  "version": "2.24.2",
+  "card": {
+    "boxes": 10,
+    "boxes_within_1px_of_dom": true,
+    "words": 81,
+    "words_within_1px_of_chromium_ink": true,
+    "lines_match_chromium_dom": true,
+    "html_string_same_bytes": true,
+    "lines": {
+      "title": [
+        "Seven cards rendered",
+        "overnight, and not one",
+        "browser was opened"
+      ],
+      "lede": [
+        "Layout, shaping and line breaking happen in one",
+        "Rust library, so the same markup can feed a still, a",
+        "lower third or a frame of an animation."
+      ],
+      "arabic": [
+        "كل النشرة تصل",
+        "9 الساعة في صباح",
+        "VCR 2026 مع",
+        "القراءة سهلة وتبقى",
+        "شاشة كل على"
+      ],
+      "mixed": [
+        "The greeting بالعالم مرحبا sits inside an",
+        "English sentence and keeps its own",
+        "direction."
+      ],
+      "note": [
+        "Notes wrap in a narrow",
+        "column where one word too",
+        "many shows at once."
+      ]
+    },
+    "warnings": 0
+  },
+  "wrong_input_is_caught": {
+    "letter_spacing": {
+      "lines_match": false,
+      "words_within_1px": false
+    },
+    "inter_not_supplied": {
+      "lines_match": true,
+      "words_within_1px": false,
+      "warns": true
+    },
+    "frame_7_at_frame_8_position": false
+  },
+  "frames": {
+    "count": 30,
+    "distinct": 30,
+    "linear_within_1px_of_formula": true,
+    "eased_within_1px_of_chromium": true,
+    "time_66_67_ms_same_as_67_ms": true,
+    "time_66_67_ms_same_as_66_ms": false,
+    "shuffled_matches_sequential": true
+  },
+  "second_process": {
+    "card_same_bytes": true,
+    "frames_same_bytes": true
+  },
+  "render_animation": {
+    "pages": 30,
+    "pages_equal_single_frames": 20,
+    "pages_equal_frames_at_whole_ms": 30
+  },
+  "fonts": {
+    "system_family_same_as_missing_family": true,
+    "missing_family_warns": true,
+    "arabic_without_a_font_warns": true
+  },
+  "css": [
+    {
+      "feature": "control: plain paragraph",
+      "matches_chromium": true,
+      "warns": false
+    },
+    {
+      "feature": "::first-line colour",
+      "matches_chromium": false,
+      "warns": false
+    },
+    {
+      "feature": "::first-letter size",
+      "matches_chromium": false,
+      "warns": false
+    },
+    {
+      "feature": "body rule on a fragment",
+      "matches_chromium": false,
+      "warns": false
+    },
+    {
+      "feature": "default box-sizing",
+      "matches_chromium": false,
+      "warns": false
+    },
+    {
+      "feature": "explicit box-sizing",
+      "matches_chromium": true,
+      "warns": false
+    },
+    {
+      "feature": "perspective and rotateY",
+      "matches_chromium": false,
+      "warns": true
+    }
+  ]
+}

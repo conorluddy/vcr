@@ -1,0 +1,8 @@
+{
+  "id": "recast-crowd-bake",
+  "title": "Crowd of twelve baked round obstacles with recast-navigation",
+  "summary": "Partial: agents walk round five boxes to goals and bake to 721 repeatable frames, checked against the fixture's own geometry. Known fails: solo routes up to 1.10x the shortest, and only 5 of 10 agent orders bring everyone home.",
+  "status": "not-validated",
+  "tools": ["recast-navigation-js"],
+  "run": "./run.sh"
+}

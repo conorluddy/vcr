@@ -1,0 +1,90 @@
+{
+  "versions": {
+    "picosvg": "0.23.0",
+    "skia-pathops": "0.9.2"
+  },
+  "structure_problems": [],
+  "source_reports_problems": true,
+  "source_shapes_flat_paths": [
+    22,
+    23
+  ],
+  "path_commands_used": "ACLMQZ",
+  "artwork_same": false,
+  "control_thinner_stroke_same": false,
+  "areas_match": {
+    "butt_line": true,
+    "square_line": true,
+    "round_line": true,
+    "mitre_corner": true,
+    "bevel_corner": true,
+    "round_corner": true,
+    "ring": true,
+    "ring_scaled_1_by_half": true,
+    "dashes_seven_of_20": true,
+    "clipped_half_disc": true
+  },
+  "control_butt_passes_as_round": false,
+  "repeat_identical": true,
+  "second_pass_same": true,
+  "must_match": {
+    "even-odd star": "same",
+    "group opacity": "same",
+    "bbox gradient fill": "same",
+    "bbox gradient stroke": "changed silently",
+    "opacity on fill+stroke": "changed silently",
+    "opacity on a group instead": "same"
+  },
+  "must_raise": {
+    "mask in defs": "changed silently",
+    "mask outside defs": "error: Unable to convert to picosvg: BadElement: /svg[0]/mask[0]",
+    "filter in defs": "changed silently",
+    "filter outside defs": "error: Unable to convert to picosvg: BadElement: /svg[0]/filter[0]",
+    "text": "error: Unable to convert to picosvg: BadElement: /svg[0]/text[0]",
+    "image": "error: Unable to convert to picosvg: BadElement: /svg[0]/image[0]",
+    "style in defs": "changed silently",
+    "style outside defs": "error: Unable to convert to picosvg: BadElement: /svg[0]/style[0]",
+    "marker": "changed silently",
+    "blend mode": "changed silently",
+    "pattern": "changed silently",
+    "vector-effect": "changed silently",
+    "paint-order": "changed silently",
+    "use with plain href": "error: Only use #fragment supported, reject ",
+    "clip in bbox units": "changed silently"
+  },
+  "small_artwork_same": {
+    "1 units, 3 decimals": false,
+    "1 units, 6 decimals": false,
+    "24 units, 3 decimals": false,
+    "24 units, 6 decimals": false,
+    "1000 units, 3 decimals": true,
+    "1000 units, 6 decimals": true
+  },
+  "round_dot_area_matches": {
+    "default tolerance": false,
+    "tolerance 0.005": true
+  },
+  "icon_paths": {
+    "search": [
+      [
+        "M",
+        "Q",
+        "Z"
+      ],
+      [
+        "L",
+        "M",
+        "Q",
+        "Z"
+      ]
+    ],
+    "arrow": [
+      [
+        "L",
+        "M",
+        "Q",
+        "Z"
+      ]
+    ]
+  }
+}

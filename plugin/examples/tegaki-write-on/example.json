@@ -1,0 +1,16 @@
+{
+  "id": "tegaki-write-on",
+  "title": "Title written on stroke by stroke",
+  "summary": "Tegaki writes a Caveat title on in a seeked scene: any frame order gives the same frames, ink only grows, and the finished frame overlaps Chromium's own text. The dots of i come before their stems.",
+  "status": "not-validated",
+  "tools": [
+    "tegaki"
+  ],
+  "run": "./run.sh",
+  "capture": {
+    "scene": "scene.html",
+    "width": 1280,
+    "height": 720,
+    "fps": 15
+  }
+}

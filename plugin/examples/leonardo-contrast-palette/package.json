@@ -1,0 +1,15 @@
+{
+  "name": "@vcr/example-leonardo-contrast-palette",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@adobe/leonardo-contrast-colors": "1.1.0",
+    "@fontsource/inter": "6.0.0"
+  },
+  "devDependencies": {
+    "colorjs.io": "0.7.1",
+    "playwright": "1.64.1",
+    "tsx": "4.23.15"
+  }
+}

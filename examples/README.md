@@ -142,6 +142,12 @@ Tier 3 of the catalogue tree: runnable fixtures, loaded one at a time. Each dire
 | `jassub-seeked-captions` | jassub | ASS captions drawn at the seeked time: exact on/off frames, placement and fade as scripted, ink boxes equal to native libass, any frame order the same; shows what must be awaited; Linux (2026-12-28) |
 | `pyav-frame-access` | pyav | 100 NumPy frames encoded in-process at 30000/1001; shuffled fetch of frame N byte-identical to system ffmpeg; seek, flush and BT.601-default traps shown; Linux (2026-12-28) |
 | `schemdraw-circuit-build` | schemdraw | RC and op-amp circuit whose hand-typed netlist is read back from the SVG; 13-step reveal stays still with the final viewBox; Linux (2026-12-28) |
+| `flip-render-regression` | nvidia-flip | FLIP scores a shifted card, a missing disc and a colour change above dither and noise that alter far more pixels, and its error map lands on each defect; Linux (2026-12-28) |
+| `leonardo-contrast-palette` | leonardo-contrast-colors | partial: 9600 contrast-targeted swatches re-measured from hex by two judges; a third of reachable ones land slightly short, and measure-and-re-ask fixes it (2026-12-28) |
+| `picosvg-flatten-strokes` | picosvg | partial: strokes, dashes, clips, transforms and use become filled paths with areas matching formulas; known fails: edges on small coordinates, translucent stroked shapes, silently dropped masks, filters and markers (2026-12-28) |
+| `recast-crowd-bake` | recast-navigation-js | partial: 12 agents walk round 5 boxes and bake to 721 bit-identical frames, checked against the fixture's own geometry and shortest paths; solo routes up to 1.10x the shortest, and only 5 of 10 agent orders bring everyone home (2026-12-28) |
+| `takumi-card-frames` | takumi | partial: a grid card with English and Arabic text rendered without a browser, every box and word where Chromium puts it, plus CSS animation frames rendered alone by time; animated WebP truncates frame times that single frames round (2026-12-28) |
+| `tegaki-write-on` | tegaki | partial: title written on stroke by stroke in Caveat; any frame order gives the same frames, finished frame overlaps Chromium's text 0.94; known fail: i-dots drawn before their stems (2026-12-28) |
 
 The original six were validated on the primary Mac on 2026-10-26; later rows give their own dates. Browser examples use `packages/capture`; their scenes expose `window.__scene = { duration, seek }` and schedule canvas renders on an animation frame.
 

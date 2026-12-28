@@ -10,16 +10,33 @@
     "image-processing"
   ],
   "notes": [
-    "2026-12-19: macOS arm64 wheels, CLI output names and flags are unverified. HDR-FLIP picks exposures automatically unless pinned; record them in evidence."
+    "2026-12-19: macOS arm64 wheels, CLI output names and flags are unverified. HDR-FLIP picks exposures automatically unless pinned; record them in evidence.",
+    "2026-12-28: PyPI 1.7 lists macOS arm64 wheels for CPython 3.8 to 3.13 (none for 3.14), not run by VCR. The LDR command writes flip.<reference>.<test>.67ppd.ldr.png and exits 0 on a difference; the C++ tool's --exit-on-test is not in the pip command.",
+    "2026-12-28: Python arrays must be RGB float 0-1. 0-255 arrays score 0 silently and RGBA arrays are misread. The mean returned by 1.7 is summed in float32 (4.0% low at 3840x2160); fixed upstream 2026-10-12, not yet on PyPI. Average the map instead.",
+    "2026-12-28: The Linux wheel also bundles libgomp (GCC runtime, GPL-3.0 with the GCC Runtime Library Exception) without its licence text."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-28",
+        "hostname": "vm",
+        "version": "1.7",
+        "command": "examples/flip-render-regression/run.sh",
+        "result": "FLIP max: dither 0.048, noise 0.086 (99%+ of pixels changed) against colour 0.276, 2 px shift 0.882, missing disc 0.989 (3.1% or fewer). Equal per-pixel change: coherent 0.229, checkerboard 0.040. Means rose with strength; maps landed on defects. NVIDIA's pair gave the published mean 0.159691. 0-255 arrays scored 0.",
+        "example": "examples/flip-render-regression",
+        "scope": "LDR gate on one synthetic 640x360 frame with placed defects, Python 3.12, Linux x86_64. Not human-validated; HDR a side check only; no photographs, video or macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "skill": "skills/nvidia-flip/SKILL.md",
+  "examples": [
+    "flip-render-regression"
+  ],
+  "checked_at": "2026-12-28",
   "source": "prospects/inbox/2026-12-05-discovery.md",
   "summary": "Python CLI and library (also C++/CUDA) that compares a test render with a reference and writes a per-pixel error map and summary statistics: LDR-FLIP for PNG, HDR-FLIP for EXR. It models what a viewer flipping between renders would notice, so it suits render regression where pixel-exact diffs are too strict.",
   "use_when": [
@@ -36,7 +53,7 @@
     "openexr",
     "mitsuba-3"
   ],
-  "license": "BSD-3-Clause (repository LICENSE; GitHub reports NOASSERTION)",
+  "license": "BSD-3-Clause (wheel and repository LICENSE; GitHub reports NOASSERTION)",
   "install": {
     "macos": "uv pip install flip-evaluator (Python 3.8+)",
     "check_command": "flip -h"

@@ -10255,25 +10255,39 @@
       ],
       "notes": [
         "2026-12-19: triaged from documentation only; nothing installed or run.",
-        "2026-12-19: APCA support mentioned by the lead was not checked."
+        "2026-12-19: APCA support mentioned by the lead was not checked.",
+        "2026-12-28: APCA works and matches colorjs.io within Lc 0.49; the option is `formula: 'wcag3'`, and 'apca' throws.",
+        "2026-12-28: Corrected the summary: swatches do not meet the ratio by construction. 2914 of 8544 reachable ones fell short after rounding (worst 0.127), and unreachable ratios silently return black or white.",
+        "2026-12-28: Licence risk: every import loads colorparsley 0.1.8 (AGPL-3.0) and apca-w3 0.1.9 (limited licence, web content only; other commercial use needs a signed agreement). Needs a person's decision before production use."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "1.1.0",
+            "command": "examples/leonardo-contrast-palette/run.sh",
+            "result": "9600 hex swatches (24 keys, 10 backgrounds, 10 ratios, 4 spaces): 2914 of 8544 reachable fell short of target, worst 0.127; 978 of 2688 at 3/4.5/7. Asking 0.05 more left 253 short; measure-and-re-ask left 0 of 672. 1 of 472 backgrounds changed (#fefefe). Unsorted ratios misnamed. APCA within Lc 0.49 of colorjs.io. Repeat process identical. Node 22.24.0.",
+            "example": "examples/leonardo-contrast-palette",
+            "scope": "Node, flat sRGB backgrounds, WCAG 2 and APCA targets re-measured from hex; fails strict target, naming and near-white background checks; no video encode, Linux x86_64 only"
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-11-28-discovery.md",
-      "summary": "Adobe's JavaScript library that generates colours from key colours and target contrast ratios against a background, so each swatch meets a stated ratio by construction. Pure calculation, so deterministic for fixed inputs.",
+      "summary": "Adobe's JavaScript library that generates colours from key colours and target contrast ratios against a flat background. Swatches land close to the ratio but often slightly under it, so measure them. Deterministic for fixed inputs.",
       "use_when": [
         "Plan caption, label or UI colours that must reach a stated contrast ratio",
         "Build a themed palette in light and dark backgrounds with matched contrast steps"
       ],
       "avoid_when": [
         "Convert or measure colours after the fact: use color-js or colour-science",
-        "Text over moving imagery: a flat-background ratio says nothing there"
+        "Text over moving imagery: a flat-background ratio says nothing there",
+        "Commercial or non-web work without a licence decision: it loads an AGPL-3.0 and a web-content-only dependency"
       ],
       "pairs_with": [
         "color-js",
@@ -10296,7 +10310,11 @@
           "https://github.com/adobe/leonardo",
           "https://registry.npmjs.org/@adobe/leonardo-contrast-colors"
         ]
-      }
+      },
+      "examples": [
+        "leonardo-contrast-palette"
+      ],
+      "skill": "skills/leonardo-contrast-colors/SKILL.md"
     },
     {
       "id": "libass",
@@ -14808,16 +14826,33 @@
         "image-processing"
       ],
       "notes": [
-        "2026-12-19: macOS arm64 wheels, CLI output names and flags are unverified. HDR-FLIP picks exposures automatically unless pinned; record them in evidence."
+        "2026-12-19: macOS arm64 wheels, CLI output names and flags are unverified. HDR-FLIP picks exposures automatically unless pinned; record them in evidence.",
+        "2026-12-28: PyPI 1.7 lists macOS arm64 wheels for CPython 3.8 to 3.13 (none for 3.14), not run by VCR. The LDR command writes flip.<reference>.<test>.67ppd.ldr.png and exits 0 on a difference; the C++ tool's --exit-on-test is not in the pip command.",
+        "2026-12-28: Python arrays must be RGB float 0-1. 0-255 arrays score 0 silently and RGBA arrays are misread. The mean returned by 1.7 is summed in float32 (4.0% low at 3840x2160); fixed upstream 2026-10-12, not yet on PyPI. Average the map instead.",
+        "2026-12-28: The Linux wheel also bundles libgomp (GCC runtime, GPL-3.0 with the GCC Runtime Library Exception) without its licence text."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "1.7",
+            "command": "examples/flip-render-regression/run.sh",
+            "result": "FLIP max: dither 0.048, noise 0.086 (99%+ of pixels changed) against colour 0.276, 2 px shift 0.882, missing disc 0.989 (3.1% or fewer). Equal per-pixel change: coherent 0.229, checkerboard 0.040. Means rose with strength; maps landed on defects. NVIDIA's pair gave the published mean 0.159691. 0-255 arrays scored 0.",
+            "example": "examples/flip-render-regression",
+            "scope": "LDR gate on one synthetic 640x360 frame with placed defects, Python 3.12, Linux x86_64. Not human-validated; HDR a side check only; no photographs, video or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "skill": "skills/nvidia-flip/SKILL.md",
+      "examples": [
+        "flip-render-regression"
+      ],
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-05-discovery.md",
       "summary": "Python CLI and library (also C++/CUDA) that compares a test render with a reference and writes a per-pixel error map and summary statistics: LDR-FLIP for PNG, HDR-FLIP for EXR. It models what a viewer flipping between renders would notice, so it suits render regression where pixel-exact diffs are too strict.",
       "use_when": [
@@ -14834,7 +14869,7 @@
         "openexr",
         "mitsuba-3"
       ],
-      "license": "BSD-3-Clause (repository LICENSE; GitHub reports NOASSERTION)",
+      "license": "BSD-3-Clause (wheel and repository LICENSE; GitHub reports NOASSERTION)",
       "install": {
         "macos": "uv pip install flip-evaluator (Python 3.8+)",
         "check_command": "flip -h"
@@ -17051,25 +17086,39 @@
       ],
       "notes": [
         "2026-12-19: licence Apache-2.0 per the repository LICENSE; PyPI 0.23.0 (2026-08-14) carries no licence expression. Dependency skia-pathops 0.9.2 (BSD-3-Clause) has a macOS arm64 wheel on PyPI.",
-        "2026-12-19: README: <filter> and <mask> are unsupported; strokes and clip paths become filled paths through Skia path operations and <use> is expanded. Built for colour-font work; not run."
+        "2026-12-19: README: <filter> and <mask> are unsupported; strokes and clip paths become filled paths through Skia path operations and <use> is expanded. Built for colour-font work; not run.",
+        "2026-12-28: licences read from the installed wheels: picosvg Apache-2.0, skia-pathops 0.9.2 BSD-3-Clause, absl-py Apache-2.0, lxml BSD-3-Clause.",
+        "2026-12-28: corrects the 2026-12-19 note: masks, filters and stylesheets raise an error only outside <defs>. Inside <defs>, and for markers, blend modes, patterns, vector-effect, paint-order and bounding-box clips, 0.23.0 drops the effect silently.",
+        "2026-12-28: <use> needs xlink:href; plain href raises an error. Stroke outlines are coarse when coordinates are small (24-unit icons shift edges, 1-unit files look lumpy); write artwork in about 1000 units.",
+        "2026-12-28: check_command changed: picosvg --help prints help but exits 1."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "0.23.0",
+            "command": "examples/picosvg-flatten-strokes/run.sh",
+            "result": "22 elements became 23 absolute filled paths with no stroke, clip, use or transform; 10 areas within 0.33% of formulas; off-edge pixels equal in resvg. KNOWN FAIL: edges differ by up to 201 of 255 (0.04% of pixels past 64), 24-unit and 1-unit icons, bounding-box gradient on a stroke, opacity on fill plus stroke, and 9 of 15 unsupported features dropped without an error.",
+            "example": "examples/picosvg-flatten-strokes",
+            "scope": "One 640x480 artwork, 10 areas, 21 small traps, Linux x86_64. Edge tolerance, small icons, translucent strokes and silent feature loss failed; no morph tested, no macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-02-discovery.md",
-      "summary": "Python CLI and library that rewrites an SVG into gradients plus plain absolute filled paths, turning strokes and clip paths into fills via Skia path ops and expanding <use>. Its strength is a uniform fill-only input for path morphing, glyph building or plotting.",
+      "summary": "Python CLI and library that rewrites an SVG into gradients plus absolute filled paths, turning strokes and clip paths into fills via Skia path ops and expanding <use>. Groups with opacity stay, and paths may keep arcs. Its strength is a uniform fill-only input for path morphing, glyph building or plotting.",
       "use_when": [
         "Turn strokes and clips into filled paths before morphing or path maths, over svgo which keeps them",
         "Need a predictable path-only SVG from mixed artwork"
       ],
       "avoid_when": [
         "Only need a smaller file: use svgo",
-        "Artwork relies on filters or masks: unsupported, rasterise with resvg",
+        "Artwork relies on filters, masks, markers or CSS: often lost silently, rasterise with resvg",
         "Need stroke-to-path inside a full editor run: use inkscape"
       ],
       "pairs_with": [
@@ -17081,7 +17130,7 @@
       "license": "Apache-2.0",
       "install": {
         "macos": "uv pip install picosvg in a venv (Python >= 3.10)",
-        "check_command": "picosvg --help"
+        "check_command": "python -c \"from importlib.metadata import version; import picosvg.svg; print(version('picosvg'))\""
       },
       "assessment": {
         "date": "2026-12-19",
@@ -17098,7 +17147,11 @@
           "https://pypi.org/pypi/picosvg/json",
           "https://pypi.org/pypi/skia-pathops/json"
         ]
-      }
+      },
+      "skill": "skills/picosvg/SKILL.md",
+      "examples": [
+        "picosvg-flatten-strokes"
+      ]
     },
     {
       "id": "pikchr",
@@ -20458,16 +20511,29 @@
       ],
       "notes": [
         "2026-12-19: README shows a fixed-stepping-with-interpolation crowd example; whether repeated runs give identical agent paths is unverified. Not seekable: bake positions per frame.",
-        "2026-12-19: the licence of the bundled upstream Recast/Detour C++ was not read this run; check it before promotion."
+        "2026-12-19: the licence of the bundled upstream Recast/Detour C++ was not read this run; check it before promotion.",
+        "2026-12-28: repeat runs with the same step, agent order and version were bit-identical across processes on one Linux machine. Changing the step or the agent order moved agents by metres, and only 5 of 10 orders got all 12 agents home, so check arrival on every bake.",
+        "2026-12-28: walkableRadius, walkableHeight and walkableClimb are in cells, not metres; the default radius 0.5 becomes 0 cells and agents cut box corners. interpolatedPosition never moves when elapsed time is a whole number of steps; bake position().",
+        "2026-12-28: licence checked. The shipped wasm loader carries the Recast/Detour zlib notice (Mikko Mononen). Upstream's build file also compiles FastLZ (MIT), whose notice is not in the package."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "0.44.0",
+            "command": "examples/recast-crowd-bake/run.sh",
+            "result": "12 agents, 5 boxes, 721 frames in Node 22.24.0: all home (worst 0.010 m), 0 box entries, clearance 0.292 m, agents at least 0.600 m apart (radius 0.3), crowd routes at most 1.098x an independent shortest route, bit-identical across processes. KNOWN FAIL: a lone agent walks up to 1.097x the shortest (limit 1.05); only 5 of 10 agent orders bring all 12 home in 24 s.",
+            "example": "examples/recast-crowd-bake",
+            "scope": "Solo navmesh and Crowd baked in Node, flat floor, Linux x86_64; arrival fails in half of agent orders, solo routes over 5% long. Not macOS, browser, Three helper, slopes, tile cache."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-11-discovery.md",
       "summary": "WebAssembly port of Recast and Detour that builds a navigation mesh from scene geometry, answers path queries and steps a crowd of agents with avoidance, with a Three.js helper package. Agent positions can be stepped at a fixed timestep and baked per frame.",
       "use_when": [
@@ -20483,10 +20549,10 @@
         "react-three-fiber",
         "rapier"
       ],
-      "license": "MIT (npm and GitHub); licence of the bundled Recast/Detour C++ not checked",
+      "license": "MIT (package and its @recast-navigation dependencies); bundled Recast/Detour C++ is zlib, notice in the shipped wasm loader",
       "install": {
-        "macos": "pnpm add recast-navigation @recast-navigation/three",
-        "check_command": "node -e \"require('recast-navigation')\""
+        "macos": "pnpm add recast-navigation",
+        "check_command": "node -e \"import('recast-navigation').then((m) => m.init()).then(() => console.log('ok'))\""
       },
       "assessment": {
         "date": "2026-12-19",
@@ -20501,7 +20567,11 @@
           "https://raw.githubusercontent.com/isaac-mason/recast-navigation-js/main/README.md",
           "https://registry.npmjs.org/recast-navigation"
         ]
-      }
+      },
+      "skill": "skills/recast-navigation-js/SKILL.md",
+      "examples": [
+        "recast-crowd-bake"
+      ]
     },
     {
       "id": "regl",
@@ -23821,16 +23891,29 @@
       "notes": [
         "2026-12-19: triaged from documentation only; nothing installed or run.",
         "2026-12-19: lead said @takumi-rs/core 2.22.1 (2026-11-20); npm now shows 2.23.2 (2026-12-12). The npm readme recommends takumi-js for most apps.",
-        "2026-12-19: whether frame N renders alone by time, and byte-identical output across runs, are unverified."
+        "2026-12-19: whether frame N renders alone by time, and byte-identical output across runs, are unverified.",
+        "2026-12-28: ran 2.24.2 on Linux x86_64 (examples/takumi-card-frames). Frame N renders alone with `timeMs`, and bytes repeat across order and processes. `timeMs` rounds to a whole millisecond and `renderAnimation` truncates, so their frames can differ.",
+        "2026-12-28: never reads system fonts; a missing family falls back to built-in Geist with a warning. Silent differences from Chromium: `::first-line` and `::first-letter` do nothing, `body` rules miss HTML fragments, default `box-sizing` is `border-box`.",
+        "2026-12-28: `check_command` asked the registry, not the install; it now reads the installed package. The shipped licence file also lists MPL-2.0 crates and the Geist font (OFL-1.1); no GPL or LGPL."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "2.24.2 (takumi-js and @takumi-rs/core); Chromium 159.0.8154.112 as reference",
+            "command": "examples/takumi-card-frames/run.sh",
+            "result": "Partial. Grid card: 10 boxes within 0.5 px of Chromium's DOM, all 81 words with the same ink box, same line breaks in 5 blocks including Arabic and mixed direction. 0.6 px letter spacing and a missing Inter were both caught. 30 animation frames rendered alone by time: within 0.09 px of the linear formula and 0.49 px of Chromium's eased animation, same bytes shuffled and in a second process. KNOWN FAIL: only 20 of 30 renderAnimation WebP pages equal the frame rendered alone, because it truncates to whole milliseconds and render rounds.",
+            "example": "takumi-card-frames",
+            "scope": "JSX card and CSS keyframe stills vs Chromium, Latin and Arabic, Linux x86_64. Animated WebP times differ by 1 ms. Not CJK, emoji, images, WASM or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-11-29-discovery.md",
       "summary": "Rust layout engine with Node (napi), WASM and Rust APIs that renders JSX, HTML and CSS to PNG, JPEG, WebP or SVG without a browser, with bidi, Arabic and CJK shaping. It also renders CSS @keyframes to animated WebP, APNG, GIF or frames, in one tree where satori needs resvg.",
       "use_when": [
@@ -23846,10 +23929,10 @@
         "resvg",
         "playwright"
       ],
-      "license": "MIT OR Apache-2.0 (npm; GitHub reports Apache-2.0)",
+      "license": "MIT OR Apache-2.0 (shipped licence file; the binary also carries MPL-2.0 crates and the OFL-1.1 Geist font)",
       "install": {
         "macos": "pnpm add takumi-js (or @takumi-rs/core); prebuilt macOS arm64 binaries",
-        "check_command": "npm view takumi-js version"
+        "check_command": "node -p \"JSON.parse(require('fs').readFileSync('node_modules/takumi-js/package.json')).version\""
       },
       "assessment": {
         "date": "2026-12-19",
@@ -23865,7 +23948,11 @@
           "https://registry.npmjs.org/@takumi-rs/core",
           "https://registry.npmjs.org/takumi-js"
         ]
-      }
+      },
+      "skill": "skills/takumi/SKILL.md",
+      "examples": [
+        "takumi-card-frames"
+      ]
     },
     {
       "id": "tegaki",
@@ -23881,16 +23968,29 @@
         "text-rendering"
       ],
       "notes": [
-        "2026-12-19: the CLI emits CSS-animated SVG only, which is not seekable as a file; frame capture would use the renderer in controlled time. Fonts beyond the bundled ones need a bundle made in the web studio; scripting that step is unverified."
+        "2026-12-19: the CLI emits CSS-animated SVG only, which is not seekable as a file; frame capture would use the renderer in controlled time. Fonts beyond the bundled ones need a bundle made in the web studio; scripting that step is unverified.",
+        "2026-12-28: corrects the note above. CLI SVGs are seekable when placed inline in a page: once is SMIL (pauseAnimations, setCurrentTime) and loop is CSS keyframes (Web Animations API). Inside an <img> is untested.",
+        "2026-12-28: register the harfbuzz shaper (peer dependency harfbuzzjs) for Caveat; without it the finished title does not match the font. Caveat writes the dot of i before its stem, because no glyph is tagged for deferral; ems-allure, italianno and tillana write the stem first.",
+        "2026-12-28: the library plays on the page clock unless time is controlled, and seed \"random\" uses Math.random. The npm package bundles HarfBuzz as WASM for its CLI without shipping HarfBuzz's MIT notice."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "1.1.0",
+            "command": "examples/tegaki-write-on/run.sh",
+            "result": "60 frames, shuffled equals sequential; first frame empty; no pixel lost alpha; 14 letters in reading order; finished frame overlaps Chromium's text 0.939 (1 px shift: 0.835). Failed: 3 of 3 i-dots drawn before their stems, not after the word. Inline CLI SVGs seek exactly.",
+            "example": "examples/tegaki-write-on",
+            "scope": "One Latin line in Caveat with HarfBuzz shaper, Chromium 159.0.8154.112, Linux x86_64; not macOS, wrapping, other scripts, adapters or studio. Failed: i-dot order."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-13-discovery.md",
       "summary": "Turns text set in a font into stroke-by-stroke handwriting animation, through a JS renderer (React, Svelte, Vue, Solid, plain core) or an SVG-only CLI. A controlled time mode makes a frame seekable by time, and a fixed default seed keeps strokes the same between processes.",
       "use_when": [
@@ -23906,9 +24006,9 @@
         "harfbuzz",
         "playwright"
       ],
-      "license": "MIT",
+      "license": "MIT; bundled fonts OFL-1.1, Hershey Script under its own terms",
       "install": {
-        "macos": "pnpm add tegaki (CLI via npx tegaki)",
+        "macos": "pnpm add tegaki harfbuzzjs (CLI via npx tegaki)",
         "check_command": "npx tegaki --help"
       },
       "assessment": {
@@ -23924,7 +24024,11 @@
           "https://registry.npmjs.org/tegaki",
           "https://github.com/gkurt/tegaki/blob/main/AGENTS.md"
         ]
-      }
+      },
+      "examples": [
+        "tegaki-write-on"
+      ],
+      "skill": "skills/tegaki/SKILL.md"
     },
     {
       "id": "textstat",

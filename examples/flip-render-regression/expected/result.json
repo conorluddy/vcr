@@ -1,0 +1,40 @@
+{
+  "flip_evaluator": "1.7",
+  "checks": {
+    "01_identical_is_zero": true,
+    "02_gate_separates": true,
+    "02_pixel_count_ranks_wrong_way": true,
+    "03_colour_mean_rises": true,
+    "03_disc_mean_rises": true,
+    "03_shift_mean_rises": true,
+    "04_colour_map_on_defect": true,
+    "04_disc_map_on_defect": true,
+    "04_shift_map_on_defect": true,
+    "05_flip_separates_equal_pixels": true,
+    "05_pixel_figures_equal": true,
+    "06_mean_hides_small_defect": true,
+    "07_order_does_not_matter_ldr": true,
+    "08_ppd_returned_and_matters": true,
+    "09_published_map": true,
+    "09_published_mean": true,
+    "10_cli_exit_0_on_difference": true,
+    "10_cli_file_name": true,
+    "10_cli_map_equals_api": true,
+    "10_cli_mean_equals_api": true,
+    "11_hdr_identical_is_zero": true,
+    "11_hdr_pinned_equals_auto": true,
+    "11_hdr_swap_changes_exposures": true,
+    "12_repeat_identical": true
+  },
+  "traps": {
+    "A_0_to_255_scores_zero_silently": true,
+    "B_rgba_array_accepted_and_wrong": true,
+    "C_vc_wrong_order_accepted": true,
+    "D_misspelt_key_ignored": true,
+    "E_api_mean_over_1_percent_off_at_4k": true
+  },
+  "controls": {
+    "gate_fails_on_0_to_255_input": true,
+    "place_fails_on_mirrored_box": true
+  }
+}
