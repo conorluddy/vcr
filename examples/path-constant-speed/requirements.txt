@@ -1,0 +1,5 @@
+# Installed into output/venv by run.sh. svgpathtools is the tool under test; its three dependencies are pinned too.
+svgpathtools==1.8.0
+numpy==2.6.0
+scipy==1.18.1
+svgwrite==1.4.3

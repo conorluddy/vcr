@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 480 270">
+  <circle id="circle" cx="60" cy="60" r="40"/>
+  <ellipse id="ellipse" cx="160" cy="60" rx="50" ry="20"/>
+  <rect id="rect" x="230" y="20" width="80" height="50"/>
+  <rect id="rounded rect" x="330" y="20" width="80" height="50" rx="12"/>
+  <rect id="rect with radius too big" x="230" y="90" width="80" height="50" rx="60"/>
+  <polyline id="polyline" points="20,130 60,160 100,130"/>
+  <polygon id="polygon" points="120,130 160,160 200,130"/>
+  <line id="line" x1="20" y1="180" x2="100" y2="200"/>
+  <g transform="translate(120 170)">
+    <path id="cubic in nested groups, first level" d="M0 0C10-30 40 30 60 0"/>
+    <g transform="rotate(30)"><g transform="scale(1.5 .5) skewX(20)">
+      <path id="cubic in nested groups" transform="translate(5,5)" d="M0 0C10-30 40 30 60 0"/>
+    </g></g>
+  </g>
+  <g transform="translate(260 200) rotate(40)"><path id="arc, rotated group" d="M0 0A40 20 30 0 1 60 10"/></g>
+  <g transform="translate(300 200) scale(-1 1)"><path id="arc, mirrored" d="M0 0A40 20 0 0 1 60 10"/></g>
+  <g transform="translate(300 200) scale(2 1)"><path id="arc, stretched" d="M0 0A40 20 0 0 1 60 10"/></g>
+  <g transform="translate(300 200) scale(2 1)"><path id="tilted arc, stretched" d="M0 0A40 20 30 0 1 60 10"/></g>
+  <g transform="translate(300 200) rotate(90) scale(-1 1)"><path id="arc, mirrored and turned 90" d="M0 0A40 20 0 0 1 60 10"/></g>
+  <g transform="matrix(0 1 1 0 300 200)"><path id="arc, x and y swapped" d="M0 0A40 20 0 0 1 60 10"/></g>
+  <path id="style transform" style="transform:translate(20px,0)" d="M0 0L50 50"/>
+  <path id="transform-origin" transform="rotate(90)" transform-origin="100 100" d="M100 0L50 50"/>
+  <a><path id="inside a" d="M0 0L50 50"/></a>
+  <svg x="20"><path id="inside nested svg" d="M0 0L50 50"/></svg>
+  <defs><path id="definition" d="M0 0L50 50"/></defs>
+  <use id="use" href="#definition" x="30"/>
+</svg>
