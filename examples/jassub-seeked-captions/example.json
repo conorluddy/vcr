@@ -1,0 +1,20 @@
+{
+  "id": "jassub-seeked-captions",
+  "title": "ASS captions drawn by JASSUB at the seeked time",
+  "summary": "JASSUB draws a hand-written ASS track in a captured scene: cues on the exact frames the script gives, placement, move and fade as written, ink boxes equal to native libass, any frame order the same; shows what must be awaited.",
+  "status": "validated",
+  "tools": [
+    "jassub"
+  ],
+  "run": "./run.sh",
+  "capture": {
+    "scene": "scene.html",
+    "width": 640,
+    "height": 360,
+    "fps": 25
+  },
+  "validated_on": {
+    "date": "2026-12-28",
+    "hostname": "vm"
+  }
+}

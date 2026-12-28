@@ -1,0 +1,32 @@
+{
+  "jassub": "2.5.41",
+  "frames": 75,
+  "frames_checked_against_script": 77,
+  "frames_with_wrong_cues": [],
+  "cue_at_frame_200": "",
+  "cue_at_frame_201": "yellow",
+  "rectangle": {
+    "left": 420,
+    "top": 200,
+    "right": 520,
+    "bottom": 250
+  },
+  "slide_follows_move_within_1px": true,
+  "fade_within_2_of_255": true,
+  "native_libass_same_presence": true,
+  "native_libass_ink_boxes_within_1px": true,
+  "ink_without_the_pinned_font": null,
+  "native_libass_used_the_pinned_font": true,
+  "shuffled_matches_sequential": true,
+  "slow_worker": {
+    "frame": 45,
+    "expected": "cyan",
+    "captured_without_waiting": "white",
+    "captured_after_waiting_is_identical": true
+  },
+  "overlapping_render_promise_waits_for_its_frame": false,
+  "wrong_frames_when_one_cue_is_a_frame_late": [
+    15,
+    35
+  ]
+}
