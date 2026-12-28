@@ -1,6 +1,6 @@
 ---
 name: pixijs-filters
-description: Apply community WebGL display filters to PixiJS containers and sprites. Load when a 2D PixiJS scene needs a ready-made effect; the validated VCR route covers PixelateFilter only.
+description: Apply community WebGL display filters to PixiJS containers and sprites. Load when a 2D PixiJS scene needs a ready-made effect; the validated VCR route covers PixelateFilter only. Not for a bare PixiJS scene with no filter (use pixijs), 3D post effects (use postprocessing) or a general browser driver (use playwright).
 ---
 
 # PixiJS Filters
@@ -35,11 +35,19 @@ For the fixture, use `npm ci` in its directory to install the locked PixiJS, Fil
 
 ```sh
 vcr example create pixijs-filters-pixelate
-cd examples/pixijs-filters-pixelate && npm ci && ./run.sh
+(cd examples/pixijs-filters-pixelate && npm ci)
+examples/pixijs-filters-pixelate/run.sh
 # expect: OK: pixijs-filters-pixelate (changed_pixels=15365)
 ```
 
 The checked summary also requires baseline/effect difference, repeat effect hash equality, 128×128 output, and a SwiftShader renderer. PNGs and logs remain in ignored `output/`.
+
+The example lives at `examples/pixijs-filters-pixelate` (README, `scene.html`, `capture.mjs`); it is the only evidence for this guide.
+
+## Technique and rules
+
+- Technique `bloom-glow` (`vcr techniques info bloom-glow`) lists route `pixi-filter`: a glow or bloom filter on a PixiJS container. The fixture does not run a glow or bloom filter, so that recipe is untested; the PixelateFilter fixture shows only that a filter's uniform can be set from `t` and captured repeatably.
+- Pillar rules that apply to any filter used on a scene: `FX-BLEND-SPACE-DECLARED` (declare the blend space) and `FX-INTENSITY-RESTRAINT` (keep strength proportionate). Read the thresholds with `vcr rules info <ID>`; they are advisory and not checked by the fixture.
 
 ## Scene contract
 
