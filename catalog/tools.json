@@ -3130,18 +3130,31 @@
         "2026-12-19: Documentation assessed only; nothing installed or run.",
         "2026-12-19: The README drives motion from onRender, called on every animation frame; setting phi, theta, flatten and arc progress from a seeked time and forcing a frame for capture is unverified.",
         "2026-12-19: Lead said 2.1.0 (2026-12-02); npm latest is 2.2.1 (2026-12-15).",
-        "2026-12-19: Land is a fixed dot sample (mapSamples), not real geodata; DOM-bound markers need DOM capture, not canvas readback."
+        "2026-12-19: Land is a fixed dot sample (mapSamples), not real geodata; DOM-bound markers need DOM capture, not canvas readback.",
+        "2026-12-28: Corrects the 2026-12-19 onRender note: 2.2.1 has no onRender (0 calls, 0 animation frames requested) although the README's quick start uses it, so that snippet shows a still globe. update() draws before it returns, which makes seeking simple.",
+        "2026-12-28: Land appears only when an embedded image loads after createGlobe returns, with no ready signal; the example's globe.js waits for it.",
+        "2026-12-28: arcHeight sent through update() is one update late even together with arcs; long arcs (144 degrees tested) cut through the globe; progress over 1 overshoots. All silent."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "cobe 2.2.1; Chromium 159.0.8154.112; Playwright 1.64.1",
+            "command": "examples/cobe-seeked-globe/run.sh",
+            "result": "pass: 30 distinct 960x540 frames, shuffled equals sequential (stepping phi per call does not); 25 of 25 near-side markers within 1 px of d3-geo (max 0.27), 17 of 17 far-side hidden; flat map 8 of 8 within 1.5 px; 6 of 6 arc ends within 3 px; land under 8 of 8 inland and 0 of 6 ocean points. onRender never called.",
+            "example": "examples/cobe-seeked-globe",
+            "scope": "Seeked globe, arc and flat map in software WebGL, Linux x86_64; positions against d3-geo. Not GPU, macOS, coastline accuracy or half-flattened positions."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-07-discovery.md",
-      "summary": "Zero-dependency WebGL globe of about 6 KB that draws a dotted land map, markers and arcs from plain parameters, with arc progress and a 0 to 1 flatten from globe to flat map. Seeking a frame from a requested time is unverified, and the land is a stylised dot sample, not cartography.",
+      "summary": "Zero-dependency WebGL globe of about 6 KB that draws a dotted land map, markers and arcs from plain parameters, with arc progress and a 0 to 1 flatten from globe to flat map. update() draws at once, so frames can be seeked. The land is a stylised dot sample, not cartography.",
       "use_when": [
         "Dotted 'where in the world' globe with arcs from one call, no Three.js scene to build",
         "Animate a globe unrolling to a flat map with flatten"
@@ -3172,7 +3185,11 @@
           "https://raw.githubusercontent.com/shuding/cobe/main/README.md",
           "https://registry.npmjs.org/cobe"
         ]
-      }
+      },
+      "skill": "skills/cobe/SKILL.md",
+      "examples": [
+        "cobe-seeked-globe"
+      ]
     },
     {
       "id": "coldtype",
@@ -3190,16 +3207,29 @@
       ],
       "notes": [
         "2026-12-26: the README calls the library alpha quality with an API that may change; pin the version. Its potrace effect imports potracer, a GPL library installed with coldtype; meet its terms before redistributing an environment.",
-        "2026-12-26: coldtype opens a viewer window by default. The coldtype-core 0.13.11 source defines --no-viewer (-nv), --all (-a) for every frame, --save-renders (-sv), --cpu-render (-cpu) and --output-folder (-of). They were read, not run, so prove the exact combination and that it exits first."
+        "2026-12-26: coldtype opens a viewer window by default. The coldtype-core 0.13.11 source defines --no-viewer (-nv), --all (-a) for every frame, --save-renders (-sv), --cpu-render (-cpu) and --output-folder (-of). They were read, not run, so prove the exact combination and that it exits first.",
+        "2026-12-28: CLI flags run. `-nv 1 -a -of DIR` with fmt=\"svg\" works with no display and exits by itself; -nv needs a value. Without -a it never exits. It exits 0 when the script raises, leaving frames out, so plain Python (SVGPen.Composite) is the safer route.",
+        "2026-12-28: correction, licences: besides potracer (GPLv2+), coldtype requires easing-functions (GPL 3.0, loaded by every import coldtype) and exrex (AGPLv3+, only used by two bundled tools). The CLI loads potrace at start-up when Skia is importable. The wheels carry no licence file, and coldtype-core ships a demo font marked all rights reserved.",
+        "2026-12-28: skia-python 144.1 needs the system library libEGL.so.1. Without it Coldtype silently writes SVG in place of PNG. Axis values run 0 to 1, so wght=700 gives the maximum; a missing font given as a string is replaced by a bundled one."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "0.13.11",
+            "command": "examples/coldtype-variable-word/run.sh",
+            "result": "25 SVG frames, weight 100 to 900 with tracking: outlines within 0.021 font units of fontTools' instances, steps with kerning exact, SVG points within 0.051 px; shuffled, second process and CLI byte-identical. resvg against FreeType overlap over 0.98 on 4 of 5 frames; hairline frame 0 scored 0.968 (KNOWN FAIL), and 0.969 with Coldtype taken out. Wrong inputs rejected. CLI exits 0 with 24 of 25 files when a frame raises.",
+            "example": "examples/coldtype-variable-word",
+            "scope": "SVG frames of one word in Inter variable, no display, Python 3.13, Linux x86_64. Hairline pixel check failed. Not Skia PNG or PDF (libEGL missing), viewer, video, other fonts or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-23-discovery.md",
       "summary": "Python library for programmatic typography. A script returns vector text for each frame, with variable-font axes, tracking, rotation and per-glyph transforms as plain arguments, drawn through Skia or written as SVG. It is built for animated display type rather than captions or layout.",
       "use_when": [
@@ -3216,7 +3246,7 @@
         "ffmpeg-ffprobe",
         "resvg"
       ],
-      "license": "Apache-2.0; the coldtype package requires potracer (GPL-2.0-or-later)",
+      "license": "Apache-2.0 (repository); requires potracer (GPL-2.0-or-later), easing-functions (GPL-3.0) and exrex (AGPL-3.0-or-later)",
       "install": {
         "macos": "uv tool install coldtype",
         "check_command": "coldtype --version"
@@ -3236,7 +3266,11 @@
           "https://pypi.org/pypi/coldtype-core/json",
           "https://pypi.org/pypi/potracer/json"
         ]
-      }
+      },
+      "examples": [
+        "coldtype-variable-word"
+      ],
+      "skill": "skills/coldtype/SKILL.md"
     },
     {
       "id": "colmap",
@@ -6330,16 +6364,31 @@
         "font-processing"
       ],
       "notes": [
-        "2026-12-19: lead said 3.0.0 (2026-11-11); npm now has 3.1.1 (2026-12-15) and 3.x is an ES module package. What changed from 2.x is unverified."
+        "2026-12-19: lead said 3.0.0 (2026-11-11); npm now has 3.1.1 (2026-12-15) and 3.x is an ES module package. What changed from 2.x is unverified.",
+        "2026-12-28: read from the shipped packages, 3.1.1 is ES module only with bundled types and new core, formats/* and shapers/* entry points; 2.0.4 shipped CommonJS and ES builds without types. Neither has a default export; open() returns a promise and ignores a callback in both.",
+        "2026-12-28: a missing character raises no error and becomes glyph 0, which draws nothing in the Inter, Noto Sans Arabic and Noto Sans Devanagari files tested. Each @fontsource file holds one script, so ask every file of the family.",
+        "2026-12-28: layout() builds some absent accented letters from parts (six Vietnamese letters in Inter's Latin file) where HarfBuzz reports them missing.",
+        "2026-12-28: the earlier advice to avoid fontkit for complex scripts had no result behind it. Arabic and Devanagari placement equalled harfbuzzjs 1.6.4 for all 3638 strings tried; other scripts are untested.",
+        "2026-12-28: the old check command failed because the package does not export package.json; the command now reads the file."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "3.1.1",
+            "command": "examples/fontkit-locale-coverage/run.sh",
+            "result": "7 files: cmap, metrics, advances, outlines equal fontTools 4.68.0. Missing-glyph answer equals HarfBuzz for 2287 of 2288 string/file pairs (KNOWN FAIL: Vietnamese ệ in Inter Latin). 2 variable instances within 1 unit of the instancer. 3638 Arabic and Devanagari strings placed as HarfBuzz does.",
+            "example": "examples/fontkit-locale-coverage",
+            "scope": "Coverage in TTF, WOFF, WOFF2 (TrueType outlines), Node 22, Linux x86_64; failed: agreement with HarfBuzz on composed Vietnamese letters. Not CFF, TTC, colour, locl, browser build or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-06-discovery.md",
       "summary": "Node and browser font engine that reads TTF, OTF, WOFF, WOFF2, TTC and DFONT, exposes cmap and metrics, does OpenType and AAT layout, instances variable fonts and extracts glyph paths. The adaptation knowledge base already names it for checking locale coverage from cmap tables.",
       "use_when": [
@@ -6347,7 +6396,7 @@
         "Instance a variable font or read AAT features where opentype-js lacks support"
       ],
       "avoid_when": [
-        "Complex-script shaping: use harfbuzzjs or harfbuzz",
+        "Text that must match a browser's shaping beyond Arabic and Devanagari: use harfbuzzjs or harfbuzz",
         "Subsetting or table edits from the shell: use fonttools"
       ],
       "pairs_with": [
@@ -6358,7 +6407,7 @@
       "license": "MIT (npm, GitHub)",
       "install": {
         "macos": "pnpm add fontkit",
-        "check_command": "node -e \"console.log(require('fontkit/package.json').version)\""
+        "check_command": "node -p \"JSON.parse(require('fs').readFileSync('node_modules/fontkit/package.json')).version\""
       },
       "assessment": {
         "date": "2026-12-19",
@@ -6373,7 +6422,11 @@
           "https://raw.githubusercontent.com/foliojs/fontkit/master/README.md",
           "https://registry.npmjs.org/fontkit"
         ]
-      }
+      },
+      "skill": "skills/fontkit/SKILL.md",
+      "examples": [
+        "fontkit-locale-coverage"
+      ]
     },
     {
       "id": "fontsource",
@@ -9976,18 +10029,29 @@
       ],
       "notes": [
         "2026-12-19: licence is the Unlicense per the repository's UNLICENSE file; the npm 1.4.1 metadata has no licence field. npm declares an sfxr-to-wav bin whose usage was not read.",
-        "2026-12-19: sfxr.js fills the noise waveform buffer with Math.random() during synthesis and presets call Math.random(), so noise sounds are not reproducible unless Math.random is seeded or replaced; store serialised parameters, not preset names. Default output 8-bit, 44.1 kHz."
+        "2026-12-19: sfxr.js fills the noise waveform buffer with Math.random() during synthesis and presets call Math.random(), so noise sounds are not reproducible unless Math.random is seeded or replaced; store serialised parameters, not preset names. Default output 8-bit, 44.1 kHz.",
+        "2026-12-28: evidence run on 1.4.1. sample_rate 48000 and 32000 are accepted but wrong (every sample at full scale; pitch and length off); render at 44100 and resample. toBuffer returns headerless bytes, not a WAV: use toWave's dataURI. sfxr-to-wav takes JSON on stdin or a base58 string, which drops volume, rate and bit depth."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "1.4.1",
+            "command": "examples/jsfxr-ui-sounds/run.sh",
+            "result": "Seven stored sounds, 44.1 kHz 16-bit, decoded by FFmpeg 6.1.1: length within 2 samples and pitch within 0.15 cents of the sfxr formulas, harmonics within 0.2 dB, tonal peaks within 0.11 dB, nothing clipped, byte-identical across two processes with Math.random seeded. Known fail: noise peaked 0.11 dB above the formula (0.06 to 0.30 dB over 40 seeds). Five wrong inputs rejected. sample_rate 48000 put every sample at full scale. Waveform sheet inspected; not listened to.",
+            "example": "examples/jsfxr-ui-sounds",
+            "scope": "Stored square, triangle, saw, sine, noise params to WAV; Linux x86_64, Node 22, not macOS. Noise peak check failed. No listening, filter, vibrato, flanger or browser."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-02-discovery.md",
-      "summary": "JavaScript port of the sfxr generator: about twenty numbers, or a preset such as click or blipSelect, become a WAV buffer or data URI in Node or the browser. Its strength is short interface sounds stored as scene data with no samples to license.",
+      "summary": "JavaScript port of the sfxr generator: about twenty numbers, or a preset such as click or blipSelect, become a WAV data URI in Node or the browser. Its strength is short interface sounds stored as scene data with no samples to license.",
       "use_when": [
         "Make clicks, blips and whooshes from stored parameters in Node, over writing a sox or csound patch per sound"
       ],
@@ -10019,7 +10083,11 @@
           "https://raw.githubusercontent.com/chr15m/jsfxr/master/sfxr.js",
           "https://registry.npmjs.org/jsfxr"
         ]
-      }
+      },
+      "examples": [
+        "jsfxr-ui-sounds"
+      ],
+      "skill": "skills/jsfxr/SKILL.md"
     },
     {
       "id": "kokoro-onnx",
@@ -12216,18 +12284,32 @@
       "notes": [
         "2026-12-26: npm 0.4.0 is an ES module package whose scheme files import '../dynamiccolor/dynamic_scheme' without a file extension, which plain Node does not resolve. Bundle it (for example with esbuild) before use in Node or a browser scene; read in the package, not run.",
         "2026-12-26: themeFromSourceColor and themeFromImage are exported in the TypeScript source. themeFromImage takes an HTML image element, so it needs a browser; the seed-colour route is calculation only.",
-        "2026-12-26: schemes follow Material Design roles and tone steps, so unedited output can look like a Material app. The repository does not accept outside contributions."
+        "2026-12-26: schemes follow Material Design roles and tone steps, so unedited output can look like a Material app. The repository does not accept outside contributions.",
+        "2026-12-28: run confirms plain Node fails with ERR_MODULE_NOT_FOUND (10 extensionless imports, 0.4.0). An esbuild bundle needs no plugin, and tsx loads the package unbundled, so TypeScript run through tsx does not need the bundle.",
+        "2026-12-28: no runtime dependencies; every shipped source file carries an Apache-2.0 header and nothing in the package is GPL, LGPL or AGPL.",
+        "2026-12-28: primary is not the brand colour. SchemeContent and SchemeFidelity put the exact seed in primaryContainer for most seeds; the other variants and themeFromSourceColor do not keep it.",
+        "2026-12-28: sourceColorFromImageBytes runs on raw RGBA pixels in Node; only themeFromImage and sourceColorFromImage need a browser."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "0.4.0",
+            "command": "examples/material-seed-scheme/run.sh",
+            "result": "90 seeds, 9 variants, light and dark, 4 contrast levels. Default level: lowest text contrast 4.51:1. KNOWN FAIL: 3 of 187,920 pairs (2021 spec) and 5 of 66,240 (2025 spec) miss the library's stated ratio, by at most 0.038. HCT round trip exact for 4,913 colours; tones within 0.248 L*. SchemeContent keeps the seed hex in primaryContainer for 76 of 90 seeds (light). Node 22.24.0.",
+            "example": "examples/material-seed-scheme",
+            "scope": "Linux x86_64, Node: WCAG 2 contrast of scheme text roles from final hex. Fails its own stated ratio in 8 of 254,160 pairs. No APCA, themeFromImage, watch platform or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-21-discovery.md",
-      "summary": "Google's colour library behind Material You. From one seed colour it derives tonal palettes and matching light and dark schemes (primary, secondary, tertiary, surfaces and the text colours that sit on them) in the HCT colour space. The npm package is plain calculation but needs a bundler.",
+      "summary": "Google's colour library behind Material You. From one seed colour it derives tonal palettes and matching light and dark schemes (primary, secondary, tertiary, surfaces and the text colours that sit on them) in the HCT colour space. The npm package is plain calculation, but plain Node needs it bundled.",
       "use_when": [
         "Brief names one brand colour and the scene needs a starting set of matching tokens",
         "Over leonardo-contrast-colors when roles must be derived, not just contrast steps"
@@ -12243,7 +12325,7 @@
       ],
       "license": "Apache-2.0",
       "install": {
-        "macos": "pnpm add @material/material-color-utilities; bundle before use",
+        "macos": "pnpm add @material/material-color-utilities; bundle before use in plain Node (tsx loads it as is)",
         "check_command": "node -p \"require('./node_modules/@material/material-color-utilities/package.json').version\""
       },
       "assessment": {
@@ -12261,7 +12343,11 @@
           "https://raw.githubusercontent.com/material-foundation/material-color-utilities/HEAD/LICENSE",
           "https://registry.npmjs.org/@material/material-color-utilities"
         ]
-      }
+      },
+      "skill": "skills/material-color-utilities/SKILL.md",
+      "examples": [
+        "material-seed-scheme"
+      ]
     },
     {
       "id": "materialx",
@@ -22702,18 +22788,29 @@
         "audio"
       ],
       "notes": [
-        "2026-12-19: whether two offline renders are bit-identical (chorus and reverb modulation) is unverified; output will not match fluidsynth sample for sample."
+        "2026-12-19: whether two offline renders are bit-identical (chorus and reverb modulation) is unverified; output will not match fluidsynth sample for sample.",
+        "2026-12-28: answers the note above. Renders were byte-identical within a process and across processes, with default reverb and chorus and with effects off. The exception is GS random pan, whose generator is shared by the module: a second render in one process differs, fresh processes agree. `audioToWav` is marked for removal in 4.5.0; use `AudioFiles.writeWAV`. The package depends on `stb-vorbis` at `latest`, so pin it with a lockfile. The check command works."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "4.4.16",
+            "command": "examples/spessasynth-midi-render/run.sh",
+            "result": "Hand-written 13-note MIDI with a tempo change and hand-written SF2 bank to 48 kHz stereo 16-bit WAV in Node 22.24.0: onsets 0.5 to 4.3 ms late, pitch within 0.7 cents (full bend 2.0 cents flat), velocity steps within 0.07 dB of the SF2 curve, hard pan silent on the other side. Four renders each with effects off and on byte-identical, two in one process and two in fresh ones. A wrong key and a late note failed exactly those checks.",
+            "example": "examples/spessasynth-midi-render",
+            "scope": "Offline SF2 MIDI render to 16-bit WAV: timing, pitch, velocity, pan, bend, repeatability on Linux x86_64 only; synthetic bank, no listening, no SF3/DLS, drums or browser."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-17-discovery.md",
-      "summary": "TypeScript library that reads and writes MIDI and SF2/SF3/DLS banks and synthesises MIDI offline to sample buffers; `audioToWav` writes the WAV. Runs in Node with no native install, and the same engine runs in a browser through spessasynth_lib.",
+      "summary": "TypeScript library that reads and writes MIDI and SF2/SF3/DLS banks and synthesises MIDI offline to sample buffers; `AudioFiles.writeWAV` writes the WAV (`audioToWav` is its deprecated old name). Runs in Node with no native install, and the same engine runs in a browser through spessasynth_lib.",
       "use_when": [
         "Render MIDI to WAV inside a Node pipeline without installing fluidsynth",
         "Need the same synth in a browser scene and in the offline render"
@@ -22728,7 +22825,7 @@
         "pretty-midi",
         "tone-js"
       ],
-      "license": "Apache-2.0 (code); sound banks are supplied separately and carry their own licences",
+      "license": "Apache-2.0 (code, with BSD-3-Clause parts from OpenMPT); sound banks are supplied separately and carry their own licences",
       "install": {
         "macos": "pnpm add spessasynth_core",
         "check_command": "node -e \"require.resolve('spessasynth_core')\""
@@ -22746,7 +22843,11 @@
           "https://raw.githubusercontent.com/spessasus/spessasynth_core/HEAD/README.md",
           "https://raw.githubusercontent.com/spessasus/spessasynth_core/HEAD/LICENSE"
         ]
-      }
+      },
+      "skill": "skills/spessasynth-core/SKILL.md",
+      "examples": [
+        "spessasynth-midi-render"
+      ]
     },
     {
       "id": "splat-transform",

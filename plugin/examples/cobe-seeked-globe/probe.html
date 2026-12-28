@@ -1,0 +1,96 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>cobe measurements</title>
+<style>
+  html, body { margin: 0; background: transparent; }
+  #stage { position: relative; }
+  canvas { display: block; }
+  #label { position: absolute; width: 12px; height: 12px; background: #0f0; position-anchor: --cobe-pin; bottom: anchor(top); left: anchor(center); opacity: var(--cobe-visible-pin, 0); }
+  #label.fading { transition: opacity 0.3s; }
+</style>
+<div id="stage"></div>
+<script type="module">
+  import { createGlobe, createLoadedGlobe, viewCentredOn } from "./globe.js";
+
+  const stage = document.getElementById("stage");
+  let canvas;
+  let globe;
+  let animationFrameRequests = 0;
+  const nativeRequest = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = (callback) => { animationFrameRequests += 1; return nativeRequest(callback); };
+
+  function freshCanvas({ cssWidth = 960, cssHeight = 540, label = false, fading = false } = {}) {
+    globe?.destroy();
+    stage.replaceChildren();
+    stage.style.cssText = `width:${cssWidth}px;height:${cssHeight}px`;
+    const holder = document.createElement("div");
+    holder.style.cssText = "width:100%;height:100%";
+    canvas = document.createElement("canvas");
+    canvas.style.cssText = `width:${cssWidth}px;height:${cssHeight}px`;
+    holder.append(canvas);
+    stage.append(holder);
+    if (label) {
+      const element = document.createElement("div");
+      element.id = "label";
+      if (fading) element.className = "fading";
+      stage.append(element);
+    }
+  }
+
+  /** Counts pixels in the canvas buffer: anything drawn, bright land, and the label's green. */
+  function readCanvas() {
+    const copy = document.createElement("canvas");
+    copy.width = canvas.width;
+    copy.height = canvas.height;
+    const context = copy.getContext("2d");
+    context.drawImage(canvas, 0, 0);
+    const { data } = context.getImageData(0, 0, copy.width, copy.height);
+    let drawn = 0;
+    let land = 0;
+    let green = 0;
+    for (let index = 0; index < data.length; index += 4) {
+      const [red, greenLevel, blue, alpha] = [data[index], data[index + 1], data[index + 2], data[index + 3]];
+      if (alpha > 128) drawn += 1;
+      if (alpha > 128 && red > 200 && greenLevel > 200 && blue > 200) land += 1;
+      if (alpha > 128 && greenLevel > 200 && red < 60 && blue < 60) green += 1;
+    }
+    return { drawn, land, green };
+  }
+
+  window.probe = {
+    async open(options, page) {
+      freshCanvas(page);
+      globe = await createLoadedGlobe(canvas, { ...options, ...(options.centre ? viewCentredOn(...options.centre) : {}) });
+    },
+    update(state) {
+      globe.update({ ...state, ...(state.centre ? viewCentredOn(...state.centre) : {}) });
+    },
+    updateMessage(state) {
+      try { this.update(state); return null; } catch (error) { return `${error.name}: ${error.message}`; }
+    },
+    readCanvas,
+    updateThenRead(state) { this.update(state); return readCanvas(); },
+    /** What cobe has drawn when createGlobe returns, before its map image can have loaded. */
+    firstDraw(options) {
+      freshCanvas();
+      globe = createGlobe(canvas, { ...options, ...viewCentredOn(...options.centre) });
+      return readCanvas();
+    },
+    /** Passes the README's onRender and counts calls to it and to requestAnimationFrame while the page runs. */
+    async watchClock(options, milliseconds) {
+      let onRenderCalls = 0;
+      freshCanvas();
+      const before = animationFrameRequests;
+      globe = await createLoadedGlobe(canvas, { ...options, onRender: (state) => { onRenderCalls += 1; state.phi = onRenderCalls; } });
+      await new Promise((resolve) => setTimeout(resolve, milliseconds));
+      return { onRenderCalls, animationFrameRequests: animationFrameRequests - before };
+    },
+    canvasSize: () => [canvas.width, canvas.height],
+    labelState() {
+      const element = document.getElementById("label");
+      const box = element.getBoundingClientRect();
+      return { x: box.left, y: box.bottom, opacity: Number(getComputedStyle(element).opacity), variable: getComputedStyle(document.documentElement).getPropertyValue("--cobe-visible-pin").trim() };
+    },
+  };
+  window.__scene = { duration: 1, seek() {} };
+</script>

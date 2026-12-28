@@ -1,0 +1,9 @@
+{
+  "tick": { "seed": 1, "params": { "wave_type": 0, "p_env_sustain": 0.1, "p_env_decay": 0.15, "p_base_freq": 0.7 } },
+  "confirm": { "seed": 2, "params": { "wave_type": 0, "p_env_sustain": 0.35, "p_env_decay": 0.3, "p_base_freq": 0.35, "p_arp_mod": 0.6, "p_arp_speed": 0.45 } },
+  "soft": { "seed": 3, "params": { "wave_type": 1, "p_env_sustain": 0.4, "p_env_decay": 0.35, "p_base_freq": 0.4, "p_duty": 0 } },
+  "buzz": { "seed": 4, "params": { "wave_type": 1, "p_env_sustain": 0.4, "p_env_decay": 0.2, "p_base_freq": 0.3, "p_duty": 1 } },
+  "ping": { "seed": 5, "params": { "wave_type": 2, "p_env_sustain": 0.2, "p_env_decay": 0.5, "p_base_freq": 1 } },
+  "hiss": { "seed": 6, "params": { "wave_type": 3, "p_env_sustain": 0.7, "p_env_decay": 0.3, "p_base_freq": 0.2 } },
+  "swell": { "seed": 7, "params": { "wave_type": 0, "p_env_attack": 0.2, "p_env_sustain": 0.3, "p_env_punch": 0.5, "p_env_decay": 0.4, "p_base_freq": 0.45 } }
+}

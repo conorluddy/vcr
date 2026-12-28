@@ -5,7 +5,7 @@ description: Render a MIDI file to a WAV inside Node with spessasynth_core and a
 
 # spessasynth_core
 
-`vcr` below means `pnpm vcr` inside the VCR repository.
+`vcr` below means `node <plugin-root>/cli/vcr.mjs`, where the plugin root is two directories above this file; inside the VCR repository it is `pnpm vcr`.
 
 ## Use cases and limits
 - MIDI plus an SF2 bank in, sample buffers or a WAV out, in Node.

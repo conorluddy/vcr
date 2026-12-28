@@ -1,0 +1,12 @@
+{
+  "name": "vcr-example-spessasynth-midi-render",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "spessasynth_core": "4.4.16"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5",
+    "tsx": "4.23.15"
+  }
+}

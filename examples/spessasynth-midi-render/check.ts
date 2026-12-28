@@ -174,7 +174,7 @@ const overload = await render(midi.overload(), { effects: false });
 const overloadWav = readWav(wav(overload.audio, overload.rate));
 const floatPeak = Math.max(...overload.audio.map((c) => c.reduce((m, v) => Math.max(m, Math.abs(v)), 0)));
 const clipped = overloadWav.data.map((c) => c.filter((v) => Math.abs(v) >= 32_767 / 32_768).length);
-const lastAudible = (w: Wav, floor: number): number => mono(w).findLastIndex((v) => Math.abs(v) > floor) / w.rate - seconds(END_TICK);
+const lastAudible = (w: Wav, floor: number): number => mono(w).reduce((last, v, i) => (Math.abs(v) > floor ? i : last), -1) / w.rate - seconds(END_TICK);
 const pooled = Buffer.from(midi.quiet());
 let pooledResult = "parsed";
 try {

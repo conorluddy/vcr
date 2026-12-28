@@ -5,6 +5,8 @@ description: Render short interface sounds (clicks, blips, chimes, noise) to WAV
 
 # jsfxr
 
+`vcr` below means `node <plugin-root>/cli/vcr.mjs`, where the plugin root is two directories above this file; inside the VCR repository it is `pnpm vcr`.
+
 ## Use cases and limits
 - Interface sounds stored in scene data, rendered offline and mixed with `ffmpeg`. For scored notes use `csound` or `tone-js`; to edit or fade a WAV use `sox`.
 - Partial evidence: 1.4.1, Node 22, Linux x86_64. Pitch, length, waveform, envelope and tonal peaks matched the sfxr formulas; noise peaked up to 0.30 dB above. Nobody listened. macOS is untested.
@@ -15,7 +17,7 @@ Reference: [README](https://github.com/chr15m/jsfxr#library).
 - Documented, untested: `play`, `toAudio`, `toWebAudio`, `mutate`; filter sweeps, flanger, vibrato, repeat.
 
 ## Install and doctor
-`pnpm add jsfxr` in the project. `vcr doctor` does not probe it.
+`pnpm add jsfxr@1.4.1` in the project. `vcr doctor` does not probe it.
 
 ## Smoke test
 ```text

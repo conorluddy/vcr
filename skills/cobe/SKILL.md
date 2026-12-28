@@ -5,7 +5,7 @@ description: Draw a dotted WebGL globe with markers and arcs, and unroll it to a
 
 # cobe
 
-`vcr` means `pnpm vcr` inside the VCR repository.
+`vcr` below means `node <plugin-root>/cli/vcr.mjs`, where the plugin root is two directories above this file; inside the VCR repository it is `pnpm vcr`.
 
 ## Use cases and limits
 - A turning dotted globe with city markers, arcs drawing on, and a globe-to-map unroll.
@@ -20,7 +20,7 @@ description: Draw a dotted WebGL globe with markers and arcs, and unroll it to a
 
 ## Install and doctor
 ```text
-npm install cobe
+pnpm add cobe@2.2.1
 node -e "import('cobe').then(()=>console.log('ok'))"
 ```
 `vcr doctor` reports capture readiness.
