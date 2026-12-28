@@ -14,16 +14,29 @@
   "notes": [
     "2026-12-19: triaged from documentation only; nothing installed or run.",
     "2026-12-19: lead said @takumi-rs/core 2.22.1 (2026-11-20); npm now shows 2.23.2 (2026-12-12). The npm readme recommends takumi-js for most apps.",
-    "2026-12-19: whether frame N renders alone by time, and byte-identical output across runs, are unverified."
+    "2026-12-19: whether frame N renders alone by time, and byte-identical output across runs, are unverified.",
+    "2026-12-28: ran 2.24.2 on Linux x86_64 (examples/takumi-card-frames). Frame N renders alone with `timeMs`, and bytes repeat across order and processes. `timeMs` rounds to a whole millisecond and `renderAnimation` truncates, so their frames can differ.",
+    "2026-12-28: never reads system fonts; a missing family falls back to built-in Geist with a warning. Silent differences from Chromium: `::first-line` and `::first-letter` do nothing, `body` rules miss HTML fragments, default `box-sizing` is `border-box`.",
+    "2026-12-28: `check_command` asked the registry, not the install; it now reads the installed package. The shipped licence file also lists MPL-2.0 crates and the Geist font (OFL-1.1); no GPL or LGPL."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-28",
+        "hostname": "vm",
+        "version": "2.24.2 (takumi-js and @takumi-rs/core); Chromium 159.0.8154.112 as reference",
+        "command": "examples/takumi-card-frames/run.sh",
+        "result": "Partial. Grid card: 10 boxes within 0.5 px of Chromium's DOM, all 81 words with the same ink box, same line breaks in 5 blocks including Arabic and mixed direction. 0.6 px letter spacing and a missing Inter were both caught. 30 animation frames rendered alone by time: within 0.09 px of the linear formula and 0.49 px of Chromium's eased animation, same bytes shuffled and in a second process. KNOWN FAIL: only 20 of 30 renderAnimation WebP pages equal the frame rendered alone, because it truncates to whole milliseconds and render rounds.",
+        "example": "takumi-card-frames",
+        "scope": "JSX card and CSS keyframe stills vs Chromium, Latin and Arabic, Linux x86_64. Animated WebP times differ by 1 ms. Not CJK, emoji, images, WASM or macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-28",
   "source": "prospects/inbox/2026-11-29-discovery.md",
   "summary": "Rust layout engine with Node (napi), WASM and Rust APIs that renders JSX, HTML and CSS to PNG, JPEG, WebP or SVG without a browser, with bidi, Arabic and CJK shaping. It also renders CSS @keyframes to animated WebP, APNG, GIF or frames, in one tree where satori needs resvg.",
   "use_when": [
@@ -39,10 +52,10 @@
     "resvg",
     "playwright"
   ],
-  "license": "MIT OR Apache-2.0 (npm; GitHub reports Apache-2.0)",
+  "license": "MIT OR Apache-2.0 (shipped licence file; the binary also carries MPL-2.0 crates and the OFL-1.1 Geist font)",
   "install": {
     "macos": "pnpm add takumi-js (or @takumi-rs/core); prebuilt macOS arm64 binaries",
-    "check_command": "npm view takumi-js version"
+    "check_command": "node -p \"JSON.parse(require('fs').readFileSync('node_modules/takumi-js/package.json')).version\""
   },
   "assessment": {
     "date": "2026-12-19",
@@ -58,5 +71,9 @@
       "https://registry.npmjs.org/@takumi-rs/core",
       "https://registry.npmjs.org/takumi-js"
     ]
-  }
+  },
+  "skill": "skills/takumi/SKILL.md",
+  "examples": [
+    "takumi-card-frames"
+  ]
 }
