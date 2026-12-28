@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <clipPath id="porthole"><circle cx="80" cy="80" r="55"/></clipPath>
+    <linearGradient id="sun" gradientUnits="userSpaceOnUse" x1="500" y1="20" x2="620" y2="140">
+      <stop offset="0" stop-color="#ffb000"/><stop offset="1" stop-color="#d6336c"/>
+    </linearGradient>
+    <g id="flag"><path d="M0 0V60" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/><polygon points="0,0 40,12 0,26" fill="#d6336c"/></g>
+  </defs>
+  <rect width="640" height="480" fill="#f4f1ea"/>
+  <!-- row 1: clip, joins, gradient -->
+  <g clip-path="url(#porthole)">
+    <rect x="20" y="20" width="120" height="120" fill="#9ad1d4"/>
+    <path d="M10 60L150 20M10 90L150 50M10 120L150 80M10 150L150 110" stroke="#1f2a44" stroke-width="10"/>
+  </g>
+  <polyline points="180,130 215,40 250,130" fill="none" stroke="#1f6feb" stroke-width="20" stroke-linejoin="miter" stroke-miterlimit="8"/>
+  <polyline points="285,130 320,40 355,130" fill="none" stroke="#1f6feb" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="390,130 425,40 460,130" fill="none" stroke="#1f6feb" stroke-width="20" stroke-linejoin="bevel" stroke-linecap="square"/>
+  <path d="M510 110C510 20 610 140 610 40" fill="none" stroke="url(#sun)" stroke-width="26" stroke-linecap="round"/>
+  <!-- row 2: dashes, basic shapes with fill and stroke -->
+  <path d="M30 260A60 60 0 0 1 150 260" fill="none" stroke="#2b8a3e" stroke-width="12" stroke-dasharray="1 20" stroke-linecap="round"/>
+  <line x1="30" y1="295" x2="150" y2="295" stroke="#2b8a3e" stroke-width="12" stroke-dasharray="24 10" stroke-dashoffset="6"/>
+  <circle cx="225" cy="240" r="42" fill="#ffd43b" stroke="#1f2a44" stroke-width="10"/>
+  <ellipse cx="340" cy="240" rx="52" ry="30" fill="none" stroke="#1f2a44" stroke-width="10"/>
+  <rect x="420" y="200" width="90" height="80" rx="18" fill="#9ad1d4" stroke="#1f2a44" stroke-width="10"/>
+  <path fill-rule="evenodd" fill="#d6336c" d="M575 190L605 285L525 225H625L545 285Z"/>
+  <!-- row 3: use, non-uniform scale, nested transforms, group opacity -->
+  <use xlink:href="#flag" x="40" y="360"/>
+  <use xlink:href="#flag" transform="translate(110 360) rotate(20) scale(1.3)"/>
+  <circle cx="100" cy="60" r="30" transform="translate(180 340) scale(1.6 0.8) rotate(30)" fill="none" stroke="#1f6feb" stroke-width="14" stroke-dasharray="60 20"/>
+  <g transform="translate(440 390) skewX(-20)"><g transform="rotate(-15)"><rect x="-30" y="-30" width="60" height="60" fill="none" stroke="#2b8a3e" stroke-width="12"/></g></g>
+  <g opacity="0.5"><circle cx="550" cy="390" r="40" fill="#1f6feb"/><circle cx="590" cy="390" r="40" fill="#1f6feb"/></g>
+</svg>
