@@ -48,7 +48,7 @@ Two leads are in the maps gap area (ezu, mapcast), and Partio is a file utility 
 
 ### MuTracer (`mutracer`) — worth cataloguing
 - [x] triage: assess
-  MIT, 0.4.0. Path traces an existing Three.js scene in the browser; `blender`, `mitsuba-3` and `pov-ray` need it rebuilt or exported. Headless speed is unknown, and the retired `react-three-gpu-pathtracer` sets the bar.
+  MIT, 0.4.0. Path traces a Three.js scene with standard materials in the browser; `blender`, `mitsuba-3` and `pov-ray` need it rebuilt or exported. Headless speed is unknown, and the retired `react-three-gpu-pathtracer` sets the bar.
 - URL: https://github.com/pissang/mutracer (site: https://mutracer.meimu-studio.com)
 - Role: physically based path tracer for the browser. It converts a Three.js scene, follows its edits, and refines each frame with `converge()`. It supports OpenPBR materials, MaterialX import, depth of field, transparent backgrounds and PNG export.
 - Category: A3. 3D rendering, shaders and effects

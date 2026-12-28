@@ -11783,7 +11783,8 @@
         "2026-12-28: borders come from the Natural Earth master branch, not a pinned version, so a cleared cache can change them. Imagery and flags are also downloaded on first use.",
         "2026-12-28: disputed borders follow the highlighted country's official view by default. Set pov to default for a neutral view, and check this for each brief.",
         "2026-12-28: video frames are captured as JPEG at quality 95 before H.264 encoding; only PNG stills avoid that step. The source shows no alpha output.",
-        "2026-12-28: the imagery credit is printed after each render. Sentinel-2 imagery, used above zoom 8, is CC BY 4.0 and must be credited."
+        "2026-12-28: the imagery credit is printed after each render. Sentinel-2 imagery is CC BY 4.0 and must be credited: the satellite basemap uses it above zoom 8, and the sentinel basemap at every zoom.",
+        "2026-12-28: data maps accept country names only, and a state with the flag style gets a plain fill and a warning."
       ],
       "documentation_status": "listed-in-prd",
       "installation_status": "unknown",
@@ -11794,7 +11795,7 @@
       "adapter_maturity": "none",
       "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-28-discovery.md",
-      "summary": "Node CLI that turns a short JSON scene into a map clip: countries or states traced, filled, flagged or coloured by data, over satellite imagery or a parchment map. Camera moves include a push-in, a globe dive and flights between countries. It writes MP4, GIF, PNG or JPEG, --at renders one moment as a still, and mapcast schema prints the scene format.",
+      "summary": "Node CLI that turns a short JSON scene into a map clip: countries traced, filled, flagged or coloured by data, or states traced and filled, over satellite imagery or a parchment map. Camera moves include a push-in, a globe dive and flights between countries. It writes MP4, GIF, PNG or JPEG, --at renders one moment as a still, and mapcast schema prints the scene format.",
       "use_when": [
         "An explainer needs a country highlight or globe dive with no scene code: over three-globe",
         "A choropleth clip with legend and labels from a few country values",
@@ -11802,6 +11803,7 @@
       ],
       "avoid_when": [
         "Routes, arrows, districts or custom basemaps, which it lacks: deck-gl, flowmap-gl or d3",
+        "State-level data maps, which it does not colour: d3 or deck-gl",
         "A map layer with alpha for compositing: d3 or three-globe through playwright",
         "Street-level or custom-styled maps: maplibre-native or chiitiler"
       ],
@@ -11830,6 +11832,7 @@
           "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/package.json",
           "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/skills/mapcast/SKILL.md",
           "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/src/render.js",
+          "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/src/scene.js",
           "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/src/tiles.js",
           "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/src/geo.js",
           "https://registry.npmjs.org/mapcast"
@@ -14194,6 +14197,8 @@
         "2026-12-28: under three months old on npm. 0.4.0 moved the Three.js adapter to @meimu/mutracer/three, which breaks older imports.",
         "2026-12-28: the docs call offline sample sequences deterministic, and say WebGPU and WebGL 2 can differ in rounding. Neither was checked here.",
         "2026-12-28: the denoiser works on each image separately, so an animated sequence may flicker; the docs read here do not address this.",
+        "2026-12-28: the Three.js adapter converts only standard, physical and basic materials. Meshes with other types, such as ShaderMaterial, are skipped with a console warning unless convertMaterial supplies one. BatchedMesh, instanced morph targets and skinned instancing are unsupported.",
+        "2026-12-28: on WebGL 2 a procedural material graph falls back to the material constants and maps, reported only as unsupported-backend in diagnostics. Set backend to webgpu so a missing WebGPU fails instead of changing the look.",
         "2026-12-28: speed and WebGPU support in headless Chromium are unknown. The published timing (64 samples at 1080p in about 12 s) is the author's own, on an M4 Max.",
         "2026-12-28: the retired react-three-gpu-pathtracer record was dropped because Blender and POV-Ray give path-traced frames through a CLI. This one must show that keeping the Three.js scene is worth the browser route."
       ],
@@ -14206,15 +14211,16 @@
       "adapter_maturity": "none",
       "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-28-discovery.md",
-      "summary": "TypeScript path tracer for the browser that converts an existing Three.js scene and follows its edits. converge() renders a fixed number of samples, then the image exports as PNG or float pixels. It covers OpenPBR materials, MaterialX files, depth of field, dispersion and transparent backgrounds. WebGPU is the main backend; WebGL 2 is a fallback without the Open Image Denoise filter.",
+      "summary": "TypeScript path tracer for the browser that converts a Three.js scene and follows its edits. converge() renders a fixed number of samples, then the image exports as PNG or float pixels. It covers OpenPBR materials, MaterialX files, depth of field, dispersion and transparent backgrounds. WebGPU is the main backend; the WebGL 2 fallback lacks Open Image Denoise and procedural MaterialX graphs.",
       "use_when": [
-        "A finished Three.js scene needs real reflections, glass or soft light without a rebuild",
+        "A Three.js scene in standard, physical or basic materials needs real reflections, glass or soft light",
         "A browser scene uses MaterialX or OpenPBR materials and needs a high-quality still"
       ],
       "avoid_when": [
         "Long animated sequences or heavy scenes: blender",
         "A Python or command-line path tracer: mitsuba-3 or pov-ray",
-        "Fast frames where rasterised light is enough: three-js with postprocessing"
+        "Fast frames where rasterised light is enough: three-js with postprocessing",
+        "Scenes built on ShaderMaterial or TSL node materials: stay in three-js"
       ],
       "pairs_with": [
         "three-js",
@@ -14233,7 +14239,7 @@
         "last_release": "2026-11-18",
         "maintenance": "active",
         "verdict": "keep",
-        "rationale": "MIT, 0.4.0 released 2026-11-18. It path traces a Three.js scene as it stands, while blender, mitsuba-3 and pov-ray need it rebuilt or exported. Headless speed and repeatability decide its worth, so test those first.",
+        "rationale": "MIT, 0.4.0 released 2026-11-18. It path traces a Three.js scene built from standard, physical or basic materials; blender, mitsuba-3 and pov-ray need it rebuilt or exported. Headless speed and repeatability decide its worth, so test those first.",
         "sources": [
           "https://raw.githubusercontent.com/pissang/mutracer/HEAD/README.md",
           "https://raw.githubusercontent.com/pissang/mutracer/HEAD/LICENSE",
@@ -14243,6 +14249,8 @@
           "https://raw.githubusercontent.com/pissang/mutracer/HEAD/docs/getting-started.md",
           "https://raw.githubusercontent.com/pissang/mutracer/HEAD/docs/api.md",
           "https://raw.githubusercontent.com/pissang/mutracer/HEAD/docs/sampling.md",
+          "https://raw.githubusercontent.com/pissang/mutracer/HEAD/docs/threejs.md",
+          "https://raw.githubusercontent.com/pissang/mutracer/HEAD/docs/material-graphs.md",
           "https://registry.npmjs.org/@meimu/mutracer"
         ]
       }
@@ -17847,6 +17855,7 @@
       "notes": [
         "2026-12-28: first published on npm on 2026-12-17. The main-branch README says 0.1.1 imports .glb, .obj and .vox mirrored and back to front, and changes GLB colours; a fix is on main but not on npm. Check any lettering on a model.",
         "2026-12-28: automatic sprite-sheet frame sizes also change after 0.1.1, so pin the version with the generated sheet.",
+        "2026-12-28: in 0.1.1 the CLI reads only embedded PNG textures from a GLB and drops others without a warning, and the importer skips any primitive that is not a plain triangle list. Convert JPEG or WebP textures to PNG first, for example with gltf-transform.",
         "2026-12-28: autoSpin, explode and createLoop run in real time. A VCR scene should set yaw from its own clock with setPose and render; that route was read in the type definitions, not run."
       ],
       "documentation_status": "listed-in-prd",
@@ -17873,7 +17882,7 @@
       "pairs_with": [
         "canvas-2d",
         "playwright",
-        "pixelbolt",
+        "gltf-transform",
         "vengi"
       ],
       "license": "MIT",
