@@ -1,0 +1,10 @@
+{
+  "id": "leonardo-contrast-palette",
+  "title": "Contrast-targeted palettes with Leonardo, re-measured after rounding to hex",
+  "summary": "Leonardo solves 9600 swatches for stated WCAG 2 ratios; two independent judges find a third of the reachable ones fall slightly short, and a measure-and-ask-again loop fixes that.",
+  "status": "not-validated",
+  "tools": [
+    "leonardo-contrast-colors"
+  ],
+  "run": "./run.sh"
+}

@@ -12,25 +12,39 @@
   ],
   "notes": [
     "2026-12-19: triaged from documentation only; nothing installed or run.",
-    "2026-12-19: APCA support mentioned by the lead was not checked."
+    "2026-12-19: APCA support mentioned by the lead was not checked.",
+    "2026-12-28: APCA works and matches colorjs.io within Lc 0.49; the option is `formula: 'wcag3'`, and 'apca' throws.",
+    "2026-12-28: Corrected the summary: swatches do not meet the ratio by construction. 2914 of 8544 reachable ones fell short after rounding (worst 0.127), and unreachable ratios silently return black or white.",
+    "2026-12-28: Licence risk: every import loads colorparsley 0.1.8 (AGPL-3.0) and apca-w3 0.1.9 (limited licence, web content only; other commercial use needs a signed agreement). Needs a person's decision before production use."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-28",
+        "hostname": "vm",
+        "version": "1.1.0",
+        "command": "examples/leonardo-contrast-palette/run.sh",
+        "result": "9600 hex swatches (24 keys, 10 backgrounds, 10 ratios, 4 spaces): 2914 of 8544 reachable fell short of target, worst 0.127; 978 of 2688 at 3/4.5/7. Asking 0.05 more left 253 short; measure-and-re-ask left 0 of 672. 1 of 472 backgrounds changed (#fefefe). Unsorted ratios misnamed. APCA within Lc 0.49 of colorjs.io. Repeat process identical. Node 22.24.0.",
+        "example": "examples/leonardo-contrast-palette",
+        "scope": "Node, flat sRGB backgrounds, WCAG 2 and APCA targets re-measured from hex; fails strict target, naming and near-white background checks; no video encode, Linux x86_64 only"
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-28",
   "source": "prospects/inbox/2026-11-28-discovery.md",
-  "summary": "Adobe's JavaScript library that generates colours from key colours and target contrast ratios against a background, so each swatch meets a stated ratio by construction. Pure calculation, so deterministic for fixed inputs.",
+  "summary": "Adobe's JavaScript library that generates colours from key colours and target contrast ratios against a flat background. Swatches land close to the ratio but often slightly under it, so measure them. Deterministic for fixed inputs.",
   "use_when": [
     "Plan caption, label or UI colours that must reach a stated contrast ratio",
     "Build a themed palette in light and dark backgrounds with matched contrast steps"
   ],
   "avoid_when": [
     "Convert or measure colours after the fact: use color-js or colour-science",
-    "Text over moving imagery: a flat-background ratio says nothing there"
+    "Text over moving imagery: a flat-background ratio says nothing there",
+    "Commercial or non-web work without a licence decision: it loads an AGPL-3.0 and a web-content-only dependency"
   ],
   "pairs_with": [
     "color-js",
@@ -53,5 +67,9 @@
       "https://github.com/adobe/leonardo",
       "https://registry.npmjs.org/@adobe/leonardo-contrast-colors"
     ]
-  }
+  },
+  "examples": [
+    "leonardo-contrast-palette"
+  ],
+  "skill": "skills/leonardo-contrast-colors/SKILL.md"
 }
