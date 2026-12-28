@@ -1,0 +1,79 @@
+{
+  "version": "1.1.0",
+  "judge_known_answers": true,
+  "judges_agree_within_0_01": true,
+  "swatches": 9600,
+  "reachable": 8544,
+  "short_of_target": 2914,
+  "short_by_target": {
+    "at_1.25": "208 of 960, worst 0.005, most over 0.015, short after asking 0.05 more 0",
+    "at_1.5": "224 of 960, worst 0.007, most over 0.016, short after asking 0.05 more 0",
+    "at_2": "283 of 960, worst 0.014, most over 0.023, short after asking 0.05 more 0",
+    "at_3": "318 of 960, worst 0.023, most over 0.035, short after asking 0.05 more 0",
+    "at_4.5": "345 of 960, worst 0.045, most over 0.189, short after asking 0.05 more 0",
+    "at_6": "286 of 768, worst 0.072, most over 0.073, short after asking 0.05 more 5",
+    "at_7": "315 of 768, worst 0.090, most over 0.085, short after asking 0.05 more 17",
+    "at_10": "331 of 768, worst 0.108, most over 0.118, short after asking 0.05 more 74",
+    "at_12": "309 of 768, worst 0.127, most over 1.889, short after asking 0.05 more 75",
+    "at_15": "295 of 672, worst 0.123, most over 0.618, short after asking 0.05 more 82"
+  },
+  "short_after_asking_0_05_more": "253 of 8544",
+  "short_after_retry": "0 of 672, most over 0.19",
+  "wrong_input": {
+    "short_of_target": 8530,
+    "apca_off_by_over_1": true
+  },
+  "hue_drift_degrees": {
+    "RGB": "median 0.9, p90 6.4, max 22",
+    "LAB": "median 1.0, p90 11.3, max 42",
+    "OKLCH": "median 0.8, p90 13.5, max 68",
+    "CAM02p": "median 0.8, p90 3.0, max 13"
+  },
+  "apca_swatches": 384,
+  "unreachable": {
+    "swatches": 1056,
+    "all_black_or_white": true,
+    "reported_contrast_for_7_on_777777": 7,
+    "swatch": "#000000"
+  },
+  "negative_ratio_on_dark_goes_darker": true,
+  "ratios_minus_half_zero_half_become": [
+    1,
+    1,
+    1
+  ],
+  "backgrounds_replaced": [
+    {
+      "hex": "#fefefe",
+      "used": "#ffffff"
+    }
+  ],
+  "slide": {
+    "same_swatch_twice_at_lightness": "50 to 51, 2 steps",
+    "no_colour_reaches_4_5": "none",
+    "no_colour_reaches_7": "39 to 62, 24 steps",
+    "turns_dark_theme_below": 50
+  },
+  "apca_option_named_apca": "Contrast calculation method apca unsupported; use 'wcag2' or 'wcag3'",
+  "unsorted_names": {
+    "first": "c100=7 c200=3 c300=4.5",
+    "after_any_setter": "c100=3 c200=4.5 c300=7",
+    "callers_array_afterwards": [
+      3,
+      4.5,
+      7
+    ]
+  },
+  "checks": {
+    "reach_target_strictly": false,
+    "short_by_under_0_01": false,
+    "margin_0_05_fixes_it": false,
+    "retry_fixes_it": true,
+    "not_far_over": false,
+    "background_kept": false,
+    "steps_keep_order": true,
+    "apca_matches_colorjs": true,
+    "oklch_holds_hue_best": true,
+    "names_follow_ratio": false
+  }
+}
