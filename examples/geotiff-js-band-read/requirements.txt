@@ -1,0 +1,4 @@
+rasterio==1.5.2
+tifffile==2026.12.12
+imagecodecs==2026.11.11
+numpy==2.5.5
