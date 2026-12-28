@@ -1,0 +1,20 @@
+{
+  "id": "schemdraw-circuit-build",
+  "title": "RC low-pass with op-amp buffer, built step by step",
+  "summary": "Schemdraw writes a closed circuit as one SVG; a separate reader recovers the hand-typed netlist from it, and a 13-step reveal keeps drawn parts still when the final viewBox is reused.",
+  "status": "validated",
+  "tools": [
+    "schemdraw"
+  ],
+  "run": "./run.sh",
+  "capture": {
+    "scene": "scene.html",
+    "width": 1280,
+    "height": 720,
+    "fps": 4
+  },
+  "validated_on": {
+    "date": "2026-12-28",
+    "hostname": "vm"
+  }
+}
