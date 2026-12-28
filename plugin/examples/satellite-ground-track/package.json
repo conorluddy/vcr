@@ -1,0 +1,16 @@
+{
+  "name": "vcr-example-satellite-ground-track",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "satellite.js": "7.2.0",
+    "world-atlas": "2.0.2"
+  },
+  "devDependencies": {
+    "@vcr/capture": "workspace:*",
+    "esbuild": "0.28.2",
+    "playwright": "1.64.1",
+    "sharp": "0.35.5",
+    "tsx": "4.23.15"
+  }
+}

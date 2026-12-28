@@ -1,0 +1,12 @@
+{
+  "id": "spherical-voronoi-map",
+  "title": "Nearest-city cells on a flat map and four globes",
+  "summary": "Spherical Voronoi cells for 50 cities, checked against brute-force distance, SciPy and rendered pixels, including the antimeridian and both poles. Records which symmetric or repeated sites silently give wrong cells.",
+  "status": "validated",
+  "tools": ["d3-geo-voronoi"],
+  "run": "./run.sh",
+  "validated_on": {
+    "date": "2026-12-28",
+    "hostname": "vm"
+  }
+}

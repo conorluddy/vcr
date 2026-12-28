@@ -1,0 +1,114 @@
+{
+  "checks": {
+    "vectors": "pass",
+    "python-inertial": "pass",
+    "python-by-date": "pass",
+    "geodetic": "pass",
+    "skyfield": "pass",
+    "look-angles": "pass",
+    "omm": "pass",
+    "any-order": "pass",
+    "antimeridian": "pass",
+    "scene-order": "pass",
+    "scene-dots": "pass",
+    "guard": "pass"
+  },
+  "wrongInputsCaught": {
+    "one changed mean-motion digit": true,
+    "sidereal time left out": true,
+    "observer in degrees": true,
+    "OMM epoch cut to whole seconds": true,
+    "corrupted integrator state": true,
+    "unsplit track": true
+  },
+  "verificationSatellites": {
+    "total": 33,
+    "deepSpace": 24,
+    "resonant": 12,
+    "publishedRows": 667,
+    "publishedRowsThatAreErrors": [
+      "33334: null, error 3"
+    ],
+    "errorCodesSeen": [
+      0,
+      1,
+      3,
+      4,
+      6
+    ]
+  },
+  "antimeridianBreaksInADay": {
+    "iss": 14,
+    "gps": 1,
+    "molniya": 1,
+    "geo": 0
+  },
+  "malformedElements": {
+    "checksum digit changed": "correct position, error 0",
+    "mean motion 15.5 typed as 15.6": "wrong position, error 0",
+    "line 2 indented by one space": "wrong position, error 0",
+    "both lines indented by two spaces": "NaN position, error 0",
+    "lines swapped": "NaN position, error 0",
+    "name line passed as line 1": "NaN position, error 0",
+    "line 2 from another satellite": "wrong position, error 0",
+    "line 2 cut short": "null, error 2",
+    "empty strings": "NaN position, error 0"
+  },
+  "badTimes": {
+    "invalid Date": "NaN position, error 0",
+    "milliseconds instead of a Date": "NaN position, error 0",
+    "number fields, month 12 for December": "correct position, error 0",
+    "number fields, month 11 for December": "wrong position, error 0",
+    "OMM epoch ending +00:00": "NaN position, error 0"
+  },
+  "unzonedDateStringShiftsInLosAngelesByHours": 8,
+  "issElementsAfter": {
+    "1 years": "position, error 0",
+    "10 years": "position, error 0",
+    "20 years": "position, error 0",
+    "40 years": "null, error 6"
+  },
+  "decayedSatellites": {
+    "28872": {
+      "30 min": {
+        "plain": "position, error 0",
+        "communityDecayCheck": "position, error 0"
+      },
+      "60 min": {
+        "plain": "null, error 6",
+        "communityDecayCheck": "null, error 6"
+      },
+      "600 min": {
+        "plain": "position, error 0",
+        "communityDecayCheck": "position, error 0"
+      },
+      "14400 min": {
+        "plain": "null, error 1",
+        "communityDecayCheck": "null, error 1"
+      }
+    },
+    "29141": {
+      "400 min": {
+        "plain": "position, error 0",
+        "communityDecayCheck": "position, error 0"
+      },
+      "440 min": {
+        "plain": "null, error 6",
+        "communityDecayCheck": "null, error 6"
+      },
+      "2000 min": {
+        "plain": "position, error 0",
+        "communityDecayCheck": "null, error 6"
+      },
+      "14400 min": {
+        "plain": "null, error 1",
+        "communityDecayCheck": "null, error 1"
+      }
+    }
+  },
+  "bundle": {
+    "plain": "Could not resolve \"node:module\"; Could not resolve \"node:worker_threads\"",
+    "externalNodeModules": "builds",
+    "externalNodeModulesAsIife": "Top-level await is currently not supported with the \"iife\" output format"
+  }
+}

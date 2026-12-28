@@ -1,0 +1,202 @@
+{
+  "versions": {
+    "svgpathtools": "1.8.0",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1",
+    "svgwrite": "1.4.3"
+  },
+  "paths": {
+    "line": {
+      "length": true,
+      "length_chromium": true,
+      "points": true,
+      "points_chromium": true,
+      "tangents": true,
+      "even_T_is_even_distance": true,
+      "formula": true
+    },
+    "half circle": {
+      "length": true,
+      "length_chromium": false,
+      "points": true,
+      "points_chromium": true,
+      "tangents": true,
+      "even_T_is_even_distance": true,
+      "formula": true
+    },
+    "parabola": {
+      "length": true,
+      "length_chromium": true,
+      "points": true,
+      "points_chromium": true,
+      "tangents": true,
+      "even_T_is_even_distance": false,
+      "formula": true
+    },
+    "lopsided quadratic": {
+      "length": true,
+      "length_chromium": true,
+      "points": true,
+      "points_chromium": true,
+      "tangents": true,
+      "even_T_is_even_distance": false
+    },
+    "lopsided cubic": {
+      "length": true,
+      "length_chromium": true,
+      "points": true,
+      "points_chromium": true,
+      "tangents": true,
+      "even_T_is_even_distance": false
+    },
+    "long tilted ellipse arc": {
+      "length": true,
+      "length_chromium": true,
+      "points": true,
+      "points_chromium": true,
+      "tangents": true,
+      "even_T_is_even_distance": false
+    },
+    "arc with radii too small": {
+      "length": true,
+      "length_chromium": false,
+      "points": true,
+      "points_chromium": false,
+      "tangents": true,
+      "even_T_is_even_distance": false
+    },
+    "packed arc flags": {
+      "length": true,
+      "length_chromium": false,
+      "points": true,
+      "points_chromium": true,
+      "tangents": true,
+      "even_T_is_even_distance": false
+    },
+    "relative and shorthand, closed": {
+      "length": true,
+      "length_chromium": true,
+      "points": true,
+      "points_chromium": true,
+      "tangents": true,
+      "even_T_is_even_distance": false
+    },
+    "repeated commands": {
+      "length": true,
+      "length_chromium": true,
+      "points": true,
+      "points_chromium": true,
+      "tangents": true,
+      "even_T_is_even_distance": false
+    },
+    "two subpaths": {
+      "length": true,
+      "length_chromium": true,
+      "points": true,
+      "points_chromium": true,
+      "tangents": true,
+      "even_T_is_even_distance": true,
+      "formula": true
+    }
+  },
+  "control_moved_handle_passes": false,
+  "zero_handle_tangent": {
+    "1,0": "right",
+    "1,1": "right",
+    "0,1": "right",
+    "-1,1": "180 degrees wrong",
+    "-1,0": "180 degrees wrong",
+    "-1,-1": "180 degrees wrong",
+    "0,-1": "180 degrees wrong",
+    "1,-1": "right"
+  },
+  "zero_handle_chord_workaround": true,
+  "odd_input": {
+    "zero-length segment, tangent at start": "AssertionError",
+    "zero-length segment, point halfway": [
+      5.0,
+      0.0
+    ],
+    "arc ending where it starts": "AssertionError",
+    "distance a hair past the end": "ValueError: s is not in interval [0, curve.length()].",
+    "circle radius in mm": "ValueError: could not convert string to float: '5mm'"
+  },
+  "unclamped_last_frame_can_pass_end": true,
+  "edited_to_50": {
+    "segment.end changed": 10.0,
+    "path[0] replaced": 50.0
+  },
+  "crop_share_right": {
+    "each segment once": true,
+    "same loop twice": false
+  },
+  "marker_jumps_between_subpaths": true,
+  "big_coordinates_raise": {
+    "default": true,
+    "s_tol=1e-6": false
+  },
+  "hd_failures": 0,
+  "tolerance": {
+    "scipy_used_when_hidden": false,
+    "with_scipy, error=0.01": {
+      "length_within_0.001": true,
+      "length_within_1e-6": true
+    },
+    "with_scipy, error=1e-06": {
+      "length_within_0.001": true,
+      "length_within_1e-6": true
+    },
+    "with_scipy, error=1e-09": {
+      "length_within_0.001": true,
+      "length_within_1e-6": true
+    },
+    "without_scipy, error=0.01": {
+      "length_within_0.001": false,
+      "length_within_1e-6": false
+    },
+    "without_scipy, error=1e-06": {
+      "length_within_0.001": true,
+      "length_within_1e-6": false
+    },
+    "without_scipy, error=1e-09": {
+      "length_within_0.001": true,
+      "length_within_1e-6": true
+    },
+    "without_scipy, error=default": {
+      "length_within_0.001": true,
+      "length_within_1e-6": true
+    }
+  },
+  "file": {
+    "circle": "same outline, other start or direction",
+    "ellipse": "same outline, other start or direction",
+    "rect": "same",
+    "rounded rect": "same",
+    "rect with radius too big": "wrong shape",
+    "polyline": "same",
+    "polygon": "same",
+    "line": "same",
+    "cubic in nested groups, first level": "same",
+    "cubic in nested groups": "same",
+    "arc, rotated group": "same",
+    "arc, mirrored": "same",
+    "arc, stretched": "same",
+    "tilted arc, stretched": "wrong shape",
+    "arc, mirrored and turned 90": "same",
+    "arc, x and y swapped": "wrong shape",
+    "style transform": "wrong shape",
+    "transform-origin": "wrong shape",
+    "inside a": "missing",
+    "inside nested svg": "missing"
+  },
+  "document_extra": [],
+  "document_order_is_file_order": false,
+  "viewbox_scale_applied": false,
+  "svg2paths_reads_defs": true,
+  "crossings": {
+    "lines": true,
+    "circle and line": true,
+    "circle edge": true
+  },
+  "crop_pieces_add_up": true
+}

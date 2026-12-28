@@ -1,0 +1,164 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>tone-map-operators harness</title>
+<style>
+  @font-face { font-family: Inter; src: url(/inter-400.woff2); font-weight: 400; }
+  @font-face { font-family: Inter; src: url(/inter-600.woff2); font-weight: 600; }
+  body { margin: 0; background: #16181c; color: #e8eaed; font: 400 15px/1.3 Inter; }
+  #sheet { width: 1600px; padding: 28px; box-sizing: border-box; }
+  h1 { font-size: 24px; font-weight: 600; margin: 0 0 6px; }
+  p { margin: 0 0 18px; color: #a9afb8; }
+  #cells { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+  .label { display: flex; justify-content: space-between; margin-bottom: 5px; }
+  .label b { font-weight: 600; } .label span { color: #a9afb8; }
+  canvas { display: block; }
+</style>
+<div id="sheet"><h1></h1><p></p><div id="cells"></div></div>
+<script>
+// Browser half of the fixture. check.ts passes in shader text and base64 floats; nothing here knows a formula.
+const VERTEX_300 = `#version 300 es
+void main() { gl_Position = vec4(vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0), 0.0, 1.0); }`;
+const FULL_SCREEN_WGSL = `
+@group(0) @binding(0) var source: texture_2d<f32>;
+@vertex fn vertexMain(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f {
+  return vec4f(select(-1.0, 3.0, i == 1u), select(-1.0, 3.0, i == 2u), 0.0, 1.0);
+}`;
+
+const toFloats = (text) => new Float32Array(Uint8Array.from(atob(text), (c) => c.charCodeAt(0)).buffer);
+function toBase64(floats) {
+  const bytes = new Uint8Array(floats.buffer);
+  let text = "";
+  for (let i = 0; i < bytes.length; i += 8192) text += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  return btoa(text);
+}
+
+function link(gl, vertexSource, fragmentSource) {
+  const program = gl.createProgram();
+  for (const [type, source] of [[gl.VERTEX_SHADER, vertexSource], [gl.FRAGMENT_SHADER, fragmentSource]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return { error: gl.getShaderInfoLog(shader).split("\n")[0] };
+    gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  return gl.getProgramParameter(program, gl.LINK_STATUS) ? { program } : { error: gl.getProgramInfoLog(program) };
+}
+
+window.glInfo = () => {
+  const gl = document.createElement("canvas").getContext("webgl2");
+  return { floatTarget: Boolean(gl?.getExtension("EXT_color_buffer_float")), renderer: gl?.getParameter(gl.getExtension("WEBGL_debug_renderer_info")?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER) };
+};
+
+// One context per version: Chromium drops the oldest contexts past 16, which would lose the float one.
+const compilers = {};
+window.compileGl = (version, vertexSource, fragmentSource) =>
+  link((compilers[version] ??= document.createElement("canvas").getContext(version)), vertexSource ?? VERTEX_300, fragmentSource).error ?? "ok";
+
+const floatGl = document.createElement("canvas").getContext("webgl2");
+floatGl.getExtension("EXT_color_buffer_float");
+
+/** Renders one fragment shader over the input texture into RGBA32F and returns the floats. */
+window.runGl = (fragmentSource, input, width, height) => {
+  const gl = floatGl;
+  const { program, error } = link(gl, VERTEX_300, fragmentSource);
+  if (error) throw new Error(error);
+  const texture = (unit, data) => {
+    const t = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, width, height, 0, gl.RGBA, gl.FLOAT, data);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    return t;
+  };
+  const target = texture(1, null);
+  const source = texture(0, toFloats(input));
+  const framebuffer = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, target, 0);
+  if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error("no float target");
+  gl.viewport(0, 0, width, height);
+  gl.useProgram(program);
+  gl.uniform1i(gl.getUniformLocation(program, "source"), 0);
+  gl.uniform1f(gl.getUniformLocation(program, "toneMappingExposure"), 1);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  const out = new Float32Array(width * height * 4);
+  gl.readPixels(0, 0, width, height, gl.RGBA, gl.FLOAT, out);
+  const failure = gl.getError();
+  if (failure) throw new Error(`WebGL error ${failure}`);
+  gl.deleteTexture(source); gl.deleteTexture(target); gl.deleteFramebuffer(framebuffer); gl.deleteProgram(program);
+  return toBase64(out);
+};
+
+let gpu;
+window.openGpu = async () => {
+  const adapter = await navigator.gpu?.requestAdapter();
+  if (!adapter) return null;
+  gpu = await adapter.requestDevice();
+  return { vendor: adapter.info.vendor, architecture: adapter.info.architecture };
+};
+
+/** Compiles one WGSL module; returns its errors. */
+window.compileGpu = async (code) => {
+  const info = await gpu.createShaderModule({ code: FULL_SCREEN_WGSL + code }).getCompilationInfo();
+  return info.messages.filter((m) => m.type === "error").map((m) => m.message);
+};
+
+window.runGpu = async (code, input, width, height) => {
+  const module = gpu.createShaderModule({ code: FULL_SCREEN_WGSL + code });
+  const pipeline = await gpu.createRenderPipelineAsync({
+    layout: "auto",
+    vertex: { module, entryPoint: "vertexMain" },
+    fragment: { module, entryPoint: "fragmentMain", targets: [{ format: "rgba32float" }] },
+  });
+  const usage = GPUTextureUsage;
+  const make = (flags) => gpu.createTexture({ size: [width, height], format: "rgba32float", usage: flags });
+  const source = make(usage.TEXTURE_BINDING | usage.COPY_DST);
+  const target = make(usage.RENDER_ATTACHMENT | usage.COPY_SRC);
+  const bytesPerRow = width * 16;
+  gpu.queue.writeTexture({ texture: source }, toFloats(input), { bytesPerRow }, [width, height]);
+  const buffer = gpu.createBuffer({ size: bytesPerRow * height, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ });
+  const encoder = gpu.createCommandEncoder();
+  const pass = encoder.beginRenderPass({ colorAttachments: [{ view: target.createView(), loadOp: "clear", storeOp: "store" }] });
+  pass.setPipeline(pipeline);
+  pass.setBindGroup(0, gpu.createBindGroup({
+    layout: pipeline.getBindGroupLayout(0),
+    entries: [{ binding: 0, resource: source.createView() }],
+  }));
+  pass.draw(3);
+  pass.end();
+  encoder.copyTextureToBuffer({ texture: target }, { buffer, bytesPerRow }, [width, height]);
+  gpu.queue.submit([encoder.finish()]);
+  await buffer.mapAsync(GPUMapMode.READ);
+  const out = new Float32Array(buffer.getMappedRange().slice(0));
+  buffer.destroy(); source.destroy(); target.destroy();
+  return toBase64(out);
+};
+
+/** Draws one labelled canvas per entry, 8-bit, exactly as a scene would show it. */
+window.drawSheet = async (title, note, cells) => {
+  await document.fonts.load("400 15px Inter"); await document.fonts.load("600 15px Inter");
+  document.querySelector("h1").textContent = title;
+  document.querySelector("p").textContent = note;
+  for (const { name, detail, fragment } of cells) {
+    const box = document.createElement("div");
+    box.innerHTML = `<div class="label"><b></b><span></span></div>`;
+    box.querySelector("b").textContent = name;
+    box.querySelector("span").textContent = detail;
+    const canvas = Object.assign(document.createElement("canvas"), { width: 760, height: 110 });
+    const gl = canvas.getContext("webgl2", { preserveDrawingBuffer: true, antialias: false });
+    const { program, error } = link(gl, VERTEX_300, fragment);
+    if (error) throw new Error(`${name}: ${error}`);
+    gl.useProgram(program);
+    gl.uniform1f(gl.getUniformLocation(program, "toneMappingExposure"), 1);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // Copy to 2D: Chromium drops WebGL contexts past 16.
+    const copy = Object.assign(document.createElement("canvas"), { width: 760, height: 110 });
+    copy.getContext("2d").drawImage(canvas, 0, 0);
+    gl.getExtension("WEBGL_lose_context").loseContext();
+    box.append(copy);
+    document.querySelector("#cells").append(box);
+  }
+};
+</script>

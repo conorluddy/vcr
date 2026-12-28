@@ -1,0 +1,10 @@
+{
+  "id": "markmap-outline-states",
+  "title": "Markdown outline states as mind map frames",
+  "summary": "The markmap command draws six states of an outline as SVG and PNG with every item under the right parent, offline; its frames change size from state to state, and its SVG is black in resvg and sharp.",
+  "status": "not-validated",
+  "tools": [
+    "markmap"
+  ],
+  "run": "./run.sh"
+}

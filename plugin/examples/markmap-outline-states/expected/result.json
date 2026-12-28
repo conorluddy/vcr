@@ -1,0 +1,451 @@
+{
+  "version": "1.2.1",
+  "tree": {
+    "states": 6,
+    "labels": [
+      5,
+      8,
+      12,
+      13,
+      17,
+      20
+    ],
+    "links": [
+      4,
+      7,
+      11,
+      12,
+      16,
+      19
+    ],
+    "equals_line_parser": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "geometry": {
+    "overlapping_labels": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "everything_inside": true,
+    "labels_fit_their_lines_in_the_measured_font": true
+  },
+  "png": {
+    "twice_the_svg": true,
+    "ink_within_1px_of_chromium": true
+  },
+  "wrong_input_is_caught": {
+    "moved_item": true,
+    "moved_item_against_its_own_outline": true,
+    "swapped_labels": true
+  },
+  "repeat": {
+    "files": 12,
+    "same_bytes": 12
+  },
+  "frames": {
+    "sizes_differ": true,
+    "kept_labels": 55,
+    "still_as_exported": 41,
+    "same_node_id": 55,
+    "same_colour": 55,
+    "shared_viewbox": {
+      "still": 6,
+      "root_within_1px": true,
+      "columns_within_1px": true
+    }
+  },
+  "offline": {
+    "connection_attempts": 0,
+    "control_caught": true,
+    "svg_outside_references": 0,
+    "html_exit": 0,
+    "html_outside_requests": 0,
+    "html_same_labels": true,
+    "embeds_a_font": false,
+    "labels_overrun_in_inter": true
+  },
+  "other_renderers": {
+    "resvg_as_exported": {
+      "all_labels_and_links": false,
+      "all_black": true
+    },
+    "resvg_prepared": {
+      "all_labels_and_links": true,
+      "all_black": false
+    },
+    "sharp_as_exported": {
+      "all_labels_and_links": false,
+      "all_black": true
+    },
+    "sharp_prepared": {
+      "all_labels_and_links": true,
+      "all_black": false
+    }
+  },
+  "probes": {
+    "styled": {
+      "labels": [
+        "Styled",
+        "Bold and italic",
+        "Run pnpm test first",
+        "marked and gone",
+        "done task",
+        "a link"
+      ],
+      "images": 0,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    },
+    "math": {
+      "labels": [
+        "Math",
+        "",
+        ""
+      ],
+      "images": 0,
+      "formulas": 2,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    },
+    "two_prices": {
+      "labels": [
+        "Prices",
+        "costs 6"
+      ],
+      "images": 0,
+      "formulas": 1,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    },
+    "two_prices_escaped": {
+      "labels": [
+        "Prices",
+        "costs $5 and $6"
+      ],
+      "images": 0,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    },
+    "scripts": {
+      "labels": [
+        "製品の発売",
+        "顧客インタビュー",
+        "한국어 항목",
+        "emoji 🎉 here",
+        "مرحبا بالعالم",
+        "हिन्दी"
+      ],
+      "images": 0,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    },
+    "images": {
+      "labels": [
+        "Images",
+        "",
+        "Missing file",
+        "Remote picture",
+        "Vector picture"
+      ],
+      "images": 1,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [
+        "Image nope.png not included: ENOENT",
+        "Image vector.svg not included: not a supported image type"
+      ],
+      "png_reports": []
+    },
+    "long": {
+      "labels": [
+        "Long",
+        "This label is one long sentence that keeps going well past the point where a reader would expect the map to wrap it on to a second line"
+      ],
+      "images": 0,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    },
+    "long_wrapped": {
+      "labels": [
+        "Long",
+        "Thislabelisonelongsentencethatkeepsgoingwellpastthepointwhereareaderwouldexpectthemaptowrapitontoasecondline"
+      ],
+      "images": 0,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    },
+    "fold": {
+      "labels": [
+        "Fold",
+        "Open",
+        "Seen",
+        "Closed"
+      ],
+      "images": 0,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    },
+    "fold_level": {
+      "labels": [
+        "Fold",
+        "Open"
+      ],
+      "images": 0,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    },
+    "empty": {
+      "labels": [
+        ""
+      ],
+      "images": 0,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    },
+    "paragraph_only": {
+      "labels": [
+        ""
+      ],
+      "images": 0,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    },
+    "no_heading": {
+      "labels": [
+        "",
+        "one",
+        "two",
+        "three"
+      ],
+      "images": 0,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    },
+    "two_h1": {
+      "labels": [
+        "",
+        "One",
+        "a",
+        "Two",
+        "b"
+      ],
+      "images": 0,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    },
+    "html": {
+      "labels": [
+        "Html",
+        "a bold word",
+        "only span",
+        "x & y < z"
+      ],
+      "images": 0,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    },
+    "notes": {
+      "labels": [
+        "Notes",
+        "item"
+      ],
+      "images": 0,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    },
+    "heading_without_space": {
+      "labels": [
+        "Title",
+        "a"
+      ],
+      "images": 0,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    },
+    "wrong_option": {
+      "labels": [
+        "Option",
+        "a"
+      ],
+      "images": 0,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [
+        "Unknown option `wrapwidth`"
+      ],
+      "png_reports": [
+        "Unknown option `wrapwidth`"
+      ]
+    },
+    "broken_yaml": {
+      "labels": [
+        "Yaml",
+        "a"
+      ],
+      "images": 0,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    },
+    "two_sided": {
+      "labels": [
+        "Two",
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "images": 0,
+      "formulas": 0,
+      "loose_texts": 0,
+      "overlaps": 0,
+      "exit": [
+        0,
+        0
+      ],
+      "svg_reports": [],
+      "png_reports": []
+    }
+  },
+  "png_draws_the_vector_image": true,
+  "long_label": {
+    "one_line_wider_than_900px": true,
+    "wrapped_within_200px": true
+  }
+}

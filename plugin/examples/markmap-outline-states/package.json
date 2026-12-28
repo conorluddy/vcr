@@ -1,0 +1,17 @@
+{
+  "name": "@vcr/example-markmap-outline-states",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource/inter": "6.0.0",
+    "@markmap/cli": "1.2.1",
+    "@resvg/resvg-js": "2.6.2",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@vcr/capture": "workspace:*",
+    "playwright": "1.64.1",
+    "tsx": "4.23.15"
+  }
+}

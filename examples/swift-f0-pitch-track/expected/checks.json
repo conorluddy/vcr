@@ -1,0 +1,27 @@
+{
+  "swift_f0": "0.3.0",
+  "constants": {
+    "sample_rate": 16000,
+    "frame_period_s": 0.016,
+    "fmin": 46.875,
+    "fmax": 2093.75
+  },
+  "frames": {
+    "voice": 875,
+    "melody": 2250
+  },
+  "checks": {
+    "pitch": false,
+    "octave": false,
+    "voicing": true,
+    "picture": false,
+    "time_offset": true,
+    "vibrato": true,
+    "range": true,
+    "out_of_range": false,
+    "formats": true,
+    "repeat": true,
+    "pyin_agrees": true,
+    "controls_fail": true
+  }
+}
