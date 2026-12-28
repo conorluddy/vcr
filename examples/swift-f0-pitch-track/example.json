@@ -1,0 +1,10 @@
+{
+  "id": "swift-f0-pitch-track",
+  "title": "SwiftF0 pitch and voicing against synthesised voice-like audio with a known pitch curve",
+  "summary": "Partial: a synthesised voice line is tracked within 50 cents in 100 % of voiced frames with no time offset; steady C5 and D5 in a melody line jump an octave when a faint noise floor is present (89.9 % good).",
+  "status": "not-validated",
+  "tools": [
+    "swift-f0"
+  ],
+  "run": "./run.sh"
+}
