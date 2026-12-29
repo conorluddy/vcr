@@ -7077,6 +7077,81 @@
       "skill": "skills/g-mic/SKILL.md"
     },
     {
+      "id": "gamedevs-vfx",
+      "name": "00GameDevs VFX Library",
+      "category": "A3. 3D rendering, shaders and effects",
+      "tier": "candidate",
+      "role": "Ready-made procedural 3D effects for Three.js scenes",
+      "official_url": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "effects",
+        "3d-rendering",
+        "shaders"
+      ],
+      "notes": [
+        "2026-12-29: the README lists seek() for effects in general, but only 30 of the 107 type files declare it. For the others, reset and step update(dt) at a fixed rate from zero.",
+        "2026-12-29: two effects, billowing-airburst and the electric magic arrow, start from a random seed. Read fx.variationSeed and pass reset({ variationSeed }) to repeat one. The lead had not found this.",
+        "2026-12-29: accurate seeking and repeatable frames are the project's own statements and were not checked here.",
+        "2026-12-29: not on npm, and the project is about two months old. The main branch reorganised its files after the v1.0.0 tag while package.json still says 1.0.0. Pin commit c3aaa68745cd, which is what this assessment read, not the tag.",
+        "2026-12-29: some effects must be drawn with fx.render(renderer, scene, camera) in place of renderer.render, which affects how they combine with other passes.",
+        "2026-12-29: the project's website, brand and images are outside the MIT licence (NOTICE.md)."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-29",
+      "source": "prospects/inbox/2026-12-29-discovery.md",
+      "summary": "107 finished 3D effects for Three.js, such as fire, smoke, beams, explosions and fireworks, written as code with no texture or model files. Each is a function that returns a group and advances only through update(dt), so the scene keeps its own clock. A small command lists effects or copies one into a project. The look is stylised fantasy game art. It saves building an effect from emitters.",
+      "use_when": [
+        "A Three.js scene needs a finished explosion, beam or smoke column in a stylised game look",
+        "Over three-quarks when a ready effect is close enough and no emitter design is wanted",
+        "The effect must live as editable code in the project, with no texture files"
+      ],
+      "avoid_when": [
+        "A custom particle look built from emitters: three-quarks",
+        "Bloom, grain or other full-frame effects: postprocessing",
+        "Realistic smoke or fluid: blender",
+        "2D scenes: pixijs"
+      ],
+      "pairs_with": [
+        "three-js",
+        "react-three-fiber",
+        "playwright"
+      ],
+      "license": "MIT (code); project website, brand and images excluded",
+      "install": {
+        "macos": "pnpm add github:00vchannel/00GameDevs-VFX-Library#c3aaa68745cd712c7aee22b79733e6100cc2407a three@^0.186",
+        "check_command": "pnpm ls 00gamedevs-vfx"
+      },
+      "assessment": {
+        "date": "2026-12-29",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.0.0 in package.json at commit c3aaa68745cd (2026-12-26)",
+        "last_release": "2026-12-21 (v1.0.0 tag)",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 1.0.0. No catalogued tool supplies finished Three.js effects; three-quarks needs each one designed. Only some effects declare seek, so test fixed-step replay and repeatability first.",
+        "sources": [
+          "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/README.md",
+          "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/LICENSE",
+          "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/NOTICE.md",
+          "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/package.json",
+          "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/docs/INTEGRATION.md",
+          "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/runtime/legacy.js",
+          "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/effects/explosions/billowing-airburst.js",
+          "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/types/effects/billowing-airburst.d.ts",
+          "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/types/effects/meteor-strike.d.ts",
+          "https://github.com/00vchannel/00GameDevs-VFX-Library/tree/c3aaa68745cd712c7aee22b79733e6100cc2407a/types/effects",
+          "https://github.com/00vchannel/00GameDevs-VFX-Library/tree/v1.0.0"
+        ]
+      }
+    },
+    {
       "id": "gdal",
       "name": "GDAL",
       "category": "A4. Vector, typography, diagrams and stills",
@@ -9265,6 +9340,84 @@
       "checked_at": null,
       "source": "prospects/inbox/2026-11-24-discovery.md",
       "skill": "skills/hyphenopoly/SKILL.md"
+    },
+    {
+      "id": "iccdev",
+      "name": "iccDEV",
+      "category": "A6. Image processing and colour",
+      "tier": "candidate",
+      "role": "Validates ICC profiles and reads or embeds them in PNG and JPEG stills",
+      "official_url": "https://github.com/InternationalColorConsortium/iccDEV",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "colour-management",
+        "media-inspection"
+      ],
+      "notes": [
+        "2026-12-29: in 2.4.2.6 iccDumpProfile -v exits 0 for a profile that violates the ICC specification; only critical errors give a non-zero code. Read the Validation Report text. Unreleased main documents exit code 1 for this case.",
+        "2026-12-29: do not use iccApplyToLink for .cube files in 2.4.2.6. Its source writes the table with blue varying fastest, while the format expects red fastest, so red and blue inputs are swapped. Unreleased main reorders the table and also replaces the LUT_3D_INPUT_RANGE line with DOMAIN_MIN and DOMAIN_MAX. The lead listed the .cube output as a feature.",
+        "2026-12-29: iccApplyProfiles reads and writes TIFF only, so PNG frames need converting first.",
+        "2026-12-29: the iccPngDump guide says extraction can report success without writing a file when the PNG has no profile. Check that the file exists. It also rejects animated PNG for injection.",
+        "2026-12-29: the npm package (2.3.28) and PyPI package (2.3.2.5) are behind the 2.4.2.6 tag that Homebrew builds. The project's release bundles come from a rolling build of master.",
+        "2026-12-29: the Homebrew formula also pulls in wxWidgets for a graphical profile viewer that VCR does not need."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-29",
+      "source": "prospects/inbox/2026-12-29-discovery.md",
+      "summary": "International Color Consortium's command-line tools for ICC profiles. iccDumpProfile -v checks a profile and prints a validation report, and iccPngDump and iccJpegDump read, extract or embed a profile in a still. iccApplyToLink builds a DeviceLink from a chain of profiles. Its strength is checking a profile against the ICC specification, which the catalogued converters do not do.",
+      "use_when": [
+        "A delivered PNG or JPEG must carry a named ICC profile that passes validation",
+        "A supplied profile is suspect: check it before converting any artwork with it",
+        "An embedded profile must be extracted from, or replaced in, a still"
+      ],
+      "avoid_when": [
+        "Converting ordinary stills with a known good profile: imagemagick",
+        "ACES or scene-referred transforms, or a .cube LUT for ffmpeg: opencolorio",
+        "General metadata reads and edits: exiftool",
+        "Computing or converting single colour values: color-js or colour-science"
+      ],
+      "pairs_with": [
+        "imagemagick",
+        "ffmpeg-ffprobe",
+        "exiftool"
+      ],
+      "license": "BSD-3-Clause",
+      "install": {
+        "macos": "brew install iccdev",
+        "check_command": "iccPngDump --version"
+      },
+      "assessment": {
+        "date": "2026-12-29",
+        "assessed_by": "triage-routine",
+        "version_seen": "2.4.2.6 (git tag, Homebrew formula)",
+        "last_release": "2026-11-16",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "BSD-3-Clause, tag 2.4.2.6 dated 2026-11-16. It checks profiles against the ICC specification and embeds them in stills; no catalogued card covers that check. This release's .cube output has the wrong table order, and pixel conversion is TIFF only.",
+        "sources": [
+          "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/v2.4.2.6/LICENSE.md",
+          "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/v2.4.2.6/Tools/CmdLine/IccDumpProfile/iccDumpProfile.cpp",
+          "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/v2.4.2.6/Tools/CmdLine/IccPngDump/Readme.md",
+          "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/v2.4.2.6/Tools/CmdLine/IccJpegDump/iccJpegDump.cpp",
+          "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/v2.4.2.6/Tools/CmdLine/IccApplyToLink/Readme.md",
+          "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/v2.4.2.6/Tools/CmdLine/IccApplyToLink/iccApplyToLink.cpp",
+          "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/v2.4.2.6/Tools/CmdLine/IccApplyProfiles/Readme.md",
+          "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/HEAD/README.md",
+          "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/HEAD/docs/using-iccdev.md",
+          "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/HEAD/Tools/CmdLine/IccDumpProfile/Readme.md",
+          "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/HEAD/Tools/CmdLine/IccApplyToLink/Readme.md",
+          "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/HEAD/Tools/CmdLine/IccApplyToLink/iccApplyToLink.cpp",
+          "https://registry.npmjs.org/iccdev",
+          "https://pypi.org/pypi/iccdev/json",
+          "https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/i/iccdev.rb"
+        ]
+      }
     },
     {
       "id": "iconify",
@@ -16613,6 +16766,77 @@
         "sources": [
           "https://github.com/gboeing/osmnx",
           "https://pypi.org/pypi/osmnx/json"
+        ]
+      }
+    },
+    {
+      "id": "overturemaps",
+      "name": "overturemaps",
+      "category": "A11. Maps and geodata",
+      "tier": "candidate",
+      "role": "Downloads Overture map data for one area as GeoJSON or GeoParquet",
+      "official_url": "https://github.com/OvertureMaps/overturemaps-py",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "geospatial"
+      ],
+      "notes": [
+        "2026-12-29: Overture keeps a data release public for at most 60 days, so --release cannot repeat a download after that. Keep the downloaded file with the scene.",
+        "2026-12-29: data licences are separate from the tool's MIT licence. Buildings, base, divisions and transportation use OpenStreetMap data under ODbL; places and addresses mix licences by source. Read the attribution page for each theme used.",
+        "2026-12-29: with neither --bbox nor --within, the command downloads the whole dataset for that type.",
+        "2026-12-29: docs.overturemaps.org was unreachable, so the attribution and release pages were read from their source in the OvertureMaps/docs repository."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-29",
+      "source": "prospects/inbox/2026-12-29-discovery.md",
+      "summary": "Overture Maps Foundation's Python CLI for its open map data. overturemaps download takes a bounding box, or a division id to clip to, plus a feature type such as building, segment or place, and writes GeoJSON, GeoJSONSeq or GeoParquet. It reads only the needed parts of the cloud files, so one district does not need a regional extract. It fetches data and draws nothing.",
+      "use_when": [
+        "Building footprints, roads or boundaries for one area are needed as a file for a map scene",
+        "Over osmnx when places or division boundaries from Overture's merged sources are wanted",
+        "A feature layer must feed tippecanoe, mapshaper or deck-gl without a regional OpenStreetMap extract"
+      ],
+      "avoid_when": [
+        "A place-name lookup or a route along streets: osmnx",
+        "A finished poster map of one place: prettymapp",
+        "Terrain height: elevation-eio",
+        "The render step itself: keep the file, since a release is public for 60 days at most"
+      ],
+      "pairs_with": [
+        "mapshaper",
+        "tippecanoe",
+        "deck-gl",
+        "gdal"
+      ],
+      "license": "MIT (code); data licences vary by theme, including ODbL",
+      "install": {
+        "macos": "brew install overturemaps (or uvx overturemaps)",
+        "check_command": "overturemaps --help"
+      },
+      "assessment": {
+        "date": "2026-12-29",
+        "assessed_by": "triage-routine",
+        "version_seen": "2.2.0 (PyPI, Homebrew formula)",
+        "last_release": "2026-12-18",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, 2.2.0 released 2026-12-18. One command fetches buildings, roads, places or boundaries for an area; osmnx covers OpenStreetMap streets and routing instead. Old data releases disappear, so the file must be kept.",
+        "sources": [
+          "https://raw.githubusercontent.com/OvertureMaps/overturemaps-py/v2.2.0/README.md",
+          "https://raw.githubusercontent.com/OvertureMaps/overturemaps-py/v2.2.0/LICENSE",
+          "https://raw.githubusercontent.com/OvertureMaps/overturemaps-py/v2.2.0/docs/cli.md",
+          "https://raw.githubusercontent.com/OvertureMaps/overturemaps-py/v2.2.0/overturemaps/cli.py",
+          "https://raw.githubusercontent.com/OvertureMaps/overturemaps-py/v2.2.0/pyproject.toml",
+          "https://pypi.org/pypi/overturemaps/json",
+          "https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/o/overturemaps.rb",
+          "https://raw.githubusercontent.com/OvertureMaps/docs/HEAD/docs/attribution.mdx",
+          "https://raw.githubusercontent.com/OvertureMaps/docs/HEAD/docs/_generated_attribution.mdx",
+          "https://raw.githubusercontent.com/OvertureMaps/docs/HEAD/docs/release-calendar.mdx"
         ]
       }
     },
