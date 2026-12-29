@@ -1,0 +1,78 @@
+{
+  "id": "iccdev",
+  "name": "iccDEV",
+  "category": "A6. Image processing and colour",
+  "tier": "candidate",
+  "role": "Validates ICC profiles and reads or embeds them in PNG and JPEG stills",
+  "official_url": "https://github.com/InternationalColorConsortium/iccDEV",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "colour-management",
+    "media-inspection"
+  ],
+  "notes": [
+    "2026-12-29: in 2.4.2.6 iccDumpProfile -v exits 0 for a profile that violates the ICC specification; only critical errors give a non-zero code. Read the Validation Report text. Unreleased main documents exit code 1 for this case.",
+    "2026-12-29: do not use iccApplyToLink for .cube files in 2.4.2.6. Its source writes the table with blue varying fastest, while the format expects red fastest, so red and blue inputs are swapped. Unreleased main reorders the table and also replaces the LUT_3D_INPUT_RANGE line with DOMAIN_MIN and DOMAIN_MAX. The lead listed the .cube output as a feature.",
+    "2026-12-29: iccApplyProfiles reads and writes TIFF only, so PNG frames need converting first.",
+    "2026-12-29: the iccPngDump guide says extraction can report success without writing a file when the PNG has no profile. Check that the file exists. It also rejects animated PNG for injection.",
+    "2026-12-29: the npm package (2.3.28) and PyPI package (2.3.2.5) are behind the 2.4.2.6 tag that Homebrew builds. The project's release bundles come from a rolling build of master.",
+    "2026-12-29: the Homebrew formula also pulls in wxWidgets for a graphical profile viewer that VCR does not need."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-29",
+  "source": "prospects/inbox/2026-12-29-discovery.md",
+  "summary": "International Color Consortium's command-line tools for ICC profiles. iccDumpProfile -v checks a profile and prints a validation report, and iccPngDump and iccJpegDump read, extract or embed a profile in a still. iccApplyToLink builds a DeviceLink from a chain of profiles. Its strength is checking a profile against the ICC specification, which the catalogued converters do not do.",
+  "use_when": [
+    "A delivered PNG or JPEG must carry a named ICC profile that passes validation",
+    "A supplied profile is suspect: check it before converting any artwork with it",
+    "An embedded profile must be extracted from, or replaced in, a still"
+  ],
+  "avoid_when": [
+    "Converting ordinary stills with a known good profile: imagemagick",
+    "ACES or scene-referred transforms, or a .cube LUT for ffmpeg: opencolorio",
+    "General metadata reads and edits: exiftool",
+    "Computing or converting single colour values: color-js or colour-science"
+  ],
+  "pairs_with": [
+    "imagemagick",
+    "ffmpeg-ffprobe",
+    "exiftool"
+  ],
+  "license": "BSD-3-Clause",
+  "install": {
+    "macos": "brew install iccdev",
+    "check_command": "iccPngDump --version"
+  },
+  "assessment": {
+    "date": "2026-12-29",
+    "assessed_by": "triage-routine",
+    "version_seen": "2.4.2.6 (git tag, Homebrew formula)",
+    "last_release": "2026-11-16",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "BSD-3-Clause, tag 2.4.2.6 dated 2026-11-16. It checks profiles against the ICC specification and embeds them in stills; no catalogued card covers that check. This release's .cube output has the wrong table order, and pixel conversion is TIFF only.",
+    "sources": [
+      "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/v2.4.2.6/LICENSE.md",
+      "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/v2.4.2.6/Tools/CmdLine/IccDumpProfile/iccDumpProfile.cpp",
+      "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/v2.4.2.6/Tools/CmdLine/IccPngDump/Readme.md",
+      "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/v2.4.2.6/Tools/CmdLine/IccJpegDump/iccJpegDump.cpp",
+      "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/v2.4.2.6/Tools/CmdLine/IccApplyToLink/Readme.md",
+      "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/v2.4.2.6/Tools/CmdLine/IccApplyToLink/iccApplyToLink.cpp",
+      "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/v2.4.2.6/Tools/CmdLine/IccApplyProfiles/Readme.md",
+      "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/HEAD/README.md",
+      "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/HEAD/docs/using-iccdev.md",
+      "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/HEAD/Tools/CmdLine/IccDumpProfile/Readme.md",
+      "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/HEAD/Tools/CmdLine/IccApplyToLink/Readme.md",
+      "https://raw.githubusercontent.com/InternationalColorConsortium/iccDEV/HEAD/Tools/CmdLine/IccApplyToLink/iccApplyToLink.cpp",
+      "https://registry.npmjs.org/iccdev",
+      "https://pypi.org/pypi/iccdev/json",
+      "https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/i/iccdev.rb"
+    ]
+  }
+}
