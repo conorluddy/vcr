@@ -1,0 +1,9 @@
+{
+  "id": "coacd-convex-parts",
+  "title": "Concave meshes split into convex collision parts with CoACD",
+  "summary": "CoACD splits a cup, a ring and a letter E into convex parts; separate geometry checks what they cover and fill, and Rapier drops balls on the parts and on one hull against heights worked out by hand.",
+  "status": "not-validated",
+  "tools": ["coacd"],
+  "run": "./run.sh",
+  "report": "examples/coacd-convex-parts/README.md"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "proper-pixel-art-grid",
+  "title": "proper-pixel-art recovering authored pixel grids from measured damage",
+  "summary": "Python venv: authored sprites are enlarged, blurred, noised, JPEG-coded, made uneven and cropped, then recovered with proper-pixel-art 2.0.0 and scored cell by cell against the original grid and a known-size resize; plus colour counts, silent traps and GIF/MP4 clips.",
+  "status": "not-validated",
+  "tools": ["proper-pixel-art"],
+  "run": "./run.sh"
+}

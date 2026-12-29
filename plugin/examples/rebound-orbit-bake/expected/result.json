@@ -1,0 +1,46 @@
+{
+ "rebound": "5.2.5",
+ "checks": {
+  "kepler": "PASS",
+  "units": "PASS",
+  "planets": "PASS",
+  "conserve": "PASS",
+  "frame-times": "PASS",
+  "figure-eight": "PASS",
+  "pythagorean": "KNOWN FAIL",
+  "pythagorean-to-55": "PASS",
+  "ring": "PASS",
+  "drawn": "PASS",
+  "repeat": "PASS",
+  "offline": "PASS"
+ },
+ "wrong inputs": {
+  "degrees as radians": "rejected",
+  "G left at 1 with years": "rejected",
+  "planet masses left out": "rejected",
+  "no move_to_com": "rejected",
+  "exact_finish_time=0": "rejected",
+  "WHFast, dt half the inner period, one jump to the end": "rejected"
+ },
+ "traps": {
+  "exact_finish_time=0 stops after the time asked for": true,
+  "WHFast with a long dt looks right frame by frame and wrong in one jump": true,
+  "WHFast goes wrong in a close encounter with no warning": true,
+  "WHFast on the figure-eight gives NaN with only a warning": true,
+  "defaults": "G=1.0 dt=0.001 ias15 collision=none",
+  "two bodies at one point give NaN and no error": true,
+  "head-on, collision left off": "never returns",
+  "head-on, collision=direct, r left at 0": "never returns",
+  "head-on, collision=direct, no resolver": "raises Collision",
+  "head-on, merged": [
+   "A",
+   "C"
+  ],
+  "'uniform' repeats without rand_seed": false,
+  "'uniform' repeats with rand_seed": true,
+  "misspelt integrator": "RuntimeError",
+  "misspelt setting (sim.colision = 'direct')": "AttributeError",
+  "units set after a particle": "AttributeError",
+  "sim.add('Earth') goes to the network": true
+ }
+}

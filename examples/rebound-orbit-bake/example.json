@@ -1,0 +1,10 @@
+{
+  "id": "rebound-orbit-bake",
+  "title": "Orbits, a figure-eight and a ring baked with REBOUND",
+  "summary": "REBOUND's per-frame positions against Kepler's equation, SciPy's DOP853 and a 34-digit Taylor series, at 24, 25, 30 and 60 fps, then drawn as 120 frames whose body centres are measured, offline and repeatable.",
+  "status": "not-validated",
+  "tools": [
+    "rebound"
+  ],
+  "run": "./run.sh"
+}

@@ -1,0 +1,51 @@
+{
+  "coacd": "1.0.14",
+  "checks": {
+    "every part convex and closed": true,
+    "parts cover the shape": true,
+    "gap left empty": true,
+    "one hull fills the gap": true,
+    "fewer or equal parts as the threshold rises": true,
+    "same bytes with 1, 2 and 4 threads": true,
+    "scale and position": false,
+    "ball rests as in the real shape: cup": true,
+    "ball rests as in the real shape: ring": false,
+    "ball rests as in the real shape: ring, small ball": true,
+    "ball rests as in the real shape: letter": true,
+    "ring ball no higher than the threshold allows, 0.05": true,
+    "ring ball no higher than the threshold allows, 0.02": true,
+    "one hull holds the ball on top": true
+  },
+  "known_fail": [
+    "ball rests as in the real shape: ring",
+    "scale and position"
+  ],
+  "wrong_input": {
+    "one hull instead of parts fails the gap check": true,
+    "a missing part fails the cover check": true,
+    "a dented part fails the convex check": true
+  },
+  "traps": {
+    "unwelded triangles are remeshed 0.55% of the length bigger": true,
+    "so is a mesh with one flipped triangle": true,
+    "resolution 100 halves that": true,
+    "a misspelt preprocess_mode acts as auto without a word": true,
+    "off leaves unwelded triangles their size": true,
+    "one missing triangle: auto returns a hollow shell": true,
+    "one missing triangle: off still fills the shape": true,
+    "inside-out input: auto gives the usual parts": true,
+    "inside-out input with off: still running after 6 s": true,
+    "slot of 4% between two candidate cuts: still running after 6 s": true,
+    "same slot moved onto a candidate cut: finishes, slot empty": true,
+    "same slot with mcts_nodes=40: finishes, slot empty": true,
+    "same slot at threshold 0.1: filled": true,
+    "letter at threshold 0.3: one part, slots filled": true,
+    "max_convex_hull=2 fills a slot": true,
+    "max_convex_hull=2 with merge=False is ignored": true,
+    "another seed gives other parts": true,
+    "real_metric on a 1 cm mesh: one part": true,
+    "threshold 1.5 kills the process, not an exception": true,
+    "the log goes to standard output": true,
+    "log level off is silent": true
+  }
+}

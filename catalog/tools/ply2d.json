@@ -15,21 +15,34 @@
     "2026-12-28: first published on npm on 2026-12-17. The main-branch README says 0.1.1 imports .glb, .obj and .vox mirrored and back to front, and changes GLB colours; a fix is on main but not on npm. Check any lettering on a model.",
     "2026-12-28: automatic sprite-sheet frame sizes also change after 0.1.1, so pin the version with the generated sheet.",
     "2026-12-28: in 0.1.1 the CLI reads only embedded PNG textures from a GLB and drops others without a warning, and the importer skips any primitive that is not a plain triangle list. Convert JPEG or WebP textures to PNG first, for example with gltf-transform.",
-    "2026-12-28: autoSpin, explode and createLoop run in real time. A VCR scene should set yaw from its own clock with setPose and render; that route was read in the type definitions, not run."
+    "2026-12-28: autoSpin, explode and createLoop run in real time. A VCR scene should set yaw from its own clock with setPose and render; that route was read in the type definitions, not run.",
+    "2026-12-29: Run on Linux with 0.1.1, still the newest release. Drawing with setPose on seek time is right in any frame order. The mirrored .vox, .glb and .obj import, the wrong GLB colours, the lost JPEG texture and the skipped triangle strip were all confirmed; flipping the depth axis fixes facing.",
+    "2026-12-29: Corrects use_when: convert --sheet is wrong in 0.1.1. The model turns about its corner instead of its centre, so 1 of 8 directions was right and 4 were cut off. Capture frames through the library instead.",
+    "2026-12-29: More silent faults: a texture without baseColorFactor is darkened by 0.78, a Draco GLB becomes 1 voxel, inner faces of a mesh gain a one-voxel shell, BLEND alpha draws opaque, --out=dir is ignored."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "ply2d 0.1.1; Chromium 159.0.8154.112; Playwright 1.64.1; Node 22.24.0",
+        "command": "examples/ply2d-sprite-turntable/run.sh",
+        "result": "partial: 7 checks pass, 14 KNOWN FAIL. With depth flipped, 12 of 12 .vox slices exact and 12 of 12 yaws match an independent projection (within 1 art pixel, 0 wrong colours); 60 distinct frames, shuffled and second browser equal. Fails: imports reversed in depth, 1 of 8 sheet directions right, GLB factor colours not converted from linear, 132 extra voxels from a mesh, JPEG, triangle strip and Draco lost silently.",
+        "example": "examples/ply2d-sprite-turntable",
+        "scope": "One 13x9x12 model drawn on seek time, Linux x86_64. Import facing, GLB colours and shape, and turntable sheet fail. Not macOS, Aseprite, rig, fx, React or adapters."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-28",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-28-discovery.md",
   "summary": "TypeScript library and CLI for sprite stacking. ply2d convert turns a GLB, OBJ, MagicaVoxel or Aseprite file into a strip of slices, a JSON manifest and, on request, a turntable sprite sheet at N directions. The library draws the stack on a plain 2D canvas with outlines, cel shading and a shadow at any angle, with no WebGL and no runtime dependencies.",
   "use_when": [
     "A 3D model should appear as chunky pixel art that can turn: over pixelbolt, which draws flat",
-    "A turntable sprite sheet is needed from a GLB or .vox file",
+    "A strip of slices is needed from a .vox or GLB file (flip its depth first in 0.1.1; the turntable sheet is broken)",
     "A 2D canvas scene needs small rotating props without a WebGL context"
   ],
   "avoid_when": [
@@ -47,7 +60,7 @@
   "license": "MIT",
   "install": {
     "macos": "pnpm add ply2d (Node 20 or later)",
-    "check_command": "pnpm ls ply2d"
+    "check_command": "node -e \"import('ply2d').then((m) => process.exit(typeof m.createSpriteStack === 'function' ? 0 : 1))\""
   },
   "assessment": {
     "date": "2026-12-28",
@@ -63,5 +76,9 @@
       "https://registry.npmjs.org/ply2d",
       "https://registry.npmjs.org/ply2d/-/ply2d-0.1.1.tgz"
     ]
-  }
+  },
+  "examples": [
+    "ply2d-sprite-turntable"
+  ],
+  "skill": "skills/ply2d/SKILL.md"
 }

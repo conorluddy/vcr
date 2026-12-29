@@ -3101,18 +3101,31 @@
       "notes": [
         "2026-12-26: the bundled coacd script needs trimesh, which the package does not install itself. The compiled library contains OpenVDB, which has its own licence; check it before redistributing.",
         "2026-12-26: input must be a triangle mesh. The search uses a seed; repeat output on macOS was not checked, so save the parts as a source asset.",
-        "2026-12-26: the lead lists a Homebrew formula; it exists at 1.0.14, but the command it installs was not checked."
+        "2026-12-26: the lead lists a Homebrew formula; it exists at 1.0.14, but the command it installs was not checked.",
+        "2026-12-29: Ran 1.0.14 on Linux x86_64. Same bytes with 1, 2 and 4 threads for one seed; another seed gives other parts. A valid mesh with a slot narrower than the spacing of candidate cuts can run for ever: use a timeout and raise mcts_nodes.",
+        "2026-12-29: Card said a small set of parts; a plain cup took 28 at the default threshold, where 11 cut by hand do. Unwelded or slightly open meshes are remeshed without an error, 0.55% of the length bigger on each side.",
+        "2026-12-29: Besides OpenVDB 8.2.0 (MPL-2.0) the library contains CDT (MPL-2.0), oneTBB, Boost, spdlog, nanoflann and Bullet code, and the Linux wheel bundles GCC libgomp (GPL-3.0 with runtime exception). The wheel ships only the MIT text."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "1.0.14",
+            "command": "examples/coacd-convex-parts/run.sh",
+            "result": "Cup 28, ring 11, letter 5 convex closed parts at threshold 0.05; at least 99.98% of the solid covered, 2.7%, 6.9% and 0.1% of the gap filled (one hull 100%). Rapier 0.21.0 balls rest at 0.2498-0.2500 in the cup (by hand 0.25) and 0.2799 in the letter (0.28); one hull holds them on top. KNOWN FAIL: ring ball at 0.3243, by hand 0.2737; letter x0.001 at offset 10 gives 6 parts, not 5. Same bytes with 1, 2, 4 threads.",
+            "example": "examples/coacd-convex-parts",
+            "scope": "Three generated meshes as fixed colliders in Rapier, Linux x86_64. Ring rest height and invariance to offset fail. No moving bodies, artist meshes, macOS or Windows."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-25-discovery.md",
-      "summary": "Python package and command-line program that splits a triangle mesh into a small set of convex pieces while keeping its collision shape. A concavity threshold trades accuracy for fewer parts. The pieces are collision bodies for a physics engine, not geometry to render.",
+      "summary": "Python package and command-line program that splits a triangle mesh into convex pieces that keep its collision shape. A concavity threshold trades accuracy for fewer parts. The pieces are collision bodies for a physics engine, not geometry to render.",
       "use_when": [
         "Cup, ring or 3D letter must collide by its real shape in rapier or jolt-physics-js",
         "One convex hull makes objects float or miss gaps"
@@ -3127,7 +3140,7 @@
         "jolt-physics-js",
         "trimesh"
       ],
-      "license": "MIT; compiled library includes OpenVDB under its own licence",
+      "license": "MIT; compiled library includes OpenVDB and CDT (MPL-2.0) and others, Linux wheel adds libgomp (GPL-3.0 with runtime exception)",
       "install": {
         "macos": "uv pip install coacd trimesh (Python 3.9 or later; arm64 wheels on PyPI)",
         "check_command": "python -c \"import coacd, trimesh\""
@@ -3145,7 +3158,11 @@
           "https://raw.githubusercontent.com/SarahWeiii/CoACD/HEAD/LICENSE",
           "https://pypi.org/pypi/coacd/json"
         ]
-      }
+      },
+      "skill": "skills/coacd/SKILL.md",
+      "examples": [
+        "coacd-convex-parts"
+      ]
     },
     {
       "id": "cobe",
@@ -9937,16 +9954,28 @@
         "audio"
       ],
       "notes": [
-        "2026-12-19: PyPI metadata carries no licence field; MIT is from LICENSE.md. How random patterns are seeded for repeatable output is unverified."
+        "2026-12-19: PyPI metadata carries no licence field; MIT is from LICENSE.md. How random patterns are seeded for repeatable output is unverified.",
+        "2026-12-29: seeding is now verified. Random patterns ignore random.seed() and isobar.random_seed(); call .seed(n) on each pattern. The file device writes no tempo, program or control events, so the file plays at 120 BPM unless a tempo is added.",
+        "2026-12-29: a plain install also pulls python-rtmidi and LinkPython-extern. python-rtmidi 1.5.8 has no wheel for Python 3.13 and its build needs ALSA headers on Linux; LinkPython-extern embeds Ableton Link, whose licence it does not ship. Neither is needed to import isobar or write a file."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "isobar 0.2.1 (mido 1.3.3, numpy 2.5.5, Python 3.13.18)",
+            "command": "examples/isobar-pattern-midi/run.sh",
+            "result": "Partial: 13 of 14 checks pass. All 45 notes of three tracks (scale degrees, triads, E(5,8), triplets) equal a hand-written list on a byte-level reader and mido; end tick 5760 = 192 frames at 24 fps and 90 BPM; 136 Euclidean patterns maximally even; same seed same bytes; 8 s piece rendered in under 4 s. KNOWN FAIL: the file has no tempo event, so it plays for 144 frames, 192 once one is inserted.",
+            "example": "examples/isobar-pattern-midi",
+            "scope": "Notes, timing and seeding of MIDI files written offline, Linux x86_64. Failed: tempo is not in the file. No audio, nobody listened; no live ports, controllers or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-18-discovery.md",
       "summary": "Python library for algorithmic composition: patterns (sequences, scale degrees, Euclidean rhythms, Markov chains, L-systems) scheduled on a Timeline and sent to MIDI, OSC or a MIDI file. With MidiFileOutputDevice and MAX_CLOCK_RATE it writes a file without real-time waiting.",
       "use_when": [
@@ -9982,7 +10011,11 @@
           "https://raw.githubusercontent.com/ideoforms/isobar/HEAD/examples/31.ex-midifile-write.py",
           "https://raw.githubusercontent.com/ideoforms/isobar/HEAD/LICENSE.md"
         ]
-      }
+      },
+      "skill": "skills/isobar/SKILL.md",
+      "examples": [
+        "isobar-pattern-midi"
+      ]
     },
     {
       "id": "isometric-js",
@@ -18440,21 +18473,34 @@
         "2026-12-28: first published on npm on 2026-12-17. The main-branch README says 0.1.1 imports .glb, .obj and .vox mirrored and back to front, and changes GLB colours; a fix is on main but not on npm. Check any lettering on a model.",
         "2026-12-28: automatic sprite-sheet frame sizes also change after 0.1.1, so pin the version with the generated sheet.",
         "2026-12-28: in 0.1.1 the CLI reads only embedded PNG textures from a GLB and drops others without a warning, and the importer skips any primitive that is not a plain triangle list. Convert JPEG or WebP textures to PNG first, for example with gltf-transform.",
-        "2026-12-28: autoSpin, explode and createLoop run in real time. A VCR scene should set yaw from its own clock with setPose and render; that route was read in the type definitions, not run."
+        "2026-12-28: autoSpin, explode and createLoop run in real time. A VCR scene should set yaw from its own clock with setPose and render; that route was read in the type definitions, not run.",
+        "2026-12-29: Run on Linux with 0.1.1, still the newest release. Drawing with setPose on seek time is right in any frame order. The mirrored .vox, .glb and .obj import, the wrong GLB colours, the lost JPEG texture and the skipped triangle strip were all confirmed; flipping the depth axis fixes facing.",
+        "2026-12-29: Corrects use_when: convert --sheet is wrong in 0.1.1. The model turns about its corner instead of its centre, so 1 of 8 directions was right and 4 were cut off. Capture frames through the library instead.",
+        "2026-12-29: More silent faults: a texture without baseColorFactor is darkened by 0.78, a Draco GLB becomes 1 voxel, inner faces of a mesh gain a one-voxel shell, BLEND alpha draws opaque, --out=dir is ignored."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "ply2d 0.1.1; Chromium 159.0.8154.112; Playwright 1.64.1; Node 22.24.0",
+            "command": "examples/ply2d-sprite-turntable/run.sh",
+            "result": "partial: 7 checks pass, 14 KNOWN FAIL. With depth flipped, 12 of 12 .vox slices exact and 12 of 12 yaws match an independent projection (within 1 art pixel, 0 wrong colours); 60 distinct frames, shuffled and second browser equal. Fails: imports reversed in depth, 1 of 8 sheet directions right, GLB factor colours not converted from linear, 132 extra voxels from a mesh, JPEG, triangle strip and Draco lost silently.",
+            "example": "examples/ply2d-sprite-turntable",
+            "scope": "One 13x9x12 model drawn on seek time, Linux x86_64. Import facing, GLB colours and shape, and turntable sheet fail. Not macOS, Aseprite, rig, fx, React or adapters."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-28",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-28-discovery.md",
       "summary": "TypeScript library and CLI for sprite stacking. ply2d convert turns a GLB, OBJ, MagicaVoxel or Aseprite file into a strip of slices, a JSON manifest and, on request, a turntable sprite sheet at N directions. The library draws the stack on a plain 2D canvas with outlines, cel shading and a shadow at any angle, with no WebGL and no runtime dependencies.",
       "use_when": [
         "A 3D model should appear as chunky pixel art that can turn: over pixelbolt, which draws flat",
-        "A turntable sprite sheet is needed from a GLB or .vox file",
+        "A strip of slices is needed from a .vox or GLB file (flip its depth first in 0.1.1; the turntable sheet is broken)",
         "A 2D canvas scene needs small rotating props without a WebGL context"
       ],
       "avoid_when": [
@@ -18472,7 +18518,7 @@
       "license": "MIT",
       "install": {
         "macos": "pnpm add ply2d (Node 20 or later)",
-        "check_command": "pnpm ls ply2d"
+        "check_command": "node -e \"import('ply2d').then((m) => process.exit(typeof m.createSpriteStack === 'function' ? 0 : 1))\""
       },
       "assessment": {
         "date": "2026-12-28",
@@ -18488,7 +18534,11 @@
           "https://registry.npmjs.org/ply2d",
           "https://registry.npmjs.org/ply2d/-/ply2d-0.1.1.tgz"
         ]
-      }
+      },
+      "examples": [
+        "ply2d-sprite-turntable"
+      ],
+      "skill": "skills/ply2d/SKILL.md"
     },
     {
       "id": "pngquant",
@@ -19074,36 +19124,49 @@
       "notes": [
         "2026-12-27: the README says it works best on images already close to a grid and that the colour count usually needs a few tries. Repeatability was not checked.",
         "2026-12-27: GIF and MP4 input writes only GIF (the default, one global palette) or MP4 (libx264 at CRF 1), not a PNG sequence. The README notes that PyAV wheels ship a GPL build of FFmpeg, which matters when redistributing a bundled app.",
-        "2026-12-27: it does not clear rights in the source image; several of the README's examples are game assets."
+        "2026-12-27: it does not clear rights in the source image; several of the README's examples are game assets.",
+        "2026-12-29: the fixture corrects the licence note. The PyAV 19.1.0 wheel bundles GPL libx264 and libx265, but its libavcodec was built without --enable-gpl and reports LGPL version 3 or later; no licence text for them ships in the wheel. Treat a redistributed bundle as GPL.",
+        "2026-12-29: a wrong grid is returned with no warning. Whole-number enlargements came back exact; a sprite with large flat areas failed on fractional, noisy and uneven input, and giving the nominal -w did not beat the default. Already-clean art is damaged. Repeat runs were identical.",
+        "2026-12-29: MP4 to GIF folds held frames together and shortened a 2000 ms clip to 1930 ms. PNG frames are possible from Python through proper_pixel_art.video.FramePipeline, which is not exported at the package root."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "2.0.0 (PyAV 19.1.0, OpenCV 5.1.0.95, Pillow 13.0.0, Python 3.13.18)",
+            "command": "examples/proper-pixel-art-grid/run.sh",
+            "result": "Partial: 20 of 31 checks pass. Default settings recover size and every cell of three authored sprites from whole x12, blurred, JPEG and cropped input. KNOWN FAIL: fractional x9.5 and x10.3, noise, uneven cells and combined damage each give a wrong size for at least one sprite, with no warning; 19734 cells right against 20859 for nearest-neighbour told the size; -c 7 keeps 6 of 7 colours beside transparency; MP4 to GIF gives 36 of 48 frames and 1930 of 2000 ms; MP4 at x1 is padded to 26x20 with 504 colours, and at x2 still flickers slightly. Pass: alpha mask, -s 5 exact, CLI equals API, second process identical, -w 9 caught.",
+            "example": "examples/proper-pixel-art-grid",
+            "scope": "Linux x86_64: three authored sprites under nine kinds of damage, colour counts, and one 48-frame clip via GIF and MP4; no real generated images, web UI, audio or macOS"
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-27-discovery.md",
-      "summary": "Python CLI (ppa) and library that finds the hidden, often uneven pixel grid in a pixel-art-style image and writes one clean pixel per cell. It can limit the palette, make the background transparent and scale up by whole pixels. For GIF and MP4 input it fixes one grid and palette from sampled frames, so frames stay consistent.",
+      "summary": "Python CLI (ppa) and library that looks for the hidden pixel grid in an enlarged, blurred or noisy pixel-art picture and writes one clean pixel per cell. Reliable on whole-number enlargements, less so on fractional or uneven grids, and it never warns when the grid is wrong. It can limit the palette, clear the background and scale up by whole pixels. For GIF and MP4 input it fixes one grid and palette from sampled frames.",
       "use_when": [
         "Generated or re-compressed pixel art has blurred, uneven pixels and must be made clean",
-        "Over sharp or imagemagick when the source grid is unknown or irregular",
+        "Over sharp or imagemagick when the true size is unknown and someone can check the size that comes back",
         "A pixel-art GIF or clip needs one stable grid and palette"
       ],
       "avoid_when": [
         "Drawing new sprites from a recipe: pixelbolt",
-        "Plain nearest-neighbour scaling of clean pixel art: sharp or imagemagick",
-        "Photos: the tool expects an image already in pixel-art style"
+        "Scaling clean pixel art, or damaged art whose true size is known: sharp or imagemagick",
+        "Photos, or art already at one pixel per cell: both come back wrong without a warning"
       ],
       "pairs_with": [
         "pixelbolt",
         "sharp",
         "ffmpeg-ffprobe"
       ],
-      "license": "MIT; PyAV wheels bundle a GPL FFmpeg build",
+      "license": "MIT; PyAV wheels bundle GPL libx264 and libx265",
       "install": {
-        "macos": "uv tool install proper-pixel-art (Python 3.11 or later)",
+        "macos": "uv tool install proper-pixel-art==2.0.0 (Python 3.11 or later)",
         "check_command": "ppa --version"
       },
       "assessment": {
@@ -19119,7 +19182,11 @@
           "https://raw.githubusercontent.com/KennethJAllen/proper-pixel-art/HEAD/LICENSE",
           "https://pypi.org/pypi/proper-pixel-art/json"
         ]
-      }
+      },
+      "skill": "skills/proper-pixel-art/SKILL.md",
+      "examples": [
+        "proper-pixel-art-grid"
+      ]
     },
     {
       "id": "pse-test-media",
@@ -20288,16 +20355,29 @@
         "image-processing"
       ],
       "notes": [
-        "2026-12-26: wheels bundle their own GDAL, which can differ from a Homebrew gdal on the same machine, so resampled values may differ between the two. Pin the wheel."
+        "2026-12-26: wheels bundle their own GDAL, which can differ from a Homebrew gdal on the same machine, so resampled values may differ between the two. Pin the wheel.",
+        "2026-12-29: 1.5.2 bundles GDAL 3.12.2, PROJ 9.8.1 and GEOS 3.14.1 on Linux x86_64. PROJ_DATA or PROJ_LIB set by another install overrides the bundled PROJ data without a warning; unset both. Whether another GDAL build resamples differently (note above) was not tested.",
+        "2026-12-29: the wheel bundles GEOS (LGPL-2.1) and ships no licence text for it; certifi, a dependency, is MPL-2.0. This matters when redistributing the environment, not for rendered output.",
+        "2026-12-29: silent failures seen in 1.5.2: a wrong-shaped array is stretched on write, int32 wraps in int16, and a raster with no CRS is warped as if it were in the target CRS. See the guide."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "1.5.2",
+            "command": "examples/rasterio-terrain-window/run.sh",
+            "result": "All 13 checks pass: 11 band layouts equal their formulas; windows, placement (PixelIsPoint too), nodata masks, average and bilinear resampling right; warped cells within 0.058 source cells by default and 1e-12 with tolerance=0 against pyproj; shape mask 1479 cells by centre, 1617 touched, 0 different; written files right in tifffile; two processes and 1 or 4 threads equal; 5 of 5 peaks within 0.76 px in a 1280x720 relief. 3 of 3 wrong inputs caught.",
+            "example": "examples/rasterio-terrain-window",
+            "scope": "Read, window, resample, warp to UTM, mask and write small synthetic GeoTIFFs offline, Linux x86_64, bundled GDAL 3.12.2; no real DEMs, remote files, datum grids or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-22-discovery.md",
       "summary": "Python library that reads and writes GeoTIFF and other GDAL raster formats as numpy arrays, a window at a time if needed, with reprojection and masking by shape. It puts elevation or satellite pixels straight into a Python scene, with no intermediate image file.",
       "use_when": [
@@ -20317,7 +20397,7 @@
       ],
       "license": "BSD-3-Clause",
       "install": {
-        "macos": "uv pip install rasterio (Python 3.12 or later; arm64 wheels need macOS 15 or later)",
+        "macos": "uv pip install rasterio==1.5.2 (Python 3.12 or later; arm64 wheels need macOS 15 or later)",
         "check_command": "python -c \"import rasterio; print(rasterio.__version__)\""
       },
       "assessment": {
@@ -20333,7 +20413,11 @@
           "https://raw.githubusercontent.com/rasterio/rasterio/HEAD/LICENSE.txt",
           "https://pypi.org/pypi/rasterio/json"
         ]
-      }
+      },
+      "skill": "skills/rasterio/SKILL.md",
+      "examples": [
+        "rasterio-terrain-window"
+      ]
     },
     {
       "id": "rawtherapee-cli",
@@ -20917,32 +21001,45 @@
       ],
       "notes": [
         "2026-12-19: lead said 5.2.4 (2026-12-08); PyPI now shows 5.2.5. PyPI licence is GPL-3.0-only while the README grants v3 or later.",
-        "2026-12-19: README cites a Simulationarchive for exact reproducibility; bit-for-bit results across machines not checked. Its contribution policy rejects AI-generated code; this does not affect using it."
+        "2026-12-19: README cites a Simulationarchive for exact reproducibility; bit-for-bit results across machines not checked. Its contribution policy rejects AI-generated code; this does not affect using it.",
+        "2026-12-29: bakes at 24, 25, 30 and 60 fps agree to 4e-11 px in a planetary system but are not the same bytes; after near-collisions in a chaotic system they differ by over a pixel. Head-on collisions with collisions off, or radii at 0, never return.",
+        "2026-12-29: the wheel's metadata says GPL-3.0-only; its source headers say version 3 or any later version. No Python dependencies."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "5.2.5",
+            "command": "examples/rebound-orbit-bake/run.sh",
+            "result": "IAS15 at 1920x1080 scales, limit 0.25 px: five Kepler orbits to e=0.97 within 2e-10 px, four planets 8e-7 px of SciPy DOP853, figure-eight back within 1.5e-5 px, 300-particle ring 0.001 px. Exact frame times; 24/25/30/60 fps and shuffled order within 4e-11 px. Pythagorean three-body: within 0.006 px to t=55, 4.02 px from DOP853 at t=70 (limit 0.25). Drawn centres within 0.05 px; 124 files identical in two processes; no network calls.",
+            "example": "examples/rebound-orbit-bake",
+            "scope": "IAS15 orbits, planets, three-body, massless ring, drawn frames, Python 3.13, Linux x86_64. One check fails, late in a chaotic run. Not macOS, collision physics or other integrators."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-11-discovery.md",
       "summary": "C N-body integrator with a Python module (symplectic and adaptive integrators, collisions, granular dynamics) for orbits, rings and gravitating particle clouds. sim.integrate(t) advances to an exact time, so positions can be baked per frame for any renderer.",
       "use_when": [
         "Orbits, rings or gravitating clouds baked per frame, which rapier and pymunk do not integrate",
-        "Exact-time integration for seekable bakes over custom nvidia-warp kernels"
+        "Seekable bakes that need exact frame times, without writing a custom integrator"
       ],
       "avoid_when": [
         "Contact and rigid-body motion: use rapier, pymunk or jolt-physics-js",
-        "Fluids or smoke: use splishsplash or phiflow"
+        "Fluids or smoke: use splishsplash or phiflow",
+        "Head-on collapse without radii set: integrate() does not return"
       ],
       "pairs_with": [
         "three-js",
         "pygfx",
         "pyvista"
       ],
-      "license": "GPL-3.0 (GitHub; README says v3 or later); copyleft affects linking, not baked data",
+      "license": "GPL-3.0 (metadata says GPL-3.0-only, source headers say version 3 or later). Its text covers output only if the output's content is itself a covered work",
       "install": {
         "macos": "uv pip install rebound in a venv (arm64 wheels on PyPI)",
         "check_command": "python -c \"import rebound; print(rebound.__version__)\""
@@ -20960,7 +21057,11 @@
           "https://raw.githubusercontent.com/hannorein/rebound/main/README.md",
           "https://pypi.org/pypi/rebound/json"
         ]
-      }
+      },
+      "examples": [
+        "rebound-orbit-bake"
+      ],
+      "skill": "skills/rebound/SKILL.md"
     },
     {
       "id": "recast-navigation-js",

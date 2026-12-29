@@ -1,0 +1,275 @@
+{
+ "ply2d": "0.1.1",
+ "known_failures": [
+  "vox_facing_as_imported",
+  "vox_facing_scene_graph",
+  "glb_facing_as_imported",
+  "obj_facing_as_imported",
+  "glb_occupancy_depth_flipped",
+  "glb_factor_colours",
+  "glb_png_texture_default_factor",
+  "glb_jpeg_texture_kept_or_warned",
+  "glb_triangle_strip_kept_or_warned",
+  "glb_draco_refused",
+  "sheet_turns_about_centre",
+  "sheet_small_model_fits",
+  "sheet_tall_model_fits",
+  "frames_as_imported"
+ ],
+ "vox_strip_and_manifest": {
+  "pass": true,
+  "strip": [
+   156,
+   9
+  ],
+  "size": [
+   13,
+   9,
+   12
+  ],
+  "slices": 12,
+  "voxels": 1080,
+  "colours": 8,
+  "pivot": [
+   6,
+   4,
+   0
+  ]
+ },
+ "vox_facing_as_imported": {
+  "pass": false,
+  "missing": 27,
+  "extra": 27,
+  "colour": 208,
+  "equals_model_reversed_in_depth": true
+ },
+ "vox_facing_scene_graph": {
+  "pass": false,
+  "equals_model_reversed_in_depth": true
+ },
+ "vox_depth_flipped_first": {
+  "pass": true,
+  "missing": 0,
+  "extra": 0,
+  "colour": 0
+ },
+ "glb_facing_as_imported": {
+  "pass": false,
+  "missing": 26,
+  "extra": 148,
+  "reversed_in_depth": {
+   "missing": 0,
+   "extra": 132
+  }
+ },
+ "obj_facing_as_imported": {
+  "pass": false,
+  "missing": 26,
+  "extra": 148,
+  "reversed_in_depth": {
+   "missing": 0,
+   "extra": 132
+  }
+ },
+ "glb_occupancy_depth_flipped": {
+  "pass": false,
+  "missing": 0,
+  "extra": 132
+ },
+ "glb_factor_colours": {
+  "pass": false,
+  "wrong": 530,
+  "equals_linear_values_unconverted": true,
+  "green_written": [
+   40,
+   160,
+   70
+  ],
+  "green_read": [
+   5,
+   90,
+   16
+  ]
+ },
+ "glb_png_texture_white_factor": {
+  "pass": true,
+  "wrong": 0
+ },
+ "glb_png_texture_default_factor": {
+  "pass": false,
+  "wrong": 530,
+  "white_reads_as": [
+   187,
+   187,
+   187
+  ]
+ },
+ "glb_jpeg_texture_kept_or_warned": {
+  "pass": false,
+  "exit": 0,
+  "warning": false,
+  "colours": 1,
+  "every_voxel": [
+   199,
+   199,
+   199
+  ]
+ },
+ "glb_jpeg_with_decode_image": {
+  "more_than_one_colour": true
+ },
+ "glb_triangle_strip_kept_or_warned": {
+  "pass": false,
+  "exit": 0,
+  "warning": false,
+  "slices": 9,
+  "slices_expected": 12
+ },
+ "glb_draco_refused": {
+  "pass": false,
+  "exit": 0,
+  "warning": false,
+  "says": "wrote draco.stack.json (1x1x1, 1 voxels, 1 color)"
+ },
+ "out_with_equals_sign": {
+  "exit": 0,
+  "warning": false,
+  "written_to_current_folder": true
+ },
+ "sheet_turns_about_centre": {
+  "pass": false,
+  "frame_size": 32,
+  "matching": 1,
+  "matching_if_turned_about_corner_cell": 8,
+  "frame_size_in_manifest": false,
+  "directions_in_manifest": false
+ },
+ "control_sheet_turning_backwards": {
+  "matching": 2
+ },
+ "blend_alpha_0_3_draws_as": {
+  "alphas_in_sheet": [
+   0,
+   255
+  ],
+  "exit": 0,
+  "warning": false
+ },
+ "sheet_small_model_fits": {
+  "pass": false,
+  "model": [
+   13,
+   9,
+   12
+  ],
+  "frame_size": 32,
+  "cut_frames": [
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ "sheet_tall_model_fits": {
+  "pass": false,
+  "model": [
+   8,
+   8,
+   64
+  ],
+  "frame_size": 77,
+  "cut_frames": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ "frames_match_projection": {
+  "pass": true,
+  "yaws": 12,
+  "matching": 12,
+  "art_size": [
+   50,
+   50
+  ]
+ },
+ "frames_whole_pixels": {
+  "pass": true,
+  "mixed_blocks": 0
+ },
+ "pixels_in_the_models_own_colours": 0,
+ "control_yaw_negated": {
+  "matching": 3
+ },
+ "frames_as_imported": {
+  "pass": false,
+  "matching": 0
+ },
+ "frames_depend_on_order": {
+  "set_pose": false,
+  "auto_spin": true,
+  "explode": true,
+  "create_loop": true
+ },
+ "blank_without_error": {
+  "no_volume_yet": 0,
+  "yaw_nan": 0,
+  "normal": true
+ },
+ "automatic_canvas": {
+  "model": {
+   "auto_size": [
+    50,
+    50
+   ],
+   "pixels_lost": false
+  },
+  "spacing_2": {
+   "auto_size": [
+    50,
+    50
+   ],
+   "pixels_lost": false
+  },
+  "tall_8x8x128": {
+   "auto_size": [
+    180,
+    180
+   ],
+   "pixels_lost": true
+  }
+ },
+ "no_corner_cut_through_a_turn": {
+  "pass": true,
+  "steps": 72
+ },
+ "resolution_256": {
+  "size": [
+   256,
+   178,
+   237
+  ],
+  "strip_width": 60672,
+  "loads_and_draws_in_the_browser": true
+ },
+ "scale_2_5_draws_at": 3,
+ "device_pixel_ratio_2": {
+  "smoothed_without_stylesheet": true,
+  "smoothed_with_stylesheet": false
+ },
+ "default_shadow_on_64x64x8": {
+  "has_holes": false
+ },
+ "scene_any_order": {
+  "pass": true,
+  "frames": 60,
+  "distinct": 60,
+  "shuffled_equal": true,
+  "second_browser_equal": true
+ }
+}

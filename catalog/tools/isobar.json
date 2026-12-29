@@ -10,16 +10,28 @@
     "audio"
   ],
   "notes": [
-    "2026-12-19: PyPI metadata carries no licence field; MIT is from LICENSE.md. How random patterns are seeded for repeatable output is unverified."
+    "2026-12-19: PyPI metadata carries no licence field; MIT is from LICENSE.md. How random patterns are seeded for repeatable output is unverified.",
+    "2026-12-29: seeding is now verified. Random patterns ignore random.seed() and isobar.random_seed(); call .seed(n) on each pattern. The file device writes no tempo, program or control events, so the file plays at 120 BPM unless a tempo is added.",
+    "2026-12-29: a plain install also pulls python-rtmidi and LinkPython-extern. python-rtmidi 1.5.8 has no wheel for Python 3.13 and its build needs ALSA headers on Linux; LinkPython-extern embeds Ableton Link, whose licence it does not ship. Neither is needed to import isobar or write a file."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "isobar 0.2.1 (mido 1.3.3, numpy 2.5.5, Python 3.13.18)",
+        "command": "examples/isobar-pattern-midi/run.sh",
+        "result": "Partial: 13 of 14 checks pass. All 45 notes of three tracks (scale degrees, triads, E(5,8), triplets) equal a hand-written list on a byte-level reader and mido; end tick 5760 = 192 frames at 24 fps and 90 BPM; 136 Euclidean patterns maximally even; same seed same bytes; 8 s piece rendered in under 4 s. KNOWN FAIL: the file has no tempo event, so it plays for 144 frames, 192 once one is inserted.",
+        "example": "examples/isobar-pattern-midi",
+        "scope": "Notes, timing and seeding of MIDI files written offline, Linux x86_64. Failed: tempo is not in the file. No audio, nobody listened; no live ports, controllers or macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-18-discovery.md",
   "summary": "Python library for algorithmic composition: patterns (sequences, scale degrees, Euclidean rhythms, Markov chains, L-systems) scheduled on a Timeline and sent to MIDI, OSC or a MIDI file. With MidiFileOutputDevice and MAX_CLOCK_RATE it writes a file without real-time waiting.",
   "use_when": [
@@ -55,5 +67,9 @@
       "https://raw.githubusercontent.com/ideoforms/isobar/HEAD/examples/31.ex-midifile-write.py",
       "https://raw.githubusercontent.com/ideoforms/isobar/HEAD/LICENSE.md"
     ]
-  }
+  },
+  "skill": "skills/isobar/SKILL.md",
+  "examples": [
+    "isobar-pattern-midi"
+  ]
 }

@@ -1,0 +1,8 @@
+{
+  "id": "isobar-pattern-midi",
+  "title": "isobar patterns to a MIDI file, offline, checked against hand-written notes",
+  "summary": "Renders three isobar tracks (scale degrees, chords, a Euclidean rhythm) to MIDI without real-time waiting and checks every note against a hand-written list, frame length, seeding and timing. Tempo is missing from the file.",
+  "status": "not-validated",
+  "tools": ["isobar"],
+  "run": "./run.sh"
+}

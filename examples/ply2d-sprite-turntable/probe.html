@@ -1,0 +1,56 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ply2d probe</title>
+<style>html, body { margin: 0; background: transparent; } canvas { display: block; }</style>
+<div id="host"></div>
+<script type="importmap">{ "imports": { "ply2d": "./node_modules/ply2d/dist/index.js", "ply2d/importers": "./node_modules/ply2d/dist/importers/index.js" } }</script>
+<script type="module">
+  import { createSpriteStack, createVolume } from "ply2d";
+  import { loadVolume } from "ply2d/importers";
+  import { createLoop } from "./node_modules/ply2d/dist/scene.js";
+  import { flipDepth } from "./flip-depth.js";
+  import { voxBytes } from "./model.js";
+
+  const imported = await loadVolume(voxBytes());
+  const box = (w, l, h) => createVolume(w, l, h).fillBox(0, 0, 0, w - 1, l - 1, h - 1, [200, 60, 50]).build({ normals: true });
+  const volumes = { fixed: flipDepth(imported), imported, tall: box(8, 8, 128), wide: box(64, 64, 8), none: null };
+  let stack, loop, seek;
+  window.probe = {
+    /** A fresh canvas; returns its size in art pixels. */
+    open(name, options = {}) {
+      loop?.stop();
+      stack?.destroy();
+      const canvas = document.createElement("canvas");
+      document.getElementById("host").replaceChildren(canvas);
+      stack = createSpriteStack(canvas, { volume: volumes[name], outline: false, shadow: false, yaw: 0, ...options });
+      seek = (t) => stack.setPose({ yaw: t });
+      return { width: stack.stage.aw, height: stack.stage.ah, canvas: canvas.width };
+    },
+    /** Loads a converted model by address and draws it once. */
+    async load(address) {
+      const start = performance.now();
+      volumes.loaded = await loadVolume(address);
+      const loaded = performance.now();
+      this.open("loaded", { scale: 1 });
+      const opened = performance.now();
+      this.pose(0.8);
+      return { load: loaded - start, first: opened - loaded, next: performance.now() - opened, drawn: this.count().drawn };
+    },
+    pose(yaw) { stack.setPose({ yaw }); },
+    /** Drawn pixels, and how many of them lie on the outermost drawable ring. */
+    count() {
+      const { aw, ah, buf32 } = stack.stage;
+      let drawn = 0, edge = 0;
+      buf32.forEach((v, i) => {
+        if (!(v >>> 24)) return;
+        const x = i % aw, y = Math.floor(i / aw);
+        drawn++;
+        if (x < 2 || y < 2 || x > aw - 3 || y > ah - 3) edge++;
+      });
+      return { drawn, edge };
+    },
+    explode() { seek = (t) => { stack.setPose({ yaw: t }); stack.explode(); }; },
+    loop() { let yaw = 0; loop = createLoop((dt) => { yaw += dt; }, () => stack.setPose({ yaw })); loop.start(); seek = () => {}; },
+  };
+  window.__scene = { duration: 1, seek: (t) => seek?.(t) };
+</script>
