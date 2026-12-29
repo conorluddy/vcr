@@ -1,0 +1,66 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>voxconvert GLB beside boxes built from the grid</title>
+<style>html, body { margin: 0; background: #000; } canvas { display: block; }</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+  import * as THREE from "three";
+  import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+  const size = 480;
+  const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+  renderer.setSize(size, size);
+  document.body.append(renderer.domElement);
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 500);
+  const scene = new THREE.Scene();
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x667788, 1.6), sun);
+  let subject;
+
+  const centre = (object) => {
+    const box = new THREE.Box3().setFromObject(object);
+    object.position.sub(box.getCenter(new THREE.Vector3()));
+    const holder = new THREE.Group();
+    return holder.add(object);
+  };
+  const show = (object) => { if (subject) scene.remove(subject); subject = centre(object); scene.add(subject); };
+
+  window.probe = {
+    /** Loads a GLB; `flat` keeps the loader's texture, colour and vertex colours but drops the lights. */
+    async glb(address, { flat = true, turn = 0, orphans = false } = {}) {
+      const { scene: loaded, parser } = await new GLTFLoader().loadAsync(address);
+      // Mesh nodes that the file holds but no scene or parent names.
+      const named = new Set([...parser.json.scenes, ...parser.json.nodes].flatMap((n) => n.nodes ?? n.children ?? []));
+      if (orphans) for (let i = 0; i < parser.json.nodes.length; i++) if (!named.has(i)) loaded.add(await parser.getDependency("node", i));
+      if (flat) loaded.traverse((o) => { if (o.isMesh) o.material = new THREE.MeshBasicMaterial({ map: o.material.map, color: o.material.color, vertexColors: o.material.vertexColors }); });
+      loaded.rotation.y = turn;
+      show(loaded);
+    },
+    /** The reference: one three.js box per voxel, given as [x, y, z, r, g, b] in glTF axes. */
+    boxes(list, { flat = true } = {}) {
+      const group = new THREE.Group(), cube = new THREE.BoxGeometry(1, 1, 1);
+      for (const [x, y, z, r, g, b] of list) {
+        const color = new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
+        const mesh = new THREE.Mesh(cube, flat ? new THREE.MeshBasicMaterial({ color }) : new THREE.MeshStandardMaterial({ color, roughness: 1 }));
+        mesh.position.set(x + 0.5, y + 0.5, z + 0.5);
+        group.add(mesh);
+      }
+      show(group);
+    },
+    /** RGB bytes seen from a direction in degrees; the background is black. */
+    pixels(yaw, pitch, distance) {
+      distance ??= 22;
+      const a = yaw * Math.PI / 180, b = pitch * Math.PI / 180;
+      camera.position.set(Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b)).multiplyScalar(distance);
+      camera.lookAt(0, 0, 0);
+      sun.position.copy(camera.position).add(new THREE.Vector3(-8, 14, 4));
+      renderer.render(scene, camera);
+      const gl = renderer.getContext(), data = new Uint8Array(size * size * 4);
+      gl.readPixels(0, 0, size, size, gl.RGBA, gl.UNSIGNED_BYTE, data);
+      let text = "";
+      for (let i = 0; i < data.length; i += 8192) text += String.fromCharCode(...data.subarray(i, i + 8192));
+      return btoa(text);
+    },
+  };
+  window.__scene = { duration: 1, seek() {} };
+</script>

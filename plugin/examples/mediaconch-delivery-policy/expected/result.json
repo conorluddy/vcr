@@ -1,0 +1,521 @@
+{
+ "checks": {
+  "version": "pass",
+  "masters_as_declared": "pass",
+  "right_master_passes_web": "pass",
+  "right_master_passes_mov": "pass",
+  "faulty_masters_refused_by_name": "fail",
+  "reports_agree": "pass",
+  "exit_code_tells": "fail",
+  "defective_policy_never_passes": "fail",
+  "unjudgeable_file_never_passes": "fail",
+  "gate_tells_pass_refused_unjudged": "pass",
+  "empty_policy_is_told_apart": "pass",
+  "strict_policy_closes_both": "pass",
+  "batch_judged_file_by_file": "fail"
+ },
+ "masters": {
+  "web-right": {
+   "outcome": "pass",
+   "failed_rules": []
+  },
+  "web-codec-hevc": {
+   "outcome": "fail",
+   "failed_rules": [
+    "video codec"
+   ]
+  },
+  "web-height-718": {
+   "outcome": "fail",
+   "failed_rules": [
+    "height"
+   ]
+  },
+  "web-pixels-not-square": {
+   "outcome": "fail",
+   "failed_rules": [
+    "square pixels"
+   ]
+  },
+  "web-rate-29.97": {
+   "outcome": "fail",
+   "failed_rules": [
+    "frame rate"
+   ]
+  },
+  "web-rate-variable": {
+   "outcome": "fail",
+   "failed_rules": [
+    "frame rate",
+    "constant frame rate"
+   ]
+  },
+  "web-chroma-422": {
+   "outcome": "fail",
+   "failed_rules": [
+    "chroma"
+   ]
+  },
+  "web-depth-10": {
+   "outcome": "fail",
+   "failed_rules": [
+    "bit depth"
+   ]
+  },
+  "web-interlaced": {
+   "outcome": "fail",
+   "failed_rules": [
+    "scan"
+   ]
+  },
+  "web-primaries-bt2020": {
+   "outcome": "fail",
+   "failed_rules": [
+    "primaries"
+   ]
+  },
+  "web-transfer-pq": {
+   "outcome": "fail",
+   "failed_rules": [
+    "transfer"
+   ]
+  },
+  "web-matrix-bt601": {
+   "outcome": "fail",
+   "failed_rules": [
+    "matrix"
+   ]
+  },
+  "web-range-full": {
+   "outcome": "fail",
+   "failed_rules": [
+    "range"
+   ]
+  },
+  "web-colour-untagged": {
+   "outcome": "fail",
+   "failed_rules": [
+    "primaries",
+    "transfer",
+    "matrix",
+    "range"
+   ]
+  },
+  "web-audio-mp3": {
+   "outcome": "fail",
+   "failed_rules": [
+    "audio codec"
+   ]
+  },
+  "web-audio-44100": {
+   "outcome": "fail",
+   "failed_rules": [
+    "sample rate"
+   ]
+  },
+  "web-audio-mono": {
+   "outcome": "fail",
+   "failed_rules": [
+    "channels"
+   ]
+  },
+  "web-audio-missing": {
+   "outcome": "fail",
+   "failed_rules": [
+    "one audio track",
+    "audio codec",
+    "sample rate",
+    "channels"
+   ]
+  },
+  "web-audio-second-wrong": {
+   "outcome": "fail",
+   "failed_rules": [
+    "one audio track"
+   ]
+  },
+  "web-too-long": {
+   "outcome": "fail",
+   "failed_rules": [
+    "duration at most"
+   ]
+  },
+  "web-too-short": {
+   "outcome": "fail",
+   "failed_rules": [
+    "duration at least"
+   ]
+  },
+  "mov-right": {
+   "outcome": "pass",
+   "failed_rules": []
+  },
+  "mov-codec-v210": {
+   "outcome": "fail",
+   "failed_rules": [
+    "video codec",
+    "video profile"
+   ]
+  },
+  "mov-profile-lt": {
+   "outcome": "fail",
+   "failed_rules": [
+    "video profile"
+   ]
+  },
+  "mov-chroma-4444": {
+   "outcome": "fail",
+   "failed_rules": [
+    "video profile",
+    "chroma"
+   ]
+  },
+  "mov-width-638": {
+   "outcome": "fail",
+   "failed_rules": [
+    "width"
+   ]
+  },
+  "mov-rate-25": {
+   "outcome": "fail",
+   "failed_rules": [
+    "frame rate"
+   ]
+  },
+  "mov-interlaced": {
+   "outcome": "fail",
+   "failed_rules": [
+    "scan"
+   ]
+  },
+  "mov-matrix-bt601": {
+   "outcome": "fail",
+   "failed_rules": [
+    "matrix"
+   ]
+  },
+  "mov-colour-untagged": {
+   "outcome": "fail",
+   "failed_rules": [
+    "primaries",
+    "transfer",
+    "matrix"
+   ]
+  },
+  "mov-audio-16bit": {
+   "outcome": "fail",
+   "failed_rules": [
+    "sample depth"
+   ]
+  },
+  "mov-audio-44100": {
+   "outcome": "fail",
+   "failed_rules": [
+    "sample rate"
+   ]
+  },
+  "mov-audio-aac": {
+   "outcome": "fail",
+   "failed_rules": [
+    "audio codec",
+    "sample depth"
+   ]
+  },
+  "web-colour-conflict": {
+   "outcome": "pass",
+   "failed_rules": [],
+   "expected_rules": [
+    "primaries"
+   ]
+  }
+ },
+ "exit_codes_when_refused": [
+  0
+ ],
+ "defective_policies": {
+  "no-rules": {
+   "target": "web-height-718",
+   "outcome": "pass",
+   "rules_run": 0,
+   "exit_code": 0,
+   "right_master": "pass",
+   "gate": 2
+  },
+  "attribute-tracktype-misspelt": {
+   "target": "web-height-718",
+   "outcome": "fail",
+   "rules_run": 21,
+   "exit_code": 0,
+   "right_master": "fail",
+   "gate": 2
+  },
+  "attribute-operator-misspelt": {
+   "target": "web-height-718",
+   "outcome": "pass",
+   "rules_run": 21,
+   "exit_code": 0,
+   "right_master": "pass",
+   "gate": 2
+  },
+  "attribute-value-misspelt": {
+   "target": "web-height-718",
+   "outcome": "fail",
+   "rules_run": 21,
+   "exit_code": 0,
+   "right_master": "fail",
+   "gate": 2
+  },
+  "attribute-occurrence-misspelt": {
+   "target": "web-audio-second-wrong",
+   "outcome": "pass",
+   "rules_run": 20,
+   "exit_code": 0,
+   "right_master": "pass",
+   "gate": 2
+  },
+  "element-misspelt": {
+   "target": "web-height-718",
+   "outcome": "pass",
+   "rules_run": 20,
+   "exit_code": 0,
+   "right_master": "pass",
+   "gate": 2
+  },
+  "operator-word": {
+   "target": "web-height-718",
+   "outcome": "fail",
+   "rules_run": 21,
+   "exit_code": 0,
+   "right_master": "fail",
+   "gate": 2
+  },
+  "operator-double": {
+   "target": "web-height-718",
+   "outcome": "fail",
+   "rules_run": 21,
+   "exit_code": 0,
+   "right_master": "fail",
+   "gate": 2
+  },
+  "field-misspelt": {
+   "target": "web-height-718",
+   "outcome": "fail",
+   "rules_run": 21,
+   "exit_code": 0,
+   "right_master": "fail",
+   "gate": 1
+  },
+  "field-misspelt-must-not-exist": {
+   "target": "web-right",
+   "outcome": "pass",
+   "rules_run": 21,
+   "exit_code": 0,
+   "right_master": "pass",
+   "gate": 2
+  },
+  "tracktype-lower-case": {
+   "target": "web-height-718",
+   "outcome": "fail",
+   "rules_run": 21,
+   "exit_code": 0,
+   "right_master": "fail",
+   "gate": 2
+  },
+  "value-with-unit": {
+   "target": "web-height-718",
+   "outcome": "fail",
+   "rules_run": 21,
+   "exit_code": 0,
+   "right_master": "fail",
+   "gate": 1
+  },
+  "value-short-number": {
+   "target": "web-rate-29.97",
+   "outcome": "fail",
+   "rules_run": 21,
+   "exit_code": 0,
+   "right_master": "pass",
+   "gate": 1
+  },
+  "limit-with-unit": {
+   "target": "web-right",
+   "outcome": "pass",
+   "rules_run": 21,
+   "exit_code": 0,
+   "right_master": "pass",
+   "gate": 2
+  },
+  "root-type-or": {
+   "target": "web-height-718",
+   "outcome": "pass",
+   "rules_run": 21,
+   "exit_code": 0,
+   "right_master": "pass",
+   "gate": 2
+  },
+  "level-info": {
+   "target": "web-height-718",
+   "outcome": "info",
+   "rules_run": 21,
+   "exit_code": 0,
+   "right_master": "pass",
+   "gate": 2
+  },
+  "level-warn": {
+   "target": "web-height-718",
+   "outcome": "warn",
+   "rules_run": 21,
+   "exit_code": 0,
+   "right_master": "pass",
+   "gate": 2
+  },
+  "track-any": {
+   "target": "web-audio-second-wrong",
+   "outcome": "pass",
+   "rules_run": 20,
+   "exit_code": 0,
+   "right_master": "pass",
+   "gate": 2
+  },
+  "track-first-only": {
+   "target": "web-audio-second-wrong",
+   "outcome": "pass",
+   "rules_run": 20,
+   "exit_code": 0,
+   "right_master": "pass",
+   "gate": 2
+  },
+  "track-all-field-absent": {
+   "target": "mov-second-aac",
+   "outcome": "pass",
+   "rules_run": 19,
+   "exit_code": 0,
+   "right_master": "pass",
+   "gate": 2
+  },
+  "not-a-policy": {
+   "target": "web-height-718",
+   "outcome": "no report",
+   "rules_run": 0,
+   "exit_code": 0,
+   "right_master": "no report",
+   "gate": 2
+  },
+  "malformed": {
+   "target": "web-height-718",
+   "outcome": "no report",
+   "rules_run": 0,
+   "exit_code": 0,
+   "right_master": "no report",
+   "gate": 2
+  },
+  "empty-file": {
+   "target": "web-height-718",
+   "outcome": "no report",
+   "rules_run": 0,
+   "exit_code": 0,
+   "right_master": "no report",
+   "gate": 2
+  },
+  "missing-file": {
+   "target": "web-height-718",
+   "outcome": "no report",
+   "rules_run": 0,
+   "exit_code": 1,
+   "right_master": "no report",
+   "gate": 2
+  }
+ },
+ "unjudgeable_files": {
+  "missing": {
+   "outcome": "no report",
+   "rules_failed": 0,
+   "rules_run": 0,
+   "exit_code": 1,
+   "gate": 2,
+   "ffmpeg_decodes": false
+  },
+  "empty": {
+   "outcome": "fail",
+   "rules_failed": 21,
+   "rules_run": 21,
+   "exit_code": 0,
+   "gate": 2,
+   "ffmpeg_decodes": false
+  },
+  "text": {
+   "outcome": "fail",
+   "rules_failed": 21,
+   "rules_run": 21,
+   "exit_code": 0,
+   "gate": 2,
+   "ffmpeg_decodes": false
+  },
+  "no-index": {
+   "outcome": "fail",
+   "rules_failed": 20,
+   "rules_run": 21,
+   "exit_code": 0,
+   "gate": 1,
+   "ffmpeg_decodes": false
+  },
+  "cut-short": {
+   "outcome": "pass",
+   "rules_failed": 0,
+   "rules_run": 21,
+   "exit_code": 0,
+   "gate": 0,
+   "ffmpeg_decodes": false
+  }
+ },
+ "checks_nothing": {
+  "default_output": "pass!",
+  "default_output_of_a_real_pass": "pass!",
+  "xml_rules_run": 0,
+  "gate": 2
+ },
+ "strict_policy": {
+  "web-right": {
+   "gate": 0,
+   "failed_rules": []
+  },
+  "web-colour-conflict": {
+   "gate": 1,
+   "failed_rules": [
+    "primaries agrees"
+   ]
+  },
+  "cut-short": {
+   "gate": 1,
+   "failed_rules": [
+    "not truncated"
+   ]
+  }
+ },
+ "batch": {
+  "right-then-wrong": [
+   {
+    "outcome": "pass",
+    "failed_rules": []
+   },
+   {
+    "outcome": "pass",
+    "failed_rules": [
+     "height"
+    ]
+   }
+  ],
+  "wrong-then-right": [
+   {
+    "outcome": "fail",
+    "failed_rules": [
+     "height"
+    ]
+   },
+   {
+    "outcome": "fail",
+    "failed_rules": []
+   }
+  ]
+ }
+}

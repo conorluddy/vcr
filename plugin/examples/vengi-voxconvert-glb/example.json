@@ -1,0 +1,8 @@
+{
+  "id": "vengi-voxconvert-glb",
+  "title": "MagicaVoxel model to GLB, checked voxel by voxel",
+  "summary": "vengi-voxconvert turns known .vox models into GLB: every face, instance and unit is exact and three.js matches boxes drawn from the grid once vertex colours are off and the model is turned; doubled default colours, lost opaque parts beside glass and silent truncation are recorded.",
+  "status": "not-validated",
+  "tools": ["vengi"],
+  "run": "./run.sh"
+}

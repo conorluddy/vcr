@@ -12,20 +12,34 @@
   "notes": [
     "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
     "2026-12-19: Not in homebrew-core; the docs say to copy the CLI out of the dmg app bundle and use Shift+Open the first time, so Gatekeeper handling on macOS is unverified.",
-    "2026-12-19: Mesh export determinism is unverified; the unreleased 0.8.0 adds an optional t-junction fix that changes mesh output. vengi-thumbnailer needs a GL context."
+    "2026-12-19: Mesh export determinism is unverified; the unreleased 0.8.0 adds an optional t-junction fix that changes mesh output. vengi-thumbnailer needs a GL context.",
+    "2026-12-29: Run on Linux with 0.7.1. Shape, unit size, palette and scene placement were exact. Fix the default GLB: turn vertex colours off (they double the palette texture) and add --rotate y:180 (the front ends at -Z). A model with a transparent voxel loses its opaque part from the scene.",
+    "2026-12-29: Exit code 0 is not proof of success: a cut-off .vox converts in part, a misspelt option writes nothing, a misspelt -set name is ignored. Mesh export was byte-identical in two runs, which settles the determinism question for small models on Linux.",
+    "2026-12-29: The 0.7.1 Linux .deb needs glibc 2.43 (Ubuntu 26.04) and links libbfd (GNU Binutils, GPL) and libcurl; the fixture compiled the CLI from the release commit instead, with neither. Usage statistics are off unless metric_flavor is set. --osm-* options download map data.",
+    "2026-12-29: Licence: debian/copyright says assets are released under CC BY-NC 3.0, which is not a free licence. The code is MIT. Which bundled palettes, icons and scripts count as assets is not stated; a person should decide whether that matters."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "vengi-voxconvert 0.7.1.0 (commit fe66ad81, built from source); gltf-validator 2.0.0-dev.3.10; three 0.186.1; Chromium 159.0.8154.112; Playwright 1.64.1; Node 22.24.0",
+        "command": "examples/vengi-voxconvert-glb/run.sh",
+        "result": "partial: 18 checks pass, 12 KNOWN FAIL. 168 of 168 faces and 55 voxels exact, 4 placed copies exact, 0 validator errors, identical reruns; with vertex colours off and --rotate y:180, three.js differs from boxes drawn from the grid in 0.034% of pixels. Fails: default colours doubled, front at -Z, opaque part lost beside glass, cut-off files and misspelt options exit 0, linear factor colours read as sRGB, sphere 18% too large.",
+        "example": "examples/vengi-voxconvert-glb",
+        "scope": "Small hand-written .vox models to GLB and back, Linux x86_64, source build. Default colours, facing and glass fail. Not macOS, release binaries, animation, scripts or other formats."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-04-discovery.md",
   "summary": "Voxel tool suite whose vengi-voxconvert CLI converts MagicaVoxel .vox, Qubicle, Minecraft and other voxel formats to and from glTF, OBJ, STL and PLY, voxelises meshes, remaps palettes and runs Lua scripts. It is the headless route from voxel art to GLB.",
   "use_when": [
-    "Turn .vox or other voxel art into GLB for three-js or f3d",
+    "Turn .vox or other voxel art into GLB for three-js or f3d (turn vertex colours off and the model round, see the guide)",
     "Voxelise a mesh or reduce its palette for a blocky look from a CLI"
   ],
   "avoid_when": [
@@ -38,7 +52,7 @@
     "three-js",
     "heerich"
   ],
-  "license": "MIT (LICENSE); bundled third-party code under its own licences",
+  "license": "MIT (LICENSE); bundled third-party code under its own licences; assets CC BY-NC 3.0 according to debian/copyright",
   "install": {
     "macos": "Download the macOS dmg from GitHub Releases and copy the binaries from vengi-voxconvert.app/Contents/MacOS",
     "check_command": "vengi-voxconvert --help"
@@ -57,5 +71,9 @@
       "https://github.com/vengi-voxel/vengi/blob/master/docs/voxconvert/Index.md",
       "https://github.com/vengi-voxel/vengi/blob/master/docs/CHANGELOG.md"
     ]
-  }
+  },
+  "examples": [
+    "vengi-voxconvert-glb"
+  ],
+  "skill": "skills/vengi/SKILL.md"
 }

@@ -1,0 +1,10 @@
+{
+  "id": "mediaconch-delivery-policy",
+  "title": "Does a MediaConch policy refuse a wrong delivery master and name the rule?",
+  "summary": "Two XML policies pass a right MP4 and MOV and refuse 31 of 32 single-fault masters by rule name. The exit code is always 0, a batch reuses the first verdict and 10 of 24 defective policies pass; gate.py catches these.",
+  "status": "not-validated",
+  "tools": [
+    "mediaconch"
+  ],
+  "run": "./run.sh"
+}
