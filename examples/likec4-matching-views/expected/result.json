@@ -1,0 +1,127 @@
+{
+  "checks": {
+    "elements, JSON": "pass",
+    "elements, page": "pass",
+    "links, JSON": "pass",
+    "links, page": "pass",
+    "labels, page": "fail: inside: missing Render Worker > Frame Store: writes frames, reads frames; inside: extra Render Worker > Frame Store: [...]",
+    "matching, page": "pass",
+    "matching, pixels": "pass",
+    "layout": "pass",
+    "PNG against page": "pass",
+    "repeat": "pass",
+    "offline": "pass",
+    "network": "pass",
+    "page requests": "pass",
+    "DOT to SVG": "pass",
+    "D2 words and links": "pass",
+    "D2 colours": "fail: overview: no colour in the source; inside: no colour in the source; worker: no colour in the source"
+  },
+  "rejects": {
+    "removedLink": [
+      "overview: missing Render Studio > Mail Relay",
+      "overview: missing Mail Relay > Viewer",
+      "overview: extra Mail Router > Viewer",
+      "overview: extra Render Studio > Mail Router",
+      "inside: missing Job Desk > Job Queue",
+      "inside: missing Render Worker > Mail Relay",
+      "inside: missing Mail Relay > Viewer",
+      "inside: extra Render Worker > Mail Router",
+      "inside: extra Mail Router > Viewer",
+      "worker: missing Movie Encoder > Mail Relay",
+      "worker: extra Movie Encoder > Mail Router"
+    ],
+    "renamedElement": [
+      "overview: missing Mail Relay",
+      "overview: extra Mail Router",
+      "inside: missing Mail Relay",
+      "inside: extra Mail Router",
+      "worker: missing Mail Relay",
+      "worker: extra Mail Router"
+    ],
+    "recolouredInOneView": [
+      "worker: Frame Store colour red, earlier green",
+      "worker: Frame Store fill rgb(172, 77, 57), earlier rgb(66, 138, 79)"
+    ],
+    "movedBox": true,
+    "pngWithAnUnlistedArrow": true,
+    "pngWithoutAnArrow": true
+  },
+  "counts": {
+    "overview": "3 boxes, 0 containers, 3 arrows",
+    "inside": "7 boxes, 1 containers, 7 arrows",
+    "worker": "6 boxes, 1 containers, 5 arrows"
+  },
+  "colours": {
+    "Mail Relay": "#3b82f6",
+    "Viewer": "#a35829",
+    "Render Studio": "#3b82f6",
+    "Upload Page": "#0f766e",
+    "Render Worker": "#0f766e",
+    "Job Desk": "#0f766e",
+    "Frame Store": "#428a4f",
+    "Job Queue": "#0284c7",
+    "Shot Planner": "#0f766e",
+    "Movie Encoder": "#0f766e",
+    "Frame Painter": "#0f766e"
+  },
+  "recorded": {
+    "filesExported": [
+      "index.png",
+      "inside.png",
+      "overview.png",
+      "worker.png"
+    ],
+    "background": "alpha 0 light, 0 dark",
+    "darkLeafFillsChanged": 0,
+    "pixelsPerUnit": 2,
+    "includeStarLeavesOut": [
+      "missing Mail Relay > Viewer: delivers"
+    ],
+    "mergedLinkGivenATitle": [
+      "Render Worker > Frame Store: writes and reads"
+    ],
+    "linkOnAParent": {
+      "overview": [
+        "missing Render Studio > Mail Relay: sends the movie",
+        "extra Render Studio > Mail Relay: bills"
+      ],
+      "inside": [],
+      "worker": []
+    },
+    "highlight": {
+      "boxesMoved": 0,
+      "colours": {
+        "Viewer": "muted",
+        "Render Studio": "muted",
+        "Upload Page": "muted",
+        "Render Worker": "muted",
+        "Job Desk": "red",
+        "Frame Store": "muted",
+        "Mail Relay": "muted",
+        "Job Queue": "muted"
+      }
+    },
+    "broken": {
+      "misspelledTarget": "validate 1, export 0, draws A + B, 0 links",
+      "misspelledInclude": "validate 1, export 0, draws A, 0 links",
+      "duplicateName": "validate 1, export 0, draws Second, 0 links",
+      "missingBrace": "validate 1, export 0, draws A, 0 links",
+      "emptyFolder": "validate 0, export 0, view v is not drawn",
+      "missingFolder": "validate 0"
+    },
+    "titles": {
+      "long": "320x180: cut off",
+      "veryLong": "320x180: cut off",
+      "unbroken": "320x180: cut off",
+      "japanese": "320x180: fits",
+      "arabic": "320x180: fits",
+      "cyrillic": "320x180: fits",
+      "emoji": "320x180: fits",
+      "markup": "320x180: fits"
+    },
+    "embeddedFonts": [
+      "IBM Plex Sans Variable"
+    ]
+  }
+}

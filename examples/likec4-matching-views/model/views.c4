@@ -1,0 +1,14 @@
+views {
+  view overview {
+    title 'Overview'
+    include *
+  }
+  view inside of studio {
+    title 'Inside the studio'
+    include *, mail -> viewer
+  }
+  view worker of studio.worker {
+    title 'Inside the worker'
+    include *
+  }
+}
