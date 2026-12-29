@@ -1,0 +1,100 @@
+{
+  "materialx": "1.39.6",
+  "checks": {
+    "C1_round_trip": true,
+    "C2_stripes_match_formula": true,
+    "C3_rotate2d_positive_is_counter_clockwise": false,
+    "C4_srgb_texture": true,
+    "C4_srgb_constant": true,
+    "C4_50_cm_is_half_a_metre": true,
+    "C5_all_broken_documents_rejected": false,
+    "C6_material_shaders_link": true,
+    "C6_all_generators_return_code": true,
+    "C7_old_document_value_kept": true
+  },
+  "wrong_inputs_caught": {
+    "C1_changed_value": true,
+    "C2_changed_value": true,
+    "C2_uniforms_left_unset": true
+  },
+  "silent": {
+    "rotate2d_matches_clockwise": true,
+    "unset_uniforms_draw_black": true,
+    "texture_unconverted_without_colour_system": true,
+    "texture_unconverted_without_root_colorspace": true,
+    "50_cm_without_unit_system": 50.0
+  },
+  "round_trip": {
+    "reopened_equals_authored": true,
+    "second_write_same_bytes": true,
+    "xml_parser_finds_authored_nodes": true,
+    "nodes": 10,
+    "wrong_input_changed_value_caught": true
+  },
+  "validation": {
+    "good_document_accepted": true,
+    "rejected": {
+      "misspelt_input_name": true,
+      "wrong_input_type": true,
+      "two_numbers_for_a_colour": true,
+      "link_to_missing_node": true,
+      "link_of_wrong_type": true,
+      "value_and_link_together": true,
+      "unknown_unit": true,
+      "loop_in_graph": true,
+      "misspelt_node_name": false,
+      "unknown_colour_space": false
+    },
+    "facts": {
+      "misspelt_input_accepted_without_library": true,
+      "missing_texture_file_accepted": true,
+      "metalness_of_5_accepted": true,
+      "mxvalidate_says_not_valid": true,
+      "mxvalidate_exit_code_on_invalid": 0
+    },
+    "preflight": {
+      "good": [],
+      "misspelt_node_name": [
+        "no definition: standard_surfac s",
+        "Could not find a nodedef for node 's'"
+      ],
+      "unknown_colour_space": [
+        "Unsupported color space transform from 'sRGB' to 'lin_rec709'."
+      ],
+      "missing_file": [
+        "missing file: missing.png"
+      ],
+      "second_good_name": [],
+      "no_root_colorspace": [
+        "no root colorspace, so srgb_texture is not converted"
+      ]
+    }
+  },
+  "files": {
+    "nested_fileprefix_resolves_to": "brick/base_<UDIM>.png",
+    "written_udim_name_is_legal_xml": false,
+    "materialx_reads_its_own_udim_file": true,
+    "0.123456789_is_stored_as": "0.123457"
+  },
+  "old_document": {
+    "version_after_read": "1.39",
+    "swizzle_became": "extract",
+    "valid": true,
+    "comment_kept_by_default": false
+  },
+  "generators": {
+    "essl": true,
+    "glsl": true,
+    "vulkan": true,
+    "wgsl": true,
+    "msl": true,
+    "osl": true,
+    "mdl": true,
+    "slang": true
+  },
+  "generation_refuses": {
+    "misspelt_node_name": "Could not find a nodedef for node 's'",
+    "unknown_colour_space": "Unsupported color space transform from 'sRGB' to 'lin_rec709'.",
+    "acescg_as_working_space": "Unsupported color space transform from 'srgb_texture' to 'acescg'."
+  }
+}

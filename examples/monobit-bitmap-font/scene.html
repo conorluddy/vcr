@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden;background:#101418}canvas{display:block}</style></head><body>
+<script src="./node_modules/pixi.js/dist/pixi.min.js"></script>
+<script type="module">
+// One second per case in output/cases.json: a BMFont written by monobit, drawn by PixiJS BitmapText.
+const cases = await (await fetch('./output/cases.json')).json();
+const app = new PIXI.Application();
+await app.init({ width: 480, height: 160, preference: 'webgl', background: 0x101418, antialias: false, resolution: 1, autoStart: false, sharedTicker: false, preserveDrawingBuffer: true });
+app.stop();
+if (app.renderer.type !== PIXI.RendererType.WEBGL) throw new Error('WebGL required');
+document.body.appendChild(app.canvas);
+const texts = [];
+for (const item of cases) {
+  // The alias is the family name used below, so two exports of one font do not overwrite each other.
+  // The query gives every case its own texture: cases sharing one .fnt would share its filter, and changing it after the first draw did nothing.
+  const font = await PIXI.Assets.load({ alias: item.name, src: `./output/${item.font}?case=${item.name}` });
+  for (const page of font.pages) page.texture.source.scaleMode = item.filter;
+  const text = new PIXI.BitmapText({ text: item.text, style: { fontFamily: item.name, fontSize: font.baseMeasurementFontSize, fill: 0x39ff88, whiteSpace: 'pre' } });
+  text.position.set(16, 16);
+  text.scale.set(item.scale);
+  text.visible = false;
+  app.stage.addChild(text);
+  texts.push(text);
+}
+window.__scene = { duration: cases.length, seek: (t) => {
+  const now = Math.round(t);
+  texts.forEach((text, i) => { text.visible = i === now; });
+  app.render();
+} };
+</script></body></html>

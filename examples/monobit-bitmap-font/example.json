@@ -1,0 +1,10 @@
+{
+  "id": "monobit-bitmap-font",
+  "title": "monobit converts hand-drawn bitmap fonts to BMFont that PixiJS draws exactly",
+  "summary": "Hand-drawn BDF, PSF, HEX and FNT fonts through monobit, read back by separate parsers and FreeType, then drawn by PixiJS and compared with a reference drawing pixel for pixel. Six silent losses kept as known failures.",
+  "status": "not-validated",
+  "tools": [
+    "monobit"
+  ],
+  "run": "./run.sh"
+}

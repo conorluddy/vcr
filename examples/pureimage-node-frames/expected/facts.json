@@ -1,0 +1,210 @@
+{
+  "features": {
+    "initial-canvas": "wrong",
+    "rect-whole-pixels": "same",
+    "rect-fractional": "edge",
+    "path-nonzero": "edge",
+    "path-evenodd": "edge",
+    "arc-ellipse": "edge",
+    "arcTo-roundRect": "edge",
+    "curves": "edge",
+    "path2d-svg": "edge",
+    "line-joins": "edge",
+    "miter-limit": "edge",
+    "line-caps": "edge",
+    "stroke-curve": "edge",
+    "hairline-shallow": "wrong",
+    "line-dash": "throws",
+    "gradient-linear": "same",
+    "gradient-radial": "same",
+    "gradient-conic": "same",
+    "gradient-fade-out": "same",
+    "gradient-stroke": "same",
+    "alpha": "same",
+    "clip-rect": "same",
+    "clip-circle": "edge",
+    "clip-nested": "edge",
+    "transforms": "edge",
+    "stroke-scaled": "edge",
+    "save-restore": "edge",
+    "image-1to1": "same",
+    "image-crop": "same",
+    "image-upscale": "wrong",
+    "image-upscale-nearest": "same",
+    "image-downscale": "wrong",
+    "image-rotated": "near",
+    "image-mirrored": "edge",
+    "pattern": "same",
+    "putImageData": "same",
+    "smoothing-off-shapes": "edge",
+    "text": "edge",
+    "text-kerned": "wrong",
+    "text-kerning-none": "edge",
+    "text-align-right": "wrong",
+    "text-align-centre": "wrong",
+    "text-baselines": "near",
+    "text-letter-spacing": "edge",
+    "text-stroke": "near",
+    "text-max-width": "near",
+    "text-bold": "wrong",
+    "text-pt-size": "wrong",
+    "text-keeps-path": "wrong",
+    "shadow": "wrong",
+    "filter-blur": "wrong"
+  },
+  "supersampled_4x": {
+    "rect-fractional": "same",
+    "path-nonzero": "edge",
+    "arc-ellipse": "edge",
+    "stroke-curve": "edge",
+    "hairline-shallow": "edge",
+    "clip-circle": "edge",
+    "transforms": "wrong",
+    "image-rotated": "edge",
+    "text": "edge",
+    "text-baselines": "near",
+    "text-stroke": "near"
+  },
+  "controls_rejected": {
+    "path-nonzero": true,
+    "rect-whole-pixels": true
+  },
+  "composite_operations": {
+    "tested": 26,
+    "same": 26,
+    "others": []
+  },
+  "geometry": {
+    "disc_area_matches": true,
+    "disc_radius_41_rejected": true,
+    "ring_area_matches": true,
+    "path_rect_area_matches": false,
+    "fillRect_area_matches": false,
+    "left_edge_alpha": {
+      "exact": 191,
+      "path": 191,
+      "fillRect": 255
+    },
+    "top_edge_alpha": {
+      "exact": 191,
+      "path": 255,
+      "fillRect": 255
+    },
+    "source_over": {
+      "exact": [
+        50,
+        25,
+        150,
+        255
+      ],
+      "observed": [
+        50,
+        25,
+        150,
+        255
+      ]
+    },
+    "distinct_pictures_in_11_steps_of_a_tenth_pixel": {
+      "sideways": 11,
+      "vertical": 2
+    },
+    "supersampled_4x": {
+      "path_rect_area_matches": true,
+      "top_edge_alpha": 191,
+      "distinct_vertical_pictures": 5
+    }
+  },
+  "reset_makes_a_new_bitmap_transparent": true,
+  "disc_has_soft_edge_pixels": {
+    "imageSmoothingEnabled_true": true,
+    "imageSmoothingEnabled_false": false
+  },
+  "mirrored_16px_wide": {
+    "fillRect": {
+      "left": 84,
+      "right": 99
+    },
+    "drawImage": {
+      "left": 85,
+      "right": 99
+    }
+  },
+  "settings": {
+    "shadowBlur": "ignored silently",
+    "filter": "ignored silently",
+    "fontKerning": "ignored silently",
+    "fontVariantCaps": "ignored silently",
+    "letterSpacing": "changes the picture",
+    "wordSpacing": "changes the picture",
+    "font (bold)": "ignored silently",
+    "font (italic)": "ignored silently",
+    "imageSmoothingEnabled": "changes the picture",
+    "globalAlpha": "changes the picture"
+  },
+  "missing_methods": [
+    "setLineDash",
+    "getLineDash",
+    "getContextAttributes",
+    "isContextLost",
+    "drawFocusIfNeeded"
+  ],
+  "missing_in_chromium": [],
+  "measureText": {
+    "Inter Hamburg": {
+      "agrees_with_chromium": false,
+      "agrees_with_own_ink": true
+    },
+    "Inter AVATo": {
+      "agrees_with_chromium": false,
+      "agrees_with_own_ink": true
+    },
+    "Inter office": {
+      "agrees_with_chromium": false,
+      "agrees_with_own_ink": true
+    },
+    "Kerned Hamburg": {
+      "agrees_with_chromium": false,
+      "agrees_with_own_ink": true
+    },
+    "Kerned AVATo": {
+      "agrees_with_chromium": false,
+      "agrees_with_own_ink": false
+    },
+    "Kerned office": {
+      "agrees_with_chromium": false,
+      "agrees_with_own_ink": true
+    }
+  },
+  "kerned_font_right_aligned_text_stops_more_than_5px_short": true,
+  "fonts": {
+    "unknown_family_draws_first_registered_font": true,
+    "own_family_name_for_bold_works": true,
+    "registering_bold_under_the_same_family_replaces_regular": true,
+    "unloaded_font_draws_nothing": true
+  },
+  "png": {
+    "channels": 4,
+    "pixels_equal_after_sharp_decode": true,
+    "untouched_corner_of_a_new_bitmap": [
+      0,
+      0,
+      0,
+      255
+    ]
+  },
+  "jpeg": {
+    "quality_90_error_below_4_levels": true,
+    "quality_0_9_is_as_bad_as_quality_1": true,
+    "half_transparent_white": {
+      "pureimage": 255,
+      "chromium": 128
+    }
+  },
+  "sequence": {
+    "frames": 24,
+    "distinct": 24,
+    "shuffled_process_equals_ordered_process": true,
+    "all_frames_same_or_edge": false,
+    "frames_wrong": 0
+  }
+}

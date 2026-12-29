@@ -1,0 +1,142 @@
+# Proportional title font drawn by hand for this fixture. ascent=8 descent=3
+# "left" is the left bearing, "bottom" is the row under the ink counted from the baseline.
+U+0020 advance=4 left=0 bottom=0
+U+0041 advance=6 left=0 bottom=0
+..@..
+.@.@.
+@...@
+@...@
+@@@@@
+@...@
+@...@
+U+0056 advance=6 left=0 bottom=0
+@...@
+@...@
+@...@
+@...@
+.@.@.
+.@.@.
+..@..
+U+0066 advance=3 left=0 bottom=0
+..@@
+.@..
+@@@.
+.@..
+.@..
+.@..
+.@..
+U+0067 advance=5 left=0 bottom=-3
+.@@@
+@..@
+@..@
+@..@
+.@@@
+...@
+...@
+@@@.
+U+0069 advance=2 left=0 bottom=0
+@
+.
+@
+@
+@
+@
+@
+U+006A advance=2 left=-2 bottom=-3
+..@
+...
+..@
+..@
+..@
+..@
+..@
+..@
+@.@
+.@.
+U+006C advance=3 left=1 bottom=0
+@
+@
+@
+@
+@
+@
+@
+U+0054 advance=6 left=0 bottom=0
+@@@@@
+..@..
+..@..
+..@..
+..@..
+..@..
+..@..
+U+006F advance=5 left=0 bottom=0
+.@@.
+@..@
+@..@
+@..@
+.@@.
+U+00E9 advance=5 left=0 bottom=0
+..@.
+.@..
+....
+.@@.
+@..@
+@@@@
+@...
+.@@.
+U+20AC advance=7 left=0 bottom=0
+..@@@.
+.@....
+@@@@..
+.@....
+@@@@..
+.@....
+..@@@.
+U+2500 advance=8 left=0 bottom=3
+@@@@@@@@
+U+2502 advance=8 left=3 bottom=-3
+@
+@
+@
+@
+@
+@
+@
+@
+@
+@
+@
+U+250C advance=8 left=3 bottom=-3
+@@@@@
+@....
+@....
+@....
+@....
+@....
+@....
+U+2588 advance=8 left=0 bottom=-3
+@@@@@@@@
+@@@@@@@@
+@@@@@@@@
+@@@@@@@@
+@@@@@@@@
+@@@@@@@@
+@@@@@@@@
+@@@@@@@@
+@@@@@@@@
+@@@@@@@@
+@@@@@@@@
+U+1F600 advance=9 left=0 bottom=0
+..@@@@..
+.@....@.
+@.@..@.@
+@......@
+@.@@@@.@
+.@....@.
+..@@@@..
+none:ornament advance=6 left=0 bottom=1
+..@..
+.@@@.
+@@@@@
+.@@@.
+..@..

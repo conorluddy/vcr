@@ -12244,16 +12244,29 @@
         "2026-12-28: disputed borders follow the highlighted country's official view by default. Set pov to default for a neutral view, and check this for each brief.",
         "2026-12-28: video frames are captured as JPEG at quality 95 before H.264 encoding; only PNG stills avoid that step. The source shows no alpha output.",
         "2026-12-28: the imagery credit is printed after each render. Sentinel-2 imagery is CC BY 4.0 and must be credited: the satellite basemap uses it above zoom 8, and the sentinel basemap at every zoom.",
-        "2026-12-28: data maps accept country names only, and a state with the flag style gets a plain fill and a warning."
+        "2026-12-28: data maps accept country names only, and a state with the flag style gets a plain fill and a warning.",
+        "2026-12-29: \"United Kingdom\", \"Netherlands\" and \"Cuba\" fill a small dependent territory instead, with exit 0. ISO alpha-3 codes work, also in data maps, which corrects the 2026-12-28 note that data maps accept names only.",
+        "2026-12-29: fills are blended with the ground, so they match neither the colour asked for nor the legend. Countries on both sides of the Pacific are framed the long way round.",
+        "2026-12-29: corrects the 2026-12-28 note on disputed borders: the highlighted country's view applies only when the scene has one country; with several, Natural Earth's default view is used."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "0.1.1",
+            "command": "examples/mapcast-country-clip/run.sh",
+            "result": "30 frames, 640x360, 24 fps, 0 fetches; 0 wrong of 207,934 pixels against world-atlas (1,902 with linear latitude); repeat identical under load; 18 of 18 moving frames right. Known fails: fills 18 to 37 of 255 off the ramp; 3 of 255 names find another country; read as BT.709, fills up to 13 off; Japan with USA framed over 271 degrees.",
+            "example": "examples/mapcast-country-clip",
+            "scope": "Offline paper map, static camera, data fills to MP4, Linux x86_64. Positions and repeat hold; colours, 3 names and Pacific pairs fail. No real imagery, flags, regions, globe or fly."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-28",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-28-discovery.md",
       "summary": "Node CLI that turns a short JSON scene into a map clip: countries traced, filled, flagged or coloured by data, or states traced and filled, over satellite imagery or a parchment map. Camera moves include a push-in, a globe dive and flights between countries. It writes MP4, GIF, PNG or JPEG, --at renders one moment as a still, and mapcast schema prints the scene format.",
       "use_when": [
@@ -12273,8 +12286,8 @@
       ],
       "license": "MIT (code); Natural Earth and Blue Marble public domain; Sentinel-2 imagery CC BY 4.0; fonts OFL-1.1",
       "install": {
-        "macos": "pnpm dlx mapcast (Node 20 or later; FFmpeg for video; downloads Chromium on first run)",
-        "check_command": "pnpm dlx mapcast schema"
+        "macos": "pnpm add mapcast@0.1.1 (Node 20 or later; FFmpeg for video; downloads Chromium by itself if Playwright has none)",
+        "check_command": "node_modules/.bin/mapcast schema"
       },
       "assessment": {
         "date": "2026-12-28",
@@ -12297,7 +12310,11 @@
           "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/src/geo.js",
           "https://registry.npmjs.org/mapcast"
         ]
-      }
+      },
+      "skill": "skills/mapcast/SKILL.md",
+      "examples": [
+        "mapcast-country-clip"
+      ]
     },
     {
       "id": "maplibre-native",
@@ -12686,16 +12703,31 @@
         "3d-asset-processing"
       ],
       "notes": [
-        "2026-12-19: which features the wheel includes (shader generation, texture baking, viewer) and whether baking runs headless on macOS are unverified."
+        "2026-12-19: which features the wheel includes (shader generation, texture baking, viewer) and whether baking runs headless on macOS are unverified.",
+        "2026-12-29: the wheel carries generators for GLSL, ESSL, Vulkan, WGSL, MSL, OSL, MDL and Slang and the baketextures command, but no viewer. On Linux baketextures stops without a display; macOS is still untested. The Linux wheel bundles libXt without its licence file.",
+        "2026-12-29: validate() accepts a misspelt node name and an unknown colour space, and mxvalidate exits 0 on an invalid file. No published ambientCG .mtlx has been read: the network refused the host."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
+      "examples": [
+        "materialx-graph-check"
+      ],
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "1.39.6",
+            "command": "examples/materialx-graph-check/run.sh",
+            "result": "Authored document (10 nodes) reopens equal, second write same bytes. Generated ESSL in Chromium 159.0.8154.112 matches formulas: stripes 1.2e-8, sRGB texture 2.5e-7, 50 cm = 0.5 m. standard_surface and open_pbr_surface link; 8 generators return code; a 1.38 file keeps its value. KNOWN FAIL: rotate2d turns clockwise, its specification says counter-clockwise (error 0.99); validate() rejects 8 of 10 broken documents, missing a misspelt node name and an unknown colour space.",
+            "example": "examples/materialx-graph-check",
+            "scope": "Round trip, validation and ESSL values of small graphs; rotate2d direction and 2 of 10 broken documents fail; no lit look, no OSL/MSL run, no baking; Linux x86_64"
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-13-discovery.md",
       "summary": "Academy Software Foundation standard and reference library for material and look-development graphs in .mtlx documents, with Python bindings on PyPI. It reads, writes and validates the files texture libraries publish next to their maps.",
       "use_when": [
@@ -12728,7 +12760,8 @@
           "https://github.com/AcademySoftwareFoundation/MaterialX",
           "https://pypi.org/pypi/materialx/json"
         ]
-      }
+      },
+      "skill": "skills/materialx/SKILL.md"
     },
     {
       "id": "mathjax",
@@ -14114,16 +14147,29 @@
       ],
       "notes": [
         "2026-12-26: the package's yencode.py contains python3-yenc code under LGPL-2.1-or-later, which the README licence section does not list; meet its terms before redistributing. Code from mkwinfont, dewinfont, OS/2 GPI Font Tools and FONDU has its own notices. Each bitmap font also has its own licence.",
-        "2026-12-26: the README lists BMFont as a written format, but whether pixijs loads that output was not checked."
+        "2026-12-26: the README lists BMFont as a written format, but whether pixijs loads that output was not checked.",
+        "2026-12-29: answers the open question of 2026-12-26: PixiJS 8.23.0 loads monobit's text and XML BMFont and draws it exactly, with nearest filtering. -packed output draws nothing there.",
+        "2026-12-29: silent losses, exit code 0: code page fonts reach BMFont with byte positions as ids unless labelled first; -padding cuts glyph edges; default PSF export empties the Unicode table; BDF export keeps only the last comment line and drops kerning. monobit-banner cannot open BDF or PSF files; it works from .yaff.",
+        "2026-12-29: licences: python-bidi, a required dependency used for text rendering, ships LGPL-3.0 text; the wheel carries the LGPL-2.1-or-later yEnc code without a copy of that licence. monobit has no network code. monobit-convert --version prints v0.54 for 0.55.1."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "0.55.1 (Pillow 13.0.0, Python 3.13; drawn by PixiJS 8.23.0 in Chromium 159.0.8154.112)",
+            "command": "examples/monobit-bitmap-font/run.sh",
+            "result": "Partial: 10 of 16 checks hold. 18 of 18 hand-drawn glyphs survive BDF to BDF (also read by FreeType) and 12 of 12 PSF to HEX, HEX to PSF (-count=0 -raw) and HEX to BDF; BMFont keeps 17 of 17 encoded glyphs. PixiJS draws nine cases with 0 differing pixels, kerning, negative bearing and box drawing included; a wrong pixel and advance are caught. KNOWN FAIL: default PSF export leaves 0 characters in the Unicode table; -padding damages 4 glyphs; an unlabelled code page 437 font loses 6 of 12 ids; 1 of 2 BDF comment lines kept; -image-size 128x128 gives 8x93; monobit-banner cannot open BDF.",
+            "example": "examples/monobit-bitmap-font",
+            "scope": "Linux x86_64: hand-drawn BDF, PSF2, HEX and FNT fonts to BMFont, drawn still at whole-number scale by PixiJS; no real FON files, historic fonts, motion or macOS"
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-21-discovery.md",
       "summary": "Python CLI and package that reads and writes dozens of bitmap font formats (BDF, PSF, Windows FON, Amiga, classic Mac, Unifont HEX, BMFont) and exports PNG glyph sheets. monobit-banner prints a string in a bitmap font as text. It reaches the original fonts of old terminals and consoles.",
       "use_when": [
@@ -14139,9 +14185,9 @@
         "maxrects-packer",
         "canvas-2d"
       ],
-      "license": "MIT; the yEnc module contains LGPL-2.1-or-later code; other third-party parts under their own notices",
+      "license": "MIT; the yEnc module contains LGPL-2.1-or-later code; requires python-bidi (LGPL-3.0); other third-party parts under their own notices",
       "install": {
-        "macos": "uv tool install monobit (Python 3.9 or later)",
+        "macos": "uv tool install monobit==0.55.1 (Python 3.9 or later)",
         "check_command": "monobit-convert --help"
       },
       "assessment": {
@@ -14159,7 +14205,11 @@
           "https://pypi.org/pypi/monobit/json",
           "https://raw.githubusercontent.com/robhagemans/monobit/HEAD/monobit/storage/containerformats/yencode.py"
         ]
-      }
+      },
+      "skill": "skills/monobit/SKILL.md",
+      "examples": [
+        "monobit-bitmap-font"
+      ]
     },
     {
       "id": "montreal-forced-aligner",
@@ -14970,16 +15020,28 @@
         "physics-simulation"
       ],
       "notes": [
-        "2026-12-19: lead said 1.8.0 (2026-11-11); PyPI now has 1.9.0 (2026-12-10) and requires Python 3.11+. CPU speed for cloth or MPM and run-to-run repeatability are unverified; the project targets robotics."
+        "2026-12-19: lead said 1.8.0 (2026-11-11); PyPI now has 1.9.0 (2026-12-10) and requires Python 3.11+. CPU speed for cloth or MPM and run-to-run repeatability are unverified; the project targets robotics.",
+        "2026-12-29: on a CPU, reruns are byte-identical, also when held to one core (Warp's CPU kernels use one thread). Cloth of 625 vertices takes about 0.3 s a frame at 12 substeps and 20 iterations. One MPM test with 8,000 particles took 0.1 to 0.4 s a step; its result was not checked.",
+        "2026-12-29: SolverVBD and ModelBuilder defaults do not suit a 1 m cloth: 10 iterations, 0.1 m particle radius, 0.2 m self-contact margin and stiff bending each gave wrong motion without an error. The 'examples' extra is not needed for baking."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "1.9.0",
+            "command": "examples/newton-cloth-bake/run.sh",
+            "result": "SolverVBD on warp-lang 1.20.1, CPU: free fall 0.66 mm off the stepped formula after 1 s; strip swing 0.54% off a hanging chain's period, no energy gain; catenary within 2.1 mm, 0.08% stretch; 1 m sheet over a 0.3 m sphere stays 9.4 mm off at the closest, edges +1.8%. Second process on one core and 24 vs 60 fps: same bytes. Wrong inputs fail; eight careless settings are accepted silently. About 0.3 s a frame, kernels compile in about a minute.",
+            "example": "examples/newton-cloth-bake",
+            "scope": "SolverVBD cloth: fall, swing, catenary, drape on a fixed sphere, CPU, Python 3.13, Linux x86_64. Not macOS, GPU, self-contact, moving colliders, cables, soft bodies or MPM."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-06-discovery.md",
       "summary": "Python physics engine on NVIDIA Warp that runs several solvers on one scene description: VBD and Style3D cloth and soft bodies, implicit MPM for sand and snow, XPBD, MuJoCo rigid bodies, with OpenUSD import and a recording example. It covers deformable simulation that the catalogued rigid-body and fluid tools do not.",
       "use_when": [
@@ -14988,16 +15050,17 @@
       ],
       "avoid_when": [
         "Rigid bodies only: use rapier or box2d",
-        "Liquids: use splishsplash; custom kernels without solvers: use nvidia-warp"
+        "Liquids: use splishsplash; custom kernels without solvers: use nvidia-warp",
+        "A specific fold has to land in a specific place: folds change with solver settings"
       ],
       "pairs_with": [
         "nvidia-warp",
         "openusd",
         "blender"
       ],
-      "license": "Apache-2.0 (code), CC-BY-4.0 (docs); bundled third-party licences in newton/licenses",
+      "license": "Apache-2.0 (code), CC-BY-4.0 (docs); Warp is Apache-2.0 and its wheel bundles LLVM and NVIDIA CUDA libraries under their own terms",
       "install": {
-        "macos": "uv pip install \"newton[examples]\" (Python 3.11+; macOS runs on CPU)",
+        "macos": "pip install newton==1.9.0 in a venv (Python 3.11+; macOS runs on CPU; add the 'examples' extra only for Newton's own demos)",
         "check_command": "python -c \"import newton; print(newton.__version__)\""
       },
       "assessment": {
@@ -15013,7 +15076,11 @@
           "https://raw.githubusercontent.com/newton-physics/newton/main/README.md",
           "https://pypi.org/pypi/newton/json"
         ]
-      }
+      },
+      "examples": [
+        "newton-cloth-bake"
+      ],
+      "skill": "skills/newton-physics/SKILL.md"
     },
     {
       "id": "node-av",
@@ -19473,13 +19540,14 @@
       "category": "A1. Creative coding and 2D",
       "tier": "candidate",
       "role": "Pure-JS Canvas 2D subset for Node: PNG and JPEG with no native or browser dependency",
-      "summary": "PureImage implements a subset of the HTML Canvas 2D API in plain JavaScript for Node and writes PNG and JPEG. It has no native dependency and loads fonts through opentype.js. The README lists gradients, image fills, non-default blend modes, bold and italic and smooth interpolation as missing. Deferred: skia-canvas covers the same job with a fuller API.",
+      "summary": "PureImage implements most of the HTML Canvas 2D API in plain JavaScript for Node and writes PNG and JPEG, with no native dependency; text goes through opentype.js. Fills, strokes, gradients, patterns and all blend modes work. Dashes are missing; shadows, filters and bold are ignored without an error; edges are softened sideways only. skia-canvas is faster and fuller where a native binary can be installed.",
       "use_when": [
-        "Simple flat-colour Canvas 2D stills in Node where no native binary may be installed at all"
+        "Simple Canvas 2D stills or short frame sequences in Node where neither a native binary nor a browser may be installed"
       ],
       "avoid_when": [
-        "Gradients, blend modes, SVG output or rich scenes: skia-canvas or canvaskit-skia",
-        "Browser-faithful Canvas output: canvas-2d with playwright"
+        "Shadows, filters, dashes, kerned text, smooth image scaling or slow vertical moves: skia-canvas or canvaskit-skia",
+        "Browser-faithful Canvas output: canvas-2d with playwright",
+        "Long or HD sequences, where speed matters: skia-canvas"
       ],
       "pairs_with": [
         "skia-canvas",
@@ -19493,11 +19561,16 @@
       ],
       "license": "MIT",
       "install": {
-        "macos": "pnpm add pureimage"
+        "macos": "pnpm add pureimage@0.5.0",
+        "check_command": "node -p \"require('pureimage/package.json').version\""
       },
-      "examples": [],
+      "examples": [
+        "pureimage-node-frames"
+      ],
       "notes": [
-        "2026-11-27: the lead said 0.4.20; npm latest is 0.5.0 (modified 2026-11-24). Revisit if a no-native-binary Node route becomes a requirement or the missing features land."
+        "2026-11-27: the lead said 0.4.20; npm latest is 0.5.0 (modified 2026-11-24). Revisit if a no-native-binary Node route becomes a requirement or the missing features land.",
+        "2026-12-29: corrects the card and the package README: 0.5.0 does have gradient fills, image fills (patterns) and all 26 composite operations, within 3 levels of Chromium. The README's list of missing features is out of date.",
+        "2026-12-29: silent failures found by the fixture: a new bitmap is opaque black; shadow, filter, fontKerning, bold and italic are ignored; no vertical antialiasing; fillText replaces the current path; pt sizes are treated as px; JPEG quality is 0 to 100. opentype.js 1.3.4 rejects WOFF2."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -19512,15 +19585,26 @@
           "https://www.npmjs.com/package/pureimage"
         ]
       },
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "0.5.0",
+            "command": "examples/pureimage-node-frames/run.sh",
+            "result": "Against Chromium 159.0.8154.112 on Node 22.24.0: 34 of 51 features agree (13 within 3 levels, 21 within one pixel at edges), 4 near, 12 wrong, 1 throws (setLineDash); 26 of 26 composite operations within 3. Disc and ring areas match formulas; a row covered 0.75 is drawn 255 (exact 191); 11 tenth-pixel steps give 11 pictures sideways, 2 vertically. 24 frames byte-equal across two processes in different orders. Shadow, filter, kerning, bold and italic ignored silently.",
+            "example": "examples/pureimage-node-frames",
+            "scope": "Canvas 2D subset with Inter 400 against one Chromium, Linux x86_64. Fails dashes, shadow, filter, kerning, bold, smooth image scaling and vertical antialiasing. Not macOS or complex scripts."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": null,
-      "source": "prospects/inbox/2026-11-18-discovery.md"
+      "checked_at": "2026-12-29",
+      "source": "prospects/inbox/2026-11-18-discovery.md",
+      "skill": "skills/pureimage/SKILL.md"
     },
     {
       "id": "pyav",
@@ -24741,33 +24825,49 @@
         "text-rendering"
       ],
       "notes": [
-        "2026-12-19: capability vocabulary has no text-analysis value; text-rendering is the nearest fit and is not accurate. Whether textstat exposes __version__ is unverified."
+        "2026-12-19: capability vocabulary has no text-analysis value; text-rendering is the nearest fit and is not accurate. Whether textstat exposes __version__ is unverified.",
+        "2026-12-29: __version__ exists and is the tuple (0, 7, 13), not a string.",
+        "2026-12-29: English syllable scores need the CMU dictionary, which textstat downloads unpinned through nltk on first use. nltk 3.10.4 refuses that behind a proxy, and the call then raises LookupError. Supply the unpacked file and set NLTK_DATA.",
+        "2026-12-29: reading_time (14.69 ms per character) implied 801 to 1055 words a minute, so it is not usable for on-screen holds or narration. The card had recommended it.",
+        "2026-12-29: sentences of one or two words are left out of the sentence count, and lines without a full stop merge. coleman_liau_index uses 0.058 where the published formula has 0.0588.",
+        "2026-12-29: pyphen is GPL-2.0+, LGPL-2.1+ or MPL-1.1, and its dictionaries have their own terms. The textstat wheel also installs a top-level package named tests."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "0.7.13",
+            "command": "examples/textstat-script-readability/run.sh",
+            "result": "Two plain scripts: sentences, words, syllables, letters equal hand counts (5/47/55/176 and 5/60/100/297); Flesch, Flesch-Kincaid and SMOG equal the published formulas. Known fails: Coleman-Liau 2.77 against 3.07 and 10.44 against 10.84; narration script 6 sentences against 9 and 49 syllables against 57; reading_time implies 1055 and 801 words a minute. Counting lines as sentences gives the hand grade 1.03, textstat alone 2.62. Identical in two processes, no network.",
+            "example": "examples/textstat-script-readability",
+            "scope": "English counts and four scores on four short scripts, offline, Python 3.13, Linux x86_64. Three checks fail. Not macOS, other languages, long texts, word-list scores or comprehension."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-06-discovery.md",
-      "summary": "Python library that computes readability statistics (Flesch reading ease, grade levels, syllables, reading time) with set_lang for several languages. It gives a measured reading-level figure for narration scripts and on-screen text, which caption-checker does not.",
+      "summary": "Python library that computes readability statistics (Flesch reading ease, grade levels, syllable and word counts) with set_lang for several languages. It gives a reading-level figure for English narration scripts and on-screen text, which caption-checker does not; the figure is not evidence of comprehension.",
       "use_when": [
-        "Measure the reading level of a narration script or on-screen copy against a target",
-        "Estimate reading time for a block of on-screen text"
+        "Measure the reading level of an English narration script or on-screen copy against a target",
+        "Compare drafts of the same script, written one sentence per line"
       ],
       "avoid_when": [
         "Cue timing and line length: use caption-checker",
-        "Short captions: formulas tuned for prose are unreliable there"
+        "Short captions: formulas tuned for prose are unreliable there",
+        "Estimating reading or narration time: its reading_time is several times too fast"
       ],
       "pairs_with": [
         "caption-checker",
         "pseudo-localization"
       ],
-      "license": "MIT (GitHub, PyPI)",
+      "license": "MIT (code; pyphen is GPL-2.0+/LGPL-2.1+/MPL-1.1, tqdm is MPL-2.0 and MIT)",
       "install": {
-        "macos": "uv pip install textstat",
+        "macos": "uv pip install textstat==0.7.13 (English syllables also need the CMU dictionary; see the guide)",
         "check_command": "python -c \"import textstat; print(textstat.__version__)\""
       },
       "assessment": {
@@ -24783,7 +24883,11 @@
           "https://raw.githubusercontent.com/textstat/textstat/main/README.md",
           "https://pypi.org/pypi/textstat/json"
         ]
-      }
+      },
+      "skill": "skills/textstat/SKILL.md",
+      "examples": [
+        "textstat-script-readability"
+      ]
     },
     {
       "id": "theatre-js",

@@ -10,16 +10,31 @@
     "3d-asset-processing"
   ],
   "notes": [
-    "2026-12-19: which features the wheel includes (shader generation, texture baking, viewer) and whether baking runs headless on macOS are unverified."
+    "2026-12-19: which features the wheel includes (shader generation, texture baking, viewer) and whether baking runs headless on macOS are unverified.",
+    "2026-12-29: the wheel carries generators for GLSL, ESSL, Vulkan, WGSL, MSL, OSL, MDL and Slang and the baketextures command, but no viewer. On Linux baketextures stops without a display; macOS is still untested. The Linux wheel bundles libXt without its licence file.",
+    "2026-12-29: validate() accepts a misspelt node name and an unknown colour space, and mxvalidate exits 0 on an invalid file. No published ambientCG .mtlx has been read: the network refused the host."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
+  "examples": [
+    "materialx-graph-check"
+  ],
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "1.39.6",
+        "command": "examples/materialx-graph-check/run.sh",
+        "result": "Authored document (10 nodes) reopens equal, second write same bytes. Generated ESSL in Chromium 159.0.8154.112 matches formulas: stripes 1.2e-8, sRGB texture 2.5e-7, 50 cm = 0.5 m. standard_surface and open_pbr_surface link; 8 generators return code; a 1.38 file keeps its value. KNOWN FAIL: rotate2d turns clockwise, its specification says counter-clockwise (error 0.99); validate() rejects 8 of 10 broken documents, missing a misspelt node name and an unknown colour space.",
+        "example": "examples/materialx-graph-check",
+        "scope": "Round trip, validation and ESSL values of small graphs; rotate2d direction and 2 of 10 broken documents fail; no lit look, no OSL/MSL run, no baking; Linux x86_64"
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-13-discovery.md",
   "summary": "Academy Software Foundation standard and reference library for material and look-development graphs in .mtlx documents, with Python bindings on PyPI. It reads, writes and validates the files texture libraries publish next to their maps.",
   "use_when": [
@@ -52,5 +67,6 @@
       "https://github.com/AcademySoftwareFoundation/MaterialX",
       "https://pypi.org/pypi/materialx/json"
     ]
-  }
+  },
+  "skill": "skills/materialx/SKILL.md"
 }

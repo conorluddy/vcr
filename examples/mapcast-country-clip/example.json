@@ -1,0 +1,8 @@
+{
+  "id": "mapcast-country-clip",
+  "title": "Country map clip from a JSON scene with mapcast",
+  "summary": "mapcast turns a JSON scene into a repeatable map clip offline, with countries where world-atlas puts them. Fill colours, the names United Kingdom, Netherlands and Cuba, and Pacific pairs go wrong without an error.",
+  "status": "not-validated",
+  "tools": ["mapcast"],
+  "run": "./run.sh"
+}

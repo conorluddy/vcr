@@ -1,0 +1,11 @@
+{
+  "id": "materialx-graph-check",
+  "title": "MaterialX documents authored, validated and run as ESSL against formulas",
+  "summary": "materialx 1.39.6 writes and reopens a material, checks 10 broken documents, and its generated ESSL runs in Chromium against numpy formulas. rotate2d direction and two kinds of typo fail.",
+  "status": "not-validated",
+  "tools": [
+    "materialx"
+  ],
+  "run": "./run.sh",
+  "report": "examples/materialx-graph-check/README.md"
+}

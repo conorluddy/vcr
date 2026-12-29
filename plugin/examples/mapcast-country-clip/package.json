@@ -1,0 +1,16 @@
+{
+  "name": "vcr-example-mapcast-country-clip",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "mapcast": "0.1.1",
+    "world-atlas": "2.0.2"
+  },
+  "devDependencies": {
+    "@vcr/capture": "workspace:*",
+    "ajv": "8.20.0",
+    "playwright": "1.64.1",
+    "sharp": "0.35.5",
+    "tsx": "4.23.15"
+  }
+}
