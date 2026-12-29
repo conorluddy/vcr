@@ -276,6 +276,12 @@ importers:
         specifier: 0.4.0
         version: 0.4.0
 
+  examples/coacd-convex-parts:
+    dependencies:
+      '@dimforge/rapier3d-compat':
+        specifier: 0.21.0
+        version: 0.21.0
+
   examples/cobe-seeked-globe:
     dependencies:
       '@fontsource/inter':
@@ -1359,6 +1365,25 @@ importers:
       plinkfx:
         specifier: 0.3.0
         version: 0.3.0
+
+  examples/ply2d-sprite-turntable:
+    dependencies:
+      ply2d:
+        specifier: 0.1.1
+        version: 0.1.1(react@19.3.1)
+    devDependencies:
+      '@vcr/capture':
+        specifier: workspace:*
+        version: link:../../packages/capture
+      playwright:
+        specifier: 1.64.1
+        version: 1.64.1
+      sharp:
+        specifier: 0.35.5
+        version: 0.35.5(@types/node@26.6.5)
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
 
   examples/postprocessing-capture:
     dependencies:
@@ -11281,6 +11306,16 @@ packages:
     resolution: {integrity: sha512-SOtJ54SfJG6ptpdnNCOuh5uLWTK/jeZ/GNUumIo2hnfIqI82Bs9lowJNv+GrVWMgJrtnvtvNMp+3j9w+iggIZA==}
     engines: {node: '>=18'}
     hasBin: true
+
+  ply2d@0.1.1:
+    resolution: {integrity: sha512-l1GuNyV0U4Ga7COSbsxUA/xeJv9QS7Y44ilOc4PD8KPyMWjvJ0y+/Q22qAQVWriPlKqwewu41gbvJQ9XIF3ESA==}
+    engines: {node: '>=20'}
+    hasBin: true
+    peerDependencies:
+      react: '>=18 <20'
+    peerDependenciesMeta:
+      react:
+        optional: true
 
   pmtiles@4.5.0:
     resolution: {integrity: sha512-CBeD4SoUluFziGdy/8k7FOjQxQy486n+929W/tWophauvMICpkZ26vGBWhDt/6b1FZQWNaf4jFdT/5+q0Wii5w==}
@@ -23683,6 +23718,10 @@ snapshots:
       playwright-core: 1.65.1
 
   plinkfx@0.3.0: {}
+
+  ply2d@0.1.1(react@19.3.1):
+    optionalDependencies:
+      react: 19.3.1
 
   pmtiles@4.5.0:
     dependencies:

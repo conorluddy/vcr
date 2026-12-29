@@ -1,0 +1,8 @@
+proper-pixel-art==2.0.0
+av==19.1.0
+numpy==2.6.0
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+PyYAML==6.0.5
+scipy==1.18.1
+tqdm==4.70.2

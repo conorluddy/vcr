@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ply2d model turning on the requested time</title>
+<link rel="stylesheet" href="./node_modules/ply2d/style.css">
+<style>html, body { margin: 0; background: #dfe6ee; } canvas { margin: 40px auto; }</style>
+<canvas id="stack"></canvas>
+<script type="importmap">{ "imports": { "ply2d": "./node_modules/ply2d/dist/index.js", "ply2d/importers": "./node_modules/ply2d/dist/importers/index.js" } }</script>
+<script type="module">
+  import { createSpriteStack } from "ply2d";
+  import { loadVolume } from "ply2d/importers";
+  import { flipDepth } from "./flip-depth.js";
+  import { voxBytes } from "./model.js";
+
+  // Load first, publish the scene last: a seek before the model is there draws an empty canvas without an error.
+  const volume = flipDepth(await loadVolume(voxBytes()));
+  const stack = createSpriteStack(document.getElementById("stack"), { volume, scale: 8, yaw: 0 });
+  window.__scene = {
+    duration: 2,
+    seek(t) { stack.setPose({ yaw: (t / 2) * Math.PI * 2 }); }, // setPose draws before it returns
+  };
+</script>

@@ -1,0 +1,9 @@
+{
+  "id": "ply2d-sprite-turntable",
+  "title": "Voxel model turning as stacked-slice pixel art",
+  "summary": "ply2d turns a lettered voxel block on seek time: any frame order matches and every view agrees with a projection of the model's own grid once depth is flipped; mirrored imports, wrong GLB colours and a broken turntable sheet are recorded.",
+  "status": "not-validated",
+  "tools": ["ply2d"],
+  "run": "./run.sh",
+  "capture": { "scene": "scene.html", "width": 480, "height": 480, "fps": 30 }
+}

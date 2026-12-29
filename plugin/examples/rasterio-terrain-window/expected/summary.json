@@ -1,0 +1,219 @@
+{
+  "rasterio": "1.5.2",
+  "checks": {
+    "bands": true,
+    "windows": true,
+    "placement": true,
+    "nodata": true,
+    "decimated": true,
+    "reproject": true,
+    "coordinates": true,
+    "shapeMask": true,
+    "write": true,
+    "overviews": true,
+    "repeat": true,
+    "still": true,
+    "workarounds": true
+  },
+  "failed": [],
+  "controlsCaught": {
+    "changedSample": true,
+    "movedByHalfACell": true,
+    "upsideDown": true
+  },
+  "observed": {
+    "bandFiles": 11,
+    "nodataCells": 697,
+    "decimated": {
+      "average": true,
+      "averageSkipsNodata": true,
+      "bilinear": true
+    },
+    "reproject": {
+      "twoWitnessesAgree": true,
+      "defaultWithinTolerance": true,
+      "exactWithinThousandth": true,
+      "nearestPicksTheSameCell": true,
+      "bilinearCurve": true
+    },
+    "shapeMask": {
+      "centreRule": true,
+      "touchedRule": true,
+      "crop": true,
+      "cellsByCentre": 1479,
+      "cellsTouched": 1617,
+      "touchedDiffers": 0
+    },
+    "write": {
+      "uint8": true,
+      "int16": true,
+      "int32": true,
+      "float32": true,
+      "float64": true
+    },
+    "repeat": {
+      "secondOfflineProcessSame": true,
+      "fourThreadsSame": true
+    },
+    "peaksInPlace": 5
+  },
+  "position of 9 W, 53 N by environment": {
+    "clean": "500000 5872271",
+    "PROJ_DATA to a folder without proj.db": "CRSError",
+    "PROJ_DATA to another install's data": "501000 5872271",
+    "PROJ_LIB to another install's data": "501000 5872271",
+    "PROJ_DATA to the wheel's own data": "500000 5872271",
+    "GDAL_DATA to an empty folder": "500000 5872271"
+  },
+  "traps": {
+    "nodata-int16: cells equal to src.nodata in a plain read": 697,
+    "nodata-nan: cells equal to src.nodata in a plain read": 0,
+    "nodata-fraction: cells equal to src.nodata in a plain read": 697,
+    "mask: value outside the shape when the file declares no nodata": 0,
+    "mask: shape in UTM metres on a degree raster": {
+      "value": 0,
+      "warnings": [
+        "UserWarning"
+      ]
+    },
+    "mask: the same with crop=True": {
+      "error": "ValueError",
+      "message": "Input shapes do not overlap raster."
+    },
+    "features.rasterize: the same, cells burnt": {
+      "value": 0,
+      "warnings": []
+    },
+    "write: floats 1.7, -1.7 into int16": {
+      "value": [
+        1,
+        -1
+      ],
+      "warnings": []
+    },
+    "write: int32 40000, 70000 into int16": {
+      "value": [
+        -25536,
+        4464
+      ],
+      "warnings": []
+    },
+    "write: nodata -9999 on uint8": {
+      "error": "ValueError",
+      "message": "Given nodata value, -9999.0, is beyond the valid range of its data type, uint8."
+    },
+    "write: nodata 0.5 on int16": {
+      "value": [
+        1
+      ],
+      "warnings": []
+    },
+    "write: a 99x63 array into a 63x99 file": {
+      "value": {
+        "distinctValuesOf6237": 3969,
+        "lastCell": 7497
+      },
+      "warnings": []
+    },
+    "write: a 10x10 array into a 63x99 file": {
+      "value": {
+        "distinctValuesOf6237": 100,
+        "lastCell": -3191
+      },
+      "warnings": []
+    },
+    "write: nodata read back for 0.5 on int16": {
+      "value": 0.5,
+      "warnings": []
+    },
+    "window past the edge: shape of a 20x20 read": [
+      8,
+      9
+    ],
+    "window past the edge, boundless: shape and fill with no nodata": [
+      20,
+      20,
+      0
+    ],
+    "window past the edge, boundless: inside cells kept": true,
+    "window at column -5: shape": {
+      "value": [
+        10,
+        5
+      ],
+      "warnings": []
+    },
+    "window as (0, 200) column slice of 99: shape": {
+      "value": [
+        10,
+        99
+      ],
+      "warnings": []
+    },
+    "read(0)": {
+      "error": "IndexError",
+      "message": "band index 0 out of range (not in (1,))"
+    },
+    "index(lat, lon) swapped": {
+      "value": [
+        1246,
+        1272
+      ],
+      "warnings": []
+    },
+    "sample((lat, lon)) swapped": {
+      "value": 0,
+      "warnings": []
+    },
+    "sample outside with masked=True hidden": {
+      "value": true,
+      "warnings": []
+    },
+    "read(1) - 20000 on int16: right, then what numpy gives": [
+      -45000,
+      20536
+    ],
+    "no CRS: src.crs": "None",
+    "no CRS: reproject to UTM, first cell at -9, 53 'metres'": {
+      "value": -8.975,
+      "warnings": []
+    },
+    "no CRS: reproject from an array": {
+      "error": "CRSError",
+      "message": "Missing src_crs."
+    },
+    "no CRS or transform given when writing": {
+      "value": [
+        "None",
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "warnings": [
+        "NotGeoreferencedWarning"
+      ]
+    },
+    "reproject arrays, src_nodata forgotten: blended cells, value outside the source": [
+      160,
+      0.0
+    ],
+    "reproject arrays, src_nodata given: blended cells, value outside the source": [
+      0,
+      -9999.0
+    ],
+    "decimated read, default kernel: cells equal to the middle cell of each 3x3 block, of 693": 693,
+    "nodata not declared, average: block means dragged below every real height": 76,
+    "nodata not declared, average: blocks touching the hole": 92,
+    "half-size nearest read of a file with averaged overviews: cells equal to the overview, cells equal to any base cell": [
+      1536,
+      0
+    ],
+    "window from uneven bounds, loose: cells between window_transform and the data": 0.6,
+    "window from uneven bounds, whole: cells between window_transform and the data": 0.0
+  }
+}

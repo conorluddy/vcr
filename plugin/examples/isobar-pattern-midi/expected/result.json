@@ -1,0 +1,185 @@
+ *** Exception in Timeline thread: data byte must be in range 0..127
+ *** Exception in Timeline thread: channel must be in range 0..15
+ *** Exception in Timeline thread: 'MidiFileOutputDevice' object has no attribute 'pitch_bend'
+{
+ "isobar": "0.2.1",
+ "mido": "1.3.3",
+ "checks": {
+  "notes_match_hand_list": true,
+  "mido_agrees_with_byte_reader": true,
+  "no_hanging_or_stray_notes": true,
+  "length_is_192_frames_at_90_bpm": true,
+  "file_states_the_tempo": false,
+  "tempo_added_by_hand_gives_8_s": true,
+  "separate_tracks_merge": true,
+  "euclid_published": true,
+  "euclid_maximally_even": true,
+  "offline": true,
+  "same_seed_same_bytes": true,
+  "other_seed_differs": true,
+  "long_piece_within_one_tick": true,
+  "wrong_input_is_caught": true
+ },
+ "known_fail": [
+  "file_states_the_tempo"
+ ],
+ "facts": {
+  "plain_file": {
+   "type": 1,
+   "tracks": 1,
+   "notes": 45,
+   "end_tick": 5760,
+   "tempo_events": [],
+   "plays_for_frames": 144.0
+  },
+  "with_tempo_file": {
+   "tempo_events": [
+    [
+     0,
+     666667
+    ]
+   ],
+   "plays_for_frames": 192.0
+  },
+  "euclid_pairs_checked": 136,
+  "traps": {
+   "degree_0_in_C_with_no_octave": [
+    [
+     0,
+     480,
+     0,
+     64
+    ]
+   ],
+   "degree_0_in_C_octave_5": [
+    [
+     0,
+     480,
+     60,
+     64
+    ]
+   ],
+   "note_name_C4": 60,
+   "amplitude_0.8_for_two_notes": [],
+   "amplitude_200": "ValueError: data byte must be in range 0..127",
+   "channel_16": "ValueError: channel must be in range 0..15",
+   "plain_list_of_three_notes": [
+    [
+     0,
+     480,
+     60,
+     64
+    ],
+    [
+     0,
+     480,
+     64,
+     64
+    ],
+    [
+     0,
+     480,
+     67,
+     64
+    ]
+   ],
+   "two_velocities_for_three_notes": [
+    [
+     0,
+     480,
+     60,
+     10
+    ],
+    [
+     480,
+     960,
+     62,
+     20
+    ]
+   ],
+   "program_change_events_in_file": 0,
+   "control_change_events_in_file": 0,
+   "pitchbend": "AttributeError: 'MidiFileOutputDevice' object has no attribute 'pitch_bend'",
+   "same_pitch_gate_1.5": [
+    [
+     0,
+     720,
+     60,
+     64
+    ],
+    [
+     480,
+     1200,
+     60,
+     64
+    ]
+   ],
+   "PWhite_ints_0_to_4": {
+    "asked_for": 2000,
+    "got": 2001,
+    "values": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "random_seed_repeats_PWhite": false,
+   "isobar_random_seed_repeats_PWhite": false,
+   "endless_pattern": {
+    "still_running_after_1.5_s": true,
+    "note_offs_added_by_stop": null
+   },
+   "finite_pattern_without_stop_when_done": {
+    "still_running_after_1.5_s": true,
+    "note_offs_added_by_stop": 2048
+   },
+   "timeline_without_output_device": "ModuleNotFoundError: No module named 'rtmidi'",
+   "repeated_note_timing": {
+    "700_septuplets_gate_1": {
+     "notes": 700,
+     "max_onset_error_ticks": 0.86,
+     "first_onset_off_grid": null,
+     "notes_cut_by_late_off": 499,
+     "end_error_ticks": 1.0
+    },
+    "700_septuplets_gate_0.95": {
+     "notes": 700,
+     "max_onset_error_ticks": 0.86,
+     "first_onset_off_grid": null,
+     "notes_cut_by_late_off": 0,
+     "end_error_ticks": 0.0
+    },
+    "300_triplets_gate_1": {
+     "notes": 300,
+     "max_onset_error_ticks": 0.0,
+     "first_onset_off_grid": null,
+     "notes_cut_by_late_off": 0,
+     "end_error_ticks": 0.0
+    },
+    "3000_triplets_gate_1": {
+     "notes": 3000,
+     "max_onset_error_ticks": 1.0,
+     "first_onset_off_grid": 2513,
+     "notes_cut_by_late_off": 163,
+     "end_error_ticks": 1.0
+    },
+    "3000_triplets_gate_0.95": {
+     "notes": 3000,
+     "max_onset_error_ticks": 1.0,
+     "first_onset_off_grid": 2513,
+     "notes_cut_by_late_off": 0,
+     "end_error_ticks": 0.0
+    }
+   }
+  },
+  "hand_list_notes_missing_when_wrong": {
+   "scale_major": 7,
+   "octave_up": 9,
+   "gate_0.6": 21,
+   "kick_3_of_8": 6,
+   "channel_one_based": 15,
+   "velocity_plus_one": 9
+  }
+ }
+}

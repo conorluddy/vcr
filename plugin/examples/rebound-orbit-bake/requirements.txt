@@ -1,0 +1,6 @@
+# Installed into output/venv by run.sh. rebound is the tool under test and has no dependencies.
+# numpy and scipy are the independent references; pillow writes and reads the frames.
+rebound==5.2.5
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0
