@@ -11,16 +11,29 @@
     "3d-rendering"
   ],
   "notes": [
-    "2026-12-19: ion token and terms, and the per-frame wait on tilesLoaded with shouldAnimate=false, are from the lead and unverified. Data and imagery sources carry their own licences."
+    "2026-12-19: ion token and terms, and the per-frame wait on tilesLoaded with shouldAnimate=false, are from the lead and unverified. Data and imagery sources carry their own licences.",
+    "2026-12-28: Corrects the 2026-12-19 note: with baseLayer: false and an own imagery provider no ion token is needed and only loopback was contacted. The default widget asks api.cesium.com for ion imagery with a bundled token marked for deletion on 2027-02-01. Ion's terms were not readable from the test machine.",
+    "2026-12-28: shouldAnimate: false alone is not enough. globe.tilesLoaded still describes the old view until a render has run, so render first and repeat until tiles and entities are ready. Plain vcr capture does not wait.",
+    "2026-12-28: setView with heading, pitch and roll tilts high cameras (0.06 degrees at 6,000 km over 20 N, up to 1.57 px at 960x540); the example's placeCamera avoids it. flyTo runs on the wall clock; sampled positions are joined by straight lines through the earth."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-28",
+        "hostname": "vm",
+        "version": "cesium 1.148.1; Chromium 159.0.8154.112; Playwright 1.64.1",
+        "command": "examples/cesium-globe-flythrough/run.sh",
+        "result": "partial: 16 distinct 960x540 frames, shuffled and second browser identical; 19 of 19 places (max 0.15 px), 9 of 9 cities and 13 of 13 aircraft positions within 1 px of separate WGS84 maths; 0 of 55 hidden places show; route within 1.25 px of the geodesic; 0 of 10,234 land pixels wrong; only 127.0.0.1 contacted. KNOWN FAIL: camera set with plain setView, places up to 1.57 px off.",
+        "example": "examples/cesium-globe-flythrough",
+        "scope": "Offline seeked globe, software WebGL, Linux x86_64. Fails with plain setView at height; passes with a corrected camera. Not terrain, 3D Tiles, ion, GPU, macOS or full frame rate."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-28",
   "source": "prospects/inbox/2026-12-06-discovery.md",
   "summary": "WebGL globe and map engine with ellipsoid geodesy, terrain, 3D Tiles, time-dynamic CZML entities and a scene clock whose time can be set per frame. It suits flight paths and geographic fly-throughs that three-globe and deck-gl do not model.",
   "use_when": [
@@ -54,5 +67,9 @@
       "https://raw.githubusercontent.com/CesiumGS/cesium/main/README.md",
       "https://registry.npmjs.org/cesium"
     ]
-  }
+  },
+  "skill": "skills/cesiumjs/SKILL.md",
+  "examples": [
+    "cesium-globe-flythrough"
+  ]
 }
