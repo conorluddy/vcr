@@ -1,0 +1,75 @@
+{
+  "id": "gamedevs-vfx",
+  "name": "00GameDevs VFX Library",
+  "category": "A3. 3D rendering, shaders and effects",
+  "tier": "candidate",
+  "role": "Ready-made procedural 3D effects for Three.js scenes",
+  "official_url": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "effects",
+    "3d-rendering",
+    "shaders"
+  ],
+  "notes": [
+    "2026-12-29: the README lists seek() for effects in general, but only 30 of the 107 type files declare it. For the others, reset and step update(dt) at a fixed rate from zero.",
+    "2026-12-29: two effects, billowing-airburst and the electric magic arrow, start from a random seed. Read fx.variationSeed and pass reset({ variationSeed }) to repeat one. The lead had not found this.",
+    "2026-12-29: accurate seeking and repeatable frames are the project's own statements and were not checked here.",
+    "2026-12-29: not on npm, and the project is about two months old. The main branch reorganised its files after the v1.0.0 tag while package.json still says 1.0.0. Pin commit c3aaa68745cd, which is what this assessment read, not the tag.",
+    "2026-12-29: some effects must be drawn with fx.render(renderer, scene, camera) in place of renderer.render, which affects how they combine with other passes.",
+    "2026-12-29: the project's website, brand and images are outside the MIT licence (NOTICE.md)."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-29",
+  "source": "prospects/inbox/2026-12-29-discovery.md",
+  "summary": "107 finished 3D effects for Three.js, such as fire, smoke, beams, explosions and fireworks, written as code with no texture or model files. Each is a function that returns a group and advances only through update(dt), so the scene keeps its own clock. A small command lists effects or copies one into a project. The look is stylised fantasy game art. It saves building an effect from emitters.",
+  "use_when": [
+    "A Three.js scene needs a finished explosion, beam or smoke column in a stylised game look",
+    "Over three-quarks when a ready effect is close enough and no emitter design is wanted",
+    "The effect must live as editable code in the project, with no texture files"
+  ],
+  "avoid_when": [
+    "A custom particle look built from emitters: three-quarks",
+    "Bloom, grain or other full-frame effects: postprocessing",
+    "Realistic smoke or fluid: blender",
+    "2D scenes: pixijs"
+  ],
+  "pairs_with": [
+    "three-js",
+    "react-three-fiber",
+    "playwright"
+  ],
+  "license": "MIT (code); project website, brand and images excluded",
+  "install": {
+    "macos": "pnpm add github:00vchannel/00GameDevs-VFX-Library#c3aaa68745cd712c7aee22b79733e6100cc2407a three@^0.186",
+    "check_command": "pnpm ls 00gamedevs-vfx"
+  },
+  "assessment": {
+    "date": "2026-12-29",
+    "assessed_by": "triage-routine",
+    "version_seen": "1.0.0 in package.json at commit c3aaa68745cd (2026-12-26)",
+    "last_release": "2026-12-21 (v1.0.0 tag)",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, 1.0.0. No catalogued tool supplies finished Three.js effects; three-quarks needs each one designed. Only some effects declare seek, so test fixed-step replay and repeatability first.",
+    "sources": [
+      "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/README.md",
+      "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/LICENSE",
+      "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/NOTICE.md",
+      "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/package.json",
+      "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/docs/INTEGRATION.md",
+      "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/runtime/legacy.js",
+      "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/effects/explosions/billowing-airburst.js",
+      "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/types/effects/billowing-airburst.d.ts",
+      "https://raw.githubusercontent.com/00vchannel/00GameDevs-VFX-Library/c3aaa68745cd712c7aee22b79733e6100cc2407a/types/effects/meteor-strike.d.ts",
+      "https://github.com/00vchannel/00GameDevs-VFX-Library/tree/c3aaa68745cd712c7aee22b79733e6100cc2407a/types/effects",
+      "https://github.com/00vchannel/00GameDevs-VFX-Library/tree/v1.0.0"
+    ]
+  }
+}

@@ -15,7 +15,8 @@ One lead is in the maps gap area (overturemaps), two are effects libraries that 
 ## Leads
 
 ### overturemaps (`overturemaps`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 2.2.0. Fetches buildings, roads, places or boundaries for one area as GeoJSON, which the catalogued map renderers need as input. Data releases stay public for 60 days at most, so the file must be kept.
 - URL: https://github.com/OvertureMaps/overturemaps-py (data docs: https://docs.overturemaps.org)
 - Role: the Overture Maps Foundation's own command for downloading open map data (buildings, roads, places, boundaries) for one area. `overturemaps download --bbox=<west,south,east,north> -f geojson --type=building -o boston.geojson` writes a file, and `--within <division id>` clips to a town or region boundary.
 - Category: A11. Maps and geodata
@@ -30,7 +31,8 @@ One lead is in the maps gap area (overturemaps), two are effects libraries that 
 - Found via: Homebrew formula list and GitHub topic `overture-maps`
 
 ### iccDEV (`iccdev`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  BSD-3-Clause, 2.4.2.6. Checks profiles against the ICC specification and embeds them in stills; no catalogued card covers that check. Its `.cube` output is unusable in this release: the source writes the table in the wrong order.
 - URL: https://github.com/InternationalColorConsortium/iccDEV
 - Role: the International Color Consortium's own command-line tools for ICC colour profiles. They validate a profile (`iccDumpProfile -v`), read or replace the profile embedded in a PNG or JPEG (`iccPngDump`, `iccJpegDump`), apply profiles to TIFF images, and turn a chain of profiles into a `.cube` LUT (`iccApplyToLink`).
 - Category: A6. Image processing and colour
@@ -45,7 +47,8 @@ One lead is in the maps gap area (overturemaps), two are effects libraries that 
 - Found via: GitHub topics `colorimetry` and `icc`
 
 ### 00GameDevs VFX Library (`gamedevs-vfx`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 1.0.0. 107 finished Three.js effects driven by `update(dt)`; `three-quarks` needs each effect designed. Only 30 declare `seek`, so fixed-step replay needs testing first.
 - URL: https://github.com/00vchannel/00GameDevs-VFX-Library (gallery: https://00gamedevs.com/en/)
 - Role: 107 ready-made 3D effects for Three.js (fire, smoke, explosions, beams, fireworks, vortices), written as code with no texture or model files. A small command copies one effect into a project.
 - Category: A3. 3D rendering, shaders and effects
@@ -60,7 +63,8 @@ One lead is in the maps gap area (overturemaps), two are effects libraries that 
 - Found via: GitHub topic `particles`
 
 ### NixieFX (`nixiefx`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 0.1.26, 55 stars. Seeded and seekable, but its peer range stops below three 0.186, which VCR uses, and effects are tuned by eye in a web editor. `three-quarks` covers Three.js. Revisit when its peer range accepts three 0.186.
 - URL: https://github.com/azakhary/nixie-fx (site: https://nixiefx.com)
 - Role: a particle-effect runtime with one simulation and two renderers, PixiJS and Three.js. `createEffect(effect, { seed: 42 })` starts an effect, and effect instances have a `seek(timeSeconds)` method.
 - Category: A3. 3D rendering, shaders and effects
@@ -75,7 +79,8 @@ One lead is in the maps gap area (overturemaps), two are effects libraries that 
 - Found via: GitHub topic `particles`
 
 ### JSCAD (`jscad`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, modeling 2.13.0. `occt-wasm` and `manifold` already build solids in Node and `openscad` has a parametric CLI. No glTF writer among its serializers. Revisit when it ships glTF output or a brief supplies JSCAD designs.
 - URL: https://github.com/jscad/OpenJSCAD.org (site: https://openjscad.xyz)
 - Role: parametric 2D and 3D solid modelling in JavaScript. `jscad mydesign.js --width 20 -o out.stl` runs a design file with parameters and writes the model.
 - Category: A7. Native applications and procedural tools
@@ -90,7 +95,8 @@ One lead is in the maps gap area (overturemaps), two are effects libraries that 
 - Found via: GitHub topic `csg`
 
 ### IFClite (`ifc-lite`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MPL-2.0, CLI 0.58.0. Exports IFC building models to GLB from one command, but no VCR job uses IFC input. Revisit when the roadmap or a brief names an architecture model.
 - URL: https://github.com/LTplus-AG/ifc-lite (docs: https://ifclite.dev/docs/)
 - Role: reads building models in the IFC format and exports them. `ifc-lite export model.ifc --format glb --out model.glb` makes a file that a 3D scene can load; OBJ and USD are also listed.
 - Category: A10. 3D assets and interchange
@@ -105,7 +111,8 @@ One lead is in the maps gap area (overturemaps), two are effects libraries that 
 - Found via: GitHub topic `webgpu`
 
 ### AniDiagram (`anidiagram`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 0.2.0, 61 stars, installed from a clone. No seek route is documented, and the HTML output loads GSAP, which is retired. `d2` with a scene covers the job. Revisit when a PyPI release or a frame-at-time export ships.
 - URL: https://github.com/coolbat/anidiagram (gallery: https://coolbat.github.io/anidiagram/gallery/)
 - Role: turns a JSON plan of a software architecture into an animated diagram, with data moving along the links. It lists SVG, HTML, PNG, GIF, MP4 and Lottie output, and a quality report that flags overlaps and label collisions.
 - Category: A4. Vector, typography, diagrams and stills
@@ -120,7 +127,8 @@ One lead is in the maps gap area (overturemaps), two are effects libraries that 
 - Found via: GitHub topic `animated-svg`
 
 ### Peekaboo (`peekaboo`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 4.11.1. Needs macOS 15, a logged-in desktop and Screen Recording permission; live capture samples at 15 fps at most, so it suits stills only. Revisit when the roadmap names a native Mac app capture job.
 - URL: https://github.com/openclaw/Peekaboo (site: https://peekaboo.sh)
 - Role: macOS command for capturing a chosen app window or screen region and for clicking and typing in native apps. `peekaboo capture video` takes an existing video and returns selected frames, a contact sheet and a JSON summary.
 - Category: A5. Video, capture and delivery
