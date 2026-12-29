@@ -1,0 +1,8 @@
+{
+  "id": "mutracer-threejs-still",
+  "title": "Path-traced stills from a Three.js scene",
+  "summary": "Path traces small Three.js scenes with MuTracer on software WebGPU and judges light, shadow, colour, alpha, framing and repeatability against formulas and Three.js.",
+  "status": "not-validated",
+  "tools": ["mutracer"],
+  "run": "./run.sh"
+}

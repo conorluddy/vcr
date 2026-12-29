@@ -11,18 +11,32 @@
     "media-inspection"
   ],
   "notes": [
-    "2026-12-19: README documents a --replace flag that may postdate crates.io 0.2.0; prefer a pinned git revision if it is needed. macOS arm64 build untested. Grain is synthesised by the decoder, so check playback with a dav1d-based decoder."
+    "2026-12-19: README documents a --replace flag that may postdate crates.io 0.2.0; prefer a pinned git revision if it is needed. macOS arm64 build untested. Grain is synthesised by the decoder, so check playback with a dav1d-based decoder.",
+    "2026-12-29: 0.2.0 assumes millisecond timestamps. A table that changes over time only lands in MKV; in MP4 it runs early and most frames get no grain, in IVF it never changes. A table for the whole film works in all three.",
+    "2026-12-29: the clip flag is always set, so on full-range video black 0 becomes 16 and white 255 becomes 235. Use it on limited-range encodes.",
+    "2026-12-29: MP4 and MKV headers keep saying no film grain and the audio language is lost. Copying the video to IVF and muxing it with the original audio fixed both.",
+    "2026-12-29: corrected: there is no --version option, 0.2.0 has no --replace flag (apply replaces existing grain), and the ISO route is the generate command, not apply. FFmpeg libraries are linked, so a binary built against a GPL FFmpeg is GPL-2.0-or-later in combination."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "0.2.0",
+        "command": "examples/grav1synth-grain-table/run.sh",
+        "result": "Partial: 17 of 30 checks pass. Grain off (dav1d 1.4.1) equals the clean encode in every pixel; grain sd on 8 grey steps within 0.24% of the AV1 spec formula (10-bit 0.2%, chroma 0.2%); libaom 3.8.2 agrees with dav1d; 15 bytes a frame; remove restores every video packet. Fail: ISO 3200 no stronger than ISO 800 on two steps at 640x360, audio language lost (MKV, MP4), timed tables (MKV one stray frame, MP4 40 of 48 frames bare, IVF never changes), inspect times rounded to seconds, full-range black 0 to 16 and white 255 to 235, broken second table entry and same path exit 0, failed run destroys the old output, av1C says no grain, diff 28% off on the darkest step.",
+        "example": "examples/grav1synth-grain-table",
+        "scope": "Whole-film grain on limited-range SVT-AV1 8/10-bit: exact and removable. Timed tables, full range, headers and tags fail. Synthetic 640x360; Linux x86_64"
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-05-discovery.md",
-  "summary": "Rust CLI that inspects, applies, removes and estimates AV1 film grain synthesis tables on an existing encode: inspect dumps a table, apply adds grain from a table or an ISO strength, diff estimates one from a source and its denoised copy. It lets a deliberate grain look ship as signalled grain instead of encoded noise.",
+  "summary": "Rust CLI that inspects, applies, generates, removes and estimates AV1 film grain synthesis tables on an existing encode: inspect dumps a table, apply adds grain from a table, generate adds it from an ISO strength, diff estimates a table from a source and its denoised copy. It lets a deliberate grain look ship as signalled grain instead of encoded noise.",
   "use_when": [
     "Add or confirm signalled film grain on an AV1 delivery file after encoding",
     "Estimate a grain table from a source and denoised copy before an svt-av1 encode"
@@ -36,10 +50,10 @@
     "ab-av1",
     "ffmpeg-ffprobe"
   ],
-  "license": "MIT (GitHub licence detection, crates.io)",
+  "license": "MIT (shipped LICENSE file, 0.2.0); links FFmpeg libraries",
   "install": {
     "macos": "cargo install grav1synth (needs FFmpeg headers: brew install ffmpeg)",
-    "check_command": "grav1synth --version"
+    "check_command": "grav1synth --help"
   },
   "assessment": {
     "date": "2026-12-19",
@@ -54,5 +68,9 @@
       "https://raw.githubusercontent.com/rust-av/grav1synth/main/README.md",
       "https://crates.io/api/v1/crates/grav1synth"
     ]
-  }
+  },
+  "skill": "skills/grav1synth/SKILL.md",
+  "examples": [
+    "grav1synth-grain-table"
+  ]
 }

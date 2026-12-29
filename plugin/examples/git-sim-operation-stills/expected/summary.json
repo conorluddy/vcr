@@ -1,0 +1,187 @@
+{
+  "checks": {
+    "1_cherry-pick_after_equals_git": false,
+    "1_cherry-pick_before_equals_git": false,
+    "1_merge_after_equals_git": true,
+    "1_merge_before_equals_git": true,
+    "1_rebase_after_equals_git": true,
+    "1_rebase_before_equals_git": true,
+    "1_reset_after_equals_git": false,
+    "1_reset_before_equals_git": false,
+    "2_judge_rejects_merge_drawing_for_a_rebase": true,
+    "3_cherry-pick_png_is_the_after_still": true,
+    "3_merge_png_is_the_after_still": true,
+    "3_rebase_png_is_the_after_still": true,
+    "3_reset_png_is_the_after_still": true,
+    "3b_cherry-pick_shapes_match_only_after": true,
+    "3b_merge_shapes_match_only_after": true,
+    "3b_rebase_shapes_match_only_after": true,
+    "3b_reset_shapes_match_only_after": true,
+    "4_after_still_hides_it": true,
+    "4_untouched_svg_still_shows_removed_branch": true,
+    "5_fixture_refs_head_index_status_unchanged": true,
+    "5_vcr_checkout_unchanged": true,
+    "6_no_connection": true,
+    "6_no_git_network_command": true,
+    "6_nothing_opened": true,
+    "6_recorders_work": true,
+    "7_same_svg_bytes_in_another_folder": true,
+    "8_already_merged_refused": true,
+    "8_missing_branch_refused": true,
+    "8_outside_repository_refused": true,
+    "9_merge_conflict_named_and_not_finished": true,
+    "9_rebase_conflict_named_and_equals_git": true,
+    "9b_cherry_pick_conflict_equals_git": false,
+    "10_rebase_skips_applied_commit_like_git": false,
+    "11_long_branch_complete_or_marked": false,
+    "12_fast_forward_shows_both_labels": true,
+    "13_long_subject_no_overlap": true,
+    "13_long_subject_whole_or_visibly_cut": false
+  },
+  "facts": {
+    "git_sim": "0.4.0",
+    "conflicts": {
+      "merge-conflict": {
+        "git_exit": 1,
+        "git_sim_exit": 0,
+        "files": [
+          "script.md"
+        ]
+      },
+      "rebase-conflict": {
+        "git_exit": 1,
+        "git_sim_exit": 0,
+        "files": [
+          "script.md"
+        ]
+      },
+      "cherry-pick-conflict": {
+        "git_exit": 1,
+        "git_sim_exit": 0,
+        "files": [
+          "script.md"
+        ]
+      }
+    },
+    "difference_from_git_in_after_still": {
+      "merge": [],
+      "cherry-pick": [
+        "label titles not drawn",
+        "not drawn: Animate lower third <- Draw lower third",
+        "not drawn: Draw lower third <- Add the music bed"
+      ],
+      "rebase": [],
+      "reset": [
+        "label titles not drawn",
+        "not drawn: Animate lower third <- Draw lower third",
+        "not drawn: Draw lower third <- Add the music bed"
+      ],
+      "cherry-pick-all": [],
+      "reset-all": [
+        "label titles not drawn",
+        "not drawn: Animate lower third <- Draw lower third",
+        "not drawn: Draw lower third <- Add the music bed"
+      ],
+      "delete-branch": [],
+      "merge-conflict": [
+        "label titles not drawn",
+        "not drawn: Animate lower third <- Draw lower third",
+        "not drawn: Draw lower third <- Add the music bed",
+        "not drawn: Rewrite the opening <- Animate lower third"
+      ],
+      "rebase-conflict": [],
+      "cherry-pick-conflict": [
+        "label HEAD on 'Rewrite the opening', Git has 'Warm up the opening'",
+        "label main on 'Rewrite the opening', Git has 'Warm up the opening'",
+        "not in Git: Rewrite the opening <- Warm up the opening"
+      ],
+      "rebase-applied": [
+        "not drawn: Animate lower third <- Take lower third early",
+        "not in Git: Animate lower third <- Draw lower third",
+        "not in Git: Draw lower third <- Take lower third early"
+      ],
+      "merge-long": [
+        "not drawn: Animate lower third <- Draw lower third",
+        "not drawn: Draw lower third <- Add the music bed",
+        "not drawn: Set title 3 <- Animate lower third",
+        "not in Git: Set title 3 <- nothing"
+      ],
+      "merge-long-n20": [],
+      "rebase-long-n20": "no picture, exit 1",
+      "rebase-long-env": [],
+      "fast-forward": [],
+      "no-ff": [],
+      "twin": [
+        "label review not drawn"
+      ],
+      "twin-max": [],
+      "long-subject": [
+        "not drawn: Animate lower third <- Draw the lower third for every speaker, with name, role and company set",
+        "not drawn: Draw the lower third for every speaker, with name, role and company set <- Add the music bed",
+        "not in Git: Animate lower third <- Draw the lower third for every speaker,",
+        "not in Git: Draw the lower third for every speaker, <- Add the music bed"
+      ],
+      "again": []
+    },
+    "merge_drawing_judged_against_a_rebase": [
+      "label HEAD on 'Merge branch 'titles'', Git has 'Animate lower third'",
+      "label main on 'Merge branch 'titles'', Git has 'Grade night scene'",
+      "not drawn: Draw lower third <- Grade night scene",
+      "not in Git: Draw lower third <- Add the music bed",
+      "not in Git: Merge branch 'titles' <- Animate lower third + Grade night scene"
+    ],
+    "new_files_under_git": {
+      "merge": 1,
+      "merge-conflict": 2,
+      "merge-long": 1,
+      "merge-long-n20": 1,
+      "twin": 1,
+      "twin-max": 1,
+      "long-subject": 1,
+      "again": 1
+    },
+    "arrowhead_hidden_by_a_disc": [
+      "Add the music bed"
+    ],
+    "long_subject_as_drawn": [
+      "Draw the lower third",
+      "for every speaker,"
+    ],
+    "refusals": {
+      "missing_branch": {
+        "exit": 1,
+        "picture": false,
+        "says_so_in_the_picture_file": true
+      },
+      "outside_repository": {
+        "exit": 1,
+        "picture": false,
+        "says_so_in_the_picture_file": true
+      },
+      "already_merged": {
+        "exit": 1,
+        "picture": false,
+        "says_so_in_the_picture_file": true
+      },
+      "below_ceiling": {
+        "git_refuses": true,
+        "git_sim_draws_the_repository_above": true
+      }
+    },
+    "default_output_opens": "https://initialcommit.com/tools/git-sim/viewer#d",
+    "programs_started": [
+      "git cat-file",
+      "git checkout",
+      "git cherry-pick",
+      "git diff",
+      "git for-each-ref",
+      "git init",
+      "git ls-files",
+      "git merge-base",
+      "git merge-tree",
+      "git rev-list",
+      "git rev-parse",
+      "git version"
+    ]
+  }
+}

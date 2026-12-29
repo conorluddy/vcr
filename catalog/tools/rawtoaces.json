@@ -11,16 +11,29 @@
     "colour-management"
   ],
   "notes": [
-    "2026-12-19: cameras without spectral data fall back to metadata matrices; byte-identical output across versions unverified."
+    "2026-12-19: cameras without spectral data fall back to metadata matrices; byte-identical output across versions unverified.",
+    "2026-12-29: --headroom is plain gain (default 6: ACES 1.0 sits at 1/6 of the sensor range). By default the brightest pixel becomes white when it lies at 75 to 100 % of the range, so exposure can differ between frames; --adjust-maximum-threshold 0 stops it.",
+    "2026-12-29: BaselineExposure in a DNG is ignored; box or illuminant white balance with a DNG's own matrix crashes; a missing path or unknown extension exits 0. The fallback to metadata matrices is announced on stderr, exit 0.",
+    "2026-12-29: No PyPI wheel and no conda-forge package; the fixture builds v2.3.0 from source. The check command exits 1 when the spectral data folder is not found."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "2.3.0",
+        "command": "examples/rawtoaces-dng-ingest/run.sh",
+        "result": "22 of 30 checks on generated Bayer DNGs. Default command: 24 patches within 0.0005 of the formula, two matrices at 4000 K, 4 orientations, soft and hard crop, AP0 chromaticities and container flag right; spectral route at D55 mean delta E 2000 0.81, worst 2.16. KNOWN FAIL: a patch at 85 % of range brightens the rest 1.18 times; unclipped red cut at 4.65 instead of 6.66; --highlight-mode 1 darkens to 0.47 times; BaselineExposure ignored; --wb-method box segfaults with a DNG matrix; missing and .txt inputs exit 0; 1 pixel edge bleed at the crop. Wrong matrix, neutral and 5 % exposure all refused by the patch check.",
+        "example": "examples/rawtoaces-dng-ingest",
+        "scope": "Generated DNGs to ACES2065-1 EXR: colour, exposure, crop, orientation, failures; no real camera file judged, no lens correction; Linux x86_64 source build only, not macOS"
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-18-discovery.md",
   "summary": "Academy Software Foundation CLI (with C++ and Python APIs) that converts camera RAW to ACES2065-1 image data in ACES container files, using measured camera spectral sensitivities where available and metadata matrices otherwise. The scene-linear ingest step for photographed plates and textures.",
   "use_when": [
@@ -36,7 +49,7 @@
     "openexr",
     "openimageio-oiiotool"
   ],
-  "license": "Apache-2.0 (LICENSE, Homebrew formula)",
+  "license": "Apache-2.0 (LICENSE); spectral data Apache-2.0, its CIE 1931 table CC-BY-4.0; links LibRaw (LGPL-2.1)",
   "install": {
     "macos": "brew install rawtoaces (arm64 bottles; the formula bundles rawtoaces-data)",
     "check_command": "rawtoaces --list-cameras"
@@ -45,7 +58,7 @@
     "date": "2026-12-19",
     "assessed_by": "triage-routine",
     "version_seen": "2.3.0 (git tag v2.3.0, Homebrew)",
-    "last_release": "unverified",
+    "last_release": "2026-11-19 (tag v2.3.0 commit date)",
     "maintenance": "active",
     "verdict": "keep",
     "rationale": "Apache-2.0 ASWF project; tag v2.3.0 with a Homebrew core formula whose test runs `rawtoaces --list-cameras`. Fills scene-linear RAW ingest ahead of opencolorio, where rawtherapee-cli is display-referred. Only useful with camera RAW input.",
@@ -54,5 +67,9 @@
       "https://raw.githubusercontent.com/AcademySoftwareFoundation/rawtoaces/HEAD/LICENSE",
       "https://github.com/AcademySoftwareFoundation/rawtoaces"
     ]
-  }
+  },
+  "skill": "skills/rawtoaces/SKILL.md",
+  "examples": [
+    "rawtoaces-dng-ingest"
+  ]
 }

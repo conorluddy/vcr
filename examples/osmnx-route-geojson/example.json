@@ -1,0 +1,12 @@
+{
+  "id": "osmnx-route-geojson",
+  "title": "OSMnx turns a local OSM extract into streets and a route line",
+  "summary": "OSMnx 2.2.0 against an own graph, Dijkstra and projection: streets, one-ways, lengths, simplification, 924 routes, GeoJSON lines and round trips from a hand-written OSM file with no network, plus stills of a growing route and the calls that answer wrongly without an error.",
+  "status": "validated",
+  "tools": ["osmnx"],
+  "run": "./run.sh",
+  "validated_on": {
+    "date": "2026-12-29",
+    "hostname": "vm"
+  }
+}

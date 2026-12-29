@@ -1,0 +1,8 @@
+{
+  "id": "grav1synth-grain-table",
+  "title": "grav1synth adds signalled film grain to a finished AV1 encode",
+  "summary": "A clean AV1 encode gets film grain from an ISO strength and from hand-written tables, is read back and cleaned again; dav1d and libaom judge the pixels against the AV1 specification. Covers chroma, 10-bit, timed tables, full range, containers and failed runs.",
+  "status": "not-validated",
+  "tools": ["grav1synth"],
+  "run": "./run.sh"
+}
