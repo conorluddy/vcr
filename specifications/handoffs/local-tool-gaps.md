@@ -19,18 +19,20 @@ Paste this to start or resume:
 
 Everything in the tables comes from the catalogue cards, most of them written from documentation only. Check it against the installed version and correct the card with a dated note.
 
-## Ask the person first
+## Decisions taken on 2026-12-29
 
-| Tool | Question |
+The person asked for groups 2 and 3 to run unattended, so these defaults were taken without further questions. Each can be revisited.
+
+| Tool | Decision |
 | --- | --- |
-| `axe-simulator` | May I add a third-party Homebrew tap (`cameroncooke/axe`)? Current releases are GPL-3.0. |
-| `maestro` | May I install it, with Java 17 or later if missing? The documented installer pipes a remote script to `bash`; read it first, or use a pinned release archive. |
-| `pocket-tts` | Is a Hugging Face login wanted? Only the voice-sample route needs one, plus accepting terms. Skip that route by default. |
-| `ctc-forced-aligner` | May I download the default model (1.26 GB, CC-BY-NC-4.0) for private testing? If not, it stays deferred. |
-| `overturemaps` | Is a fixture acceptable whose download cannot be repeated after 60 days, using ODbL data? |
-| `zpup` | Is it time to look again? It was deferred on 2026-11-27 as 11 days old. |
+| `axe-simulator` | No Homebrew tap: the pinned release archive runs unpacked in ignored `output/`. Run, then deferred by the person; see below. |
+| `maestro` | No system-wide install or Java. Not started: the person's own simulators were in use. |
+| `pocket-tts` | No Hugging Face login. The voice-sample route is out of scope. |
+| `ctc-forced-aligner` | The default model (1.26 GB, CC-BY-NC-4.0) is downloaded for private testing only. |
+| `overturemaps` | The fixture pins a release that goes offline after about 60 days and asserts only facts that do not depend on the release. |
+| `zpup` | Looked at again; it now has a release more than a week old. |
 
-Also ask before any other system-wide install (`brew`, global `pip` or `npm`), sign-in or model over 1 GB. Project-local pinned installs inside an example's ignored `output/` do not need a question.
+Still ask before any system-wide install (`brew`, global `pip` or `npm`), sign-in or model over 1 GB. Project-local pinned installs inside an example's ignored `output/` do not need a question.
 
 ## Group 2: models that need a download
 
