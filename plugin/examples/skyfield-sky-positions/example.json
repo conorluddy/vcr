@@ -1,0 +1,10 @@
+{
+  "id": "skyfield-sky-positions",
+  "title": "Moon, planets and an eclipse placed with Skyfield",
+  "summary": "Skyfield's apparent positions, rise and set times, Moon phase and the 2024 eclipse against PyEphem, Astronomy Engine and published values, then drawn as 50 sky frames and 28 Moon discs, offline and repeatable.",
+  "status": "not-validated",
+  "tools": [
+    "skyfield"
+  ],
+  "run": "./run.sh"
+}

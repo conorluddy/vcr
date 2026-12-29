@@ -1,0 +1,9 @@
+{
+  "name": "@vcr/example-plinkfx-sound-effects",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "plinkfx": "0.3.0"
+  }
+}

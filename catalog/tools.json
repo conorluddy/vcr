@@ -2593,16 +2593,29 @@
         "3d-rendering"
       ],
       "notes": [
-        "2026-12-19: ion token and terms, and the per-frame wait on tilesLoaded with shouldAnimate=false, are from the lead and unverified. Data and imagery sources carry their own licences."
+        "2026-12-19: ion token and terms, and the per-frame wait on tilesLoaded with shouldAnimate=false, are from the lead and unverified. Data and imagery sources carry their own licences.",
+        "2026-12-28: Corrects the 2026-12-19 note: with baseLayer: false and an own imagery provider no ion token is needed and only loopback was contacted. The default widget asks api.cesium.com for ion imagery with a bundled token marked for deletion on 2027-02-01. Ion's terms were not readable from the test machine.",
+        "2026-12-28: shouldAnimate: false alone is not enough. globe.tilesLoaded still describes the old view until a render has run, so render first and repeat until tiles and entities are ready. Plain vcr capture does not wait.",
+        "2026-12-28: setView with heading, pitch and roll tilts high cameras (0.06 degrees at 6,000 km over 20 N, up to 1.57 px at 960x540); the example's placeCamera avoids it. flyTo runs on the wall clock; sampled positions are joined by straight lines through the earth."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "cesium 1.148.1; Chromium 159.0.8154.112; Playwright 1.64.1",
+            "command": "examples/cesium-globe-flythrough/run.sh",
+            "result": "partial: 16 distinct 960x540 frames, shuffled and second browser identical; 19 of 19 places (max 0.15 px), 9 of 9 cities and 13 of 13 aircraft positions within 1 px of separate WGS84 maths; 0 of 55 hidden places show; route within 1.25 px of the geodesic; 0 of 10,234 land pixels wrong; only 127.0.0.1 contacted. KNOWN FAIL: camera set with plain setView, places up to 1.57 px off.",
+            "example": "examples/cesium-globe-flythrough",
+            "scope": "Offline seeked globe, software WebGL, Linux x86_64. Fails with plain setView at height; passes with a corrected camera. Not terrain, 3D Tiles, ion, GPU, macOS or full frame rate."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-06-discovery.md",
       "summary": "WebGL globe and map engine with ellipsoid geodesy, terrain, 3D Tiles, time-dynamic CZML entities and a scene clock whose time can be set per frame. It suits flight paths and geographic fly-throughs that three-globe and deck-gl do not model.",
       "use_when": [
@@ -2636,7 +2649,11 @@
           "https://raw.githubusercontent.com/CesiumGS/cesium/main/README.md",
           "https://registry.npmjs.org/cesium"
         ]
-      }
+      },
+      "skill": "skills/cesiumjs/SKILL.md",
+      "examples": [
+        "cesium-globe-flythrough"
+      ]
     },
     {
       "id": "cetz",
@@ -7220,16 +7237,28 @@
         "geospatial"
       ],
       "notes": [
-        "2026-12-19: worker-pool readRasters equivalence with single-threaded reads is unverified; leave the pool out of any fixture. A 3.1.0-beta.0 tag exists in the repository; npm latest is 3.0.5."
+        "2026-12-19: worker-pool readRasters equivalence with single-threaded reads is unverified; leave the pool out of any fixture. A 3.1.0-beta.0 tag exists in the repository; npm latest is 3.0.5.",
+        "2026-12-28: the worker-pool question above is settled on Linux x86_64: Pool reads equal single-threaded reads for all 41 fixture files in Node and Chromium. Call pool.destroy(), or Node does not exit.",
+        "2026-12-28: 3.0.5 returns wrong values without an error for big-endian files with predictor 2 or 3, and getOrigin/getBoundingBox ignore PixelIsPoint and a tiepoint away from cell 0,0. See the guide."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "3.0.5",
+            "command": "examples/geotiff-js-band-read/run.sh",
+            "result": "Partial: 38 of 41 files equal GDAL and tifffile in every sample, the same in Node 22.24.0, Chromium 159.0.8154.112 and a 2-worker pool; overviews and windows over HTTP ranges equal; relief still has 0 wrong pixels and 5 of 5 peaks in place. KNOWN FAIL: 3 big-endian predictor files 96-100% wrong with no error; bounds half a cell off for PixelIsPoint and 100 cells off for a tiepoint at cell 100,80; nodata -9999.9 on float32 matches 0 of 1245 cells without Math.fround.",
+            "example": "examples/geotiff-js-band-read",
+            "scope": "Read synthetic GeoTIFF bands in Node and Chromium, Linux x86_64; fails big-endian predictor, PixelIsPoint, offset tiepoint, fractional nodata; no JPEG, WebP, real DEMs or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-12-discovery.md",
       "summary": "Pure-JavaScript TIFF and GeoTIFF reader for Node and the browser, including Cloud Optimized GeoTIFF over HTTP ranges. It returns raster bands as typed arrays with the GeoTIFF metadata, so a scene can build terrain, hillshade or contours from a DEM in-process.",
       "use_when": [
@@ -7263,7 +7292,11 @@
           "https://github.com/geotiffjs/geotiff.js",
           "https://registry.npmjs.org/geotiff"
         ]
-      }
+      },
+      "skill": "skills/geotiff-js/SKILL.md",
+      "examples": [
+        "geotiff-js-band-read"
+      ]
     },
     {
       "id": "gifsicle",
@@ -8944,24 +8977,38 @@
         "colour-management"
       ],
       "notes": [
-        "2026-12-19: README lists JPEG XL as well; which directions are supported was not checked."
+        "2026-12-19: README lists JPEG XL as well; which directions are supported was not checked. Answered 2026-12-28 below.",
+        "2026-12-28: JPEG XL works in both directions: float32 lossless written by hdrify is bit-exact in libjxl 0.13.0, and hdrify reads libjxl's lossless and lossy files. writeJxl defaults to half float.",
+        "2026-12-28: silent faults in 2.2.0: writeHdr quantises everything below 0.5 to steps of 1/255 (use EXR for dark scenes); an EXR data window with a y offset comes back shifted with black rows; ACEScg primaries are labelled Rec.709; values above the half-float range become infinity in compressed EXR.",
+        "2026-12-28: gain maps need XMP metadata; files from libultrahdr 2.0.2 (ISO 21496-1 only) are refused. libultrahdr does read hdrify's files."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "hdrify 2.2.0, hdrify-cli 2.2.0",
+            "command": "examples/hdrify-exr-hdr-roundtrip/run.sh",
+            "result": "Partial: 64 of 78 checks pass on a 387x261 synthetic scene. All ten EXR compressions read and write against OpenEXR 3.5.5 (lossless ones exact to the nearest half); gain-map JPEG base 48.3 dB, HDR median error 3.4% in hdrify and 3.1% in libultrahdr 2.0.2; four tone curves within one 8-bit code; JPEG XL float32 exact in libjxl 0.13.0. KNOWN FAIL: HDR write below 0.5 (6 ground colours kept against 5555), dark-grey-first HDR unreadable, offset data window shifted 100 rows, ACEScg labelled Rec.709, 100000 stored as infinity, luminance/chroma EXR grey, HDR read 0.39% bright, libultrahdr files refused, DWA reads 35 values over 0.1% off, half ties 15 of 404028.",
+            "example": "examples/hdrify-exr-hdr-roundtrip",
+            "scope": "EXR, HDR, gain-map JPEG, JXL and tone maps in Node on Linux x86_64, one synthetic scene; dark HDR, offset windows, ACEScg fail. No browser, resize, HDR display or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-10-discovery.md",
-      "summary": "Pure-JavaScript library and hdrify CLI that read and write OpenEXR, Radiance HDR and gain-map JPEG (Ultra HDR), with resize, colour-space conversion and ACES, AgX, Khronos Neutral and Reinhard tone mapping. No native bindings, so it runs in Node or a browser.",
+      "summary": "Pure-JavaScript library and hdrify CLI that read and write OpenEXR, Radiance HDR, gain-map JPEG (Ultra HDR) and JPEG XL, with resize, colour-space conversion and ACES, AgX, Khronos Neutral and Reinhard tone mapping. No native bindings, so it runs in Node or a browser.",
       "use_when": [
-        "Read a render's EXR or HDR inside a Node scene, which sharp cannot",
+        "Read a render's scanline RGB or RGBA EXR, or a .hdr, inside a Node scene, which sharp cannot",
         "Tone-map EXR to an SDR still or gain-map JPEG with no native install"
       ],
       "avoid_when": [
-        "Production EXR work across many channels and layers: use openimageio-oiiotool or openexr",
+        "Writing .hdr from a scene with dark areas: 2.2.0 bands them; write EXR",
+        "Cropped or overscan EXR, ACEScg EXR, or layered EXR: use openimageio-oiiotool or openexr",
         "Reference Ultra HDR encoding: use libultrahdr"
       ],
       "pairs_with": [
@@ -8972,8 +9019,8 @@
       ],
       "license": "MIT",
       "install": {
-        "macos": "pnpm add hdrify; CLI: pnpm add -g hdrify-cli",
-        "check_command": "hdrify --help"
+        "macos": "pnpm add hdrify@2.2.0 hdrify-cli@2.2.0",
+        "check_command": "pnpm exec hdrify --help"
       },
       "assessment": {
         "date": "2026-12-19",
@@ -8989,7 +9036,11 @@
           "https://registry.npmjs.org/hdrify",
           "https://registry.npmjs.org/hdrify-cli"
         ]
-      }
+      },
+      "skill": "skills/hdrify/SKILL.md",
+      "examples": [
+        "hdrify-exr-hdr-roundtrip"
+      ]
     },
     {
       "id": "heerich",
@@ -11307,16 +11358,29 @@
         "2026-12-27: npm requires Node 22.24.0 or later for 1.62.0, although the package README says 20+.",
         "2026-12-27: PNG and JPEG export starts a local web server and takes Playwright screenshots. The CLI page lists no SVG export; gen d2 and gen dot are the vector route, and how much styling survives is unknown.",
         "2026-12-27: likec4.dev was unreachable, so the CLI page was read from its source in the repository. The CLI also has commands that publish to LikeC4 Cloud; do not use them for a production.",
-        "2026-12-27: @likec4/icons is a required dependency and includes AWS, Google Cloud, Azure and technology-brand icons. Its package is MIT, but the vendor terms and trademarks were not checked; check them before such an icon appears in a video."
+        "2026-12-27: @likec4/icons is a required dependency and includes AWS, Google Cloud, Azure and technology-brand icons. Its package is MIT, but the vendor terms and trademarks were not checked; check them before such an icon appears in a video.",
+        "2026-12-28: The fixture ran 1.62.0 on Linux x86_64. export and gen exit 0 on a broken model and leave parts out, so run validate first; validate passes an empty or misspelled folder. Merged links are labelled [...], and a link on a container vanishes where a child has a link to the same element.",
+        "2026-12-28: Styling through gen: DOT keeps titles, links, labels and leaf colours but loses queue and person shapes and gives containers dark-theme fills; D2 keeps words, links and shapes but no colour or positions.",
+        "2026-12-28: validate, export and gen contact no other machine; start and build check npm for a newer version unless CI=1. PNG export needs the browser build of LikeC4's own Playwright (1.65.1); the example links it to an installed one. IBM Plex Sans is embedded with no font licence file."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "1.62.0",
+            "command": "examples/likec4-matching-views/run.sh",
+            "result": "Partial. Three views of one model held the elements and links of a hand-written list (3 boxes and 3 arrows, 7 and 7, 6 and 5) in the JSON and on the page, with one title and fill per element, no overlaps, and no unexplained pixel in the PNGs (Chromium 159.0.8154.112). Wrong inputs were rejected. Repeats were identical, also with loopback only; nothing contacted another machine. KNOWN FAIL: two merged links show [...] in place of their labels, and gen d2 carries no colour. One added element moved all 7 boxes of its view, by up to 1110 units.",
+            "example": "examples/likec4-matching-views",
+            "scope": "Three element views of one model as PNG and JSON, offline; Linux x86_64 only. Merged link labels and D2 colours fail. No dynamic or deployment views, icons, build or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-27-discovery.md",
       "summary": "Modelling language and CLI for software architecture. One text model holds the elements and links; each view selects part of it, so an overview and its close-ups keep the same names. likec4 export png writes light or dark stills per view, export json writes the model with its layout, and gen writes D2, DOT, Mermaid or PlantUML sources.",
       "use_when": [
@@ -11358,7 +11422,11 @@
           "https://raw.githubusercontent.com/likec4/likec4/HEAD/apps/docs/src/content/docs/dsl/Views/index.mdx",
           "https://raw.githubusercontent.com/terrastruct/d2-docs/HEAD/docs/tour/composition.md"
         ]
-      }
+      },
+      "skill": "skills/likec4/SKILL.md",
+      "examples": [
+        "likec4-matching-views"
+      ]
     },
     {
       "id": "lmms",
@@ -17998,18 +18066,29 @@
         "audio"
       ],
       "notes": [
-        "2026-12-19: GitHub reports NOASSERTION because there are two licence files; npm says (MIT AND CC0-1.0). README says a few takes land between -1 and -0.4 dBTP at 48 kHz (plinkfx check --all lists them). Pre-1.0."
+        "2026-12-19: GitHub reports NOASSERTION because there are two licence files; npm says (MIT AND CC0-1.0). README says a few takes land between -1 and -0.4 dBTP at 48 kHz (plinkfx check --all lists them). Pre-1.0.",
+        "2026-12-28: evidence run on 0.3.0. 274 sounds, not about 300. At 48 kHz five takes exceed -1 dBTP, the highest -0.73; check --all names only the first such take of each sound (misses card-deal take 2, counted from 0) and exits 0. The hit can be far from the file start (tree-fall 959 ms). The library takes seed, not variant, and defaults to 44.1 kHz. The CC0 file covers the sound definitions and audio rendered from them; code is MIT."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "0.3.0",
+            "command": "examples/plinkfx-sound-effects/run.sh",
+            "result": "All 274 sounds x 4 takes exported as 48 kHz 16-bit mono WAV, byte-identical from the command and the library in two processes. No clipping; highest true peak -0.73 dBTP (numpy), -0.8 (FFmpeg 6.1.1); largest DC 0.0057; loudness within 0.04 LU of the tool's check. Three effects placed by measured hit landed within 0.65 ms of their cues. Five wrong inputs rejected. Known fails: check --all names 4 of the 5 takes above -1 dBTP; glitch-2 ends 38.6 dB below peak, not 40. Waveform sheet inspected; not listened to.",
+            "example": "examples/plinkfx-sound-effects",
+            "scope": "Full catalogue to WAV, level and onsets; Linux x86_64, Node 22, not macOS. check --all take list and one tail check failed. No listening, browser play, OGG or sprite."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-11-discovery.md",
-      "summary": "Node CLI and library that render about 300 parameter-recipe sound effects (UI clicks, pickups, hits, whooshes, footsteps) offline to levelled 48 kHz mono WAV, with four seeded takes per sound. Sounds and renders are CC0 and the README states same parameters and take give the same samples, hash-tested.",
+      "summary": "Node CLI and library that render 274 parameter-recipe sound effects (UI clicks, pickups, hits, whooshes, footsteps) offline to levelled 48 kHz mono WAV, with four seeded takes per sound. Sounds and renders are CC0 and the README states same parameters and take give the same samples, hash-tested.",
       "use_when": [
         "UI click, pop or impact for a motion cue with no audio file to license",
         "Editable, repeatable effect from a named recipe rather than a sox or csound patch from scratch"
@@ -18026,7 +18105,7 @@
       ],
       "license": "MIT (code); CC0-1.0 (sound definitions and rendered audio)",
       "install": {
-        "macos": "pnpm add -D plinkfx or npx plinkfx (Node; OGG export needs ffmpeg on PATH)",
+        "macos": "pnpm add plinkfx (Node; OGG export needs ffmpeg on PATH)",
         "check_command": "npx plinkfx --help"
       },
       "assessment": {
@@ -18042,7 +18121,11 @@
           "https://registry.npmjs.org/plinkfx",
           "https://registry.npmjs.org/plinkfx/-/plinkfx-0.3.0.tgz"
         ]
-      }
+      },
+      "examples": [
+        "plinkfx-sound-effects"
+      ],
+      "skill": "skills/plinkfx/SKILL.md"
     },
     {
       "id": "plutobook",
@@ -22637,16 +22720,29 @@
       "notes": [
         "2026-12-25: planet positions need a JPL ephemeris file such as de421.bsp, which load() downloads when missing; keep a copy in the project. Time-scale tables are bundled in 1.55 and used by default, so the lead's note that they download on first call applies only to builtin=False.",
         "2026-12-25: the documentation site was unreachable; the PyPI description and the 1.55 source package were read instead. The licence of the JPL ephemeris files was not checked.",
-        "2026-12-25: the Hipparcos star loader needs pandas, which is not a declared dependency, and a separate hip_main.dat file from CDS; keep that file in the project too."
+        "2026-12-25: the Hipparcos star loader needs pandas, which is not a declared dependency, and a separate hip_main.dat file from CDS; keep that file in the project too.",
+        "2026-12-28: skyfield-data 7.0.0 on PyPI carries de421.bsp (16,788,480 bytes, 1899-07-29 to 2053-10-09, SHA-256 a20a7139...2deedc). It was not compared with NASA's copy. A search extract of NAIF's rules allows unmodified redistribution; the page itself was unreachable, so check it before shipping the file.",
+        "2026-12-28: load() downloads a missing file and nothing checks a present one: two damaged bytes moved the Moon 9.4 degrees with no error. Check the hash and open it with load_file(), which never downloads.",
+        "2026-12-28: the bundled Earth-rotation table ends 2027-01-23; later times use a forecast. altaz() leaves out refraction unless asked, and radec() is J2000 unless given 'date'."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-28",
+            "hostname": "vm",
+            "version": "1.55",
+            "command": "examples/skyfield-sky-positions/run.sh",
+            "result": "Sun, Moon and 7 planets, 3 sites, 80 times 1973-2026: within 0.041 px (40-degree view, 1920 wide) of PyEphem 4.2.1; Astronomy Engine 2.1.19 up to 0.262, over the 0.25 limit. 2024 eclipse 0.4 s and 0.008 degrees from published. Rise and set within 2.3 s of PyEphem, 40.1 s of Astronomy Engine at 2850 m (limit 30). Drawn centres within 0.20 px; 78 images identical in two processes; no network calls.",
+            "example": "examples/skyfield-sky-positions",
+            "scope": "Positions, events, refraction, phase and drawn frames with de421.bsp, Python 3.13, Linux x86_64. Two checks fail against one of two references. Not macOS, stars, satellites or other ephemerides."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-28",
       "source": "prospects/inbox/2026-12-19-discovery.md",
       "summary": "Pure-Python astronomy library that returns apparent positions of the Sun, Moon, planets, stars and Earth satellites for a chosen time and observer. It produces numbers for sky charts, day-night terminators, sun paths and planet motion; a separate tool draws them. Compiled dependencies are NumPy and sgp4.",
       "use_when": [
@@ -22663,9 +22759,9 @@
         "manim-community",
         "three-globe"
       ],
-      "license": "MIT (code); JPL ephemeris files not reviewed",
+      "license": "MIT (code; certifi is MPL-2.0). JPL ephemeris files: reported free to use and redistribute unmodified, not confirmed at source",
       "install": {
-        "macos": "uv pip install skyfield (add pandas for the star catalogue)",
+        "macos": "uv pip install skyfield==1.55 skyfield-data==7.0.0 (the second carries de421.bsp; add pandas for the star catalogue)",
         "check_command": "python3 -c \"import skyfield\""
       },
       "assessment": {
@@ -22682,7 +22778,11 @@
           "https://github.com/skyfielders/python-skyfield",
           "https://pypi.org/pypi/cartopy/json"
         ]
-      }
+      },
+      "skill": "skills/skyfield/SKILL.md",
+      "examples": [
+        "skyfield-sky-positions"
+      ]
     },
     {
       "id": "sonic-annotator",

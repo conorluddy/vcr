@@ -10,7 +10,7 @@ description: Compute where the Sun, Moon and planets stand for a time and place 
 ## Use cases and limits
 - Altitude, azimuth, phase, rise, set and eclipse geometry as a function of time (GEN-PURE-TIME). It returns numbers; draw them, or bake JSON.
 - Evidence is **partial**: 1.55 with `de421.bsp`, Linux x86_64. It matched PyEphem within 0.041 px in a 1920 px, 40-degree view. A second library missed the 0.25 px limit slightly on Saturn and Neptune.
-- Satellites in JavaScript: `satellite-js`. Night side on a map: `cartopy`.
+- Satellites in JavaScript: `satellite-js`. Night side on a map: `cartopy` (this pairing is untested).
 
 ## Capability map
 | Area ([API](https://rhodesmill.org/skyfield/api.html)) | VCR |

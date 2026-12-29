@@ -1,0 +1,10 @@
+{
+  "id": "likec4-matching-views",
+  "title": "LikeC4 matching architecture views from one model",
+  "summary": "Derive three architecture views from one text model, compare each with a hand-written list in the JSON, the page and the PNG's pixels, and test repeats, network use, the DOT and D2 routes and silent failures.",
+  "status": "not-validated",
+  "tools": [
+    "likec4"
+  ],
+  "run": "./run.sh"
+}

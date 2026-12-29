@@ -1,0 +1,11 @@
+# Installed into output/venv by run.sh. skyfield is the tool under test and skyfield-data only carries its ephemeris file.
+# ephem and astronomy-engine are the independent references: neither reads de421.bsp.
+skyfield==1.55
+skyfield-data==7.0.0
+certifi==2026.11.20
+jplephem==2.24
+numpy==2.5.5
+sgp4==2.27
+ephem==4.2.1
+astronomy-engine==2.1.19
+pillow==13.0.0

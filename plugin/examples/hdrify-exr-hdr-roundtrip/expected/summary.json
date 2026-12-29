@@ -1,0 +1,184 @@
+{
+ "versions": {
+  "hdrify": "2.2.0",
+  "hdrify-cli": "2.2.0",
+  "OpenEXR": "3.5.5",
+  "imagecodecs": "2026.11.11"
+ },
+ "checks": {
+  "exr_read_none_half": "pass",
+  "exr_read_none_float": "pass",
+  "exr_read_rle_half": "pass",
+  "exr_read_rle_float": "pass",
+  "exr_read_zips_half": "pass",
+  "exr_read_zips_float": "pass",
+  "exr_read_zip_half": "pass",
+  "exr_read_zip_float": "pass",
+  "exr_read_piz_half": "pass",
+  "exr_read_piz_float": "pass",
+  "exr_read_pxr24_half": "pass",
+  "exr_read_pxr24_float": "pass",
+  "exr_read_b44_half": "pass",
+  "exr_read_b44_float": "pass",
+  "exr_read_b44a_half": "pass",
+  "exr_read_b44a_float": "pass",
+  "exr_read_dwaa_half": "KNOWN FAIL",
+  "exr_read_dwaa_half_as_close_to_source_as_openexr": "pass",
+  "exr_read_dwaa_float": "KNOWN FAIL",
+  "exr_read_dwaa_float_as_close_to_source_as_openexr": "pass",
+  "exr_read_dwab_half": "KNOWN FAIL",
+  "exr_read_dwab_half_as_close_to_source_as_openexr": "pass",
+  "exr_read_dwab_float": "KNOWN FAIL",
+  "exr_read_dwab_float_as_close_to_source_as_openexr": "pass",
+  "exr_write_none": "pass",
+  "exr_write_rle": "pass",
+  "exr_write_zips": "pass",
+  "exr_write_zip": "pass",
+  "exr_write_piz": "pass",
+  "exr_write_pxr24": "pass",
+  "exr_write_b44": "pass",
+  "exr_write_b44a": "pass",
+  "exr_write_dwaa": "pass",
+  "exr_write_dwab": "pass",
+  "exr_half_ties_round_to_even": "KNOWN FAIL",
+  "special_float_read_unsanitized": "pass",
+  "special_half_read_unsanitized": "pass",
+  "special_float_write_unsanitized": "pass",
+  "special_half_write_unsanitized": "pass",
+  "exr_100000_stays_finite": "KNOWN FAIL",
+  "exr_offset_data_window": "KNOWN FAIL",
+  "exr_overscan_refused_or_right": "pass",
+  "exr_rec2020_and_p3_labelled": "pass",
+  "exr_acescg_not_called_rec709": "KNOWN FAIL",
+  "rec2020_to_rec709_matrix": "pass",
+  "exr_tiled_refused": "pass",
+  "exr_multipart_refused": "pass",
+  "exr_layer_refused": "pass",
+  "exr_luminance_chroma_keeps_colour": "KNOWN FAIL",
+  "hdr_read_flat_within_one_step": "pass",
+  "hdr_read_flat_unbiased": "KNOWN FAIL",
+  "hdr_read_rle_within_one_step": "pass",
+  "hdr_read_rle_unbiased": "KNOWN FAIL",
+  "judge_rgbe_agrees_with_imagecodecs": "pass",
+  "hdr_write_bright_within_one_step": "pass",
+  "hdr_write_dark_within_one_step": "KNOWN FAIL",
+  "judge_own_writer_dark_within_one_step": "pass",
+  "hdr_dark_grey_first_pixel_readable": "KNOWN FAIL",
+  "gain_mpf_two_images": "pass",
+  "gain_base_35_db": "pass",
+  "gain_xmp_matches_metadata": "pass",
+  "gain_formula_returns_source": "pass",
+  "gain_hdrify_decode_equals_formula": "pass",
+  "gain_jpeg_read_by_hdrify": "pass",
+  "gain_jpeg_read_by_libultrahdr": "pass",
+  "gain_jpeg_read_by_hdrify_adobe": "pass",
+  "gain_reads_libultrahdr_file": "KNOWN FAIL",
+  "tone_reinhard": "pass",
+  "tone_aces": "pass",
+  "tone_neutral": "pass",
+  "tone_agx": "pass",
+  "jxl_write_float32_lossless": "pass",
+  "jxl_write_default_is_nearest_half": "pass",
+  "jxl_write_lossy_opens_in_libjxl": "pass",
+  "jxl_read_lossless": "pass",
+  "jxl_read_lossy": "pass",
+  "cli_png_equals_library_reinhard": "pass",
+  "cli_hdr_equals_library": "pass"
+ },
+ "passed": 64,
+ "total": 78,
+ "controls": {
+  "flipped_rows_fail_exr": true,
+  "swapped_channels_fail_hdr": true,
+  "wrong_exposure_fails_tone": true
+ },
+ "facts": {
+  "exr_half_ties_rounded_differently": "15 of 404028",
+  "exr_write_pixel_type": {
+   "none": "float32",
+   "rle": "float16",
+   "zips": "float16",
+   "zip": "float16",
+   "piz": "float16",
+   "pxr24": "float16",
+   "b44": "float16",
+   "b44a": "float16",
+   "dwaa": "float16",
+   "dwab": "float16"
+  },
+  "default_read_of_-1.5_-0.001_inf_-inf_nan": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "write_exr_zeroes_negatives_in_the_callers_array": true,
+  "exr_100000_stored_as": "inf",
+  "exr_100000_read_back_by_hdrify": 0,
+  "float32_100000_through_compression_none": 100000,
+  "offset_window": {
+   "rows_right": 0,
+   "rows_all_zero": 100,
+   "row_0_holds_source_row_0_at": 100
+  },
+  "offset_window_metadata": {
+   "xMin": 40,
+   "yMin": 100,
+   "xMax": 426,
+   "yMax": 360
+  },
+  "exr_overscan": "Invalid typed array length: 387",
+  "primaries_label": {
+   "rec2020": "linear-rec2020",
+   "p3": "linear-p3",
+   "acescg": "linear-rec709"
+  },
+  "depth.Z_beside_rgb": "dropped without an error",
+  "hdr_read_ratio_to_radiance": 1.0039,
+  "hdr_EXPOSURE=2_default_vs_physicalRadiance": [
+   1.008,
+   0.504
+  ],
+  "hdr_refused": {
+   "hdr-bottom-up": "Unsupported resolution format: +Y 2 +X 1. Only -Y N +X M (standard orientation) is supported.",
+   "hdr-rgbe-magic": "HDR Bad File Format: expected #?RADIANCE, got #?RGBE"
+  },
+  "hdr_ground_median_error_percent_hdrify_vs_reference": [
+   7.6,
+   0.2
+  ],
+  "hdr_ground_distinct_colours_hdrify_vs_reference": [
+   6,
+   5555
+  ],
+  "hdr_smallest_shared_exponent_written": 128,
+  "hdr_dark_grey_first_pixel": {
+   "reference_reader": "scanline 0: run-length header has the wrong width",
+   "hdrify": "HDR Bad File Format: wrong scanline width (expected 16, got 640)"
+  },
+  "gain_jpeg": {
+   "format": "JPEG",
+   "images": 2,
+   "size": [
+    387,
+    261
+   ],
+   "iso_21496_metadata": false,
+   "base_has_icc": true
+  },
+  "gain_map_max_stops": 12.33,
+  "gain_from_libultrahdr": "Not a valid JPEG with gain map: missing gain map metadata",
+  "cli": {
+   "png": "exit 0",
+   "png_aces": "exit 0",
+   "hdr": "exit 0",
+   "jpg_half_exposure": "exit 0",
+   "acescg_png": "refused: Error during conversion: EXR chromaticities (red, green, blue, white) do not match Rec. 709. Tone mapping assumes Rec. 709 / sRGB primaries. Use an image with Rec. 709 chromaticities or convert color space before tone mapping.",
+   "acescg_jpg": "exit 0",
+   "offset_window_png": "exit 0"
+  },
+  "cli_png_mode": "RGB",
+  "cli_exposure_0.5_scales_the_hdr_too": 0.5
+ }
+}

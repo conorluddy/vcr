@@ -1,0 +1,117 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>CesiumJS probes</title>
+<link rel="stylesheet" href="./node_modules/cesium/Build/Cesium/Widgets/CesiumWidget/CesiumWidget.css">
+<style>html, body { margin: 0; background: #05080f; } #stage { position: relative; }</style>
+<div id="stage"></div>
+<script>window.CESIUM_BASE_URL = "./node_modules/cesium/Build/Cesium/";</script>
+<script src="./node_modules/cesium/Build/Cesium/Cesium.js"></script>
+<script type="module">
+  import { createOfflineWidget, creditsLoaded, landImagery, placeCamera, placeCameraWithSetView, settle } from "./globe.js";
+  import { FOV_DEGREES } from "./flight.js";
+  const C = window.Cesium;
+  const stage = document.getElementById("stage");
+  const LAND_URL = "./node_modules/world-atlas/land-50m.json";
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const position = ({ longitude, latitude, height = 0 }) => C.Cartesian3.fromDegrees(longitude, latitude, height);
+  let widget;
+
+  window.probe = {
+    async open({ width = 960, height = 540, land = false, rowsFromSouth = false, widgetOptions = {} } = {}) {
+      widget?.destroy();
+      stage.style.width = `${width}px`;
+      stage.style.height = `${height}px`;
+      widget = createOfflineWidget(stage, widgetOptions);
+      widget.camera.frustum.fov = C.Math.toRadians(FOV_DEGREES);
+      if (land) widget.scene.imageryLayers.addImageryProvider(await landImagery(LAND_URL, { rowsFromSouth }));
+    },
+    camera: (view) => placeCamera(widget, view),
+    cameraWithSetView: (view) => placeCameraWithSetView(widget, view),
+    /** Degrees between the view directions of the two camera functions, and the pitch Cesium reports for plain setView. */
+    tilt(view) {
+      placeCamera(widget, view);
+      const right = widget.camera.directionWC.clone();
+      placeCameraWithSetView(widget, view);
+      return { degrees: C.Math.toDegrees(C.Cartesian3.angleBetween(right, widget.camera.directionWC)), reportedPitch: C.Math.toDegrees(widget.camera.pitch) };
+    },
+    places(list) {
+      for (const { colour, clamp = false, ...place } of list) {
+        const heightReference = clamp ? C.HeightReference.CLAMP_TO_GROUND : C.HeightReference.NONE;
+        widget.entities.add({ position: position(place), point: { pixelSize: 12, color: C.Color.fromCssColorString(colour), heightReference } });
+      }
+    },
+    line: (ends, arcType) => void widget.entities.add({ polyline: { positions: ends.map(position), arcType: C.ArcType[arcType], width: 2, material: C.Color.RED } }),
+    settle: () => settle(widget),
+    renderOnce: () => widget.render(),
+    pending: () => ({ tilesLoaded: widget.scene.globe.tilesLoaded, entitiesReady: widget.dataSourceDisplay.ready }),
+    depthTestAgainstTerrain: (on) => { widget.scene.globe.depthTestAgainstTerrain = on; },
+
+    /** How many of these changes make requestRenderMode draw again. */
+    async requestRender(maximumRenderTimeChange) {
+      await this.open({ widgetOptions: { requestRenderMode: true, maximumRenderTimeChange } });
+      await settle(widget);
+      for (let i = 0; i < 20; i += 1) { widget.render(); await wait(5); }
+      let draws = 0;
+      widget.scene.postRender.addEventListener(() => { draws += 1; });
+      const drawsAfter = (change) => { const before = draws; change(); widget.render(); return draws > before; };
+      return {
+        nothing: drawsAfter(() => {}),
+        clock_moved: drawsAfter(() => { widget.clock.currentTime = C.JulianDate.addSeconds(widget.clock.currentTime, 60, new C.JulianDate()); }),
+        globe_colour_changed: drawsAfter(() => { widget.scene.globe.baseColor = C.Color.RED; }),
+        request_render: drawsAfter(() => widget.scene.requestRender()),
+      };
+    },
+
+    /** Camera travel in metres while the clock stands still. */
+    async flyWithClockStopped() {
+      const before = widget.clock.currentTime.clone();
+      const from = widget.camera.positionWC.clone();
+      widget.camera.flyTo({ destination: C.Cartesian3.fromDegrees(100, 40, 5e6), duration: 1 });
+      widget.render();
+      await wait(400);
+      widget.render();
+      const partWay = C.Cartesian3.distance(from, widget.camera.positionWC);
+      widget.camera.cancelFlight();
+      return { partWay, clockMoved: !widget.clock.currentTime.equals(before) };
+    },
+
+    /** Height of a sampled position half way between two samples. */
+    twoSampleHeight(from, to) {
+      const start = C.JulianDate.fromIso8601("2026-06-21T06:00:00Z");
+      const at = (seconds) => C.JulianDate.addSeconds(start, seconds, new C.JulianDate());
+      const property = new C.SampledPositionProperty();
+      property.addSample(at(0), position(from));
+      property.addSample(at(100), position(to));
+      return C.Cartographic.fromCartesian(property.getValue(at(50))).height;
+    },
+
+    /** A pitch of -45 given in degrees where radians are expected; what the camera then reports, in degrees. */
+    degreesAsRadians() {
+      widget.camera.setView({ destination: C.Cartesian3.fromDegrees(0, 0, 1e7), orientation: { heading: 0, pitch: -45, roll: 0 } });
+      return C.Math.toDegrees(widget.camera.pitch);
+    },
+
+    async credits() {
+      await creditsLoaded(widget);
+      const images = [...widget.creditContainer.querySelectorAll("img")].map((image) => image.getAttribute("src").split("/").pop());
+      const text = widget.creditContainer.querySelector(".cesium-credit-textContainer")?.textContent ?? "";
+      const previous = C.CreditDisplay.cesiumCredit;
+      C.CreditDisplay.cesiumCredit = undefined;
+      widget.render();
+      const withoutLogo = widget.creditContainer.querySelectorAll("img").length;
+      C.CreditDisplay.cesiumCredit = previous;
+      widget.render();
+      return { images, text, withoutLogo };
+    },
+
+    /** What a first try writes: every default left alone. */
+    async defaults() {
+      widget?.destroy();
+      widget = new C.CesiumWidget(stage);
+      await wait(1500);
+      return { layers: widget.scene.imageryLayers.length, layerReady: widget.scene.imageryLayers.get(0).ready, tilesLoaded: widget.scene.globe.tilesLoaded, clockAnimates: widget.clock.shouldAnimate };
+    },
+    tokenAudience: () => JSON.parse(atob(C.Ion.defaultAccessToken.split(".")[1])).aud,
+  };
+  window.__scene = { duration: 0, seek() {} };
+</script>
