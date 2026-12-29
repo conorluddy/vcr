@@ -1,0 +1,8 @@
+{
+  "id": "libopenmpt-module-render",
+  "title": "Tracker module to WAV with openmpt123",
+  "summary": "Writes a MOD and an XM byte by byte, renders both to 48 kHz WAV with openmpt123, and checks 80 notes' times, pitches, levels and pans, the length and repeat runs against formulas; probes silent failures.",
+  "status": "not-validated",
+  "tools": ["libopenmpt"],
+  "run": "./run.sh"
+}

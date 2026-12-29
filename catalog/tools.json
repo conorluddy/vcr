@@ -3544,16 +3544,32 @@
         "colour-management"
       ],
       "notes": [
-        "2026-12-19: README says MPS on a Mac needs torch>=2.1.0; CPU and MPS speed on video and run-to-run score stability are unverified. Pin one named display model in any evidence."
+        "2026-12-19: README says MPS on a Mac needs torch>=2.1.0; CPU and MPS speed on video and run-to-run score stability are unverified. Pin one named display model in any evidence.",
+        "2026-12-29: 0.5.8 on Linux x86_64 CPU repeated to the digit, at one and four threads. It exits 0 on errors, reads only the bt2020nc matrix tag (all else as BT.709), assumes limited range, and defaults to standard_4k. The unreleased 0.5.9 changelog fixes the exit code.",
+        "2026-12-29: corrected: a Linux PyPI install pulls in CUDA packages, so the fixture used conda-forge's CPU PyTorch. PNG input failed for lack of FreeImage. Only the cvvdp-ml metrics download weights (huggingface.co, not run)."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "0.5.8",
+            "command": "examples/colorvideovdp-encode-score/run.sh",
+            "result": "Identical 10. CRF 8 to 48: 9.997 to 5.199, FLIP order equal. Chroma-only +16 levels: 7.235 with infinite luma PSNR. PQ HDR x265: 9.808, 9.132, 7.096. Distance and brightness as documented. Authors' values 8.89, 6.59, 5.68 gave 8.891, 6.598, 5.676. Failed: 12 Hz flicker 8.547 above a steady patch 7.856; at 120 fps 7.969, not higher.",
+            "example": "examples/colorvideovdp-encode-score",
+            "scope": "Ranks graded SDR and PQ damage, 0.5 s synthetic 320x180 clips, Linux x86_64 CPU. Failed: two flicker predictions. No viewers, real footage beyond 3 authors' clips, HLG, GPU or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "skill": "skills/colorvideovdp/SKILL.md",
+      "examples": [
+        "colorvideovdp-encode-score"
+      ],
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-05-discovery.md",
       "summary": "Python CLI (cvvdp) on PyTorch that scores a test image or video against a reference in JOD units under a named display model, SDR or HDR (PQ, HLG), with optional heatmaps and distograms. Unlike vmaf it models colour and the display, so it can judge HDR masters and colour treatments.",
       "use_when": [
@@ -6117,18 +6133,30 @@
       ],
       "notes": [
         "2026-12-19: lead said 3.13.0 (2026-10-14); PyPI shows 3.14.2 released 2026-12-16. Licence MIT per repository LICENSE.md and PyPI.",
-        "2026-12-19: README: needs FFmpeg >= 7.1 on the PATH, libvmaf for VMAF (v1 models need libvmaf >= 3.2.1), bundles VMAF models, scales the distorted file to the reference and warns on resolution, rate or duration mismatch. JSON and CSV output; not run."
+        "2026-12-19: README: needs FFmpeg >= 7.1 on the PATH, libvmaf for VMAF (v1 models need libvmaf >= 3.2.1), bundles VMAF models, scales the distorted file to the reference and warns on resolution, rate or duration mismatch. JSON and CSV output; not run.",
+        "2026-12-29: 3.14.2 ran (partial). It does not handle offset for you: a clip one frame late scores low with exit 0 and no warning, and --dist-delay needs the right value. Duration warnings miss a one-frame difference and a cut-short file in MKV. PSNR and SSIM come from FFmpeg's filters; FFmpeg's SSIM is not the textbook formula.",
+        "2026-12-29: exact frames are written as Infinity, which strict JSON parsers refuse, and identical clips report a global PSNR of 0.0. 3.14.2 reads the frame rate from a file name such as 'x 12 fps.mp4'; the 3.14.3 source changes that (read, not run). Bundled VMAF models are BSD-2-Clause-Patent."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "3.14.2",
+            "command": "examples/ffmpeg-quality-metrics-worst-frames/run.sh",
+            "result": "FFmpeg n8.1.3-1018, 72 frames, six damaged. Against NumPy and vmaf CLI 3.0.0: PSNR within 0.005 dB, SSIM 0.0005, VMAF 0.0007; global stats and rerun equal. Lowest six by PSNR and SSIM are the damaged six. FAIL: VMAF ranks an exact black frame below one (scored 100); Infinity in JSON; identical clips report PSNR 0.0.",
+            "example": "examples/ffmpeg-quality-metrics-worst-frames",
+            "scope": "PSNR, SSIM, VMAF v0.6.1 per frame, one 640x360 8-bit clip, Linux x86_64. Failed: VMAF ranking, strict JSON, global PSNR of identical clips. No VIF, MSAD, CSV, v1 models, macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-02-discovery.md",
-      "summary": "Python CLI and library that runs FFmpeg's PSNR, SSIM, VIF, MSAD and VMAF filters on an encode against its reference and writes per-frame values and global statistics as JSON or CSV. Its strength is several metrics from one command with scaling and offset alignment handled.",
+      "summary": "Python CLI and library that runs FFmpeg's PSNR, SSIM, VIF, MSAD and VMAF filters on an encode against its reference and writes per-frame values and global statistics as JSON or CSV. Its strength is several metrics from one command with scaling handled; a time offset must be given by hand.",
       "use_when": [
         "Find the worst frames of an encode across several metrics in one pass, over writing libvmaf filtergraphs by hand",
         "Need PSNR or SSIM next to VMAF in one per-frame JSON"
@@ -6162,7 +6190,11 @@
           "https://raw.githubusercontent.com/slhck/ffmpeg-quality-metrics/master/LICENSE.md",
           "https://pypi.org/pypi/ffmpeg-quality-metrics/json"
         ]
-      }
+      },
+      "skill": "skills/ffmpeg-quality-metrics/SKILL.md",
+      "examples": [
+        "ffmpeg-quality-metrics-worst-frames"
+      ]
     },
     {
       "id": "ffmpeg-wasm",
@@ -10974,16 +11006,29 @@
       ],
       "notes": [
         "2026-12-25: the Homebrew formula in the lead could not be checked because the site was unreachable, so the install line is unverified. Codecs depend on the build; run heif-enc --list-encoders, a flag taken from the lead.",
-        "2026-12-25: HEVC encoding uses x265 (GPL) or kvazaar (BSD) and HEVC may need patent licences; review before distributing HEIC. The project status notice says one developer maintains it with little funding and 89 security advisories were handled in 2026, so keep it current."
+        "2026-12-25: HEVC encoding uses x265 (GPL) or kvazaar (BSD) and HEVC may need patent licences; review before distributing HEIC. The project status notice says one developer maintains it with little funding and 89 security advisories were handled in 2026, so keep it current.",
+        "2026-12-29: heif-dec 1.23.7 exits 0 when it cannot write the output, when grid tiles are missing (flat green areas; the unlisted -s option makes this an error) and when picture data is damaged. Open every output.",
+        "2026-12-29: colour stated only by nclx (Display P3, PQ) comes out untagged in PNG and JPEG, even with libpng 1.6.59; an embedded ICC profile is kept. A transparent HEIC to JPEG gets a checkerboard drawn in by default.",
+        "2026-12-29: built from pinned source with libde265 1.1.3 (LGPL-3.0) and x265 4.1 (GPL-2.0-or-later, encoding only). x265 is on by default in the build and kvazaar off. No real phone photo has been tested."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "1.23.7",
+            "command": "examples/libheif-heic-intake/run.sh",
+            "result": "Partial: 13 of 20 checks pass. All 8 orientations right in PNG and JPEG (worst cell 0.54 of 255) and not turned twice; Display P3 ICC kept byte for byte, managed sRGB within 2.15; alpha exact; grid, depth with --with-aux, 3 pictures and heif-enc lossless round trip right. Fail: nclx Display P3 untagged in PNG and JPEG, PQ PNG untagged, 10-bit white 65472 of 65535, truncated grid exits 0 with green tiles, damaged tile unreported, failed write exits 0. libde265 1.1.3, x265 4.1, libpng 1.6.59, libjpeg-turbo 3.2.2.",
+            "example": "examples/libheif-heic-intake",
+            "scope": "HEIC to PNG/JPEG: orientation, ICC, alpha, grid, depth right; nclx colour, truncation and write errors silent. Generated files, no real phone photo; Linux x86_64"
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-20-discovery.md",
       "summary": "HEIF and AVIF codec library with command-line tools: heif-dec turns HEIC photos into JPEG, PNG, TIFF, WebP or Y4M, heif-enc writes HEIC or AVIF stills, image sequences and MP4, and heif-info dumps file structure. Its distinguishing job is reading the HEIC files that phones produce.",
       "use_when": [
@@ -11017,7 +11062,11 @@
           "https://raw.githubusercontent.com/strukturag/libheif/HEAD/COPYING",
           "https://github.com/strukturag/libheif"
         ]
-      }
+      },
+      "skill": "skills/libheif/SKILL.md",
+      "examples": [
+        "libheif-heic-intake"
+      ]
     },
     {
       "id": "libopenmpt",
@@ -11026,21 +11075,36 @@
       "tier": "candidate",
       "role": "Tracker modules to WAV",
       "official_url": "https://lib.openmpt.org/libopenmpt/",
-      "automation_route": "library-or-runtime",
+      "automation_route": "native-cli-or-scripting",
       "capabilities": [
         "audio"
       ],
       "notes": [
-        "2026-12-19: lib.openmpt.org and formulae.brew.sh were unreachable from this session; version and licence come from the GitHub mirror. Render determinism needs pinned interpolation, stereo separation and sample rate (unverified). Module licences are separate."
+        "2026-12-19: lib.openmpt.org and formulae.brew.sh were unreachable from this session; version and licence come from the GitHub mirror. Render determinism needs pinned interpolation, stereo separation and sample rate (unverified). Module licences are separate.",
+        "2026-12-29: Fixture libopenmpt-module-render (openmpt123 0.8.10 built from the GitHub tag). Answers the note above: interpolation, stereo and sample rate were pinned, and samples repeat exactly; bytes differ because a float WAV header holds the time, and --no-float adds random dither unless --dither 0.",
+        "2026-12-29: A broken or missing module exits 0 with an empty WAV, and one cut before its sample data renders as silence. The Linux build has no WAV writer without libsndfile (LGPL-2.1-or-later). automation_route corrected to the CLI that was run."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
+      "examples": [
+        "libopenmpt-module-render"
+      ],
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "0.8.10",
+            "command": "examples/libopenmpt-module-render/run.sh",
+            "result": "MOD and XM, 35.84 s: 80/80 notes, starts within 3.44 ms, pitch within 0.02 cents, samples identical over 3 renders. 21/32 planned checks pass; 11 fail: 100 ms tail (1725120 frames for 1720320), MOD sides 9.54 dB apart not hard-panned, XM pan law, float WAV bytes. 10/10 added checks pass, e.g. play.at_end=stop gives 1720320.",
+            "example": "examples/libopenmpt-module-render",
+            "scope": "Two self-written modules (MOD, XM) to 48 kHz WAV, Linux x86_64: times, pitches, repeatability. Failed: default length, pan, header bytes. No real modules, IT, S3M or listening."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-14-discovery.md",
       "summary": "Reference playback library for tracker modules (MOD, S3M, XM, IT and more) with the openmpt123 CLI, whose --render mode writes each module to a PCM file offline. C and C++ APIs plus a JS/WASM build.",
       "use_when": [
@@ -11056,7 +11120,7 @@
         "sox",
         "ffmpeg-normalize"
       ],
-      "license": "BSD-3-Clause",
+      "license": "BSD-3-Clause (LICENSE read 2026-12-29 at tag libopenmpt-0.8.10); WAV output on Linux needs libsndfile, LGPL-2.1-or-later; each module has its own licence",
       "install": {
         "macos": "brew install libopenmpt (whether the formula ships openmpt123 is unverified)",
         "check_command": "openmpt123 --version"
@@ -11073,7 +11137,9 @@
           "https://github.com/OpenMPT/openmpt",
           "https://github.com/OpenMPT/openmpt/blob/master/openmpt123/openmpt123.cpp"
         ]
-      }
+      },
+      "repository_url": "https://github.com/OpenMPT/openmpt",
+      "skill": "skills/libopenmpt/SKILL.md"
     },
     {
       "id": "libplacebo",
@@ -13355,21 +13421,32 @@
       ],
       "notes": [
         "2026-12-19: triage found the code licence BSD-2-Clause (repository LICENSE) and the last release 25.04 dated 2025-05-05 in History_CLI.txt; 25.04 added JSON report output. Commit activity since then could not be checked (GitHub API blocked in this session).",
-        "2026-12-19: unverified: the Homebrew formula and arm64 bottle the lead names, the exact policy-check flags (lead: mediaconch -p policy.xml file) and report formats beyond JSON. Public policies target archive formats, so VCR would write its own delivery policies."
+        "2026-12-19: unverified: the Homebrew formula and arm64 bottle the lead names, the exact policy-check flags (lead: mediaconch -p policy.xml file) and report formats beyond JSON. Public policies target archive formats, so VCR would write its own delivery policies.",
+        "2026-12-29: 25.04 built from GitHub sources on Linux x86_64. --Policy=policy.xml (or -p) works and reports come as text, XML, JSON, CSV and simple (HTML is offered, not run). The exit code is 0 when a policy fails, and in a batch every file gets the first file's outcome, so a script must read the XML one file at a time. debian/copyright says MPL-2.0 while LICENSE says BSD-2-Clause."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "25.04",
+            "command": "examples/mediaconch-delivery-policy/run.sh",
+            "result": "Two policies of 21 rules pass a right MP4 and a right ProRes MOV and refuse 31 of 32 single-fault masters by exactly the expected rule names; XML, JSON and text agree; faults confirmed with ffprobe. KNOWN FAIL: exit code 0 for every refused master; colr BT.709 over a BT.2020 stream passes; an MP4 cut to half passes; the second file of a batch inherits the first outcome; 10 of 24 defective policies pass the master they should refuse, an empty one printing the same pass! as a real pass (XML rules_run 0). gate.py returned 0, 1 or 2 as planned on all of them, and a stricter policy refused the conflicting and the cut file.",
+            "example": "examples/mediaconch-delivery-policy",
+            "scope": "XML policies on 34 generated MP4/MOV masters, 24 defective policies, 5 broken files; exit code and batch verdicts unusable; no MKV, HDR or MediaTrace rules; Linux x86_64 only, not macOS"
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-02-discovery.md",
       "summary": "CLI from the MediaInfo authors that checks a media file against an XML policy (codec, frame rate, dimensions, colour, audio layout) and reports pass or fail per rule, plus Matroska, FFV1 and LPCM conformance checks. Its strength is a machine-readable verdict per deliverable rather than a metadata dump.",
       "use_when": [
         "Gate a master against a written delivery spec, rule by rule, over reading mediainfo output by hand",
-        "Need a pass or fail report per file for a batch of deliverables"
+        "Need a pass or fail report with the broken rules named, one file at a time"
       ],
       "avoid_when": [
         "Only need to read what a file contains: use mediainfo or ffmpeg-ffprobe",
@@ -13382,7 +13459,7 @@
       "license": "BSD-2-Clause",
       "install": {
         "macos": "brew install mediaconch (lead's route; formula unverified)",
-        "check_command": "mediaconch --Help"
+        "check_command": "mediaconch --Version"
       },
       "assessment": {
         "date": "2026-12-19",
@@ -13398,7 +13475,11 @@
           "https://raw.githubusercontent.com/MediaArea/MediaConch_SourceCode/master/History_CLI.txt",
           "https://raw.githubusercontent.com/MediaArea/MediaConch_SourceCode/master/Release/ReadMe_CLI_Mac.txt"
         ]
-      }
+      },
+      "examples": [
+        "mediaconch-delivery-policy"
+      ],
+      "skill": "skills/mediaconch/SKILL.md"
     },
     {
       "id": "mediainfo",
@@ -26102,7 +26183,8 @@
       ],
       "notes": [
         "2026-12-19: triaged from documentation only; nothing installed or run.",
-        "2026-12-19: GitHub reports NOASSERTION; the LICENSE file is MIT with an Adobe notice. Model files download from S3 at first use (moved April 2026); pin them by hash. No CLI is documented."
+        "2026-12-19: GitHub reports NOASSERTION; the LICENSE file is MIT with an Adobe notice. Model files download from S3 at first use (moved April 2026); pin them by hash. No CLI is documented.",
+        "2026-12-29: evidence blocked. Model files come from cai-watermark.adobe.net, which the session's network policy refused; nothing was run. From the 0.9.2 source: 100 bits is the raw packet, and the usable payload with error correction is 40 to 75 bits (61 by default)."
       ],
       "documentation_status": "listed-in-prd",
       "installation_status": "unknown",
@@ -26113,7 +26195,7 @@
       "adapter_maturity": "none",
       "checked_at": "2026-12-19",
       "source": "prospects/inbox/2026-11-29-discovery.md",
-      "summary": "Adobe's Python library that hides and recovers a 100-bit payload in image pixels with BCH error correction, at any resolution, on CPU. It survives metadata stripping, so it can point back to a C2PA manifest after upload removes it.",
+      "summary": "Adobe's Python library that hides and recovers a short payload (40 to 75 bits after BCH error correction, from a 100-bit packet) in image pixels, at any resolution, on CPU. It survives metadata stripping, so it can point back to a C2PA manifest after upload removes it.",
       "use_when": [
         "Mark a poster, thumbnail or still with an ID that survives metadata stripping",
         "Link a still to its C2PA manifest alongside c2patool"
@@ -26900,20 +26982,34 @@
       "notes": [
         "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
         "2026-12-19: Not in homebrew-core; the docs say to copy the CLI out of the dmg app bundle and use Shift+Open the first time, so Gatekeeper handling on macOS is unverified.",
-        "2026-12-19: Mesh export determinism is unverified; the unreleased 0.8.0 adds an optional t-junction fix that changes mesh output. vengi-thumbnailer needs a GL context."
+        "2026-12-19: Mesh export determinism is unverified; the unreleased 0.8.0 adds an optional t-junction fix that changes mesh output. vengi-thumbnailer needs a GL context.",
+        "2026-12-29: Run on Linux with 0.7.1. Shape, unit size, palette and scene placement were exact. Fix the default GLB: turn vertex colours off (they double the palette texture) and add --rotate y:180 (the front ends at -Z). A model with a transparent voxel loses its opaque part from the scene.",
+        "2026-12-29: Exit code 0 is not proof of success: a cut-off .vox converts in part, a misspelt option writes nothing, a misspelt -set name is ignored. Mesh export was byte-identical in two runs, which settles the determinism question for small models on Linux.",
+        "2026-12-29: The 0.7.1 Linux .deb needs glibc 2.43 (Ubuntu 26.04) and links libbfd (GNU Binutils, GPL) and libcurl; the fixture compiled the CLI from the release commit instead, with neither. Usage statistics are off unless metric_flavor is set. --osm-* options download map data.",
+        "2026-12-29: Licence: debian/copyright says assets are released under CC BY-NC 3.0, which is not a free licence. The code is MIT. Which bundled palettes, icons and scripts count as assets is not stated; a person should decide whether that matters."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "vengi-voxconvert 0.7.1.0 (commit fe66ad81, built from source); gltf-validator 2.0.0-dev.3.10; three 0.186.1; Chromium 159.0.8154.112; Playwright 1.64.1; Node 22.24.0",
+            "command": "examples/vengi-voxconvert-glb/run.sh",
+            "result": "partial: 18 checks pass, 12 KNOWN FAIL. 168 of 168 faces and 55 voxels exact, 4 placed copies exact, 0 validator errors, identical reruns; with vertex colours off and --rotate y:180, three.js differs from boxes drawn from the grid in 0.034% of pixels. Fails: default colours doubled, front at -Z, opaque part lost beside glass, cut-off files and misspelt options exit 0, linear factor colours read as sRGB, sphere 18% too large.",
+            "example": "examples/vengi-voxconvert-glb",
+            "scope": "Small hand-written .vox models to GLB and back, Linux x86_64, source build. Default colours, facing and glass fail. Not macOS, release binaries, animation, scripts or other formats."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-04-discovery.md",
       "summary": "Voxel tool suite whose vengi-voxconvert CLI converts MagicaVoxel .vox, Qubicle, Minecraft and other voxel formats to and from glTF, OBJ, STL and PLY, voxelises meshes, remaps palettes and runs Lua scripts. It is the headless route from voxel art to GLB.",
       "use_when": [
-        "Turn .vox or other voxel art into GLB for three-js or f3d",
+        "Turn .vox or other voxel art into GLB for three-js or f3d (turn vertex colours off and the model round, see the guide)",
         "Voxelise a mesh or reduce its palette for a blocky look from a CLI"
       ],
       "avoid_when": [
@@ -26926,7 +27022,7 @@
         "three-js",
         "heerich"
       ],
-      "license": "MIT (LICENSE); bundled third-party code under its own licences",
+      "license": "MIT (LICENSE); bundled third-party code under its own licences; assets CC BY-NC 3.0 according to debian/copyright",
       "install": {
         "macos": "Download the macOS dmg from GitHub Releases and copy the binaries from vengi-voxconvert.app/Contents/MacOS",
         "check_command": "vengi-voxconvert --help"
@@ -26945,7 +27041,11 @@
           "https://github.com/vengi-voxel/vengi/blob/master/docs/voxconvert/Index.md",
           "https://github.com/vengi-voxel/vengi/blob/master/docs/CHANGELOG.md"
         ]
-      }
+      },
+      "examples": [
+        "vengi-voxconvert-glb"
+      ],
+      "skill": "skills/vengi/SKILL.md"
     },
     {
       "id": "verovio",

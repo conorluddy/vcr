@@ -1,0 +1,169 @@
+{
+  "checks": {
+    "mod: 48 kHz stereo 32-bit float": true,
+    "mod: length 35.84 s": false,
+    "mod: 80 notes": true,
+    "mod: starts within 5 ms": true,
+    "mod: stops within 10 ms": true,
+    "mod: pitch within 5 cents": true,
+    "mod: levels within 0.5 dB": true,
+    "mod: pan": false,
+    "mod: three float renders identical": false,
+    "added: mod: three float renders hold identical samples": true,
+    "added: mod: float renders identical after ffmpeg copies them without tags": true,
+    "mod: three 16-bit undithered renders identical": true,
+    "xm: 48 kHz stereo 32-bit float": true,
+    "xm: length 35.84 s": false,
+    "xm: 80 notes": true,
+    "xm: starts within 5 ms": true,
+    "xm: stops within 10 ms": true,
+    "xm: pitch within 5 cents": true,
+    "xm: levels within 0.5 dB": false,
+    "xm: pan": false,
+    "xm: three float renders identical": false,
+    "added: xm: three float renders hold identical samples": true,
+    "added: xm: float renders identical after ffmpeg copies them without tags": true,
+    "xm: three 16-bit undithered renders identical": true,
+    "wrong input caught: one note a row late": true,
+    "wrong input caught: one note a semitone up": true,
+    "wrong input caught: tempo 126 for 125": true,
+    "wrong input caught: channels 1 and 2 swapped": true,
+    "--stereo 50: far side 9.54 dB down": false,
+    "--samplerate 44100 honoured, same length": false,
+    "--filter 1: image at -29.8 dB": true,
+    "--filter 2: image at -59.7 dB": true,
+    "--filter 8: image below --filter 2": true,
+    "--filter keeps the pitch": true,
+    "--repeat 1: exactly twice the length": false,
+    "added: play.at_end=stop: mod is exactly 1720320 frames": true,
+    "added: play.at_end=stop: xm is exactly 1720320 frames": true,
+    "added: play.at_end=stop --repeat 1: exactly twice that": true,
+    "added: mod --stereo 200: every note check passes, pan included": true,
+    "added: xm with its sample name padded as FastTracker 2 does: every note check passes": true,
+    "--subsong 0: stops at the loop point": false,
+    "added: --subsong 0 with play.at_end=stop: 14.08 s": true
+  },
+  "findings": {
+    "checks failed by each wrong input": {
+      "one note a row late": [
+        "80 notes"
+      ],
+      "one note a semitone up": [
+        "pitch within 5 cents"
+      ],
+      "tempo 126 for 125": [
+        "starts within 5 ms",
+        "stops within 10 ms"
+      ],
+      "channels 1 and 2 swapped": [
+        "pan"
+      ]
+    },
+    "how the player names the source of each xm": {
+      "song.xm": "ModPlug Tracker 1.0 - 1.16 / PlayerPRO",
+      "padded sample name": "FastTracker 2 or compatible"
+    },
+    "no libsndfile: --render": {
+      "exit": 1,
+      "error": "error: file format handler 'wav' not found",
+      "file": false
+    },
+    "no libsndfile: --output-type raw": {
+      "exit": 0,
+      "same samples as the WAV": true
+    },
+    "defaults: --render song.mod": {
+      "exit": 0,
+      "writes": "files.mod.wav",
+      "rate": 48000,
+      "bits": 32,
+      "float": true,
+      "same samples as our settings": true
+    },
+    "output exists": {
+      "exit": 1,
+      "error": "error: file already exists",
+      "kept": true
+    },
+    "--render with --output": {
+      "exit": 1,
+      "file": false
+    },
+    "--batch with --output": {
+      "exit": 0,
+      "same samples as --render": true
+    },
+    "broken module": {
+      "exit": 0,
+      "stderr empty": true,
+      "stdout says error": true,
+      "file": true,
+      "frames": 0
+    },
+    "missing module": {
+      "exit": 0,
+      "stderr empty": true,
+      "stdout says error": true,
+      "file": true,
+      "frames": 0
+    },
+    "broken module, --quiet": {
+      "exit": 0,
+      "prints nothing": true
+    },
+    "--force with a broken module": {
+      "exit": 0,
+      "frames before": 1725120,
+      "frames after": 0
+    },
+    "mod cut before its sample data": {
+      "exit": 0,
+      "says error": false,
+      "warning": null,
+      "seconds": 35.94,
+      "silent": true
+    },
+    "xm cut before its sample data": {
+      "exit": 0,
+      "says error": false,
+      "warning": null,
+      "seconds": 35.94,
+      "silent": true
+    },
+    "jump back to the start, --repeat 0": {
+      "seconds": 14.18
+    },
+    "unreachable pattern after the loop": {
+      "seconds with --subsong 0": 14.18,
+      "seconds by default": 21.86
+    },
+    "--repeat -1 --render": {
+      "stopped only by our 64 MiB file limit": true,
+      "size reached the limit": true
+    },
+    "--repeat -1 --end-time 20": {
+      "at least 20 s": true,
+      "under 20.1 s": true
+    },
+    "16-bit with default dither": {
+      "three runs identical": false,
+      "same as --dither 0": false
+    },
+    "16 loud channels": {
+      "float peak over 1.0": true,
+      "16-bit clips": true,
+      "exit": 0,
+      "mentions clipping": false
+    },
+    "note still sounding at the end": {
+      "by default": {
+        "seconds": 7.78,
+        "last 10 ms loud": false
+      },
+      "play.at_end=stop": {
+        "seconds": 7.68,
+        "last 10 ms loud": true
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<policy type="and" name="Web master, 1280x720p30 H.264 and AAC">
+  <description>Every rule names one track, uses a comparison that fails when the field is absent, and has its own name.</description>
+  <rule name="container" tracktype="General" occurrence="1" value="Format" operator="=">MPEG-4</rule>
+  <rule name="one video track" tracktype="General" occurrence="1" value="VideoCount" operator="=">1</rule>
+  <rule name="one audio track" tracktype="General" occurrence="1" value="AudioCount" operator="=">1</rule>
+  <rule name="duration at least" tracktype="General" occurrence="1" value="Duration" operator="&gt;=">0.9</rule>
+  <rule name="duration at most" tracktype="General" occurrence="1" value="Duration" operator="&lt;=">1.1</rule>
+  <rule name="video codec" tracktype="Video" occurrence="1" value="Format" operator="=">AVC</rule>
+  <rule name="width" tracktype="Video" occurrence="1" value="Width" operator="=">1280</rule>
+  <rule name="height" tracktype="Video" occurrence="1" value="Height" operator="=">720</rule>
+  <rule name="square pixels" tracktype="Video" occurrence="1" value="PixelAspectRatio" operator="=">1.000</rule>
+  <rule name="frame rate" tracktype="Video" occurrence="1" value="FrameRate" operator="=">30.000</rule>
+  <rule name="constant frame rate" tracktype="Video" occurrence="1" value="FrameRate_Mode" operator="=">CFR</rule>
+  <rule name="chroma" tracktype="Video" occurrence="1" value="ChromaSubsampling" operator="=">4:2:0</rule>
+  <rule name="bit depth" tracktype="Video" occurrence="1" value="BitDepth" operator="=">8</rule>
+  <rule name="scan" tracktype="Video" occurrence="1" value="ScanType" operator="=">Progressive</rule>
+  <rule name="primaries" tracktype="Video" occurrence="1" value="colour_primaries" operator="=">BT.709</rule>
+  <rule name="transfer" tracktype="Video" occurrence="1" value="transfer_characteristics" operator="=">BT.709</rule>
+  <rule name="matrix" tracktype="Video" occurrence="1" value="matrix_coefficients" operator="=">BT.709</rule>
+  <rule name="range" tracktype="Video" occurrence="1" value="colour_range" operator="=">Limited</rule>
+  <rule name="audio codec" tracktype="Audio" occurrence="1" value="Format" operator="=">AAC</rule>
+  <rule name="sample rate" tracktype="Audio" occurrence="1" value="SamplingRate" operator="=">48000</rule>
+  <rule name="channels" tracktype="Audio" occurrence="1" value="Channels" operator="=">2</rule>
+</policy>

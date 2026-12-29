@@ -11,18 +11,30 @@
   ],
   "notes": [
     "2026-12-19: lead said 3.13.0 (2026-10-14); PyPI shows 3.14.2 released 2026-12-16. Licence MIT per repository LICENSE.md and PyPI.",
-    "2026-12-19: README: needs FFmpeg >= 7.1 on the PATH, libvmaf for VMAF (v1 models need libvmaf >= 3.2.1), bundles VMAF models, scales the distorted file to the reference and warns on resolution, rate or duration mismatch. JSON and CSV output; not run."
+    "2026-12-19: README: needs FFmpeg >= 7.1 on the PATH, libvmaf for VMAF (v1 models need libvmaf >= 3.2.1), bundles VMAF models, scales the distorted file to the reference and warns on resolution, rate or duration mismatch. JSON and CSV output; not run.",
+    "2026-12-29: 3.14.2 ran (partial). It does not handle offset for you: a clip one frame late scores low with exit 0 and no warning, and --dist-delay needs the right value. Duration warnings miss a one-frame difference and a cut-short file in MKV. PSNR and SSIM come from FFmpeg's filters; FFmpeg's SSIM is not the textbook formula.",
+    "2026-12-29: exact frames are written as Infinity, which strict JSON parsers refuse, and identical clips report a global PSNR of 0.0. 3.14.2 reads the frame rate from a file name such as 'x 12 fps.mp4'; the 3.14.3 source changes that (read, not run). Bundled VMAF models are BSD-2-Clause-Patent."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "3.14.2",
+        "command": "examples/ffmpeg-quality-metrics-worst-frames/run.sh",
+        "result": "FFmpeg n8.1.3-1018, 72 frames, six damaged. Against NumPy and vmaf CLI 3.0.0: PSNR within 0.005 dB, SSIM 0.0005, VMAF 0.0007; global stats and rerun equal. Lowest six by PSNR and SSIM are the damaged six. FAIL: VMAF ranks an exact black frame below one (scored 100); Infinity in JSON; identical clips report PSNR 0.0.",
+        "example": "examples/ffmpeg-quality-metrics-worst-frames",
+        "scope": "PSNR, SSIM, VMAF v0.6.1 per frame, one 640x360 8-bit clip, Linux x86_64. Failed: VMAF ranking, strict JSON, global PSNR of identical clips. No VIF, MSAD, CSV, v1 models, macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-02-discovery.md",
-  "summary": "Python CLI and library that runs FFmpeg's PSNR, SSIM, VIF, MSAD and VMAF filters on an encode against its reference and writes per-frame values and global statistics as JSON or CSV. Its strength is several metrics from one command with scaling and offset alignment handled.",
+  "summary": "Python CLI and library that runs FFmpeg's PSNR, SSIM, VIF, MSAD and VMAF filters on an encode against its reference and writes per-frame values and global statistics as JSON or CSV. Its strength is several metrics from one command with scaling handled; a time offset must be given by hand.",
   "use_when": [
     "Find the worst frames of an encode across several metrics in one pass, over writing libvmaf filtergraphs by hand",
     "Need PSNR or SSIM next to VMAF in one per-frame JSON"
@@ -56,5 +68,9 @@
       "https://raw.githubusercontent.com/slhck/ffmpeg-quality-metrics/master/LICENSE.md",
       "https://pypi.org/pypi/ffmpeg-quality-metrics/json"
     ]
-  }
+  },
+  "skill": "skills/ffmpeg-quality-metrics/SKILL.md",
+  "examples": [
+    "ffmpeg-quality-metrics-worst-frames"
+  ]
 }

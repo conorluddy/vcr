@@ -5,21 +5,36 @@
   "tier": "candidate",
   "role": "Tracker modules to WAV",
   "official_url": "https://lib.openmpt.org/libopenmpt/",
-  "automation_route": "library-or-runtime",
+  "automation_route": "native-cli-or-scripting",
   "capabilities": [
     "audio"
   ],
   "notes": [
-    "2026-12-19: lib.openmpt.org and formulae.brew.sh were unreachable from this session; version and licence come from the GitHub mirror. Render determinism needs pinned interpolation, stereo separation and sample rate (unverified). Module licences are separate."
+    "2026-12-19: lib.openmpt.org and formulae.brew.sh were unreachable from this session; version and licence come from the GitHub mirror. Render determinism needs pinned interpolation, stereo separation and sample rate (unverified). Module licences are separate.",
+    "2026-12-29: Fixture libopenmpt-module-render (openmpt123 0.8.10 built from the GitHub tag). Answers the note above: interpolation, stereo and sample rate were pinned, and samples repeat exactly; bytes differ because a float WAV header holds the time, and --no-float adds random dither unless --dither 0.",
+    "2026-12-29: A broken or missing module exits 0 with an empty WAV, and one cut before its sample data renders as silence. The Linux build has no WAV writer without libsndfile (LGPL-2.1-or-later). automation_route corrected to the CLI that was run."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
+  "examples": [
+    "libopenmpt-module-render"
+  ],
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "0.8.10",
+        "command": "examples/libopenmpt-module-render/run.sh",
+        "result": "MOD and XM, 35.84 s: 80/80 notes, starts within 3.44 ms, pitch within 0.02 cents, samples identical over 3 renders. 21/32 planned checks pass; 11 fail: 100 ms tail (1725120 frames for 1720320), MOD sides 9.54 dB apart not hard-panned, XM pan law, float WAV bytes. 10/10 added checks pass, e.g. play.at_end=stop gives 1720320.",
+        "example": "examples/libopenmpt-module-render",
+        "scope": "Two self-written modules (MOD, XM) to 48 kHz WAV, Linux x86_64: times, pitches, repeatability. Failed: default length, pan, header bytes. No real modules, IT, S3M or listening."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-14-discovery.md",
   "summary": "Reference playback library for tracker modules (MOD, S3M, XM, IT and more) with the openmpt123 CLI, whose --render mode writes each module to a PCM file offline. C and C++ APIs plus a JS/WASM build.",
   "use_when": [
@@ -35,7 +50,7 @@
     "sox",
     "ffmpeg-normalize"
   ],
-  "license": "BSD-3-Clause",
+  "license": "BSD-3-Clause (LICENSE read 2026-12-29 at tag libopenmpt-0.8.10); WAV output on Linux needs libsndfile, LGPL-2.1-or-later; each module has its own licence",
   "install": {
     "macos": "brew install libopenmpt (whether the formula ships openmpt123 is unverified)",
     "check_command": "openmpt123 --version"
@@ -52,5 +67,7 @@
       "https://github.com/OpenMPT/openmpt",
       "https://github.com/OpenMPT/openmpt/blob/master/openmpt123/openmpt123.cpp"
     ]
-  }
+  },
+  "repository_url": "https://github.com/OpenMPT/openmpt",
+  "skill": "skills/libopenmpt/SKILL.md"
 }

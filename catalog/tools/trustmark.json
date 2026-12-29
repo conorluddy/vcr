@@ -11,7 +11,8 @@
   ],
   "notes": [
     "2026-12-19: triaged from documentation only; nothing installed or run.",
-    "2026-12-19: GitHub reports NOASSERTION; the LICENSE file is MIT with an Adobe notice. Model files download from S3 at first use (moved April 2026); pin them by hash. No CLI is documented."
+    "2026-12-19: GitHub reports NOASSERTION; the LICENSE file is MIT with an Adobe notice. Model files download from S3 at first use (moved April 2026); pin them by hash. No CLI is documented.",
+    "2026-12-29: evidence blocked. Model files come from cai-watermark.adobe.net, which the session's network policy refused; nothing was run. From the 0.9.2 source: 100 bits is the raw packet, and the usable payload with error correction is 40 to 75 bits (61 by default)."
   ],
   "documentation_status": "listed-in-prd",
   "installation_status": "unknown",
@@ -22,7 +23,7 @@
   "adapter_maturity": "none",
   "checked_at": "2026-12-19",
   "source": "prospects/inbox/2026-11-29-discovery.md",
-  "summary": "Adobe's Python library that hides and recovers a 100-bit payload in image pixels with BCH error correction, at any resolution, on CPU. It survives metadata stripping, so it can point back to a C2PA manifest after upload removes it.",
+  "summary": "Adobe's Python library that hides and recovers a short payload (40 to 75 bits after BCH error correction, from a 100-bit packet) in image pixels, at any resolution, on CPU. It survives metadata stripping, so it can point back to a C2PA manifest after upload removes it.",
   "use_when": [
     "Mark a poster, thumbnail or still with an ID that survives metadata stripping",
     "Link a still to its C2PA manifest alongside c2patool"

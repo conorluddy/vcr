@@ -1,0 +1,336 @@
+{
+ "checks": {
+  "frames": true,
+  "psnr": true,
+  "ssim": true,
+  "vmaf": true,
+  "known-damage": true,
+  "ranking-psnr": true,
+  "ranking-ssim": true,
+  "ranking-vmaf": false,
+  "global": true,
+  "repeat": true,
+  "strict-json": false,
+  "identical-global": false
+ },
+ "failed": [
+  "ranking-vmaf",
+  "strict-json",
+  "identical-global"
+ ],
+ "six_lowest_worst_first": {
+  "psnr": [
+   63,
+   36,
+   45,
+   24,
+   54,
+   12
+  ],
+  "ssim": [
+   63,
+   36,
+   45,
+   24,
+   12,
+   54
+  ],
+  "vmaf": [
+   45,
+   63,
+   36,
+   24,
+   54,
+   0
+  ]
+ },
+ "frames_with_infinite_psnr": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "wrong_input_passes": {
+  "undamaged encode": {
+   "psnr": false,
+   "ssim": false,
+   "vmaf": false,
+   "ranking": {
+    "psnr": false,
+    "ssim": false,
+    "vmaf": false
+   }
+  },
+  "one frame late": {
+   "psnr": false,
+   "ssim": false,
+   "vmaf": false,
+   "ranking": {
+    "psnr": false,
+    "ssim": false,
+    "vmaf": false
+   }
+  }
+ },
+ "probes": {
+  "cut-file": {
+   "exit": 0,
+   "warnings": [],
+   "frames": {
+    "psnr": 37,
+    "ssim": 37,
+    "vmaf": 37
+   },
+   "finds_six_by_psnr": false,
+   "psnr_average_reported_as_zero": true
+  },
+  "damaged": {
+   "exit": 0,
+   "warnings": [],
+   "frames": {
+    "psnr": 72,
+    "ssim": 72,
+    "vmaf": 72
+   },
+   "finds_six_by_psnr": true,
+   "psnr_average_reported_as_zero": false
+  },
+  "encode": {
+   "exit": 0,
+   "warnings": [],
+   "frames": {
+    "psnr": 72,
+    "ssim": 72,
+    "vmaf": 72
+   },
+   "finds_six_by_psnr": false,
+   "psnr_average_reported_as_zero": false
+  },
+  "end-missing-mkv": {
+   "exit": 0,
+   "warnings": [],
+   "frames": {
+    "psnr": 71,
+    "ssim": 71,
+    "vmaf": 71
+   },
+   "finds_six_by_psnr": true,
+   "psnr_average_reported_as_zero": false
+  },
+  "end-missing-mp4": {
+   "exit": 0,
+   "warnings": [
+    "Frame counts differ"
+   ],
+   "frames": {
+    "psnr": 71,
+    "ssim": 71,
+    "vmaf": 71
+   },
+   "finds_six_by_psnr": true,
+   "psnr_average_reported_as_zero": false
+  },
+  "full-range-mistagged": {
+   "exit": 0,
+   "warnings": [],
+   "frames": {
+    "psnr": 72,
+    "ssim": 72,
+    "vmaf": 72
+   },
+   "finds_six_by_psnr": false,
+   "psnr_average_reported_as_zero": false
+  },
+  "full-range": {
+   "exit": 0,
+   "warnings": [],
+   "frames": {
+    "psnr": 72,
+    "ssim": 72,
+    "vmaf": 72
+   },
+   "finds_six_by_psnr": false,
+   "psnr_average_reported_as_zero": true
+  },
+  "half-rate-forced-24": {
+   "exit": 0,
+   "warnings": [
+    "Frame counts differ"
+   ],
+   "frames": {
+    "psnr": 36,
+    "ssim": 36,
+    "vmaf": 36
+   },
+   "finds_six_by_psnr": false,
+   "psnr_average_reported_as_zero": false
+  },
+  "half-rate": {
+   "exit": 0,
+   "warnings": [
+    "Frame rates differ"
+   ],
+   "frames": {
+    "psnr": 36,
+    "ssim": 36,
+    "vmaf": 36
+   },
+   "finds_six_by_psnr": false,
+   "psnr_average_reported_as_zero": false
+  },
+  "half-size": {
+   "exit": 0,
+   "warnings": [
+    "Resolutions differ"
+   ],
+   "frames": {
+    "psnr": 72,
+    "ssim": 72,
+    "vmaf": 72
+   },
+   "finds_six_by_psnr": false,
+   "psnr_average_reported_as_zero": false
+  },
+  "late-delay-one-frame": {
+   "exit": 0,
+   "warnings": [
+    "Durations differ"
+   ],
+   "frames": {
+    "psnr": 70,
+    "ssim": 70,
+    "vmaf": 70
+   },
+   "finds_six_by_psnr": false,
+   "psnr_average_reported_as_zero": false
+  },
+  "late-delay-under-half-a-frame": {
+   "exit": 0,
+   "warnings": [],
+   "frames": {
+    "psnr": 72,
+    "ssim": 72,
+    "vmaf": 72
+   },
+   "finds_six_by_psnr": false,
+   "psnr_average_reported_as_zero": false
+  },
+  "late": {
+   "exit": 0,
+   "warnings": [],
+   "frames": {
+    "psnr": 72,
+    "ssim": 72,
+    "vmaf": 72
+   },
+   "finds_six_by_psnr": false,
+   "psnr_average_reported_as_zero": false
+  },
+  "name-with-12-fps": {
+   "exit": 0,
+   "warnings": [],
+   "frames": {
+    "psnr": 72,
+    "ssim": 72,
+    "vmaf": 72
+   },
+   "finds_six_by_psnr": false,
+   "psnr_average_reported_as_zero": false
+  },
+  "no-libvmaf": {
+   "exit": 1,
+   "warnings": []
+  },
+  "repeat": {
+   "exit": 0,
+   "warnings": [],
+   "frames": {
+    "psnr": 72,
+    "ssim": 72,
+    "vmaf": 72
+   },
+   "finds_six_by_psnr": true,
+   "psnr_average_reported_as_zero": false
+  },
+  "same": {
+   "exit": 0,
+   "warnings": [],
+   "frames": {
+    "psnr": 72,
+    "ssim": 72,
+    "vmaf": 72
+   },
+   "finds_six_by_psnr": false,
+   "psnr_average_reported_as_zero": true
+  },
+  "start-missing-mkv": {
+   "exit": 0,
+   "warnings": [],
+   "frames": {
+    "psnr": 71,
+    "ssim": 71,
+    "vmaf": 71
+   },
+   "finds_six_by_psnr": false,
+   "psnr_average_reported_as_zero": false
+  },
+  "swapped": {
+   "exit": 0,
+   "warnings": [],
+   "frames": {
+    "psnr": 72,
+    "ssim": 72,
+    "vmaf": 72
+   },
+   "finds_six_by_psnr": true,
+   "psnr_average_reported_as_zero": false
+  },
+  "tagged-25-forced-24": {
+   "exit": 0,
+   "warnings": [],
+   "frames": {
+    "psnr": 72,
+    "ssim": 72,
+    "vmaf": 72
+   },
+   "finds_six_by_psnr": true,
+   "psnr_average_reported_as_zero": false
+  },
+  "tagged-25": {
+   "exit": 0,
+   "warnings": [
+    "Frame rates differ",
+    "Durations differ"
+   ],
+   "frames": {
+    "psnr": 72,
+    "ssim": 72,
+    "vmaf": 72
+   },
+   "finds_six_by_psnr": false,
+   "psnr_average_reported_as_zero": false
+  },
+  "ten-bit": {
+   "exit": 0,
+   "warnings": [],
+   "frames": {
+    "psnr": 72,
+    "ssim": 72,
+    "vmaf": 72
+   },
+   "finds_six_by_psnr": false,
+   "psnr_average_reported_as_zero": true
+  },
+  "vmaf-every-third": {
+   "exit": 0,
+   "warnings": [],
+   "frames": {
+    "psnr": 72,
+    "ssim": 72,
+    "vmaf": 24
+   },
+   "finds_six_by_psnr": true,
+   "psnr_average_reported_as_zero": false
+  }
+ }
+}

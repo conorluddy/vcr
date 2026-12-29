@@ -1,0 +1,8 @@
+{
+  "id": "libheif-heic-intake",
+  "title": "libheif turns HEIC photos into PNG and JPEG that a scene can use",
+  "summary": "heif-dec from pinned source on generated HEIC files: irot and Exif orientation, Display P3 by ICC and by nclx, 10-bit, alpha, a phone-like grid with depth and thumbnail, several pictures, truncated files. No real phone photo.",
+  "status": "not-validated",
+  "tools": ["libheif"],
+  "run": "./run.sh"
+}

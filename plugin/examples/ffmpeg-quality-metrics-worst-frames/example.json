@@ -1,0 +1,8 @@
+{
+  "id": "ffmpeg-quality-metrics-worst-frames",
+  "title": "The worst frames of an encode by PSNR, SSIM and VMAF",
+  "summary": "ffmpeg-quality-metrics 3.14.2 on an encode with six frames damaged by known amounts: values against NumPy and the vmaf CLI, the ranking per metric, and 18 mismatched or unusual inputs. Partial: VMAF misses one damaged frame, exact frames give invalid JSON, and identical clips report PSNR 0.",
+  "status": "not-validated",
+  "tools": ["ffmpeg-quality-metrics"],
+  "run": "./run.sh"
+}

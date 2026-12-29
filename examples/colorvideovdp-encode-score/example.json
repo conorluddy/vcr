@@ -1,0 +1,10 @@
+{
+  "id": "colorvideovdp-encode-score",
+  "title": "Scoring how visible an encode's damage is with ColorVideoVDP",
+  "summary": "cvvdp orders graded SDR and PQ HDR damage on a named display and sees a chroma fault that luma PSNR misses; its matrix, range and exit-code traps are recorded. Two flicker checks fail.",
+  "status": "not-validated",
+  "tools": [
+    "colorvideovdp"
+  ],
+  "run": "./run.sh"
+}

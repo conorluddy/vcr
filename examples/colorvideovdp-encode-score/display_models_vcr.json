@@ -1,0 +1,11 @@
+{
+  "fhd": {"name": "24-inch 1080p at 0.6 m, 200 cd/m2, 250 lux", "resolution": [1920, 1080], "viewing_distance_meters": 0.6, "diagonal_size_inches": 24, "max_luminance": 200, "contrast": 1000, "E_ambient": 250},
+  "fhd_near": {"name": "the same at 0.3 m", "resolution": [1920, 1080], "viewing_distance_meters": 0.3, "diagonal_size_inches": 24, "max_luminance": 200, "contrast": 1000, "E_ambient": 250},
+  "fhd_far": {"name": "the same at 1.8 m", "resolution": [1920, 1080], "viewing_distance_meters": 1.8, "diagonal_size_inches": 24, "max_luminance": 200, "contrast": 1000, "E_ambient": 250},
+  "peak10": {"name": "10 cd/m2", "resolution": [1920, 1080], "viewing_distance_meters": 0.6, "diagonal_size_inches": 24, "max_luminance": 10, "contrast": 1000, "E_ambient": 100},
+  "peak100": {"name": "100 cd/m2", "resolution": [1920, 1080], "viewing_distance_meters": 0.6, "diagonal_size_inches": 24, "max_luminance": 100, "contrast": 1000, "E_ambient": 100},
+  "peak1000": {"name": "1000 cd/m2", "resolution": [1920, 1080], "viewing_distance_meters": 0.6, "diagonal_size_inches": 24, "max_luminance": 1000, "contrast": 1000, "E_ambient": 100},
+  "small": {"name": "24-inch panel with 640x360 pixels", "resolution": [640, 360], "viewing_distance_meters": 0.6, "diagonal_size_inches": 24, "max_luminance": 200, "contrast": 1000, "E_ambient": 250},
+  "hdr1500": {"name": "30-inch 4K HDR at 0.7472 m, 1500 cd/m2, 10 lux", "colorspace": "BT.2020-PQ", "resolution": [3840, 2160], "viewing_distance_meters": 0.7472, "diagonal_size_inches": 30, "max_luminance": 1500, "contrast": 1000000, "E_ambient": 10},
+  "hdr4000": {"name": "the same, 4000 cd/m2", "colorspace": "BT.2020-PQ", "resolution": [3840, 2160], "viewing_distance_meters": 0.7472, "diagonal_size_inches": 30, "max_luminance": 4000, "contrast": 1000000, "E_ambient": 10}
+}

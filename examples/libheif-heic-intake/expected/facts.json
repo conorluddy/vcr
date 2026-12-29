@@ -1,0 +1,229 @@
+{
+ "checks": {
+  "alpha_jpeg_white": true,
+  "alpha_png": true,
+  "damage_reported": false,
+  "depth_with_aux": true,
+  "failed_write_fails": false,
+  "hdr_png_tagged": false,
+  "heif_enc_roundtrip": true,
+  "icc_kept": true,
+  "jpeg_colours": true,
+  "limited_range": true,
+  "multi_all_written": true,
+  "nclx_p3_jpeg": false,
+  "nclx_p3_png": false,
+  "orientation_not_applied_twice": true,
+  "orientation_pixels": true,
+  "p3_to_srgb": true,
+  "phone_like": true,
+  "ten_bit_png": false,
+  "truncated_fails": false,
+  "wrong_inputs_caught": true
+ },
+ "irot_imir_by_orientation": [
+  [
+   -1,
+   -1
+  ],
+  [
+   -1,
+   1
+  ],
+  [
+   2,
+   -1
+  ],
+  [
+   -1,
+   0
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   3,
+   -1
+  ],
+  [
+   3,
+   0
+  ],
+  [
+   1,
+   -1
+  ]
+ ],
+ "libheif": "1.23.7",
+ "recorded": {
+  "damaged": {
+   "exit": 0,
+   "picture": true,
+   "picture_is_wrong": true,
+   "says_something": false
+  },
+  "damaged_exit_with_s": 0,
+  "depth_mentioned_without_with_aux": false,
+  "exif_6_without_irot": {
+   "orientation_in_png": 1,
+   "pixels_turned": false
+  },
+  "hdr-pq_jpeg": {
+   "exit": 0,
+   "grey_levels_at_most_256": true,
+   "message": "none",
+   "profile": false
+  },
+  "hdr_png_cicp": "none",
+  "heif_info_shows": {
+   "depth": true,
+   "nclx_p3": true,
+   "primary_is_second": true,
+   "rotation": true
+  },
+  "ignoring_the_profile_shifts_a_colour_by_over_20": true,
+  "multi_files": [
+   "multi-1.png",
+   "multi-2.png",
+   "multi-3.png"
+  ],
+  "multi_message_on_stderr": "none",
+  "nclx_p3_jpg": {
+   "pixels": "P3 values",
+   "tag": "none"
+  },
+  "nclx_p3_png": {
+   "pixels": "P3 values",
+   "tag": "none"
+  },
+  "odd_profile_jpg": {
+   "empty_file": false,
+   "exit": 0,
+   "says": "none"
+  },
+  "odd_profile_png": {
+   "empty_file": false,
+   "exit": 0,
+   "says": "none"
+  },
+  "phone_size": [
+   120,
+   180
+  ],
+  "ten-bit_jpeg": {
+   "exit": 0,
+   "grey_levels_at_most_256": true,
+   "message": "none",
+   "profile": true
+  },
+  "ten_bit_png_levels": 1024,
+  "ten_bit_png_white_of_65535": 65472,
+  "transparent_jpeg_default": {
+   "checkerboard_drawn": true,
+   "exit": 0,
+   "message": "none"
+  },
+  "truncated": {
+   "1": {
+    "exif_kept": false,
+    "exit": 1,
+    "exit_with_s": 1,
+    "picture": false,
+    "picture_correct": false,
+    "warns": true
+   },
+   "5": {
+    "exif_kept": false,
+    "exit": 1,
+    "exit_with_s": 1,
+    "picture": false,
+    "picture_correct": false,
+    "warns": true
+   },
+   "10": {
+    "exif_kept": false,
+    "exit": 1,
+    "exit_with_s": 1,
+    "picture": false,
+    "picture_correct": false,
+    "warns": true
+   },
+   "25": {
+    "exif_kept": false,
+    "exit": 0,
+    "exit_with_s": 1,
+    "picture": true,
+    "picture_correct": false,
+    "warns": true
+   },
+   "50": {
+    "exif_kept": false,
+    "exit": 0,
+    "exit_with_s": 1,
+    "picture": true,
+    "picture_correct": false,
+    "warns": true
+   },
+   "75": {
+    "exif_kept": false,
+    "exit": 0,
+    "exit_with_s": 0,
+    "picture": true,
+    "picture_correct": true,
+    "warns": false
+   },
+   "90": {
+    "exif_kept": false,
+    "exit": 0,
+    "exit_with_s": 0,
+    "picture": true,
+    "picture_correct": true,
+    "warns": false
+   },
+   "95": {
+    "exif_kept": false,
+    "exit": 0,
+    "exit_with_s": 0,
+    "picture": true,
+    "picture_correct": true,
+    "warns": false
+   },
+   "99": {
+    "exif_kept": false,
+    "exit": 0,
+    "exit_with_s": 0,
+    "picture": true,
+    "picture_correct": true,
+    "warns": false
+   },
+   "100": {
+    "exif_kept": false,
+    "exit": 0,
+    "exit_with_s": 0,
+    "picture": true,
+    "picture_correct": true,
+    "warns": false
+   }
+  },
+  "unknown_option": {
+   "exit": 0,
+   "picture": false
+  },
+  "unwritable_jpeg_exit": 0,
+  "unwritable_png": {
+   "exit": 0,
+   "says": "Can't open <path>: No such file or directory\ncould not write image"
+  },
+  "with_aux_files": [
+   "aux-depth.png",
+   "aux.png"
+  ],
+  "with_exif_sidecar_orientation": 6,
+  "wrong_inputs": {
+   "alpha_unlinked": true,
+   "no_profile": true,
+   "wrong_irot": true
+  }
+ }
+}
