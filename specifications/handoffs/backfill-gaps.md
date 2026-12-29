@@ -6,10 +6,7 @@ Resume with the `backfill` skill for tool work, and with `evidence` or `guide` f
 
 ## 1. Tools without a guide (17)
 
-- **Site refused by the cloud container (11):** `artic-api`, `cma-open-access-api`, `met-open-access-api`, `internetarchive` (their own sites), `trustmark` (cai-watermark.adobe.net), `audioseal`, `rclip`, `pocket-tts` (huggingface.co), `beat-this` (cloud.cp.jku.at), `sam2` (dl.fbaipublicfiles.com), `ctc-forced-aligner` (huggingface.co; its default weights are also non-commercial). Run them on a machine that can reach the site, or allow the host.
-- **Needs other hardware or system software (4):** `axe-simulator` and `drawbot` (a Mac), `maestro` (a phone or simulator), `node-web-audio-api` (libpipewire on Linux; `examples/node-web-audio-offline` is ready to run on a Mac).
-- **`overturemaps`:** releases stay public for 60 days at most, so a fixture cannot be repeated, and the data is ODbL. Needs a decision.
-- **`zpup`:** deferred on 2026-11-27 until it has a few months of stable releases; overlaps `heerich`.
+The list, the reason for each and a plan for closing them on a local Mac are in [`local-tool-gaps.md`](local-tool-gaps.md).
 
 ## 2. Unproven guides, still `listed-in-prd` (19)
 
