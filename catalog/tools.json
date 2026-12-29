@@ -1688,7 +1688,7 @@
       "documentation_status": "skill-written",
       "install": {
         "macos": "cd examples/bvh-mocap-playback && pnpm add --save-exact three@0.186.1",
-        "check_command": "node -e \"console.log(require('three/package.json').version)\""
+        "check_command": "node -p \"require('./node_modules/three/package.json').version\""
       },
       "installation_status": "unknown",
       "validation": {
@@ -4342,7 +4342,7 @@
         "2026-11-27: Model weights are covered by the README licence section (MIT or Apache-2.0 at your option, 'all code and model weights'); the deep-filter binary embeds the default DeepFilterNet model. Training-data terms not checked.",
         "2026-11-27: Evidence partial: SNR improved 12.3 dB on say speech plus white noise, but the output is 1440 samples shorter than the input even with -D (KNOWN FAIL, kept)."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
         "status": "partial",
@@ -5834,7 +5834,7 @@
         "f3d-headless-still"
       ],
       "validation": {
-        "status": "not-validated",
+        "status": "partial",
         "evidence": [
           {
             "date": "2026-11-24",
@@ -7985,7 +7985,7 @@
       "installation_status": "unknown",
       "skill": "skills/gl-transitions/SKILL.md",
       "validation": {
-        "status": "not-validated",
+        "status": "partial",
         "evidence": [
           {
             "date": "2026-11-24",
@@ -26050,7 +26050,7 @@
           "https://www.npmjs.com/package/three.quarks"
         ]
       },
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
         "status": "validated",
@@ -26949,7 +26949,7 @@
       "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
+        "status": "partial",
         "evidence": [
           {
             "date": "2026-11-24",

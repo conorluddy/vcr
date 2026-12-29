@@ -19,7 +19,7 @@
   "installation_status": "unknown",
   "skill": "skills/gl-transitions/SKILL.md",
   "validation": {
-    "status": "not-validated",
+    "status": "partial",
     "evidence": [
       {
         "date": "2026-11-24",

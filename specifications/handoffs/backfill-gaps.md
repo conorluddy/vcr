@@ -1,12 +1,19 @@
-# Handoff: gaps left after the 2026-11 backfill
+# Handoff: gaps left after the backfill and evidence waves
 
-The 2026-11-23/24 backfill (PRs #235–#250) took the catalogue from 100 to 186 of 205 tools with a toolkit guide. This file lists what it left open: tools with no guide, partial evidence worth a second fixture, facts nobody verified, and process gaps. Delete a line when its item is resolved. When the file is empty, delete it and its pointer in `AGENTS.md`.
+The 2026-11-23/24 backfill (PRs #235–#250) and the fourteen evidence waves of 2026-12-28/29 (PRs #393–#409) took the catalogue to 369 of 386 tools with a toolkit guide. This file lists what is left open: tools with no guide, guides without a passing run, partial evidence worth a second fixture, facts nobody verified, and process gaps. Delete a line when its item is resolved. When the file is empty, delete it and its pointer in `AGENTS.md`.
 
-Resume with the `backfill` skill for tool work, and with `evidence` or `guide` for one-off follow-ups. Always read the live catalogue first (`pnpm vcr tools status --json`). The counts here were true on 2026-11-24 only.
+Resume with the `backfill` skill for tool work, and with `evidence` or `guide` for one-off follow-ups. Always read the live catalogue first (`pnpm vcr tools status --json`). The counts here were true on 2026-12-29 only; lines about single tools in sections 2 to 6 date from 2026-11-24 unless they say otherwise.
 
-## 1. Tools still `listed-in-prd` (19)
+## 1. Tools without a guide (17)
 
-All 19 now have an **unproven guide** (`skills/<id>/SKILL.md`, description starting `Unproven in VCR:`), written on 2026-11-24 from official docs, the failed fixtures, and the agents' recall. The records stay `listed-in-prd`. The guides mark every unverified flag and fact. Several writers had no web access and wrote CLI flags from memory, so check those with `--help` before relying on them. Evidence work replaces an unproven guide with a normal one.
+- **Site refused by the cloud container (11):** `artic-api`, `cma-open-access-api`, `met-open-access-api`, `internetarchive` (their own sites), `trustmark` (cai-watermark.adobe.net), `audioseal`, `rclip`, `pocket-tts` (huggingface.co), `beat-this` (cloud.cp.jku.at), `sam2` (dl.fbaipublicfiles.com), `ctc-forced-aligner` (huggingface.co; its default weights are also non-commercial). Run them on a machine that can reach the site, or allow the host.
+- **Needs other hardware or system software (4):** `axe-simulator` and `drawbot` (a Mac), `maestro` (a phone or simulator), `node-web-audio-api` (libpipewire on Linux; `examples/node-web-audio-offline` is ready to run on a Mac).
+- **`overturemaps`:** releases stay public for 60 days at most, so a fixture cannot be repeated, and the data is ODbL. Needs a decision.
+- **`zpup`:** deferred on 2026-11-27 until it has a few months of stable releases; overlaps `heerich`.
+
+## 2. Unproven guides, still `listed-in-prd` (19)
+
+All 19 have an **unproven guide** (`skills/<id>/SKILL.md`, description starting `Unproven in VCR:`), written on 2026-11-24 from official docs, the failed fixtures, and the agents' recall. The records stay `listed-in-prd`. The guides mark every unverified flag and fact. Several writers had no web access and wrote CLI flags from memory, so check those with `--help` before relying on them. Evidence work replaces an unproven guide with a normal one.
 
 **Skip unless the decision changes (8).** These are demoted (`diffusion-studio-core`, `easeljs`, `editly`, `mediarecorder`, `mo-js`, `natron`) or manual-only (`chainner`, `magenta-studio`). Next step: an `ingest` pass to *retire* the demoted ones. The backfill skips them, so they stay in the backlog for good.
 
@@ -24,16 +31,16 @@ All 19 now have an **unproven guide** (`skills/<id>/SKILL.md`, description start
 - `rhubarb-lip-sync`: the x86_64 build segfaults in PocketSphinx under Rosetta. Wait for a native arm64 build, or test the phonetic recogniser.
 - `mayo`: there is no macOS build. It needs a source build (Qt and OpenCascade) or stays blocked.
 
-## 2. Partial evidence worth a second fixture (26)
+## 3. Partial evidence worth a second fixture
 
-Each of these has a guide that states its limit. A new predeclared run, with a new evidence entry, could turn it into a pass:
+The catalogue holds 114 partial records (`pnpm vcr tools status --json`). The evidence waves keep each failed check as a `KNOWN FAIL` in the example's README, so read that first. The list below covers the November backfill only. Each of these has a guide that states its limit. A new predeclared run, with a new evidence entry, could turn it into a pass:
 
 - **Wrong expectation in the fixture, not the tool:** `audiowaveform` (DAT header v1), `mannequin-js` (figure ≈ 1 unit tall), `open3d` (voxel count follows sample density), `revideo` (end frame is inclusive, so 61 frames), `typst` (SVG glyphs are outlines), `gstreamer` (gates file bytes, not stream bytes), `supercollider` (one 64-sample block overrun).
 - **Real tool limits, documented:** `pedalboard` (Limiter is not a peak ceiling), `odiff` (`--aa` leaves edge pixels), `kokoro-onnx` and `piper` (TTS output is not reproducible), `piper` (`--length-scale` is not linear), `librosa` and `essentia` (tempo scalar and beat-tick offset), `aubio` (low-pitch bias), `dovi-tool` (L1 read-back), `fluidsynth` (default reverb tail), `splishsplash` (needs `OMP_NUM_THREADS=1`), `three-globe` (mark size).
 - **Untested parts of the claim:** `openusd` (no `usdchecker` in the wheel), `gltfjsx` (typecheck and render need drei), `nerfstudio` (COLMAP registered 2/20 synthetic views; use textured, non-planar input), `gl-transitions` (alpha), `libavif` (lossy alpha 254), `colour-science` (relabelled from fail at integration; rounded sRGB matrices), `vhs` (PNG crop, real-time capture).
 - **Older partials, not from the backfill:** `build123d`, `react-spring`, `svg`. Check their records before you plan anything.
 
-## 3. Facts written but not verified
+## 4. Facts written but not verified
 
 - **Reference data:**
   - The Sharma CIEDE2000 rows in `colorjs-conversions` and `colour-science-conversions` come from the `delta-e` package's tests, not the paper. Check them against Table 1 of Sharma, Wu and Dalal (2005).
@@ -47,9 +54,8 @@ Each of these has a guide that states its limit. A new predeclared run, with a n
   - `oxipng`: the MIT text was not read.
 - **`d2`, `dssim`, `mediainfo`:** licence and version fields come from the card, not the upstream text.
 
-## 4. Process and harness gaps
+## 5. Process and harness gaps
 
-- **Plugin size:** the interim cap went from 8 to 12 MiB (#243). About 1.1 MiB is one OFL font (JetBrains Mono Bold) copied into ten examples. Deduplicate shared example assets, then set the steady-state cap. This is also listed under Open work in `AGENTS.md`.
 - **`main` has no required checks:** #249 merged with a red `pnpm validate`, fixed by #250. Either protect `main` or always wait for CI. The `backfill` skill now says to wait.
 - **`vcr doctor` does not probe candidate tools:** every backlog record reported `not-probed`, so "installed first" ranking couldn't work. Probing `install.check_command` for candidates would fix this. Several check commands were also wrong: `pnpm dlx`, `pnpm list` and `piper --version` all succeed or fail misleadingly.
 - **Example install convention:** some examples are pnpm workspace packages and about 30 ship their own `package-lock.json` and run `npm ci`. revideo needs npm, because pnpm's strict layout hides `puppeteer`. Write the rule down: when to stand alone, when to join the workspace.
@@ -57,7 +63,7 @@ Each of these has a guide that states its limit. A new predeclared run, with a n
 - **`examples/README.md` table:** parallel guide agents appending rows collided at merge, and once rows landed below the table. Generating the table from `example.json` files would end this.
 - **Worker rules in `agents/evidence-runner.md`:** workers may not touch other records, so integration has to add the back-links (`ffmpeg-ffprobe`, `imagemagick`, `playwright`, `three-js`). Either let workers append to `examples` arrays or keep the integration step documented. The backfill used a union-merge for this.
 
-## 5. Skill and doc gaps
+## 6. Skill and doc gaps
 
 - **Guides that point to `references/` with no rule ID:** lighting, materials and several FX topics. `references/lighting` and `references/materials` have no `rules.json` yet (#148).
 - **`gstreamer`:** the guide cites `TYPO-RANGE` and `TYPO-CHROMA` for encode tagging. The `DELIVERY-*` rules are the better owners.
