@@ -1,0 +1,106 @@
+{
+ "version": "dolly 0.3.1",
+ "clean_frames": 60,
+ "frame_size": [
+  640,
+  360
+ ],
+ "checks": {
+  "corners": "pass",
+  "corners_can_fail": "pass",
+  "colours": "pass",
+  "recording": "pass",
+  "recording_colours": "pass",
+  "mp4": "pass",
+  "mp4_colours": "KNOWN FAIL",
+  "recording_24": "KNOWN FAIL",
+  "recording_24_still": "KNOWN FAIL",
+  "recording_24_converted": "pass",
+  "repeat": "pass",
+  "single_frames": "KNOWN FAIL",
+  "alpha_png": "pass",
+  "alpha_prores": "pass",
+  "inputs_untouched": "pass"
+ },
+ "easing_belongs_to_arriving_key": true,
+ "positive_roll_turns_picture_clockwise": true,
+ "mp4": {
+  "codec_name": "h264",
+  "pix_fmt": "yuv420p",
+  "width": 640,
+  "height": 360,
+  "r_frame_rate": "30/1",
+  "nb_read_frames": "60",
+  "color_space": "bt709",
+  "color_primaries": "bt709",
+  "color_transfer": "bt709",
+  "color_range": "tv",
+  "streams": 1
+ },
+ "probes": {
+  "after_the_recording_ends": {
+   "sequence_shows": 23,
+   "single_frame_shows": 22
+  },
+  "misspelt_top_key": {
+   "exit": 1,
+   "output_written": false
+  },
+  "misspelt_nested_key": {
+   "exit": 1,
+   "output_written": false
+  },
+  "unknown_easing": {
+   "exit": 1,
+   "output_written": false
+  },
+  "missing_image": {
+   "exit": 1,
+   "output_written": false
+  },
+  "jpeg_source": {
+   "exit": 1,
+   "output_written": false
+  },
+  "second_image_other_shape": {
+   "exit": 1,
+   "output_written": false
+  },
+  "focal_length_2mm": {
+   "exit": 0,
+   "output_written": true
+  },
+  "virtual_resolution_other_shape": {
+   "exit": 0,
+   "picture_unchanged": true
+  },
+  "key_after_end": {
+   "exit": 0,
+   "warned": false
+  },
+  "transparent_screenshot_pixels": {
+   "drawn_opaque": true
+  },
+  "gama_chunk_changes_colours": {
+   "45455": false,
+   "100000": true
+  },
+  "wide_gamut_profile_ignored": true,
+  "untagged_bt709_recording_shifts": true,
+  "default_look_moves_colours": true,
+  "subpixel_ripple": {
+   "distances_with_visible_stripes": 5,
+   "largest_over_8_levels": false,
+   "mean_kept_within_3": true
+  },
+  "fov_between_keys_follows_focal_length": true,
+  "transparent_h264": {
+   "exit": 0,
+   "output_written": true
+  },
+  "unknown_flag": {
+   "exit": 1,
+   "output_written": false
+  }
+ }
+}

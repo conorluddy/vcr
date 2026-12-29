@@ -10,16 +10,30 @@
     "media-inspection"
   ],
   "notes": [
-    "2026-12-19: verification without a local Bitcoin Core node relies on the calendar servers; any re-encode needs a new stamp."
+    "2026-12-19: verification without a local Bitcoin Core node relies on the calendar servers; any re-encode needs a new stamp.",
+    "2026-12-29: corrects the 2026-12-19 note: verify never succeeds without a Bitcoin node. Calendars only supply the missing path; --no-bitcoin prints the merkle root to look up and still exits 1.",
+    "2026-12-29: tested only with a stand-in calendar and node on loopback. No real calendar, Bitcoin node or attestation was used, so proving a real time is untested. A real stamp is public for ever: ask before running it.",
+    "2026-12-29: upgrade reports success and exits 0 for a false block, and the cache keeps it (use --no-cache). verify exits 1 alike for wrong file, pending and no node, and believes whatever node it is given.",
+    "2026-12-29: licences: opentimestamps and python-bitcoinlib, both required, are also LGPL-3.0-or-later; the other dependencies are BSD, MIT or public domain."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "0.8.0 (opentimestamps 0.5.0, Python 3.13.18)",
+        "command": "examples/opentimestamps-offline-proof/run.sh",
+        "result": "Partial: stand-ins only. No real calendar, Bitcoin node or attestation was used, so the headline use is NOT RUN. A separate hashlib parser agrees with ots info on 6 of 6 shipped proofs and finds the published transaction id in one; 5 of 5 shipped files are refused after one changed byte. An MP4 went through stamp (one 32-byte nonce-hidden body per calendar), upgrade (.bak kept) and verify; the parser reaches the stand-in header's merkle root. All 6 refusal cases exit 1: changed MP4, nonce, height or root bit, no node, node down. A renamed copy verifies; stream copy and re-encode do not. Upgrade accepted a false block with exit 0.",
+        "example": "examples/opentimestamps-offline-proof",
+        "scope": "Linux x86_64: client behaviour on shipped proofs and against a stand-in calendar and node on loopback; no real calendar, block or proof of time, no macOS"
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-17-discovery.md",
   "summary": "Python CLI (`ots`) that writes a detached .ots proof that a file's exact bytes existed by a given time, anchored to Bitcoin through public calendar servers, and later upgrades, inspects and verifies it. An existence-time sidecar for a delivery master, independent of who signed it.",
   "use_when": [
@@ -28,15 +42,16 @@
   ],
   "avoid_when": [
     "Need who made a file and how: use c2patool",
-    "Need offline or deterministic output: stamping calls remote calendars and upgrades change the file"
+    "Need offline or deterministic output: stamping calls remote calendars and upgrades change the file",
+    "No Bitcoin node to verify with, or nothing about the file may be public: a stamp cannot be withdrawn"
   ],
   "pairs_with": [
     "c2patool",
     "exiftool"
   ],
-  "license": "LGPL-3.0-or-later (PyPI metadata, LICENSE)",
+  "license": "LGPL-3.0-or-later (LICENSE in the installed package; required opentimestamps and python-bitcoinlib are LGPL-3.0-or-later too)",
   "install": {
-    "macos": "uv tool install opentimestamps-client (Python 3.11+)",
+    "macos": "uv tool install opentimestamps-client==0.8.0 (Python 3.11+; untested in VCR on macOS)",
     "check_command": "ots --version"
   },
   "assessment": {
@@ -52,5 +67,9 @@
       "https://raw.githubusercontent.com/opentimestamps/opentimestamps-client/HEAD/README.md",
       "https://raw.githubusercontent.com/opentimestamps/opentimestamps-client/HEAD/LICENSE"
     ]
-  }
+  },
+  "skill": "skills/opentimestamps-client/SKILL.md",
+  "examples": [
+    "opentimestamps-offline-proof"
+  ]
 }

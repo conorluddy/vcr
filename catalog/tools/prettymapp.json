@@ -11,25 +11,38 @@
     "2d-rendering"
   ],
   "notes": [
-    "2026-12-19: output changes as OSM changes; cache fetched geometries to pin a frame. Stills only."
+    "2026-12-19: output changes as OSM changes. Stills only.",
+    "2026-12-29: no download is needed. get_osm_geometries_from_xml reads a local .osm file, and Plot takes any table in degrees with geometry, landcover_class and highway, so a GeoJSON saved from it redraws the same PNG bytes.",
+    "2026-12-29: features vanish without an error: unknown or misspelt layers, MultiPolygon rows, river lines, link roads and paths, buildings that also carry landuse=retail. A title wider than the picture shrinks the map.",
+    "2026-12-29: the default background leaves a white rim (13 to 16 px at 3600 px); pass savefig(facecolor=...). Downloads (Overpass, Nominatim) are untested here."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "0.7.0",
+        "command": "examples/prettymapp-poster-map/run.sh",
+        "result": "11 of 14 checks pass: buildings within 2.7 px of an own projection at 3600 px, north/east scale 1.0017 at 60 N, all 8 street widths within 0.01 px, exact colours, order, title, contour, transparent and 1920x1080 stills, GeoJSON redraw, repeat and offline runs. KNOWN FAIL areas, edge, svg, all from one cause: the default background leaves a white rim; no point away from it is wrong. 4 of 4 wrong inputs caught.",
+        "example": "examples/prettymapp-poster-map",
+        "scope": "Poster stills (PNG, SVG) from local OSM XML of an invented town, offline, Linux x86_64; fails: white rim round default background. No download, real city or macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-09-discovery.md",
-  "summary": "Python package that fetches OpenStreetMap geometries for a place or radius and plots a print-style poster map with matplotlib, with four preset styles and editable layer colours. It is the shortest route to a stylised map title card.",
+  "summary": "Python package that turns OpenStreetMap geometries, downloaded for a place or read from a local .osm file, into a print-style poster map with matplotlib, with four preset styles and editable layer colours. It is the shortest route to a stylised map title card.",
   "use_when": [
     "Map title card or establishing still in a few lines of Python, over a full mapnik style",
     "Poster look with editable layer palette rather than a tile basemap from osm-static-maps"
   ],
   "avoid_when": [
     "Animated or tiled maps: use maplibre-native or deck-gl",
-    "Exact, pinned geometry without live Overpass fetches: use mapshaper on a saved GeoJSON"
+    "Rivers as lines, labels, or a layer set of your own design: use mapnik"
   ],
   "pairs_with": [
     "osm-static-maps",
@@ -54,5 +67,9 @@
       "https://raw.githubusercontent.com/chrieke/prettymapp/main/README.md",
       "https://pypi.org/pypi/prettymapp/json"
     ]
-  }
+  },
+  "skill": "skills/prettymapp/SKILL.md",
+  "examples": [
+    "prettymapp-poster-map"
+  ]
 }

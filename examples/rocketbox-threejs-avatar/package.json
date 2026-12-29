@@ -1,0 +1,17 @@
+{
+  "name": "@vcr/example-rocketbox-threejs-avatar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "rocketbox-threejs": "0.2.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@vcr/capture": "workspace:*",
+    "meshoptimizer": "1.3.0",
+    "playwright": "1.64.1",
+    "sharp": "0.35.5",
+    "tsx": "4.23.15"
+  }
+}

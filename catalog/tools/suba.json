@@ -14,36 +14,52 @@
     "2026-12-27: the terms of the optional Whisper weights were not checked. Without the whisper extra it aligns on speech timing alone.",
     "2026-12-27: it drops lines for footage the video no longer has and reports how many; review them. It refuses files that reach less than 70% of the runtime unless --min-coverage is lowered.",
     "2026-12-27: PyAV (av) is a required dependency; the proper-pixel-art README says its wheels ship a GPL build of FFmpeg, which matters when redistributing. --no-pyav only changes how audio is decoded.",
-    "2026-12-27: the README says it refused a file with 80 lines spread across a feature film, and that a jump of less than a second is treated as uneven timing, not as a cut."
+    "2026-12-27: the README says it refused a file with 80 lines spread across a feature film, and that a jump of less than a second is treated as uneven timing, not as a cut.",
+    "2026-12-29: on synthetic speech a removed scene (10 to 80 s) was never placed right in 40 tries: 36 were written with exit 0 and lines of the missing scene in them, and 33 of those had lost real lines. The 'left out' count it reports can be real lines. An added scene was right in 40 of 40.",
+    "2026-12-29: 30 s is the shortest clip it accepts. On clips of 30 to 90 s it accepted 17 of 60 wrong files; from 120 s none of 45.",
+    "2026-12-29: 0.8.3 loses all ASS styles, although its README says they are kept; the source of 0.8.4 (2026-12-23, not run) repairs that. SRT <i> and <b> and WebVTT settings, STYLE and voice tags are lost too.",
+    "2026-12-29: slow drift was corrected at 0.02 to 0.07% over 45 minutes, but 0.1% (24 against 23.976 fps) was written as a false cut and 0.2% over 8 minutes was left in; ffsubsync fixed the first.",
+    "2026-12-29: corrects the PyAV note: FFmpeg 9.1 in the av 19.1.0 wheel reports LGPL version 3 or later, but the wheel carries libx264 and libx265 (GPL) and no licence text for them."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "0.8.3",
+        "command": "examples/suba-caption-retime/run.sh",
+        "result": "9 of 16 checks pass. Against known speech times (limit 0.25 s): offsets +7.3 and -3.5 s, 23.976 against 25 fps, a music bed and an added 44.8 s scene all right, worst cue 0.026 s, 127 of 127 and 712 of 712 cues; 5 of 5 wrong inputs refused with exit 1; no socket opened. KNOWN FAIL, all exit 0: a removed 43.4 s scene (8 real cues dropped, 12 wrong ones kept; 7 and 11 against a right caption file), 0.2% drift on 8 min (0.497 s), 0.1% drift on 45 min (1.049 s), SRT tags, WebVTT settings and ASS styles lost.",
+        "example": "examples/suba-caption-retime",
+        "scope": "Linux x86_64, no whisper: offset, 25/23.976 fps and added scene right on synthetic speech; removed scene, slow drift and styling fail. No real recordings, batch or embedded tracks."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-27",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-27-discovery.md",
-  "summary": "Python CLI that moves an existing subtitle file to fit a video, or another subtitle that is already right. It handles a fixed offset, steady drift, frame-rate changes and scenes added or removed, reads and writes SRT, WebVTT and ASS, and keeps ASS styling. It refuses a file it cannot match instead of writing a poor result.",
+  "summary": "Python CLI that moves an existing subtitle file to fit a video, or another subtitle that is already right. It handles a fixed offset, 23.976 against 25 fps and scenes added to the video, and refuses a file it cannot match on clips of two minutes or more. Reads and writes SRT, WebVTT and ASS, but 0.8.3 loses styling.",
   "use_when": [
-    "Scenes were cut or added after captioning, so one offset cannot fix the file: over ffsubsync",
+    "A scene was added to the video after captioning, so one offset cannot fix the file: over ffsubsync",
     "Translated captions must follow a corrected caption file in another language",
-    "ASS captions need new times with styles kept"
+    "A wrong caption file should be refused, not forced to fit: over ffsubsync"
   ],
   "avoid_when": [
-    "One constant offset on a short clip: ffsubsync",
-    "Few cues, or a trim under a second: it may refuse the file or not see a cut",
-    "Captions made from a known script: align the words with whisperx or echogarden",
-    "Checking caption limits: caption-checker"
+    "A scene was removed from the video: it drops the wrong lines; use its offsets with the known cut",
+    "24 against 23.976 fps: ffsubsync",
+    "ASS or tagged captions, unless only the offset is taken from it and pysubs2 moves the file",
+    "Clips under two minutes, where a wrong file can pass"
   ],
   "pairs_with": [
     "ffmpeg-ffprobe",
     "caption-checker",
     "pysubs2",
-    "whisperx"
+    "whisperx",
+    "ffsubsync"
   ],
-  "license": "Apache-2.0 (code); required PyAV wheels bundle a GPL FFmpeg build; optional Whisper weights not checked",
+  "license": "Apache-2.0 (code); the required PyAV wheel carries GPL x264 and x265; optional Whisper weights not checked",
   "install": {
     "macos": "uv tool install suba (Python 3.12 or later, FFmpeg); add --with openai-whisper for word matching",
     "check_command": "suba --help"
@@ -63,5 +79,9 @@
       "https://raw.githubusercontent.com/xy3/suba/HEAD/pyproject.toml",
       "https://raw.githubusercontent.com/KennethJAllen/proper-pixel-art/HEAD/README.md"
     ]
-  }
+  },
+  "skill": "skills/suba/SKILL.md",
+  "examples": [
+    "suba-caption-retime"
+  ]
 }

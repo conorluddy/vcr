@@ -4659,16 +4659,30 @@
       ],
       "notes": [
         "2026-12-19: release date and cross-machine frame repeatability unverified; it renders through OpenGL 4.1, which Apple has deprecated. GitHub API was unreachable, so stars and dates come from the lead.",
-        "2026-12-19: ships its own agent skill; a VCR guide would be written separately."
+        "2026-12-19: ships its own agent skill; a VCR guide would be written separately.",
+        "2026-12-29: evidence run of 0.3.1 (tag of 2026-12-08). Correction: it is not macOS-only or OpenGL 4.1 only; the official Linux x86_64 archive renders on EGL and OpenGL ES 3 in software, without a display.",
+        "2026-12-29: recordings at another rate than the film show some frames early, and a single frame (--still, --frame) can show another recording frame than the film does. Convert recordings to the film's rate first; see examples/dolly-screen-shot.",
+        "2026-12-29: licences reviewed in THIRD_PARTY_NOTICES.md of the release: no GPL or LGPL code inside; ffmpeg and ffprobe are separate programs it runs.",
+        "2026-12-29: Linux install: releases/download/v0.3.1/dolly-v0.3.1-linux-x86_64.tar.gz (or linux-aarch64) from the official repository; needs libEGL, libGLESv2, libpng16 and ffmpeg."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "0.3.1",
+            "command": "examples/dolly-screen-shot/run.sh",
+            "result": "Partial, 11 of 15 checks. Pass: 4 screen corners in 60 frames within 0.30 px of separate camera maths over five easings (a wrong key: 3.56 px); PNG patches within 0.36 of 255; 30 fps recording frames right; 60 frames identical twice; ProRes 4444 alpha within 1. Known fails: a 24 fps recording shows 6 of 30 film frames wrong; single frames differ from the film with that recording and after a recording ends; H.264 patches 3.20 off against a limit of 3.",
+            "example": "examples/dolly-screen-shot",
+            "scope": "Linux x86_64, llvmpipe: 640x360 screenshot and recording shot to PNG, H.264, ProRes 4444. Fails: 24 fps recording in 30 fps film, stills after a recording ends, MP4 colour limit. No macOS, GPU, sound."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-15-discovery.md",
       "summary": "Zig and OpenGL CLI that mounts UI screenshots or short recordings on a virtual display and films them with a keyframed camera (depth of field, subpixels, bloom) from a stage.json folder. `dolly render` writes stills, MP4, ProRes 4444 or PNG sequences headlessly on a virtual clock.",
       "use_when": [
@@ -4685,7 +4699,7 @@
         "ffmpeg-ffprobe",
         "playwright"
       ],
-      "license": "MIT (code); bundled fonts and vendored code in THIRD_PARTY_NOTICES.md not reviewed",
+      "license": "MIT (code); bundles Kiln (MIT), Clay and SDL3 (zlib), stb (public domain or MIT), Plus Jakarta Sans and JetBrains Mono (OFL 1.1)",
       "install": {
         "macos": "brew install 0xBreadguy/tap/dolly (Apple Silicon; installs ffmpeg); Intel Macs build from source with Zig",
         "check_command": "dolly --version"
@@ -4703,7 +4717,11 @@
           "https://raw.githubusercontent.com/0xBreadguy/dolly/HEAD/LICENSE",
           "https://github.com/0xBreadguy/dolly"
         ]
-      }
+      },
+      "skill": "skills/dolly/SKILL.md",
+      "examples": [
+        "dolly-screen-shot"
+      ]
     },
     {
       "id": "dotlottie",
@@ -16798,16 +16816,30 @@
         "media-inspection"
       ],
       "notes": [
-        "2026-12-19: verification without a local Bitcoin Core node relies on the calendar servers; any re-encode needs a new stamp."
+        "2026-12-19: verification without a local Bitcoin Core node relies on the calendar servers; any re-encode needs a new stamp.",
+        "2026-12-29: corrects the 2026-12-19 note: verify never succeeds without a Bitcoin node. Calendars only supply the missing path; --no-bitcoin prints the merkle root to look up and still exits 1.",
+        "2026-12-29: tested only with a stand-in calendar and node on loopback. No real calendar, Bitcoin node or attestation was used, so proving a real time is untested. A real stamp is public for ever: ask before running it.",
+        "2026-12-29: upgrade reports success and exits 0 for a false block, and the cache keeps it (use --no-cache). verify exits 1 alike for wrong file, pending and no node, and believes whatever node it is given.",
+        "2026-12-29: licences: opentimestamps and python-bitcoinlib, both required, are also LGPL-3.0-or-later; the other dependencies are BSD, MIT or public domain."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "0.8.0 (opentimestamps 0.5.0, Python 3.13.18)",
+            "command": "examples/opentimestamps-offline-proof/run.sh",
+            "result": "Partial: stand-ins only. No real calendar, Bitcoin node or attestation was used, so the headline use is NOT RUN. A separate hashlib parser agrees with ots info on 6 of 6 shipped proofs and finds the published transaction id in one; 5 of 5 shipped files are refused after one changed byte. An MP4 went through stamp (one 32-byte nonce-hidden body per calendar), upgrade (.bak kept) and verify; the parser reaches the stand-in header's merkle root. All 6 refusal cases exit 1: changed MP4, nonce, height or root bit, no node, node down. A renamed copy verifies; stream copy and re-encode do not. Upgrade accepted a false block with exit 0.",
+            "example": "examples/opentimestamps-offline-proof",
+            "scope": "Linux x86_64: client behaviour on shipped proofs and against a stand-in calendar and node on loopback; no real calendar, block or proof of time, no macOS"
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-17-discovery.md",
       "summary": "Python CLI (`ots`) that writes a detached .ots proof that a file's exact bytes existed by a given time, anchored to Bitcoin through public calendar servers, and later upgrades, inspects and verifies it. An existence-time sidecar for a delivery master, independent of who signed it.",
       "use_when": [
@@ -16816,15 +16848,16 @@
       ],
       "avoid_when": [
         "Need who made a file and how: use c2patool",
-        "Need offline or deterministic output: stamping calls remote calendars and upgrades change the file"
+        "Need offline or deterministic output: stamping calls remote calendars and upgrades change the file",
+        "No Bitcoin node to verify with, or nothing about the file may be public: a stamp cannot be withdrawn"
       ],
       "pairs_with": [
         "c2patool",
         "exiftool"
       ],
-      "license": "LGPL-3.0-or-later (PyPI metadata, LICENSE)",
+      "license": "LGPL-3.0-or-later (LICENSE in the installed package; required opentimestamps and python-bitcoinlib are LGPL-3.0-or-later too)",
       "install": {
-        "macos": "uv tool install opentimestamps-client (Python 3.11+)",
+        "macos": "uv tool install opentimestamps-client==0.8.0 (Python 3.11+; untested in VCR on macOS)",
         "check_command": "ots --version"
       },
       "assessment": {
@@ -16840,7 +16873,11 @@
           "https://raw.githubusercontent.com/opentimestamps/opentimestamps-client/HEAD/README.md",
           "https://raw.githubusercontent.com/opentimestamps/opentimestamps-client/HEAD/LICENSE"
         ]
-      }
+      },
+      "skill": "skills/opentimestamps-client/SKILL.md",
+      "examples": [
+        "opentimestamps-offline-proof"
+      ]
     },
     {
       "id": "opentype-js",
@@ -19476,25 +19513,38 @@
         "2d-rendering"
       ],
       "notes": [
-        "2026-12-19: output changes as OSM changes; cache fetched geometries to pin a frame. Stills only."
+        "2026-12-19: output changes as OSM changes. Stills only.",
+        "2026-12-29: no download is needed. get_osm_geometries_from_xml reads a local .osm file, and Plot takes any table in degrees with geometry, landcover_class and highway, so a GeoJSON saved from it redraws the same PNG bytes.",
+        "2026-12-29: features vanish without an error: unknown or misspelt layers, MultiPolygon rows, river lines, link roads and paths, buildings that also carry landuse=retail. A title wider than the picture shrinks the map.",
+        "2026-12-29: the default background leaves a white rim (13 to 16 px at 3600 px); pass savefig(facecolor=...). Downloads (Overpass, Nominatim) are untested here."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "0.7.0",
+            "command": "examples/prettymapp-poster-map/run.sh",
+            "result": "11 of 14 checks pass: buildings within 2.7 px of an own projection at 3600 px, north/east scale 1.0017 at 60 N, all 8 street widths within 0.01 px, exact colours, order, title, contour, transparent and 1920x1080 stills, GeoJSON redraw, repeat and offline runs. KNOWN FAIL areas, edge, svg, all from one cause: the default background leaves a white rim; no point away from it is wrong. 4 of 4 wrong inputs caught.",
+            "example": "examples/prettymapp-poster-map",
+            "scope": "Poster stills (PNG, SVG) from local OSM XML of an invented town, offline, Linux x86_64; fails: white rim round default background. No download, real city or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-09-discovery.md",
-      "summary": "Python package that fetches OpenStreetMap geometries for a place or radius and plots a print-style poster map with matplotlib, with four preset styles and editable layer colours. It is the shortest route to a stylised map title card.",
+      "summary": "Python package that turns OpenStreetMap geometries, downloaded for a place or read from a local .osm file, into a print-style poster map with matplotlib, with four preset styles and editable layer colours. It is the shortest route to a stylised map title card.",
       "use_when": [
         "Map title card or establishing still in a few lines of Python, over a full mapnik style",
         "Poster look with editable layer palette rather than a tile basemap from osm-static-maps"
       ],
       "avoid_when": [
         "Animated or tiled maps: use maplibre-native or deck-gl",
-        "Exact, pinned geometry without live Overpass fetches: use mapshaper on a saved GeoJSON"
+        "Rivers as lines, labels, or a layer set of your own design: use mapnik"
       ],
       "pairs_with": [
         "osm-static-maps",
@@ -19519,7 +19569,11 @@
           "https://raw.githubusercontent.com/chrieke/prettymapp/main/README.md",
           "https://pypi.org/pypi/prettymapp/json"
         ]
-      }
+      },
+      "skill": "skills/prettymapp/SKILL.md",
+      "examples": [
+        "prettymapp-poster-map"
+      ]
     },
     {
       "id": "proper-pixel-art",
@@ -22211,16 +22265,29 @@
       ],
       "notes": [
         "2026-12-26: the lead gave 0.2.1; npm has 0.3.0, released 2026-12-24. The repository was two weeks old with one author, so pin the version and vendor the avatar files.",
-        "2026-12-26: the avatars are separate zips on the releases page, not in the npm package. They use meshopt compression and WebP textures, so GLTFLoader needs three's MeshoptDecoder."
+        "2026-12-26: the avatars are separate zips on the releases page, not in the npm package. They use meshopt compression and WebP textures, so GLTFLoader needs three's MeshoptDecoder.",
+        "2026-12-29: evidence pins 0.2.1 (2026-12-21) with three 0.187.0, because 0.3.0 was under a week old. Avatars come from release v0.2.1, one zip per level holding all 115 (mid 102 MiB, low 38 MiB), plus the clip zip.",
+        "2026-12-29: correction: the package attaches three's MeshoptDecoder itself, also to a GLTFLoader you pass in. Only a bare GLTFLoader needs it set by hand, and it throws without it. No CDN default: baseUrl is your own folder.",
+        "2026-12-29: high, mid and low hold 67 face shapes (52 ARKit, 15 visemes); only full has all 175. Seek with paused = false, mixer.setTime(t), update(0); plain setTime freezes finished clips and culls avatars that walk."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "0.2.1",
+            "command": "examples/rocketbox-threejs-avatar/run.sh",
+            "result": "Against an own GLB reader: 80 bones within 0.007 mm and 9,787 vertices within 0.007 mm (adult, child); outline within 0.5 px; soles -6 to 0.2 mm from the floor; 8,732 and 5,160 triangles; 36 frames 960x540 equal shuffled and in a second browser; offline. KNOWN FAIL: viseme aa also moves 10 neck vertices up to 2.4 mm. three 0.187.0, Chromium 159.0.8154.112",
+            "example": "examples/rocketbox-threejs-avatar",
+            "scope": "One adult (mid, low) and one child (mid) play a shared clip by frame, smile and viseme set. Known fail: viseme moves the neck too. No crossfade, high or full. Linux x86_64 only"
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-22-discovery.md",
       "summary": "Microsoft Rocketbox's 115 rigged human avatars converted to small GLB files at four detail levels, with face blendshapes and visemes, 25 shared animation clips and a TypeScript loader for three.js. It supplies ready clothed adults, children and professions, where three-vrm only loads avatars you already have.",
       "use_when": [
@@ -22239,7 +22306,7 @@
       ],
       "license": "MIT (loader and pipeline); avatars and clips MIT, Copyright 2020 Microsoft",
       "install": {
-        "macos": "pnpm add rocketbox-threejs three, plus the avatar zips from the releases page",
+        "macos": "pnpm add --save-exact rocketbox-threejs@0.2.1 three@0.187.0, plus the avatar and clip zips from the v0.2.1 release",
         "check_command": "node -p \"require('./node_modules/rocketbox-threejs/package.json').version\""
       },
       "assessment": {
@@ -22256,7 +22323,11 @@
           "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/HEAD/LICENSE.md",
           "https://registry.npmjs.org/rocketbox-threejs"
         ]
-      }
+      },
+      "examples": [
+        "rocketbox-threejs-avatar"
+      ],
+      "skill": "skills/rocketbox-threejs/SKILL.md"
     },
     {
       "id": "rough-js",
@@ -22856,16 +22927,31 @@
         "2026-12-27: the lead says 0.7.1 installs through the Homebrew tap; the changelog has 0.7.1 (2026-12-26), but the tap formula read today still pointed at 0.7.0.",
         "2026-12-27: created this month, before 1.0, and any minor release may change options, exit codes or the JSON schema. Pin a version.",
         "2026-12-27: the README says a pass is no guarantee, that pans and scrolling credits can fail, and that some flashes on moving objects can pass. It reports the listed verdict on 317 of 334 Trace Center test videos; that is the project's own figure.",
-        "2026-12-27: the README gives a memory need of 2.6 to 3.3 GB at 1080p and 9.6 to 12.5 GB at 4K."
+        "2026-12-27: the README gives a memory need of 2.6 to 3.3 GB at 1080p and 9.6 to 12.5 GB at 4K.",
+        "2026-12-29: 0.4.0 ran, the newest release at least 7 days old. From 0.6.0 --standard is --rule-set, --memory-mb is --memory with a unit, and a run that could not finish exits 3, not 2 (changelog, not run).",
+        "2026-12-29: at 0.4.0 flashes on moving objects are not checked at all; the changelog adds a check in 0.5.0. Failure counts stop at 7 (lower_bound), so they do not show severity.",
+        "2026-12-29: video is read with BT.1886 and RGB with sRGB, so near the 10% limit the same frames can fail as RGB and pass as BT.709 H.264, or the reverse. PQ without tags is read as SDR. Transparency is put on white.",
+        "2026-12-29: in a container (cgroup v1) file cache counted as used memory, and a 480x270 clip got exit 2 for lack of memory. Pass --memory-mb. Measured at 1080p30: 1,753 MB for all six rule sets, 470 MB for WCAG alone.",
+        "2026-12-29: a run without --standard includes NHK/JBA, whose scene-change rule fails clips that pass WCAG."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "0.4.0",
+            "command": "examples/seizurecheck-flash-verdicts/run.sh",
+            "result": "13 of 16 checks pass. WCAG 2.3.1 verdict right on 28 formula clips and 10 pse-test-media cases, 6 of which IRIS 1.1.2 passed wrongly; start times and window shares match a NumPy meter; exit 0/1/2 and JSON schema 2.0 hold. KNOWN FAIL: BT.709 H.264 flips 2 of 2 near-limit greys against their RGB frames; one Trace verdict against a wrong plan; pixel counts below 1920 wide differ by one window column.",
+            "example": "examples/seizurecheck-flash-verdicts",
+            "scope": "Linux x86_64, generated clips: flash rate, step, area, red, SDR and PQ tags, stripes, loops, exit codes; not interlaced, HLG, 4K, real footage, NHK/JBA, certification or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-27-discovery.md",
       "summary": "Command-line checker for luminance and red flashes in a finished video or animated image, SDR or HDR. Gives a separate pass or fail for WCAG 2.3.1, the Trace 2024 proposal, ISO 9241-391, ITU-R BT.1702-3, Ofcom and NHK/JBA, with time, measured value and limit for each failure. All but WCAG and Trace also check striped patterns. Writes HTML and JSON reports; exit codes separate pass, fail and no verdict.",
       "use_when": [
@@ -22903,7 +22989,11 @@
           "https://raw.githubusercontent.com/martinfrancois/seizurecheck/HEAD/CHANGELOG.md",
           "https://raw.githubusercontent.com/martinfrancois/homebrew-tap/HEAD/Formula/seizurecheck.rb"
         ]
-      }
+      },
+      "skill": "skills/seizurecheck/SKILL.md",
+      "examples": [
+        "seizurecheck-flash-verdicts"
+      ]
     },
     {
       "id": "sfx-kit",
@@ -24112,36 +24202,52 @@
         "2026-12-27: the terms of the optional Whisper weights were not checked. Without the whisper extra it aligns on speech timing alone.",
         "2026-12-27: it drops lines for footage the video no longer has and reports how many; review them. It refuses files that reach less than 70% of the runtime unless --min-coverage is lowered.",
         "2026-12-27: PyAV (av) is a required dependency; the proper-pixel-art README says its wheels ship a GPL build of FFmpeg, which matters when redistributing. --no-pyav only changes how audio is decoded.",
-        "2026-12-27: the README says it refused a file with 80 lines spread across a feature film, and that a jump of less than a second is treated as uneven timing, not as a cut."
+        "2026-12-27: the README says it refused a file with 80 lines spread across a feature film, and that a jump of less than a second is treated as uneven timing, not as a cut.",
+        "2026-12-29: on synthetic speech a removed scene (10 to 80 s) was never placed right in 40 tries: 36 were written with exit 0 and lines of the missing scene in them, and 33 of those had lost real lines. The 'left out' count it reports can be real lines. An added scene was right in 40 of 40.",
+        "2026-12-29: 30 s is the shortest clip it accepts. On clips of 30 to 90 s it accepted 17 of 60 wrong files; from 120 s none of 45.",
+        "2026-12-29: 0.8.3 loses all ASS styles, although its README says they are kept; the source of 0.8.4 (2026-12-23, not run) repairs that. SRT <i> and <b> and WebVTT settings, STYLE and voice tags are lost too.",
+        "2026-12-29: slow drift was corrected at 0.02 to 0.07% over 45 minutes, but 0.1% (24 against 23.976 fps) was written as a false cut and 0.2% over 8 minutes was left in; ffsubsync fixed the first.",
+        "2026-12-29: corrects the PyAV note: FFmpeg 9.1 in the av 19.1.0 wheel reports LGPL version 3 or later, but the wheel carries libx264 and libx265 (GPL) and no licence text for them."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "0.8.3",
+            "command": "examples/suba-caption-retime/run.sh",
+            "result": "9 of 16 checks pass. Against known speech times (limit 0.25 s): offsets +7.3 and -3.5 s, 23.976 against 25 fps, a music bed and an added 44.8 s scene all right, worst cue 0.026 s, 127 of 127 and 712 of 712 cues; 5 of 5 wrong inputs refused with exit 1; no socket opened. KNOWN FAIL, all exit 0: a removed 43.4 s scene (8 real cues dropped, 12 wrong ones kept; 7 and 11 against a right caption file), 0.2% drift on 8 min (0.497 s), 0.1% drift on 45 min (1.049 s), SRT tags, WebVTT settings and ASS styles lost.",
+            "example": "examples/suba-caption-retime",
+            "scope": "Linux x86_64, no whisper: offset, 25/23.976 fps and added scene right on synthetic speech; removed scene, slow drift and styling fail. No real recordings, batch or embedded tracks."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-27-discovery.md",
-      "summary": "Python CLI that moves an existing subtitle file to fit a video, or another subtitle that is already right. It handles a fixed offset, steady drift, frame-rate changes and scenes added or removed, reads and writes SRT, WebVTT and ASS, and keeps ASS styling. It refuses a file it cannot match instead of writing a poor result.",
+      "summary": "Python CLI that moves an existing subtitle file to fit a video, or another subtitle that is already right. It handles a fixed offset, 23.976 against 25 fps and scenes added to the video, and refuses a file it cannot match on clips of two minutes or more. Reads and writes SRT, WebVTT and ASS, but 0.8.3 loses styling.",
       "use_when": [
-        "Scenes were cut or added after captioning, so one offset cannot fix the file: over ffsubsync",
+        "A scene was added to the video after captioning, so one offset cannot fix the file: over ffsubsync",
         "Translated captions must follow a corrected caption file in another language",
-        "ASS captions need new times with styles kept"
+        "A wrong caption file should be refused, not forced to fit: over ffsubsync"
       ],
       "avoid_when": [
-        "One constant offset on a short clip: ffsubsync",
-        "Few cues, or a trim under a second: it may refuse the file or not see a cut",
-        "Captions made from a known script: align the words with whisperx or echogarden",
-        "Checking caption limits: caption-checker"
+        "A scene was removed from the video: it drops the wrong lines; use its offsets with the known cut",
+        "24 against 23.976 fps: ffsubsync",
+        "ASS or tagged captions, unless only the offset is taken from it and pysubs2 moves the file",
+        "Clips under two minutes, where a wrong file can pass"
       ],
       "pairs_with": [
         "ffmpeg-ffprobe",
         "caption-checker",
         "pysubs2",
-        "whisperx"
+        "whisperx",
+        "ffsubsync"
       ],
-      "license": "Apache-2.0 (code); required PyAV wheels bundle a GPL FFmpeg build; optional Whisper weights not checked",
+      "license": "Apache-2.0 (code); the required PyAV wheel carries GPL x264 and x265; optional Whisper weights not checked",
       "install": {
         "macos": "uv tool install suba (Python 3.12 or later, FFmpeg); add --with openai-whisper for word matching",
         "check_command": "suba --help"
@@ -24161,7 +24267,11 @@
           "https://raw.githubusercontent.com/xy3/suba/HEAD/pyproject.toml",
           "https://raw.githubusercontent.com/KennethJAllen/proper-pixel-art/HEAD/README.md"
         ]
-      }
+      },
+      "skill": "skills/suba/SKILL.md",
+      "examples": [
+        "suba-caption-retime"
+      ]
     },
     {
       "id": "supercollider",

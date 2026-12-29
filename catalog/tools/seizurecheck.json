@@ -13,16 +13,31 @@
     "2026-12-27: the lead says 0.7.1 installs through the Homebrew tap; the changelog has 0.7.1 (2026-12-26), but the tap formula read today still pointed at 0.7.0.",
     "2026-12-27: created this month, before 1.0, and any minor release may change options, exit codes or the JSON schema. Pin a version.",
     "2026-12-27: the README says a pass is no guarantee, that pans and scrolling credits can fail, and that some flashes on moving objects can pass. It reports the listed verdict on 317 of 334 Trace Center test videos; that is the project's own figure.",
-    "2026-12-27: the README gives a memory need of 2.6 to 3.3 GB at 1080p and 9.6 to 12.5 GB at 4K."
+    "2026-12-27: the README gives a memory need of 2.6 to 3.3 GB at 1080p and 9.6 to 12.5 GB at 4K.",
+    "2026-12-29: 0.4.0 ran, the newest release at least 7 days old. From 0.6.0 --standard is --rule-set, --memory-mb is --memory with a unit, and a run that could not finish exits 3, not 2 (changelog, not run).",
+    "2026-12-29: at 0.4.0 flashes on moving objects are not checked at all; the changelog adds a check in 0.5.0. Failure counts stop at 7 (lower_bound), so they do not show severity.",
+    "2026-12-29: video is read with BT.1886 and RGB with sRGB, so near the 10% limit the same frames can fail as RGB and pass as BT.709 H.264, or the reverse. PQ without tags is read as SDR. Transparency is put on white.",
+    "2026-12-29: in a container (cgroup v1) file cache counted as used memory, and a 480x270 clip got exit 2 for lack of memory. Pass --memory-mb. Measured at 1080p30: 1,753 MB for all six rule sets, 470 MB for WCAG alone.",
+    "2026-12-29: a run without --standard includes NHK/JBA, whose scene-change rule fails clips that pass WCAG."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "0.4.0",
+        "command": "examples/seizurecheck-flash-verdicts/run.sh",
+        "result": "13 of 16 checks pass. WCAG 2.3.1 verdict right on 28 formula clips and 10 pse-test-media cases, 6 of which IRIS 1.1.2 passed wrongly; start times and window shares match a NumPy meter; exit 0/1/2 and JSON schema 2.0 hold. KNOWN FAIL: BT.709 H.264 flips 2 of 2 near-limit greys against their RGB frames; one Trace verdict against a wrong plan; pixel counts below 1920 wide differ by one window column.",
+        "example": "examples/seizurecheck-flash-verdicts",
+        "scope": "Linux x86_64, generated clips: flash rate, step, area, red, SDR and PQ tags, stripes, loops, exit codes; not interlaced, HLG, 4K, real footage, NHK/JBA, certification or macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-27",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-27-discovery.md",
   "summary": "Command-line checker for luminance and red flashes in a finished video or animated image, SDR or HDR. Gives a separate pass or fail for WCAG 2.3.1, the Trace 2024 proposal, ISO 9241-391, ITU-R BT.1702-3, Ofcom and NHK/JBA, with time, measured value and limit for each failure. All but WCAG and Trace also check striped patterns. Writes HTML and JSON reports; exit codes separate pass, fail and no verdict.",
   "use_when": [
@@ -60,5 +75,9 @@
       "https://raw.githubusercontent.com/martinfrancois/seizurecheck/HEAD/CHANGELOG.md",
       "https://raw.githubusercontent.com/martinfrancois/homebrew-tap/HEAD/Formula/seizurecheck.rb"
     ]
-  }
+  },
+  "skill": "skills/seizurecheck/SKILL.md",
+  "examples": [
+    "seizurecheck-flash-verdicts"
+  ]
 }

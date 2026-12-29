@@ -1,0 +1,17 @@
+{
+  "width": 960,
+  "height": 540,
+  "fps": 24,
+  "duration": 1.5,
+  "clip": "wave",
+  "clipStart": 0.75,
+  "adult": { "id": "Female_Adult_01", "position": [-0.45, 0, 0] },
+  "child": { "id": "Female_Child_01", "position": [0.55, 0, 0] },
+  "smile": { "names": ["AK_44_MouthSmileLeft", "AK_45_MouthSmileRight"], "peak": 0.8 },
+  "viseme": { "name": "AA_VI_10_aa", "peak": 0.9 },
+  "cameras": {
+    "wide": { "fov": 28, "eye": [0, 1.02, 4.7], "target": [0, 0.98, 0] },
+    "face": { "fov": 12, "eye": [-0.45, 1.6, 2], "target": [-0.45, 1.6, 0] },
+    "far": { "fov": 8, "eye": [4, 1.6, 1.4], "target": [0, 1.6, 1.4] }
+  }
+}

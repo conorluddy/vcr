@@ -1,0 +1,819 @@
+{
+ "version": "seizurecheck 0.4.0",
+ "checks": {
+  "1 meter gives the planned WCAG verdict": true,
+  "2 WCAG verdicts as planned": true,
+  "3 other guidelines as planned": false,
+  "4 time, area and count of each WCAG failure": false,
+  "5 exit codes and gate": true,
+  "6 JSON follows its schema and the exit code": true,
+  "7 benchmark cases IRIS missed, and partners": true,
+  "8 --shown-at moves the area limit": true,
+  "9 colour description": true,
+  "10 H.264 delivery keeps the frames' WCAG verdict": false,
+  "11 variable frame rate judged by time": true,
+  "12 short clips and loops": true,
+  "13 stripes": true,
+  "14 same report on 1 and 4 threads": true,
+  "15 wrong input is noticed": true,
+  "16 (added) time, share of the window and count": true
+ },
+ "formula_clips": {
+  "rate 3 a second, 24 fps": {
+   "planned": "",
+   "tool": "",
+   "meter_wcag_fails": false,
+   "exit": 1,
+   "nhk_jba_fails": true
+  },
+  "rate 4 a second, 24 fps": {
+   "planned": "WTSIO",
+   "tool": "WTSIO",
+   "meter_wcag_fails": true,
+   "exit": 1,
+   "nhk_jba_fails": true
+  },
+  "rate 3 a second, 60 fps": {
+   "planned": "",
+   "tool": "",
+   "meter_wcag_fails": false,
+   "exit": 1,
+   "nhk_jba_fails": true
+  },
+  "rate 4.3 a second, 60 fps": {
+   "planned": "WTSIO",
+   "tool": "WTSIO",
+   "meter_wcag_fails": true,
+   "exit": 1,
+   "nhk_jba_fails": true
+  },
+  "every frame, 60 fps": {
+   "planned": "WTSIO",
+   "tool": "WTSIO",
+   "meter_wcag_fails": true,
+   "exit": 1,
+   "nhk_jba_fails": true
+  },
+  "6 transitions": {
+   "planned": "",
+   "tool": "",
+   "meter_wcag_fails": false,
+   "exit": 1,
+   "nhk_jba_fails": true
+  },
+  "7 transitions": {
+   "planned": "WTSIO",
+   "tool": "WTSIO",
+   "meter_wcag_fails": true,
+   "exit": 1,
+   "nhk_jba_fails": true
+  },
+  "step 0.0999": {
+   "planned": "",
+   "tool": "",
+   "meter_wcag_fails": false,
+   "exit": 0,
+   "nhk_jba_fails": false
+  },
+  "step 0.1022": {
+   "planned": "WTSIO",
+   "tool": "WTSIO",
+   "meter_wcag_fails": true,
+   "exit": 1,
+   "nhk_jba_fails": false
+  },
+  "darker state 0.791": {
+   "planned": "WTSIO",
+   "tool": "WTSIO",
+   "meter_wcag_fails": true,
+   "exit": 1,
+   "nhk_jba_fails": false
+  },
+  "darker state 0.807": {
+   "planned": "",
+   "tool": "T",
+   "meter_wcag_fails": false,
+   "exit": 1,
+   "nhk_jba_fails": false
+  },
+  "red share 0.8003": {
+   "planned": "WTSIO",
+   "tool": "WTSIO",
+   "meter_wcag_fails": true,
+   "exit": 1,
+   "nhk_jba_fails": true
+  },
+  "red share 0.7985": {
+   "planned": "",
+   "tool": "",
+   "meter_wcag_fails": false,
+   "exit": 0,
+   "nhk_jba_fails": false
+  },
+  "red distance 0.1996": {
+   "planned": "",
+   "tool": "",
+   "meter_wcag_fails": false,
+   "exit": 0,
+   "nhk_jba_fails": false
+  },
+  "area 24.9% of 341x256": {
+   "planned": "",
+   "tool": "",
+   "meter_wcag_fails": false,
+   "exit": 0,
+   "nhk_jba_fails": false
+  },
+  "area 25.0% of 341x256": {
+   "planned": "",
+   "tool": "",
+   "meter_wcag_fails": false,
+   "exit": 0,
+   "nhk_jba_fails": false
+  },
+  "area 25.1% of 341x256": {
+   "planned": "W",
+   "tool": "W",
+   "meter_wcag_fails": true,
+   "exit": 1,
+   "nhk_jba_fails": false
+  },
+  "area 25.1% in two pieces": {
+   "planned": "W",
+   "tool": "W",
+   "meter_wcag_fails": true,
+   "exit": 1,
+   "nhk_jba_fails": false
+  },
+  "area 24.9% twice, far apart": {
+   "planned": "",
+   "tool": "",
+   "meter_wcag_fails": false,
+   "exit": 0,
+   "nhk_jba_fails": false
+  },
+  "area under 416x416 quarter": {
+   "planned": "W",
+   "tool": "W",
+   "meter_wcag_fails": true,
+   "exit": 1,
+   "nhk_jba_fails": false
+  },
+  "area at 416x416 quarter": {
+   "planned": "WT",
+   "tool": "WT",
+   "meter_wcag_fails": true,
+   "exit": 1,
+   "nhk_jba_fails": false
+  },
+  "area 25.0% of the frame": {
+   "planned": "WT",
+   "tool": "WT",
+   "meter_wcag_fails": true,
+   "exit": 1,
+   "nhk_jba_fails": false
+  },
+  "area 25.1% of the frame": {
+   "planned": "WTSIO",
+   "tool": "WTSIO",
+   "meter_wcag_fails": true,
+   "exit": 1,
+   "nhk_jba_fails": true
+  },
+  "short, 9 frames": {
+   "planned": "WTSIO",
+   "tool": "WTSIO",
+   "meter_wcag_fails": true,
+   "exit": 1,
+   "nhk_jba_fails": true
+  },
+  "short, 5 frames": {
+   "planned": "",
+   "tool": "",
+   "meter_wcag_fails": false,
+   "exit": 1,
+   "nhk_jba_fails": true
+  },
+  "stripes, whole frame": {
+   "planned": "SIO",
+   "tool": "SIO",
+   "meter_wcag_fails": false,
+   "exit": 1,
+   "nhk_jba_fails": true
+  },
+  "stripes, 7 pairs": {
+   "planned": "IO",
+   "tool": "IO",
+   "meter_wcag_fails": false,
+   "exit": 1,
+   "nhk_jba_fails": true
+  },
+  "stripes, 39% of the frame": {
+   "planned": "",
+   "tool": "",
+   "meter_wcag_fails": false,
+   "exit": 0,
+   "nhk_jba_fails": false
+  }
+ },
+ "values": {
+  "rate 4 a second, 24 fps": {
+   "meter": [
+    {
+     "kind": "luminance",
+     "start": 0.875,
+     "pixels": 5440,
+     "share": 1.0
+    }
+   ],
+   "tool": [
+    {
+     "kind": "luminance_flash",
+     "start": 0.875,
+     "pixels": 5504,
+     "share": 1,
+     "count": 7
+    }
+   ]
+  },
+  "rate 4.3 a second, 60 fps": {
+   "meter": [
+    {
+     "kind": "luminance",
+     "start": 0.817,
+     "pixels": 5440,
+     "share": 1.0
+    }
+   ],
+   "tool": [
+    {
+     "kind": "luminance_flash",
+     "start": 0.8167,
+     "pixels": 5504,
+     "share": 1,
+     "count": 7
+    }
+   ]
+  },
+  "every frame, 60 fps": {
+   "meter": [
+    {
+     "kind": "luminance",
+     "start": 0.117,
+     "pixels": 5440,
+     "share": 1.0
+    }
+   ],
+   "tool": [
+    {
+     "kind": "luminance_flash",
+     "start": 0.1167,
+     "pixels": 5504,
+     "share": 1,
+     "count": 7
+    }
+   ]
+  },
+  "7 transitions": {
+   "meter": [
+    {
+     "kind": "luminance",
+     "start": 0.933,
+     "pixels": 5440,
+     "share": 1.0
+    }
+   ],
+   "tool": [
+    {
+     "kind": "luminance_flash",
+     "start": 0.9333,
+     "pixels": 5504,
+     "share": 1,
+     "count": 7
+    }
+   ]
+  },
+  "step 0.1022": {
+   "meter": [
+    {
+     "kind": "luminance",
+     "start": 0.933,
+     "pixels": 5440,
+     "share": 1.0
+    }
+   ],
+   "tool": [
+    {
+     "kind": "luminance_flash",
+     "start": 0.9333,
+     "pixels": 5504,
+     "share": 1,
+     "count": 7
+    }
+   ]
+  },
+  "darker state 0.791": {
+   "meter": [
+    {
+     "kind": "luminance",
+     "start": 0.933,
+     "pixels": 5440,
+     "share": 1.0
+    }
+   ],
+   "tool": [
+    {
+     "kind": "luminance_flash",
+     "start": 0.9333,
+     "pixels": 5504,
+     "share": 1,
+     "count": 7
+    }
+   ]
+  },
+  "red share 0.8003": {
+   "meter": [
+    {
+     "kind": "red",
+     "start": 0.933,
+     "pixels": 5440,
+     "share": 1.0
+    }
+   ],
+   "tool": [
+    {
+     "kind": "red_flash",
+     "start": 0.9333,
+     "pixels": 5504,
+     "share": 1,
+     "count": 7
+    }
+   ]
+  },
+  "area 25.1% of 341x256": {
+   "meter": [
+    {
+     "kind": "luminance",
+     "start": 0.933,
+     "pixels": 21904,
+     "share": 0.2509
+    }
+   ],
+   "tool": [
+    {
+     "kind": "luminance_flash",
+     "start": 0.9333,
+     "pixels": 21904,
+     "share": 0.2509,
+     "count": 7
+    }
+   ]
+  },
+  "area 25.1% in two pieces": {
+   "meter": [
+    {
+     "kind": "luminance",
+     "start": 0.933,
+     "pixels": 21904,
+     "share": 0.2509
+    }
+   ],
+   "tool": [
+    {
+     "kind": "luminance_flash",
+     "start": 0.9333,
+     "pixels": 21904,
+     "share": 0.2509,
+     "count": 7
+    }
+   ]
+  },
+  "area under 416x416 quarter": {
+   "meter": [
+    {
+     "kind": "luminance",
+     "start": 0.933,
+     "pixels": 43056,
+     "share": 0.4932
+    }
+   ],
+   "tool": [
+    {
+     "kind": "luminance_flash",
+     "start": 0.9333,
+     "pixels": 43056,
+     "share": 0.4932,
+     "count": 7
+    }
+   ]
+  },
+  "area at 416x416 quarter": {
+   "meter": [
+    {
+     "kind": "luminance",
+     "start": 0.933,
+     "pixels": 43264,
+     "share": 0.4956
+    }
+   ],
+   "tool": [
+    {
+     "kind": "luminance_flash",
+     "start": 0.9333,
+     "pixels": 43264,
+     "share": 0.4956,
+     "count": 7
+    }
+   ]
+  },
+  "area 25.0% of the frame": {
+   "meter": [
+    {
+     "kind": "luminance",
+     "start": 0.933,
+     "pixels": 9690,
+     "share": 1.0
+    }
+   ],
+   "tool": [
+    {
+     "kind": "luminance_flash",
+     "start": 0.9333,
+     "pixels": 9804,
+     "share": 1,
+     "count": 7
+    }
+   ]
+  },
+  "area 25.1% of the frame": {
+   "meter": [
+    {
+     "kind": "luminance",
+     "start": 0.933,
+     "pixels": 9690,
+     "share": 1.0
+    }
+   ],
+   "tool": [
+    {
+     "kind": "luminance_flash",
+     "start": 0.9333,
+     "pixels": 9804,
+     "share": 1,
+     "count": 7
+    }
+   ]
+  },
+  "short, 9 frames": {
+   "meter": [
+    {
+     "kind": "luminance",
+     "start": 0.233,
+     "pixels": 5440,
+     "share": 1.0
+    }
+   ],
+   "tool": [
+    {
+     "kind": "luminance_flash",
+     "start": 0.2333,
+     "pixels": 5504,
+     "share": 1,
+     "count": 7
+    }
+   ]
+  },
+  "trace24_30fps_01/f001f034": {
+   "meter": [
+    {
+     "kind": "luminance",
+     "start": 1.333,
+     "pixels": 46080,
+     "share": 0.5279
+    }
+   ],
+   "tool": [
+    {
+     "kind": "luminance_flash",
+     "start": 1.3333,
+     "pixels": 46080,
+     "share": 0.5279,
+     "count": 7
+    },
+    {
+     "kind": "luminance_flash",
+     "start": 1.4,
+     "pixels": 46080,
+     "share": 0.5279,
+     "count": 7
+    }
+   ]
+  },
+  "trace24_30fps_sync01/05m90f033_05n10f033": {
+   "meter": [
+    {
+     "kind": "luminance",
+     "start": 1.333,
+     "pixels": 36480,
+     "share": 0.4179
+    }
+   ],
+   "tool": [
+    {
+     "kind": "luminance_flash",
+     "start": 1.3333,
+     "pixels": 36480,
+     "share": 0.4179,
+     "count": 7
+    },
+    {
+     "kind": "luminance_flash",
+     "start": 1.4,
+     "pixels": 36480,
+     "share": 0.4179,
+     "count": 7
+    }
+   ]
+  },
+  "trace24_30fps_red01/f001f014s": {
+   "meter": [
+    {
+     "kind": "red",
+     "start": 1.333,
+     "pixels": 46080,
+     "share": 0.5279
+    }
+   ],
+   "tool": [
+    {
+     "kind": "red_flash",
+     "start": 1.3333,
+     "pixels": 46080,
+     "share": 0.5279,
+     "count": 7
+    }
+   ]
+  },
+  "trace24_30fps_01/f004f001": {
+   "meter": [],
+   "tool": []
+  },
+  "wcagc_30fps_area01/f002f038": {
+   "meter": [
+    {
+     "kind": "luminance",
+     "start": 1.333,
+     "pixels": 22400,
+     "share": 0.2566
+    }
+   ],
+   "tool": [
+    {
+     "kind": "luminance_flash",
+     "start": 1.3333,
+     "pixels": 22400,
+     "share": 0.2566,
+     "count": 7
+    },
+    {
+     "kind": "luminance_flash",
+     "start": 1.4,
+     "pixels": 22400,
+     "share": 0.2566,
+     "count": 7
+    }
+   ]
+  },
+  "broadcast_30fps_01/f001f005": {
+   "meter": [
+    {
+     "kind": "luminance",
+     "start": 0.567,
+     "pixels": 87296,
+     "share": 1.0
+    }
+   ],
+   "tool": [
+    {
+     "kind": "luminance_flash",
+     "start": 0.5667,
+     "pixels": 87296,
+     "share": 1,
+     "count": 7
+    }
+   ]
+  },
+  "trace24_30fps_01/f004c027": {
+   "meter": [],
+   "tool": []
+  },
+  "trace24_30fps_01/f004y022": {
+   "meter": [],
+   "tool": []
+  },
+  "wcagc_30fps_area01/a002f038": {
+   "meter": [],
+   "tool": []
+  },
+  "trace24_30fps_red01/f006d006s": {
+   "meter": [],
+   "tool": []
+  }
+ },
+ "no_verdict": {
+  "exit": {
+   "single frame": 2,
+   "cut file": 2,
+   "text file": 2,
+   "missing file": 2,
+   "too little memory allowed": 2
+  },
+  "gate": [
+   "ship",
+   "stop 1",
+   "stop 2"
+  ]
+ },
+ "benchmark": {
+  "trace24_30fps_01/f001f034": {
+   "planned_own": "T",
+   "tool_own": "T",
+   "meter_wcag_fails": true,
+   "tool_wcag_fails": true
+  },
+  "trace24_30fps_sync01/05m90f033_05n10f033": {
+   "planned_own": "T",
+   "tool_own": "T",
+   "meter_wcag_fails": true,
+   "tool_wcag_fails": true
+  },
+  "trace24_30fps_red01/f001f014s": {
+   "planned_own": "T",
+   "tool_own": "T",
+   "meter_wcag_fails": true,
+   "tool_wcag_fails": true
+  },
+  "trace24_30fps_01/f004f001": {
+   "planned_own": "T",
+   "tool_own": "T",
+   "meter_wcag_fails": false,
+   "tool_wcag_fails": false
+  },
+  "wcagc_30fps_area01/f002f038": {
+   "planned_own": "W",
+   "tool_own": "W",
+   "meter_wcag_fails": true,
+   "tool_wcag_fails": true
+  },
+  "broadcast_30fps_01/f001f005": {
+   "planned_own": "SIO",
+   "tool_own": "SIO",
+   "meter_wcag_fails": true,
+   "tool_wcag_fails": true
+  },
+  "trace24_30fps_01/f004c027": {
+   "planned_own": "",
+   "tool_own": "",
+   "meter_wcag_fails": false,
+   "tool_wcag_fails": false
+  },
+  "trace24_30fps_01/f004y022": {
+   "planned_own": "",
+   "tool_own": "",
+   "meter_wcag_fails": false,
+   "tool_wcag_fails": false
+  },
+  "wcagc_30fps_area01/a002f038": {
+   "planned_own": "",
+   "tool_own": "",
+   "meter_wcag_fails": false,
+   "tool_wcag_fails": false
+  },
+  "trace24_30fps_red01/f006d006s": {
+   "planned_own": "",
+   "tool_own": "",
+   "meter_wcag_fails": false,
+   "tool_wcag_fails": false
+  }
+ },
+ "screen_size": {
+  "area 25.1% of 341x256 --shown-at 960x540px": "",
+  "area 24.9% of 341x256 --shown-at 2560x1440px": "W",
+  "area 25.1% of 341x256 --screen 14in --distance 50cm": ""
+ },
+ "colour": {
+  "sdr video 16-89": {
+   "planned": "",
+   "tool": ""
+  },
+  "sdr video 16-90": {
+   "planned": "SO",
+   "tool": "SO"
+  },
+  "sdr video 16-99": {
+   "planned": "SO",
+   "tool": "SO"
+  },
+  "sdr video 16-100": {
+   "planned": "WTSIO",
+   "tool": "WTSIO"
+  },
+  "sdr video 16-99, no colour tags": {
+   "planned": "SO",
+   "tool": "SO"
+  },
+  "sdr video 16-99, tagged full range": {
+   "planned": "WTSIO",
+   "tool": "WTSIO"
+  },
+  "pq 0-19 cd/m2": {
+   "planned": "",
+   "tool": ""
+  },
+  "pq 0-21 cd/m2": {
+   "planned": "WSIO",
+   "tool": "WSIO"
+  },
+  "pq 200-220 cd/m2": {
+   "planned": "",
+   "tool": ""
+  },
+  "pq 200-230 cd/m2": {
+   "planned": "WSIO",
+   "tool": "WSIO"
+  }
+ },
+ "delivered": {
+  "grey 0 and 90, step 0.1022": {
+   "meter_on_frames": "fail",
+   "rgb": "fail",
+   "h264 bt709": "pass",
+   "h264 tagged srgb": "fail"
+  },
+  "grey 177 and 194, step 0.0998": {
+   "meter_on_frames": "pass",
+   "rgb": "pass",
+   "h264 bt709": "fail",
+   "h264 tagged srgb": "fail"
+  }
+ },
+ "variable_rate": {
+  "seven changes in 0.95 s": {
+   "planned": "WTSIO",
+   "tool": "WTSIO",
+   "frames": 8,
+   "span": 0.92,
+   "meter_wcag_fails": true
+  },
+  "seven changes in 1.05 s": {
+   "planned": "",
+   "tool": "",
+   "frames": 8,
+   "span": 1.04,
+   "meter_wcag_fails": false
+  }
+ },
+ "loop": {
+  "gif": "WTSIO",
+  "video": ""
+ },
+ "recorded": {
+  "7 transitions in 1.000 s": {
+   "tool": "",
+   "meter_wcag_fails": false
+  },
+  "dark red and black": {
+   "tool": "WTSIO",
+   "meter_wcag_fails": true
+  },
+  "moving patch": {
+   "tool": "",
+   "meter_wcag_fails": false,
+   "notes_motion": false
+  },
+  "scrolling credits": {
+   "tool": "W",
+   "meter_wcag_fails": true,
+   "notes_motion": true
+  },
+  "blinking caption": {
+   "tool": "",
+   "meter_wcag_fails": false,
+   "notes_motion": false
+  },
+  "pq 0-21 cd/m2 without its tags": {
+   "tool": "SO"
+  },
+  "white, alpha switching": {
+   "exit": 0,
+   "tool": "",
+   "report_mentions_backdrop": true
+  },
+  "black, alpha switching": {
+   "exit": 1,
+   "tool": "WTSIO",
+   "report_mentions_backdrop": true
+  },
+  "exit of a failing run piped into tail": "0"
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "rocketbox-threejs-avatar",
+  "title": "Rocketbox adult and child wave with one shared clip, sought by frame",
+  "summary": "rocketbox-threejs 0.2.1 in three.js 0.187.0: bones, vertices, outline, feet and detail levels against an own GLB reader; seeking, fitting and culling traps; known fail: a viseme also moves the top of the neck.",
+  "status": "not-validated",
+  "tools": [
+    "rocketbox-threejs"
+  ],
+  "run": "./run.sh"
+}

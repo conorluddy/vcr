@@ -1,0 +1,90 @@
+{
+  "versions": {
+    "rocketbox-threejs": "0.2.1",
+    "three": "0.187.0",
+    "meshoptimizer": "1.3.0"
+  },
+  "frames": 36,
+  "bones": 80,
+  "triangles": {
+    "mid": 8732,
+    "low": 5160
+  },
+  "face_shapes": 67,
+  "texture_width": {
+    "mid": 1024,
+    "low": 512
+  },
+  "clips": [
+    "idle",
+    "idle_breathe",
+    "idle_look_around",
+    "yawn",
+    "walk",
+    "stroll",
+    "walk_start",
+    "walk_stop",
+    "turn_left_90",
+    "turn_right_90",
+    "sit_down_chair",
+    "sit_chair_idle",
+    "stand_up_chair",
+    "sit_down_table",
+    "sit_table_idle",
+    "stand_up_table",
+    "talk",
+    "listen",
+    "wave",
+    "phone_talk",
+    "phone_text",
+    "drink",
+    "newspaper",
+    "knock_door",
+    "work_table"
+  ],
+  "vertices_moved": {
+    "smile": 177,
+    "viseme": 438,
+    "viseme_weighted_to_neck": 10
+  },
+  "checks": {
+    "frames_same_when_shuffled": true,
+    "frames_same_in_second_browser": true,
+    "joints": true,
+    "vertices": true,
+    "silhouette": true,
+    "height": true,
+    "feet_on_the_floor": true,
+    "facing_plus_z": true,
+    "triangles": true,
+    "viseme_moves_only_the_face": false,
+    "smile_moves_only_head_vertices": true,
+    "viseme_pixels_inside_the_triangles_it_touches": true,
+    "first_draw_has_textures": true,
+    "texture_colour_spaces": true,
+    "walk_in_place": true,
+    "seek_back_from_past_the_end": true,
+    "stays_visible": true,
+    "loud_errors": true,
+    "offline": true
+  },
+  "judge_rejects": {
+    "pose_one_frame_late": true,
+    "male_clip_set": true,
+    "another_viseme": true,
+    "unfitted_clip_on_child": true
+  },
+  "traps": {
+    "plain_setTime_back_from_past_the_end_shows_the_right_pose": false,
+    "plain_setTime_draws_all_of_an_avatar_that_walked_away": false,
+    "setTime_after_a_default_fade_gives_the_new_clip_weight": 0,
+    "clip_get_on_a_child_feet_above_floor_cm": 16,
+    "clipFor_with_a_misspelt_name": "undefined",
+    "setMorph_with_a_misspelt_name": false,
+    "clip_for_another_skeleton": {
+      "moves_the_avatar": false,
+      "console_warnings": 1
+    },
+    "clipSkeletonFor_a_child": null
+  }
+}
