@@ -2,6 +2,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 rm -rf output && mkdir -p output expected
+# Wrong input first: an 880 Hz render must fail the checks.
+node render.mjs a 880
+node render.mjs b 880
+if node check.mjs >/dev/null 2>&1; then echo "node-web-audio-offline: FAIL, the checks passed an 880 Hz tone" >&2; exit 1; fi
 node render.mjs a
 node render.mjs b
 node check.mjs

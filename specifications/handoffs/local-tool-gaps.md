@@ -1,6 +1,6 @@
-# Handoff: the last 17 tools, for an agent on a local Mac
+# Handoff: the last 11 tools, for an agent on a local Mac
 
-Written 2026-12-29, after fourteen evidence waves in a Linux cloud container (PRs #393 to #409). 369 of 386 catalogued tools have a guide. The other 17 were left because that container could not reach a site, was not a Mac, or lacked a decision. A local machine can close most of them.
+Written 2026-12-29, after fourteen evidence waves in a Linux cloud container (PRs #393 to #409). 369 of 386 catalogued tools had a guide. The other 17 were left because that container could not reach a site, was not a Mac, or lacked a decision. Group 1 (six tools) was closed on a Mac on 2026-12-29: four validated, two partial. 11 remain, in groups 2 and 3 below.
 
 **Goal:** give each tool below an honest result (validated, partial, failed or blocked) from a run on this machine, with a guide where the result is a pass or a partial. A failure is a good answer. Delete a tool's row when its result is merged; delete this file and its pointers in `AGENTS.md` and `backfill-gaps.md` when the tables are empty.
 
@@ -11,7 +11,7 @@ Paste this to start or resume:
 > Read `specifications/handoffs/local-tool-gaps.md` and do the next group that is not finished. Ask me the questions for that group first, all at once. Use the `evidence` skill for each tool, then the `guide` skill if it passes or partly passes. Stop after opening one pull request for the group.
 
 1. Pull `main`, run `pnpm install --frozen-lockfile`, then `pnpm vcr doctor` and `pnpm vcr tools status`.
-2. Confirm what is still open. This should print the 17 ids below, minus any already done:
+2. Confirm what is still open. This should print the 11 ids below, minus any already done:
    ```sh
    jq -r 'select(.skill | not) | .id' catalog/tools/*.json
    ```
@@ -31,19 +31,6 @@ Everything in the tables comes from the catalogue cards, most of them written fr
 | `zpup` | Is it time to look again? It was deferred on 2026-11-27 as 11 days old. |
 
 Also ask before any other system-wide install (`brew`, global `pip` or `npm`), sign-in or model over 1 GB. Project-local pinned installs inside an example's ignored `output/` do not need a question.
-
-## Group 1: quick wins on this Mac
-
-| Tool | Suggested claim | Watch for |
-| --- | --- | --- |
-| `node-web-audio-api` | Already written: `examples/node-web-audio-offline`. Run `./run.sh --record`, look at the output, then `./run.sh` | Read samples with `copyFromChannel`; the README warns that `getChannelData` is unreliable |
-| `drawbot` | A variable-font title, one page per frame, with axis values as a function of the frame | Install from a pinned commit. Compare glyph outlines with `fonttools` or `harfbuzz` |
-| `artic-api` | Fetch one public-domain work and a cropped detail by IIIF address | Licences differ by endpoint. Images are usable only where `is_public_domain` is true |
-| `cma-open-access-api` | A CC0-only search, then one work's record and image | Only some works have released images; check `share_license_status` |
-| `met-open-access-api` | One object's record, licence flag and image | Images are CC0 only where `isPublicDomain` is true |
-| `internetarchive` | Find one item, read its rights fields, download one small file | Use 5.5.1 or later: earlier versions have a directory traversal flaw. An upload is not proof of public-domain status |
-
-For the four online sources, pin a record id and assert stable fields, sizes and the licence flag, not search counts or ordering. Keep downloaded images and films in ignored `output/`; never commit them. Test what a wrong id, a restricted work and a missing image do.
 
 ## Group 2: models that need a download
 
@@ -89,7 +76,7 @@ Use a throwaway simulator, stock apps and invented content. Do not use the perso
 3. Re-run every new fixture from a deleted `output/`, then `pnpm typecheck && pnpm validate && pnpm test`. Tests time out on an overloaded machine, so run them after the fixtures.
 4. Remove the finished rows here and update the counts in `backfill-gaps.md` and `AGENTS.md`, then open one pull request. The person decides on merging.
 
-**Plugin size:** 15,317 KB of a 16,384 KB cap on 2026-12-29. Recent tools added 50 to 60 KB each, so all 17 would nearly fill it. Aim for under 40 KB of committed files per tool. If the cap gets close, ask; do not raise it.
+**Plugin size:** 15,317 KB of a 16,384 KB cap on 2026-12-29. Recent tools added 50 to 60 KB each, so the remaining 11 would nearly fill it. Aim for under 40 KB of committed files per tool. If the cap gets close, ask; do not raise it.
 
 ## Not part of this handoff
 

@@ -461,7 +461,7 @@
       "name": "Art Institute of Chicago API",
       "category": "A13. Reference data and asset sources",
       "tier": "candidate",
-      "role": "Public-domain artwork with crops by URL",
+      "role": "Public-domain artwork images at set widths",
       "official_url": "https://api.artic.edu/docs/",
       "automation_route": "remote-api",
       "capabilities": [
@@ -470,21 +470,35 @@
       "notes": [
         "2026-12-26: api.artic.edu was unreachable from this session. The licence text comes from the official api-data repository; the IIIF address form, the keyless access and the is_public_domain field are from the lead. Rate limits and maximum image size are unverified.",
         "2026-12-26: licences differ by endpoint: info.json puts places under CC BY 4.0 with Getty data under an attribution licence, so read the license_text returned with each response.",
-        "2026-12-26: images are not part of the CC0 dataset. Use one only where its record has is_public_domain true, and keep the record JSON with the file."
+        "2026-12-26: images are not part of the CC0 dataset. Use one only where its record has is_public_domain true, and keep the record JSON with the file.",
+        "2026-12-29: Corrects role, summary and use_when: crop by URL is refused. Region and pct requests got 403 'IIIF allowlist policy' although info.json advertises them. Docs list widths 112, 200, 400, 600, 800, 843, plus 1200 and 1686 for public domain.",
+        "2026-12-29: A non-public-domain record (6565) was still served at full/843 (200); its full/1686 redirects (307) to 843. Small originals are not upscaled (403).",
+        "2026-12-29: api.artic.edu is reachable (supersedes 2026-12-26). Docs state 60 requests/minute anonymous. The image server challenged requests without an AIC-User-Agent header (Cloudflare 403). Maximum: 1686 px wide for public domain per docs; info.json maxArea 58066470 is not reachable through the allowlist.",
+        "2026-12-29: license_text seen: artworks and search CC0 except description (CC BY 4.0); images resource CC0; places CC BY 4.0 plus Getty TGN under the ODC Attribution License."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "MAC-218F58.station",
+            "version": "1.17",
+            "command": "examples/artic-iiif-detail/run.sh",
+            "result": "7/9 checks: record 27992 public domain; info.json 9310x6237; full/843 decodes 843x565; local detail 217x145 (RMSE 0.029, shifted 0.144). Both IIIF region crops KNOWN FAIL: 403 allowlist.",
+            "example": "examples/artic-iiif-detail",
+            "scope": "One public-domain work at full widths and local crop, macOS arm64. FAILED: crop by IIIF address (403). Not search, dumps, tiles, other networks or licence accuracy."
+          }
+        ]
       },
       "adapter_maturity": "none",
       "checked_at": "2026-12-26",
       "source": "prospects/inbox/2026-12-22-discovery.md",
-      "summary": "JSON API for the Art Institute of Chicago's collection, with a public-domain flag on each artwork. Images come from an IIIF server, so the URL itself asks for a crop or a set width and a detail needs no full download. A full data dump is published for offline search.",
+      "summary": "JSON API for the Art Institute of Chicago's collection, with a public-domain flag on each artwork. Images come from an IIIF server that serves listed whole-image widths only; a crop by URL was refused, so cut details locally. A full data dump is published for offline search.",
       "use_when": [
         "Public-domain painting or print for a history, editorial or collage piece",
-        "Close-up of one region of an artwork at a set width, straight from a URL"
+        "A modest detail of an artwork, cropped locally from a 1686 px download"
       ],
       "avoid_when": [
         "Works held by The Met or Cleveland: use met-open-access-api or cma-open-access-api",
@@ -509,7 +523,11 @@
           "https://raw.githubusercontent.com/art-institute-of-chicago/api-data/HEAD/README.md",
           "https://raw.githubusercontent.com/art-institute-of-chicago/api-data/HEAD/json/info.json"
         ]
-      }
+      },
+      "examples": [
+        "artic-iiif-detail"
+      ],
+      "skill": "skills/artic-api/SKILL.md"
     },
     {
       "id": "assimp",
@@ -3131,16 +3149,28 @@
       ],
       "notes": [
         "2026-12-26: openaccess-api.clevelandart.org was unreachable from this session. The licence comes from the official data repository; the cc0 and has_image filters and the share_license_status field are from the lead. Rate limits are unverified.",
-        "2026-12-26: the museum releases images for about 30,000 of more than 61,000 works, so check share_license_status on each record and keep the record JSON with the file."
+        "2026-12-26: the museum releases images for about 30,000 of more than 61,000 works, so check share_license_status on each record and keep the record JSON with the file.",
+        "2026-12-29: The API was reachable and keyless. Live totals seen: 68,828 works, 42,634 CC0, 41,906 with an image (replaces the about 30,000 of 61,000 figure). Only Copyrighted and CC0 were observed; the docs also list Other. No rate limit was documented or seen in headers; some queries answered 504 before succeeding.",
+        "2026-12-29: cc0 is a flag, but cc0=0 and cc0=false return only Copyrighted works; misspelled filters are silently ignored; has_image needs 1; images.*.filesize did not equal the served bytes (examples/cma-cc0-record-image)."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "MAC-218F58.station",
+            "version": "live API snapshot 2026-12-29 (service reports no version); Node 22.19.0",
+            "command": "examples/cma-cc0-record-image/run.sh",
+            "result": "cc0 searches returned only CC0; record 94979 web.jpg decoded 748x893 as stated; KNOWN FAIL: record filesize 402404, served 405819 bytes; cc0=0 returns only Copyrighted, misspelled filters ignored.",
+            "example": "examples/cma-cc0-record-image",
+            "scope": "Partial: record filesize check failed. CC0 search, one record and web image, macOS arm64; not print/full downloads, licence accuracy, counts, rate limits or Linux."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-23-discovery.md",
       "summary": "JSON API and downloadable dataset for the Cleveland Museum of Art's collection. Records link web, print and full-size uncompressed image files, and a search can be limited to CC0 works. The museum waives rights to the data and to the images it releases.",
       "use_when": [
@@ -3170,7 +3200,11 @@
           "https://raw.githubusercontent.com/ClevelandMuseumArt/openaccess/HEAD/README.md",
           "https://raw.githubusercontent.com/ClevelandMuseumArt/openaccess/HEAD/LICENSE"
         ]
-      }
+      },
+      "examples": [
+        "cma-cc0-record-image"
+      ],
+      "skill": "skills/cma-open-access-api/SKILL.md"
     },
     {
       "id": "coacd",
@@ -4913,16 +4947,27 @@
       ],
       "notes": [
         "2026-12-19: triaged from documentation only; nothing installed or run.",
-        "2026-12-19: lead said the licence was unverified; license.txt is a BSD licence with two conditions. Homebrew cask version 3.132 from the lead was not checked (formulae.brew.sh unreachable)."
+        "2026-12-19: lead said the licence was unverified; license.txt is a BSD licence with two conditions. Homebrew cask version 3.132 from the lead was not checked (formulae.brew.sh unreachable).",
+        "2026-12-29: installed 3.132 from commit b07456f (master, 2026-12-02) into a Python 3.12.13 venv; headless import drawBot works; setup.py declares python_requires >=3.11. license.txt is BSD with two conditions, but the built package also carries x86_64 ffmpeg 3.2 (GPL build), gifsicle, potrace and mkbitmap (GPL) under Resources/externalTools, used for GIF/MP4/trace; the BSD text does not cover them. Python dependencies: MIT, MIT-CMU, Apache-2.0/BSD-2. Warnings are off by default. Toolkit guide skills/drawbot written from examples/drawbot-variable-title."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "MAC-218F58.station",
+            "version": "3.132 (commit b07456f9f57d90ebacdde1566ca0af9f875792b1)",
+            "command": "examples/drawbot-variable-title/run.sh",
+            "result": "Python 3.12.13, pyobjc 13.1, checked with uharfbuzz 0.57.0. 9 pages 960x320, wght 100-900 and wdth 125-75 by frame, original fixture font with avar: 63/63 glyph outlines within 1 unit of HarfBuzz (max 0.006), advances max 0.5 unit, PNG ink boxes max 1.24 px off; two processes identical; wrong-location control matched 9/63. Probes: silent fallback to LucidaGrande, silent axis clamping and unknown tags, saveImage PNG keeps only the last page without multipage.",
+            "example": "examples/drawbot-variable-title",
+            "scope": "wght+wdth TrueType title to PNG frames matches HarfBuzz outlines/advances, macOS 26 arm64; fixture font only; no PDF/SVG/OpenType features; GIF/MP4 only probed"
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-11-28-discovery.md",
       "summary": "macOS Python drawing module (and app) on CoreText and CoreGraphics, with per-run OpenType features and variable-font axes, exporting PDF, SVG, PNG, GIF and MP4 from a multi-page script. Its strength is variable-font animation: one page per frame, axis values as a function of the frame.",
       "use_when": [
@@ -4955,7 +5000,11 @@
           "https://raw.githubusercontent.com/typemytype/drawbot/master/license.txt",
           "https://raw.githubusercontent.com/typemytype/drawbot/master/README.md"
         ]
-      }
+      },
+      "examples": [
+        "drawbot-variable-title"
+      ],
+      "skill": "skills/drawbot/SKILL.md"
     },
     {
       "id": "drawsvg",
@@ -10085,16 +10134,29 @@
       "notes": [
         "2026-12-26: the README says to install with pip or pipx or from source, and that Homebrew installs are unsupported and often broken. The lead suggested Homebrew.",
         "2026-12-26: rights are stated per item on archive.org, so read each item's licence field and source before use, and keep its metadata with the file. An upload is not proof of public-domain status.",
-        "2026-12-26: versions up to 5.5.0 have a directory traversal flaw in downloads; use 5.5.1 or later."
+        "2026-12-26: versions up to 5.5.0 have a directory traversal flaw in downloads; use 5.5.1 or later.",
+        "2026-12-29: 5.13.0 run from examples/internetarchive-item-rights confirms: installs with pip in a Python 3.12.13 venv (dist metadata says >=3.10; only 3.12 tested; the card's uv tool install route was not run), `ia --version` prints 5.13.0, licence AGPL-3.0-only in dist metadata. Running the CLI does not put its outputs under the AGPL; importing the library into distributed or served code does carry obligations.",
+        "2026-12-29: the traversal fix version is supported by GHSA-wx3r-v6h7-frjp / CVE-2025-58438 (<= 5.5.0, fixed 5.5.1), read not exploited. licenseurl is uploader-set and some items state rights only in `rights` or not at all. IA_CONFIG_FILE naming a missing file falls back to the home config.",
+        "2026-12-29: toolkit guide skills/internetarchive written from the examples/internetarchive-item-rights evidence."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "MAC-218F58.station",
+            "version": "5.13.0",
+            "command": "examples/internetarchive-item-rights/run.sh",
+            "result": "internetarchive 5.13.0 on Python 3.12.13: 17/17 checks; search found Ap11KSC69P632; rights and file fields equal plain curl; NASA JPEG 138413 B (640x804) matched md5 2051fd34... and sha1 b560654f...; one-byte-changed copy rejected; restricted file 403, exit 1, no file; nonexistent item, missing file, unmatched glob/format exit 0; altered same-size local copy kept with exit 0 even with --checksum; record, two verify and one clean-output run agreed.",
+            "example": "examples/internetarchive-item-rights",
+            "scope": "ia 5.13.0 anonymous search, metadata, one 138 KB file download with md5/sha1 match, restricted 403; not licence truth, dark items, bulk, resume or upload; macOS arm64"
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-24-discovery.md",
       "summary": "Official Python library and ia command for archive.org: search items, read their metadata and download their files. It reaches old film, newsreels, radio and scanned print, where the catalogued asset sources supply stills and licensed audio.",
       "use_when": [
@@ -10128,7 +10190,11 @@
           "https://raw.githubusercontent.com/jjjake/internetarchive/HEAD/LICENSE",
           "https://pypi.org/pypi/internetarchive/json"
         ]
-      }
+      },
+      "examples": [
+        "internetarchive-item-rights"
+      ],
+      "skill": "skills/internetarchive/SKILL.md"
     },
     {
       "id": "iris-pse-detection",
@@ -13991,16 +14057,28 @@
         "image-processing"
       ],
       "notes": [
-        "2026-12-19: collectionapi.metmuseum.org and metmuseum.github.io were not reachable from this session, so the API shape, the 80 requests per second limit and the image policy page are from the lead and unverified. Keep the record JSON with each downloaded image."
+        "2026-12-19: collectionapi.metmuseum.org and metmuseum.github.io were not reachable from this session, so the API shape, the 80 requests per second limit and the image policy page are from the lead and unverified. Keep the record JSON with each downloaded image.",
+        "2026-12-29: From MAC-218F58.station the API and docs were reachable. Confirmed: keyless JSON, isPublicDomain per record, restricted records return 200 with empty image strings, docs ask for at most 80 requests per second (no rate-limit header seen, not tested). /v1/search is retired (410); use /v1.1/search, which ignores unknown filters, isPublicDomain included.",
+        "2026-12-29: images.metmuseum.org redirects (302) to images2.metmuseum.org. The image policy page on www.metmuseum.org answered a scripted GET with 429 and a Vercel Security Checkpoint, so it is still unread; the CC0-where-public-domain statement rests on the API docs and the openaccess README."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "MAC-218F58.station",
+            "version": "n/a",
+            "command": "examples/met-object-image/run.sh",
+            "result": "Object 436535: isPublicDomain true, JPEGs 4000x3184 and 599x477 decode, aspect within 3% of measurements; 7/7 checks and 2/2 negative controls, 24 requests. Restricted 488978: 200 with empty image strings.",
+            "example": "examples/met-object-image",
+            "scope": "One public-domain object's record and image, live, macOS arm64; not legal status, other objects' images, search relevance, additionalImages, CSV, rate limit or Linux."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-06-discovery.md",
       "summary": "Keyless JSON API for The Metropolitan Museum of Art's collection, plus a CC0 CSV dump on GitHub; each object record carries isPublicDomain and image links. It gives museum-grade public-domain artwork with a per-record licence flag, unlike Openverse's mixed sources.",
       "use_when": [
@@ -14030,7 +14108,11 @@
           "https://github.com/metmuseum/openaccess",
           "https://raw.githubusercontent.com/metmuseum/openaccess/master/README.md"
         ]
-      }
+      },
+      "examples": [
+        "met-object-image"
+      ],
+      "skill": "skills/met-open-access-api/SKILL.md"
     },
     {
       "id": "meyda",
@@ -15530,16 +15612,27 @@
       "notes": [
         "2026-12-26: the README warns that getChannelData is unreliable in some situations; read samples with copyFromChannel. Writing the buffer to a WAV file is a separate step.",
         "2026-12-26: on Linux the 2.3.0 prebuilt binary needs libpipewire-0.3 installed, which matters for CI. Whether repeat offline renders match byte for byte was not checked.",
-        "2026-12-26: evidence blocked on a Linux cloud VM: the binary failed to load without libpipewire-0.3, a system library. The fixture examples/node-web-audio-offline is ready to run on macOS."
+        "2026-12-26: evidence blocked on a Linux cloud VM: the binary failed to load without libpipewire-0.3, a system library. The fixture examples/node-web-audio-offline is ready to run on macOS.",
+        "2026-12-29: ran on macOS 26.6 arm64 with the prebuilt 2.3.0 binary. Two separate offline renders matched byte for byte. getChannelData matched copyFromChannel on every sample and wrote through, so the README's warning was not reproduced; each call returns a new array object. Leaving out start() gives silence with no error."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "MAC-218F58.station",
+            "version": "2.3.0",
+            "command": "examples/node-web-audio-offline/run.sh",
+            "result": "All checks pass. 48,000 samples at 48 kHz; pitch 440 Hz; sustain RMS 0.353553 against 0.353553 for a half-scale sine; every sample within 6.2e-7 of envelope times sine; two processes byte-identical; WAV pcm_s16le mono 48 kHz 1 s. An 880 Hz render fails the checks. Node 22.19.0, macOS 26.6 arm64.",
+            "example": "examples/node-web-audio-offline",
+            "scope": "Offline oscillator and gain ramps to samples, macOS arm64 prebuilt binary: pitch, level, formula, repeat runs. Not Linux, live playback, effects, AudioWorklet, polyfill or cross-machine equality."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-24-discovery.md",
       "summary": "Web Audio API for Node from IRCAM, bound to a Rust engine. OfflineAudioContext renders an oscillator, buffer and effect graph to samples with no browser, page or sound card. A polyfill entry point supports libraries that expect browser globals, with a Tone.js example.",
       "use_when": [
@@ -15577,7 +15670,8 @@
       },
       "examples": [
         "node-web-audio-offline"
-      ]
+      ],
+      "skill": "skills/node-web-audio-api/SKILL.md"
     },
     {
       "id": "ntsc-rs",

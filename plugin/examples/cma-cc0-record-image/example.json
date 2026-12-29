@@ -1,0 +1,8 @@
+{
+  "id": "cma-cc0-record-image",
+  "title": "Cleveland Museum of Art CC0 search, record and web image",
+  "summary": "Anonymous GETs to the Cleveland Museum of Art API: a cc0 search, one pinned record and its web image checked with sips. Partial: the record's filesize is not the served byte count.",
+  "status": "not-validated",
+  "tools": ["cma-open-access-api"],
+  "run": "./run.sh"
+}

@@ -11,16 +11,28 @@
   ],
   "notes": [
     "2026-12-26: openaccess-api.clevelandart.org was unreachable from this session. The licence comes from the official data repository; the cc0 and has_image filters and the share_license_status field are from the lead. Rate limits are unverified.",
-    "2026-12-26: the museum releases images for about 30,000 of more than 61,000 works, so check share_license_status on each record and keep the record JSON with the file."
+    "2026-12-26: the museum releases images for about 30,000 of more than 61,000 works, so check share_license_status on each record and keep the record JSON with the file.",
+    "2026-12-29: The API was reachable and keyless. Live totals seen: 68,828 works, 42,634 CC0, 41,906 with an image (replaces the about 30,000 of 61,000 figure). Only Copyrighted and CC0 were observed; the docs also list Other. No rate limit was documented or seen in headers; some queries answered 504 before succeeding.",
+    "2026-12-29: cc0 is a flag, but cc0=0 and cc0=false return only Copyrighted works; misspelled filters are silently ignored; has_image needs 1; images.*.filesize did not equal the served bytes (examples/cma-cc0-record-image)."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "MAC-218F58.station",
+        "version": "live API snapshot 2026-12-29 (service reports no version); Node 22.19.0",
+        "command": "examples/cma-cc0-record-image/run.sh",
+        "result": "cc0 searches returned only CC0; record 94979 web.jpg decoded 748x893 as stated; KNOWN FAIL: record filesize 402404, served 405819 bytes; cc0=0 returns only Copyrighted, misspelled filters ignored.",
+        "example": "examples/cma-cc0-record-image",
+        "scope": "Partial: record filesize check failed. CC0 search, one record and web image, macOS arm64; not print/full downloads, licence accuracy, counts, rate limits or Linux."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-26",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-23-discovery.md",
   "summary": "JSON API and downloadable dataset for the Cleveland Museum of Art's collection. Records link web, print and full-size uncompressed image files, and a search can be limited to CC0 works. The museum waives rights to the data and to the images it releases.",
   "use_when": [
@@ -50,5 +62,9 @@
       "https://raw.githubusercontent.com/ClevelandMuseumArt/openaccess/HEAD/README.md",
       "https://raw.githubusercontent.com/ClevelandMuseumArt/openaccess/HEAD/LICENSE"
     ]
-  }
+  },
+  "examples": [
+    "cma-cc0-record-image"
+  ],
+  "skill": "skills/cma-open-access-api/SKILL.md"
 }

@@ -1,10 +1,10 @@
 # Handoff: gaps left after the backfill and evidence waves
 
-The 2026-11-23/24 backfill (PRs #235–#250) and the fourteen evidence waves of 2026-12-28/29 (PRs #393–#409) took the catalogue to 369 of 386 tools with a toolkit guide. This file lists what is left open: tools with no guide, guides without a passing run, partial evidence worth a second fixture, facts nobody verified, and process gaps. Delete a line when its item is resolved. When the file is empty, delete it and its pointer in `AGENTS.md`.
+The 2026-11-23/24 backfill (PRs #235–#250) and the fourteen evidence waves of 2026-12-28/29 (PRs #393–#409) took the catalogue to 369 of 386 tools with a toolkit guide; a local Mac run on 2026-12-29 added six, for 375. This file lists what is left open: tools with no guide, guides without a passing run, partial evidence worth a second fixture, facts nobody verified, and process gaps. Delete a line when its item is resolved. When the file is empty, delete it and its pointer in `AGENTS.md`.
 
 Resume with the `backfill` skill for tool work, and with `evidence` or `guide` for one-off follow-ups. Always read the live catalogue first (`pnpm vcr tools status --json`). The counts here were true on 2026-12-29 only; lines about single tools in sections 2 to 6 date from 2026-11-24 unless they say otherwise.
 
-## 1. Tools without a guide (17)
+## 1. Tools without a guide (11)
 
 The list, the reason for each and a plan for closing them on a local Mac are in [`local-tool-gaps.md`](local-tool-gaps.md).
 

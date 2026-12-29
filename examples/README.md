@@ -135,7 +135,7 @@ Tier 3 of the catalogue tree: runnable fixtures, loaded one at a time. Each dire
 | `pretext-line-breaks` | pretext | line breaks equal Chromium's at five widths; canvas reflow, shuffled equals sequential; Linux (2026-12-26) |
 | `griffo-kerned-split` | griffo | letters stay within 1 px of unsplit text, plain split moves 68 px; seeked reveal, shuffled equals sequential; Linux (2026-12-26) |
 | `renderlint-seeked-scene` | renderlint | clipped title and faint note named at the right times; shared role skips later seeks; Linux (2026-12-26) |
-| `node-web-audio-offline` | node-web-audio-api | blocked: needs `libpipewire-0.3` on Linux; ready to run on macOS (2026-12-26) |
+| `node-web-audio-offline` | node-web-audio-api | 440 Hz tone with gain ramps rendered offline in Node: pitch, level, every sample within 6.2e-7 of the formula, two processes byte-identical; 880 Hz fails; macOS arm64, blocked on Linux without `libpipewire-0.3` (2026-12-29) |
 | `elkjs-ports-layout` | elkjs | partial: nested graphs with ports laid out and checked by independent geometry on 61 graphs; known fails: `$H` counter in repeat JSON, forced order; node jumps measured when one is added; Linux (2026-12-28) |
 | `h3-js-hex-aggregation` | h3-js | seeded points counted into H3 cells and drawn as SVG; membership, tallies, areas and fill checked with d3, plus axis order, winding, antimeridian, pentagon and parent/child traps; Linux (2026-12-28) |
 | `harfbuzzjs-complex-shaping` | harfbuzzjs | Arabic, Devanagari and kerned Latin shaped in Node: placement equals fontkit's and SVG outlines match Chromium's text; bidi, line breaks and fallback stay with the caller; Linux (2026-12-28) |
@@ -217,6 +217,11 @@ Tier 3 of the catalogue tree: runnable fixtures, loaded one at a time. Each dire
 | `nakkash-lower-third` | nakkash | partial: JSON lower third to PNG and AV1 MP4 with no browser; easing, colours and title ink match formulas and Pillow; `check` reports 17 of 17 planned faults with one false flash alarm; MOV and alpha without a clear `bg` fail (2026-12-29) |
 | `archlang-floor-plan` | archlang | partial: a text floor plan becomes SVG, PNG and DXF matching hand geometry, and one edited number slides a partition over 48 frames; a thickness figure jumps walls, and some misplaced windows pass `--strict` (2026-12-29) |
 | `depthflow-parallax-still` | depthflow | partial: a still and a supplied depth map become a looping parallax MP4 on software OpenGL without PyTorch; markers within 0.22 px of a ray formula, seam exact; 16-bit, square and inverted maps go wrong silently, no colour tags (2026-12-29) |
+| `artic-iiif-detail` | artic-api | partial: public-domain work downloads at documented widths (843x565); crop by IIIF address is 403 allowlist, so the detail is cropped locally from 1686 px; restricted works are still served at 843; macOS (2026-12-29) |
+| `cma-cc0-record-image` | cma-open-access-api | partial: CC0 search and one record's web image (748x893 as stated); record filesize differs from served bytes; cc0=0 returns only Copyrighted, misspelled filters ignored; macOS (2026-12-29) |
+| `met-object-image` | met-open-access-api | one public-domain object: record, licence flag and two JPEGs match its proportions; restricted objects return empty image strings, search ignores unknown filters and lists ids that 404; macOS (2026-12-29) |
+| `internetarchive-item-rights` | internetarchive | ia 5.13.0 searches, reads rights fields and downloads a 138 KB photo with md5/sha1 matching metadata; restricted file 403; missing items and files exit 0; needs network; macOS (2026-12-29) |
+| `drawbot-variable-title` | drawbot | variable-font title, one page per frame, wght/wdth by frame: 63 glyph outlines and advances match HarfBuzz; probes record silent font fallback and axis clamping; macOS only (2026-12-29) |
 
 The original six were validated on the primary Mac on 2026-10-26; later rows give their own dates. Browser examples use `packages/capture`; their scenes expose `window.__scene = { duration, seek }` and schedule canvas renders on an animation frame.
 

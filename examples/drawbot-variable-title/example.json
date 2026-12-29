@@ -1,0 +1,14 @@
+{
+  "id": "drawbot-variable-title",
+  "title": "DrawBot animates a variable-font title, one page per frame, checked against HarfBuzz",
+  "summary": "Nine 960x320 PNG frames of an invented title with wght and wdth as a function of the frame, in an original font built by the fixture; 63 glyph outlines within 0.006 unit of HarfBuzz. Probes record silent fallbacks and clamping.",
+  "status": "validated",
+  "tools": [
+    "drawbot"
+  ],
+  "run": "./run.sh",
+  "validated_on": {
+    "date": "2026-12-29",
+    "hostname": "MAC-218F58.station"
+  }
+}
