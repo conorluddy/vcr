@@ -11,24 +11,38 @@
     "colour-management"
   ],
   "notes": [
-    "2026-12-19: README lists JPEG XL as well; which directions are supported was not checked."
+    "2026-12-19: README lists JPEG XL as well; which directions are supported was not checked. Answered 2026-12-28 below.",
+    "2026-12-28: JPEG XL works in both directions: float32 lossless written by hdrify is bit-exact in libjxl 0.13.0, and hdrify reads libjxl's lossless and lossy files. writeJxl defaults to half float.",
+    "2026-12-28: silent faults in 2.2.0: writeHdr quantises everything below 0.5 to steps of 1/255 (use EXR for dark scenes); an EXR data window with a y offset comes back shifted with black rows; ACEScg primaries are labelled Rec.709; values above the half-float range become infinity in compressed EXR.",
+    "2026-12-28: gain maps need XMP metadata; files from libultrahdr 2.0.2 (ISO 21496-1 only) are refused. libultrahdr does read hdrify's files."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-28",
+        "hostname": "vm",
+        "version": "hdrify 2.2.0, hdrify-cli 2.2.0",
+        "command": "examples/hdrify-exr-hdr-roundtrip/run.sh",
+        "result": "Partial: 64 of 78 checks pass on a 387x261 synthetic scene. All ten EXR compressions read and write against OpenEXR 3.5.5 (lossless ones exact to the nearest half); gain-map JPEG base 48.3 dB, HDR median error 3.4% in hdrify and 3.1% in libultrahdr 2.0.2; four tone curves within one 8-bit code; JPEG XL float32 exact in libjxl 0.13.0. KNOWN FAIL: HDR write below 0.5 (6 ground colours kept against 5555), dark-grey-first HDR unreadable, offset data window shifted 100 rows, ACEScg labelled Rec.709, 100000 stored as infinity, luminance/chroma EXR grey, HDR read 0.39% bright, libultrahdr files refused, DWA reads 35 values over 0.1% off, half ties 15 of 404028.",
+        "example": "examples/hdrify-exr-hdr-roundtrip",
+        "scope": "EXR, HDR, gain-map JPEG, JXL and tone maps in Node on Linux x86_64, one synthetic scene; dark HDR, offset windows, ACEScg fail. No browser, resize, HDR display or macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-28",
   "source": "prospects/inbox/2026-12-10-discovery.md",
-  "summary": "Pure-JavaScript library and hdrify CLI that read and write OpenEXR, Radiance HDR and gain-map JPEG (Ultra HDR), with resize, colour-space conversion and ACES, AgX, Khronos Neutral and Reinhard tone mapping. No native bindings, so it runs in Node or a browser.",
+  "summary": "Pure-JavaScript library and hdrify CLI that read and write OpenEXR, Radiance HDR, gain-map JPEG (Ultra HDR) and JPEG XL, with resize, colour-space conversion and ACES, AgX, Khronos Neutral and Reinhard tone mapping. No native bindings, so it runs in Node or a browser.",
   "use_when": [
-    "Read a render's EXR or HDR inside a Node scene, which sharp cannot",
+    "Read a render's scanline RGB or RGBA EXR, or a .hdr, inside a Node scene, which sharp cannot",
     "Tone-map EXR to an SDR still or gain-map JPEG with no native install"
   ],
   "avoid_when": [
-    "Production EXR work across many channels and layers: use openimageio-oiiotool or openexr",
+    "Writing .hdr from a scene with dark areas: 2.2.0 bands them; write EXR",
+    "Cropped or overscan EXR, ACEScg EXR, or layered EXR: use openimageio-oiiotool or openexr",
     "Reference Ultra HDR encoding: use libultrahdr"
   ],
   "pairs_with": [
@@ -39,8 +53,8 @@
   ],
   "license": "MIT",
   "install": {
-    "macos": "pnpm add hdrify; CLI: pnpm add -g hdrify-cli",
-    "check_command": "hdrify --help"
+    "macos": "pnpm add hdrify@2.2.0 hdrify-cli@2.2.0",
+    "check_command": "pnpm exec hdrify --help"
   },
   "assessment": {
     "date": "2026-12-19",
@@ -56,5 +70,9 @@
       "https://registry.npmjs.org/hdrify",
       "https://registry.npmjs.org/hdrify-cli"
     ]
-  }
+  },
+  "skill": "skills/hdrify/SKILL.md",
+  "examples": [
+    "hdrify-exr-hdr-roundtrip"
+  ]
 }

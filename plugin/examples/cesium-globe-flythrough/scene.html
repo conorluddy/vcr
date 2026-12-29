@@ -1,0 +1,66 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>London to Tokyo, drawn for a requested time</title>
+<link rel="stylesheet" href="./node_modules/cesium/Build/Cesium/Widgets/CesiumWidget/CesiumWidget.css">
+<style>
+  @font-face { font-family: Inter; font-weight: 600; src: url("./node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2"); }
+  html, body { margin: 0; background: #05080f; }
+  #globe { width: 960px; height: 540px; }
+</style>
+<div id="globe"></div>
+<script>window.CESIUM_BASE_URL = "./node_modules/cesium/Build/Cesium/";</script>
+<script src="./node_modules/cesium/Build/Cesium/Cesium.js"></script>
+<script type="module">
+  import { createOfflineWidget, creditsLoaded, landImagery, placeCamera, settle } from "./globe.js";
+  import { CRUISE_HEIGHT, DURATION, FLIGHT_SECONDS, FOV_DEGREES, LONDON, START, TOKYO, cameraAt, progressAt } from "./flight.js";
+  const C = window.Cesium;
+
+  // A label is painted once into a texture, so its font has to be there first.
+  await document.fonts.load("600 20px Inter", "LondonTokyo");
+  const widget = createOfflineWidget("globe");
+  widget.scene.imageryLayers.addImageryProvider(await landImagery("./node_modules/world-atlas/land-50m.json"));
+  widget.camera.frustum.fov = C.Math.toRadians(FOV_DEGREES);
+
+  const start = C.JulianDate.fromIso8601(START);
+  const geodesic = new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(LONDON.longitude, LONDON.latitude), C.Cartographic.fromDegrees(TOKYO.longitude, TOKYO.latitude));
+  const positionAt = (share, height) => {
+    const { longitude, latitude } = geodesic.interpolateUsingFraction(share);
+    return C.Cartesian3.fromRadians(longitude, latitude, height);
+  };
+
+  // Samples are joined by straight lines through the earth, so they have to be close together.
+  const flight = new C.SampledPositionProperty();
+  const SAMPLES = 256;
+  for (let i = 0; i <= SAMPLES; i += 1) flight.addSample(C.JulianDate.addSeconds(start, (i / SAMPLES) * FLIGHT_SECONDS, new C.JulianDate()), positionAt(i / SAMPLES, CRUISE_HEIGHT));
+
+  const routePositions = Array.from({ length: SAMPLES + 1 }, (_, i) => positionAt(i / SAMPLES, 0));
+  widget.entities.add({
+    polyline: {
+      width: 3, arcType: C.ArcType.NONE, material: C.Color.fromCssColorString("#ffffff"),
+      positions: new C.CallbackProperty((time) => {
+        const share = Math.min(1, Math.max(1e-6, C.JulianDate.secondsDifference(time, start) / FLIGHT_SECONDS));
+        return [...routePositions.slice(0, Math.floor(share * SAMPLES) + 1), positionAt(share, 0)];
+      }, false),
+    },
+  });
+  for (const [place, colour] of [[LONDON, "#00ff00"], [TOKYO, "#ff00ff"]]) {
+    widget.entities.add({
+      position: C.Cartesian3.fromDegrees(place.longitude, place.latitude),
+      point: { pixelSize: 12, color: C.Color.fromCssColorString(colour) },
+      label: { text: place.name, font: "600 20px Inter", pixelOffset: new C.Cartesian2(0, 24), fillColor: C.Color.WHITE },
+    });
+  }
+  widget.entities.add({ position: flight, point: { pixelSize: 12, color: C.Color.fromCssColorString("#ff0000") } });
+
+  let pending = Promise.resolve();
+  window.__scene = {
+    duration: DURATION,
+    /** Starts drawing time t. Tiles arrive later, so a capture has to await `settled()` as well. */
+    seek(t) {
+      widget.clock.currentTime = C.JulianDate.addSeconds(start, progressAt(t) * FLIGHT_SECONDS, new C.JulianDate());
+      placeCamera(widget, cameraAt(t));
+      pending = settle(widget).then((renders) => creditsLoaded(widget).then(() => renders));
+    },
+    settled: () => pending,
+  };
+</script>

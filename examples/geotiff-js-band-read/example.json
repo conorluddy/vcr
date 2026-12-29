@@ -1,0 +1,10 @@
+{
+  "id": "geotiff-js-band-read",
+  "title": "geotiff.js band reads against GDAL and tifffile",
+  "summary": "geotiff.js 3.0.5 against GDAL and tifffile: 41 files compared sample by sample in Node, Chromium and a worker pool, a cloud-optimised file over HTTP ranges, and a relief still with five known peaks. Big-endian predictor files, PixelIsPoint, offset tiepoints and fractional nodata fail.",
+  "status": "not-validated",
+  "tools": [
+    "geotiff-js"
+  ],
+  "run": "./run.sh"
+}

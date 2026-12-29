@@ -1,0 +1,83 @@
+{
+ "plinkfx": "0.3.0",
+ "sounds": 274,
+ "files": 1096,
+ "files failing a per-file check": {
+  "glitch-2": [
+   "edges"
+  ]
+ },
+ "takes above -1 dBTP": [
+  "card-deal-1",
+  "card-deal-3",
+  "card-flip-4",
+  "enemy-hit-1",
+  "gunshot-3"
+ ],
+ "takes check --all names": [
+  "card-deal-1",
+  "card-flip-4",
+  "enemy-hit-1",
+  "gunshot-3"
+ ],
+ "wrong input rejected by": {
+  "louder by 6 dB, clipped": [
+   "repeat",
+   "level"
+  ],
+  "cut after 100 ms": [
+   "repeat",
+   "edges"
+  ],
+  "dc offset 0.02": [
+   "repeat",
+   "edges",
+   "dc"
+  ],
+  "44,100 Hz file": [
+   "format",
+   "repeat"
+  ],
+  "take 2 for take 1": [
+   "repeat"
+  ]
+ },
+ "library, quiet": {
+  "render(name, { variant: 2 }) returns take 0": true,
+  "unknown wave renders as a sine": true,
+  "misspelt field is ignored": true,
+  "text as a number gives an empty file": true
+ },
+ "command exit codes": {
+  "unknown name": 1,
+  "near miss": 1,
+  "unknown option": 1,
+  "unknown wave": 1,
+  "misspelt field": 0,
+  "variant 9": 0,
+  "clipping recipe": 0,
+  "check of it": 1,
+  "name.mp3": 0
+ },
+ "name.mp3 holds": "RIFF",
+ "check on the card-deal WAV files names": [
+  "card-deal-1",
+  "card-deal-3"
+ ],
+ "variant 1 equals exported -2": true,
+ "checks": {
+  "catalogue": true,
+  "format": true,
+  "repeat": true,
+  "level": true,
+  "edges": false,
+  "dc": true,
+  "check-lists-sounds": true,
+  "check-lists-takes": false,
+  "loudness": true,
+  "recipe": true,
+  "vary": true,
+  "sync": true,
+  "wrong-input": true
+ }
+}

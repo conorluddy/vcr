@@ -1,0 +1,183 @@
+{
+  "geotiff": "3.0.5",
+  "checks": {
+    "layouts": true,
+    "bigEndianPredictor": false,
+    "placement": false,
+    "pixelIsPoint": false,
+    "workarounds": true,
+    "nodata": false,
+    "scaleOffset": true,
+    "windows": true,
+    "httpRange": true,
+    "pool": true,
+    "unsupported": true,
+    "chromium": true,
+    "still": true
+  },
+  "failed": [
+    "bigEndianPredictor",
+    "placement",
+    "pixelIsPoint",
+    "nodata"
+  ],
+  "controlsCaught": true,
+  "observed": {
+    "samplesCompared": 2086094,
+    "filesCompared": 41,
+    "wrongSamples": {
+      "bigendian-i16-deflate-p2": "96% wrong",
+      "bigendian-f32-deflate-p3": "100% wrong",
+      "tifffile-bigendian-i16-lzw-p2": "96% wrong"
+    },
+    "boundsErrorInCells": {
+      "place-north-up": 0,
+      "place-south-up": 0,
+      "place-rotated": 0,
+      "place-tiepoint-at-centre": 100,
+      "place-pixel-is-point": 0.5
+    },
+    "workarounds": {
+      "misreadFlagsOnlyTheWrongFiles": true,
+      "cornerOriginErrorInCells": {
+        "place-north-up": 0,
+        "place-tiepoint-at-centre": 0,
+        "place-pixel-is-point": 0
+      }
+    },
+    "nodata": {
+      "nodata-i16": {
+        "gdalInvalidCells": 1245,
+        "equalToGetGDALNoData": 1245,
+        "equalToFround": 1245
+      },
+      "nodata-f32-nan": {
+        "gdalInvalidCells": 1245,
+        "equalToGetGDALNoData": 1245,
+        "equalToFround": 1245
+      },
+      "nodata-f32-fraction": {
+        "gdalInvalidCells": 1245,
+        "equalToGetGDALNoData": 1245,
+        "equalToFround": 1245
+      },
+      "nodata-f32-typed": {
+        "gdalInvalidCells": 1245,
+        "equalToGetGDALNoData": 0,
+        "equalToFround": 1245
+      }
+    },
+    "scaleOffset": {
+      "readRastersAppliesIt": false,
+      "metadataForBand0": {
+        "OFFSET": "-100",
+        "SCALE": "0.25"
+      },
+      "metadataWithoutBand": {}
+    },
+    "httpRange": {
+      "imagesInFile": 4,
+      "overviewsChecked": 3,
+      "oneTileUnderAQuarterOfTheFile": true
+    },
+    "traps": {
+      "widthAndHeight": {
+        "equalsGdalNearest": false,
+        "gdalPicksCellCentres": true,
+        "geotiffPicksRoundedTopLeft": true
+      },
+      "widthOnly": {
+        "samplesReturned": 0,
+        "reports": [
+          50,
+          157
+        ]
+      },
+      "bboxOnImage": {
+        "reports": [
+          203,
+          157
+        ],
+        "fullSize": [
+          203,
+          157
+        ]
+      },
+      "rowFirstWindow": {
+        "accepted": true,
+        "asked": [
+          90,
+          70
+        ],
+        "got": [
+          70,
+          90
+        ]
+      },
+      "bboxPastTheEdge": {
+        "cellsRead": 400,
+        "outsideFile": 300,
+        "nodataCells": 0,
+        "nodataCellsWithFillValue": 300
+      },
+      "bilinearOverNodata": {
+        "inventedCells": true
+      },
+      "southUpBbox": {
+        "equalsGdal": false,
+        "size": [
+          60,
+          50
+        ],
+        "allZero": true
+      },
+      "askForExactOverviewSize": {
+        "asked": [
+          160,
+          90
+        ],
+        "got": "every second cell of the 320x180 overview"
+      },
+      "serverIgnoresRange": {
+        "default": "rejects: Server responded with full file",
+        "allowFullFile": "rejects: Invalid field type: 192",
+        "allowFullFileAndBlockSize": "right values"
+      }
+    },
+    "pool": {
+      "samplesDifferentFromSingleThread": 0,
+      "bothWorkersUsed": true,
+      "damaged": {
+        "single": "rejects: incorrect header check",
+        "pooled": "rejects: incorrect header check"
+      }
+    },
+    "unsupported": {
+      "lzma": "rejects: Unknown compression method identifier: 34925",
+      "int64": "rejects: Unsupported data format/bitsPerSample"
+    },
+    "chromium": {
+      "filesWithSameResultAsNode": 41,
+      "damaged": {
+        "single": "rejects: incorrect header check",
+        "pooled": "rejects: incorrect header check"
+      }
+    },
+    "still": {
+      "wrongPixels": 0,
+      "peaksInPlace": 5,
+      "markersInPlace": 5,
+      "peaks": [
+        "Alder 610 m at 220,140",
+        "Birch 930 m at 430,500",
+        "Cedar 1210 m at 680,240",
+        "Damson 760 m at 910,570",
+        "Elm 1040 m at 1080,120"
+      ]
+    },
+    "controls": {
+      "oneSampleChanged": 1,
+      "flippedReliefPeaksInPlace": 0
+    }
+  }
+}

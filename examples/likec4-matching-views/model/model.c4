@@ -1,0 +1,34 @@
+specification {
+  color brand-teal #0f766e
+  element person { style { shape person; color amber } }
+  element system
+  element service { style { color brand-teal } }
+  element queue { style { shape queue; color secondary } }
+  element store { style { shape storage; color green } }
+}
+
+model {
+  viewer = person 'Viewer'
+  mail = system 'Mail Relay'
+  studio = system 'Render Studio' {
+    web = service 'Upload Page'
+    api = service 'Job Desk'
+    jobs = queue 'Job Queue'
+    files = store 'Frame Store'
+    worker = service 'Render Worker' {
+      planner = service 'Shot Planner'
+      painter = service 'Frame Painter'
+      encoder = service 'Movie Encoder'
+    }
+  }
+
+  viewer -> studio.web 'uploads a script'
+  studio.web -> studio.api 'submits'
+  studio.api -> studio.jobs 'queues a job'
+  studio.worker.planner -> studio.jobs 'takes a job'
+  studio.worker.planner -> studio.worker.painter 'sends shots'
+  studio.worker.painter -> studio.files 'writes frames'
+  studio.worker.encoder -> studio.files 'reads frames'
+  studio.worker.encoder -> mail 'sends the movie'
+  mail -> viewer 'delivers'
+}

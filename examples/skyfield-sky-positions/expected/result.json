@@ -1,0 +1,90 @@
+{
+  "checks": {
+    "data": true,
+    "positions": false,
+    "positions-ephem": true,
+    "published": true,
+    "events": true,
+    "eclipse": true,
+    "rise-set": false,
+    "rise-set-low": true,
+    "phase": true,
+    "refraction": true,
+    "drawn": true,
+    "drawn-phase": true,
+    "repeat": true,
+    "offline": true
+  },
+  "wrong_inputs_rejected": {
+    "UTC numbers read as TT": true,
+    "longitude sign flipped": true,
+    "local clock read as UTC": true,
+    "astrometric for apparent": true,
+    "geocentric for observer": true
+  },
+  "facts": {
+    "ephemeris": {
+      "bytes": 16788480,
+      "sha256": "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc",
+      "segments": 15,
+      "julian_days": [
+        [
+          2414864.5,
+          2471184.5
+        ]
+      ]
+    },
+    "drawn": {
+      "frames_measured": {
+        "moon": 36,
+        "venus": 30,
+        "jupiter": 35
+      },
+      "frames_after_setting": {
+        "venus": 18,
+        "moon": 12,
+        "jupiter barycenter": 6
+      },
+      "drawn_after_setting": 0
+    },
+    "frames": {
+      "count": 78,
+      "identical": 78
+    },
+    "raises": {
+      "naive datetime": "ValueError",
+      "altaz without apparent": "ValueError",
+      "altaz without a place": "ValueError",
+      "eph['jupiter']": "KeyError",
+      "year 2054": "EphemerisRangeError",
+      "year 1899": "EphemerisRangeError",
+      "a place on 'earth barycenter'": "ValueError"
+    },
+    "accepts": {
+      "February 31": "2026-03-03T00:00:00Z",
+      "a bare date": "2026-01-01T00:00:00Z",
+      "latitude 95": true,
+      "eph['mars']": 499
+    },
+    "refraction_jumps_below_horizon": true,
+    "polar_night": {
+      "times_returned": 5,
+      "real": 0
+    },
+    "missing_file": {
+      "load": "OSError",
+      "wanted": "Downloading https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de421.bsp",
+      "load_file": "FileNotFoundError"
+    },
+    "half_a_file": {
+      "load_file": "opens",
+      "pinned": "ValueError",
+      "moon": "ValueError"
+    },
+    "two_bytes_damaged": {
+      "load_file": "opens",
+      "moon_moves_over_1_degree": true,
+      "pinned": "ValueError"
+    }
+  }
+}

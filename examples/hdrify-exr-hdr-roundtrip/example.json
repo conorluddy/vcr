@@ -1,0 +1,8 @@
+{
+  "id": "hdrify-exr-hdr-roundtrip",
+  "title": "hdrify EXR, HDR, gain-map JPEG and JPEG XL against independent codecs",
+  "summary": "hdrify 2.2.0 reads and writes ten EXR compressions, Radiance HDR, gain-map JPEG and JPEG XL, judged by OpenEXR, a Radiance codec, libultrahdr, libjxl and published formulas. Partial: dark HDR values, offset windows, ACEScg and overflow fail.",
+  "status": "not-validated",
+  "tools": ["hdrify"],
+  "run": "./run.sh"
+}

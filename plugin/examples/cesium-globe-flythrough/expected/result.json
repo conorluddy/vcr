@@ -1,0 +1,123 @@
+{
+  "cesium": "1.148.1",
+  "judge": {
+    "published_line_m": 54972.271,
+    "direct_reaches_tokyo": true
+  },
+  "frame_order": {
+    "frames": 16,
+    "distinct_frames": 16,
+    "shuffled_matches_sequential": true,
+    "second_browser_matches": true,
+    "control_plain_capture_matches": false
+  },
+  "scene_positions": {
+    "cities": {
+      "visible": 9,
+      "within_1px": 9,
+      "behind_globe": 14,
+      "behind_globe_showing": 0
+    },
+    "aircraft": {
+      "visible": 13,
+      "within_1px": 13,
+      "behind_globe": 0,
+      "behind_globe_showing": 0
+    },
+    "route_within_1_5px": true,
+    "land_pixels_wrong": 0
+  },
+  "served": {
+    "cesium_files": [
+      "Assets/IAU2006_XYS/IAU2006_XYS_N.json",
+      "Assets/Images/ion-credit.png",
+      "Assets/approximateTerrainHeights.json",
+      "Cesium.js",
+      "Widgets/CesiumWidget/CesiumWidget.css"
+    ]
+  },
+  "places": {
+    "visible": 19,
+    "within_1px": 19,
+    "behind_globe": 41,
+    "behind_globe_showing": 0,
+    "control_swapped_within_1px": 0
+  },
+  "places_with_plain_setView_within_1px": false,
+  "arc_types": {
+    "geodesic_on_geodesic": true,
+    "rhumb_on_rhumb_line": true,
+    "control_rhumb_on_geodesic": false,
+    "control_none_on_geodesic": false
+  },
+  "static_line_workers_come_from_blobs": true,
+  "land": {
+    "wrong": 0,
+    "control_rows_from_south_wrong": true
+  },
+  "one_render": {
+    "land_drawn": false,
+    "route_drawn": false,
+    "entities_ready": false,
+    "tiles_loaded_before_first_render_of_new_view": true,
+    "tiles_loaded_after_it": false
+  },
+  "heights": {
+    "height_500km_within_1px": true,
+    "clamp_to_ground_ignores_height": true,
+    "place_100km_underground_shows": true,
+    "underground_shows_with_depth_test": false
+  },
+  "field_of_view_spans_longer_side": true,
+  "silent": {
+    "fly_to_moves_camera_with_clock_stopped": true,
+    "two_samples_put_aircraft_underground": true,
+    "pitch_minus_45_as_radians_is_accepted": true
+  },
+  "request_render_mode_draws": {
+    "default": {
+      "nothing": false,
+      "clock_moved": true,
+      "globe_colour_changed": false,
+      "request_render": true
+    },
+    "maximum_change_infinity": {
+      "nothing": false,
+      "clock_moved": false,
+      "globe_colour_changed": false,
+      "request_render": true
+    }
+  },
+  "credits": {
+    "images": [
+      "ion-credit.png"
+    ],
+    "text": "Natural Earth",
+    "withoutLogo": 0
+  },
+  "default_token_audience": "1.148 Release - Delete on February 1, 2027",
+  "remote_hosts_asked_for": {
+    "scene": [],
+    "again": [],
+    "probes": [],
+    "control_default_widget": [
+      "api.cesium.com"
+    ]
+  },
+  "default_widget_offline": {
+    "layers": 1,
+    "layerReady": false,
+    "tilesLoaded": false,
+    "clockAnimates": false
+  },
+  "bad_input": {
+    "unminified": {
+      "latitude_missing": "throws",
+      "latitude_139": "accepted"
+    },
+    "minified": {
+      "latitude_missing": "NaN",
+      "latitude_139": "accepted"
+    }
+  }
+}

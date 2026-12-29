@@ -1,0 +1,8 @@
+{
+  "id": "cesium-globe-flythrough",
+  "title": "Clock-driven globe fly-through with CesiumJS",
+  "summary": "CesiumJS flies from London to Tokyo offline from seek time; markers, route, land and occlusion are checked against separate WGS84 and camera maths, and silent traps are recorded.",
+  "status": "not-validated",
+  "tools": ["cesiumjs"],
+  "run": "./run.sh"
+}

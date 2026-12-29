@@ -1,0 +1,13 @@
+{
+  "name": "@vcr/example-hdrify-exr-hdr-roundtrip",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "hdrify": "2.2.0",
+    "hdrify-cli": "2.2.0"
+  },
+  "devDependencies": {
+    "tsx": "4.23.15"
+  }
+}
