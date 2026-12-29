@@ -24,10 +24,19 @@ Nothing to install beyond the capture browser: `vcr setup capture --yes` once pe
 
 ## Smoke test
 ```text
-vcr capture examples/canvas2d-capture/scene.html --width 1280 --height 720 --fps 30 --verify
-# expect: 90 frames; this recorded run measured 8.9 capture fps (host and load dependent); shuffled matches sequential: true
+examples/canvas2d-capture/run.sh
+# expect: canvas2d-capture: OK (<n> fps)
+examples/canvas2d-count-up/run.sh
+# expect: canvas2d-count-up: OK (<n> fps)
 ```
-In the VCR repository, `examples/canvas2d-capture/run.sh` also asserts frame 45 alpha and prints `canvas2d-capture: OK`.
+Each script captures 90 alpha frames at 1280x720 and diffs a summary against `expected/`. Only the fps figure varies with host and load (the recorded runs measured 8.9 and 18). The recorded results: shuffled order matches sequential, frame 45 alpha min 0 and max 1; the count-up also counts 0 to 1250 monotonically, lands exactly on 1250 from 2.0 s, and keeps x and width stable on every four-digit frame. Both need `magick` and `jq` on the path. To capture your own scene by hand: `vcr capture <scene.html> --width 1280 --height 720 --fps 30 --verify`.
+
+Examples (macOS arm64, Chromium 156.0.8078.4, Playwright 1.64.1; both run on that host only): `examples/canvas2d-capture` (gradient, arc, path, loaded-font text, seeded PRNG) and `examples/canvas2d-count-up` (digits in fixed cells counting from `t`, with `textBounds()`).
+
+## Technique and rules
+- Technique `count-up` (`vcr techniques info count-up`), route `canvas-text`: the `canvas2d-count-up` fixture runs it. The value is computed from `t` alone (clamped ease-out, value clamped to the target) and each digit is drawn in its own fixed cell. It shows what `DATA-COUNTUP-MONOTONIC`, `DATA-COUNTUP-LAND` and `DATA-NO-OVERSHOOT` ask for; it does not test separators, units, decimals, other fonts or non-linear time bases.
+- Techniques `carousel`, `time-lapse` and `typewriter-reveal` list a canvas route (`canvas-redraw`, `canvas-clock`) that no fixture exercises: documented only here, untested.
+- Read thresholds with `vcr rules info <ID>`, for example `TYPO-HOLD` for how long the settled figure rests. The rules are advisory and the fixture's checks do not apply their thresholds.
 
 ## Scene contract
 ```js
