@@ -14,20 +14,34 @@
   "notes": [
     "2026-12-19: Documentation assessed only; nothing installed or run.",
     "2026-12-19: The install guide documents aarch64-apple-darwin release binaries (unsigned, Gatekeeper prompt) and cargo-binstall; cargo install builds from source and needs protobuf.",
-    "2026-12-19: Many checks target font distribution; which subset matters for a VCR font-acceptance step is not yet chosen."
+    "2026-12-19: Many checks target font distribution; which subset matters for a VCR font-acceptance step is not yet chosen.",
+    "2026-12-29: Installed the official Linux x86_64 release binary 1.9.3 (asset fontspector-1.9.3-x86_64-unknown-linux-gnu.tar.gz under tag fontspector-v1.9.3); it needs the system's libssl 3 and libz, and the archive carries no licence file (the repository's LICENSE is Apache-2.0).",
+    "2026-12-29: The VCR subset is now chosen: examples/fontspector-font-acceptance/acceptance.toml (19 checks). It refused 23 of 31 broken fonts and accepted 6 of 8 good ones; built-in profiles are poor gates (universal fails all 8 good fonts).",
+    "2026-12-29: Correction to use_when: missing glyphs are checked only when has_unicodes is configured. Files not named *.ttf or *.otf (WOFF2, TTC, .TTF) and unknown check ids exit 0 without being judged.",
+    "2026-12-29: Without --skip-network the universal profile posts the font's family name to namecheck.fontdata.com over plain HTTP."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "1.9.3",
+        "command": "examples/fontspector-font-acceptance/run.sh",
+        "result": "19-check allow-list: refused 23 of 31 single-fault copies (each fault confirmed with fontTools 4.69.1) and accepted 6 of 8 shipped OFL fonts (KNOWN FAIL: Inter 700 fsSelection, Archivo Black typoAscender; 8 faults missed, among them a letter mapped to the wrong glyph, wrong unitsPerEm and damaged outlines). universal exits 1 on 8 of 8 good fonts, googlefonts 8 of 8, opentype 3 of 8. WOFF2, TTC, .TTF and .txt inputs, unknown check ids and misspelt configuration exit 0. freetype_rasterizer passed a font where FreeType refused 33 of 94 ASCII characters. Untouched fonts in the broken slots: 0 of 31 refused.",
+        "example": "examples/fontspector-font-acceptance",
+        "scope": "19-check allow-list on 8 good and 31 broken TTFs, exit codes, JSON; misses 8 faults, refuses 2 good fonts; no OTF, CJK, colour or family checks; Linux x86_64 only, not macOS"
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-08-discovery.md",
   "summary": "Rust CLI successor to fontbakery that checks font files against OpenType, Universal and Google Fonts profiles and writes reports. It judges a font before a scene uses it, which fonttools and harfbuzz do not; many checks matter only to font producers, so a VCR subset is needed.",
   "use_when": [
-    "Check a supplied or pinned font for missing glyphs, metrics and naming before a scene uses it"
+    "Check a supplied TTF for metrics, naming, embedding, axis faults and the code points you configure before use"
   ],
   "avoid_when": [
     "Subset or instance a font: use fonttools",
@@ -56,5 +70,9 @@
       "https://raw.githubusercontent.com/fonttools/fontspector/main/INSTALLATION.md",
       "https://crates.io/crates/fontspector"
     ]
-  }
+  },
+  "examples": [
+    "fontspector-font-acceptance"
+  ],
+  "skill": "skills/fontspector/SKILL.md"
 }

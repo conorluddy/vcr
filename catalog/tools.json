@@ -1798,35 +1798,51 @@
       ],
       "notes": [
         "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
-        "2026-12-19: Lead said 0.12.2 and 0.17.2 (2026-11-23); npm now shows 0.12.5 and 0.17.5 (2026-12-18). The README lists precompiled macOS aarch64 binaries. Signing needs a certificate; trust results depend on bundled roots."
+        "2026-12-19: Lead said 0.12.2 and 0.17.2 (2026-11-23); npm now shows 0.12.5 and 0.17.5 (2026-12-18). The README lists precompiled macOS aarch64 binaries. Signing needs a certificate; trust results depend on bundled roots.",
+        "2026-12-29: Corrected the summary: c2pa-ts also documents manifest creation (untested in VCR), so signing is not unique to this package.",
+        "2026-12-29: The npm tarball ships a Linux x86_64 addon; the install script downloads other platforms' addons from the project's GitHub release with no checksum. pnpm 10 skips that script unless allowed (read, not tested off Linux).",
+        "2026-12-29: The old check command passed with the addon missing, because the addon loads on first use; the new one creates a Builder.",
+        "2026-12-29: Signing onto the input path empties the source file; a refused certificate empties whatever was at the output path. Write to a new path.",
+        "2026-12-29: A trust root given as a file path (as the README shows) is ignored silently; pass PEM text. LocalSigner with a timestamp URL always fails; CallbackSigner with signAsync sends the request."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "0.12.5",
+            "command": "examples/c2pa-node-sign-verify/run.sh",
+            "result": "PNG, JPEG and 25-frame MP4 signed offline; c2pa-ts 0.14.1 validated signature and content hash; pixels, frames and audio unchanged; 9 of 9 one-byte changes invalid to both readers; expired and TLS-only signers refused; parent kept with edit intent; trust matched openssl. c2pa-rs 0.92.9, Node 22.24.0.",
+            "example": "examples/c2pa-node-sign-verify",
+            "scope": "Sign and read PNG, JPEG, H.264/AAC MP4 with throwaway test certificates, Linux x86_64; no real signer, public trust list, answered timestamp, other formats or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-01-discovery.md",
-      "summary": "Official Content Authenticity Initiative Node library (@contentauth/c2pa-node, native bindings to c2pa-rs) that reads, validates and signs C2PA manifests in-process; @contentauth/c2pa-web reads them in the browser. It signs from a Node pipeline, which c2pa-ts cannot.",
+      "summary": "Official Content Authenticity Initiative Node library (@contentauth/c2pa-node, native bindings to c2pa-rs) that reads, validates and signs C2PA manifests in-process and reports trust against roots you supply; @contentauth/c2pa-web reads them in the browser.",
       "use_when": [
         "Sign content credentials from a Node delivery step, over shelling out to c2patool",
         "Read manifests in a browser review page with c2pa-web"
       ],
       "avoid_when": [
         "Shell or one-off inspection: c2patool",
-        "Read-only, no native binary: c2pa-ts"
+        "Read-only, no native binary: c2pa-ts",
+        "Need byte-identical output on a rerun: manifests carry random salts"
       ],
       "pairs_with": [
         "c2patool",
         "c2pa-ts",
         "ffmpeg-ffprobe"
       ],
-      "license": "MIT (repository LICENSE and npm)",
+      "license": "MIT (package LICENSE; npm dependencies are permissive, but `buffers` 0.1.1 states no licence and the addon ships no notices for its Rust crates)",
       "install": {
-        "macos": "pnpm add @contentauth/c2pa-node (Node 22+ patched release; prebuilt macOS arm64 binary per README)",
-        "check_command": "node -e \"require('@contentauth/c2pa-node')\""
+        "macos": "pnpm add @contentauth/c2pa-node@0.12.5, then allow its install script (pnpm approve-builds): it downloads the macOS addon (Node 22+; untested in VCR)",
+        "check_command": "node --input-type=module -e \"const { Builder } = await import('@contentauth/c2pa-node'); await Builder.newAsync()\""
       },
       "assessment": {
         "date": "2026-12-19",
@@ -1842,7 +1858,11 @@
           "https://registry.npmjs.org/@contentauth%2fc2pa-node",
           "https://registry.npmjs.org/@contentauth%2fc2pa-web"
         ]
-      }
+      },
+      "skill": "skills/c2pa-node/SKILL.md",
+      "examples": [
+        "c2pa-node-sign-verify"
+      ]
     },
     {
       "id": "c2pa-ts",
@@ -2009,21 +2029,40 @@
         "2026-12-19: Documentation assessed only; nothing installed or run.",
         "2026-12-19: The preview GUI is on by default for single files; headless runs must pass -preview=false (README).",
         "2026-12-19: Byte-identical reruns, and the effect of face and text detection on determinism, are unverified. Stills only: seam carving is not temporally stable across frames.",
-        "2026-12-19: Homebrew 1.6.1 is from the README badge; formulae.brew.sh was unreachable."
+        "2026-12-19: Homebrew 1.6.1 is from the README badge; formulae.brew.sh was unreachable.",
+        "2026-12-29: Run on Linux, v1.6.1. Plain go install fails without Wayland, X11, Vulkan and EGL headers; -tags nowayland,novulkan,nox11,noopengl builds a windowless binary (cgo still needed). In that build, leaving out -preview=false exits 0 with an empty file.",
+        "2026-12-29: Corrects the summary: -textDetect crashes (nil pointer, exit 2) once it finds text, unless -debug or a mask is also given. A drawn face was wrecked with -faceDetect on, with no warning; real faces untested. Protect with -mask.",
+        "2026-12-29: Reruns are byte-identical, idle and under load, with a mask and with -textDetect -debug.",
+        "2026-12-29: Silent faults: the same file as input and output is deleted; -square 320x320 on a 320x180 still gives 569x320; any mask level above 0 counts as white; stdout is always JPEG; EXIF orientation and ICC are dropped. WebP and GIF output fail although the README lists webp.",
+        "2026-12-29: -rmask left a sliver of the object (16 of 2,448 px), and a masked object can still change when enlarging."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
+      "examples": [
+        "caire-aspect-change"
+      ],
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "caire v1.6.1 (Go 1.27.5; Python 3.12, NumPy 2.6.0, Pillow 13.0.0 for checks)",
+            "command": "examples/caire-aspect-change/run.sh",
+            "result": "partial: 8 of 10 checks pass, 2 KNOWN FAIL. 9 of 9 sizes exact; 320x180 to 180x180 with a mask keeps disc and title pixel-identical (disc aspect 1.00, plain scale 0.57, no mask 0.43); inverted mask caught. First seam equals the brute-force minimum on 20 of 20 images; 12 and 8 seams equal our own carver. Reruns identical. Fails: -textDetect crashes (exit 2, empty file); -rmask leaves 16 px of the object. A straight wire bends 15.6 px.",
+            "example": "examples/caire-aspect-change",
+            "scope": "Drawn 320x180 stills, windowless build, Linux x86_64. Mask route holds when narrowing; text detection and object removal fail. Not macOS, real faces, photographs, large stills or folders."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "skill": "skills/caire/SKILL.md",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-07-discovery.md",
-      "summary": "Go CLI and library for seam-carving resize that shrinks or enlarges a still in either direction while protecting detected faces (embedded Pigo), text and masked regions. It suits aspect-ratio versions of a master still when a crop would cut the subject, but bends straight lines and needs art-direction review.",
+      "summary": "Go CLI and library for seam-carving resize that shrinks or enlarges a still in either direction while a mask keeps chosen areas intact. Face (embedded Pigo) and text detection exist, but text detection crashes in 1.6.1 without -debug. It suits aspect-ratio versions of a master still when a crop would cut the subject, but bends straight lines and needs art-direction review.",
       "use_when": [
-        "Change a still's aspect ratio while keeping faces or text intact, where a crop cuts the subject",
-        "Remove a masked region from a still by carving seams through it"
+        "Change a still's aspect ratio while masked subjects stay intact, where a crop cuts one of them",
+        "Thin out a masked region from a still by carving seams through it, checking for remains"
       ],
       "avoid_when": [
         "Plain scale, crop or pad: use imagemagick or libvips",
@@ -2033,7 +2072,7 @@
         "imagemagick",
         "libvips"
       ],
-      "license": "MIT (GitHub)",
+      "license": "MIT",
       "install": {
         "macos": "brew install caire",
         "check_command": "caire -help"
@@ -2668,16 +2707,28 @@
         "vector-authoring"
       ],
       "notes": [
-        "2026-12-19: the Typst package registry was not checked; the version comes from the git tag. First compile needs network to fetch the package."
+        "2026-12-19: the Typst package registry was not checked; the version comes from the git tag. First compile needs network to fetch the package.",
+        "2026-12-29: Run offline from the official package repository (github.com/typst/packages, pinned commit) with --package-path; the registry host itself was not tried. It needs oxifmt 1.0.0 and typst 0.15.0 or later.",
+        "2026-12-29: ortho(y: a) turns the opposite way from rotate(y: a); the canvas is cut to its contents, so frames shift unless a hidden rectangle and floating hold it."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "0.5.3",
+            "command": "examples/cetz-figure-geometry/run.sh",
+            "result": "Partial. 26 of 28 checks pass in typst 0.15.1, positions compared with separately calculated geometry: coordinates, anchors, transforms and trees to 0.0001 pt, curves to 0.02 pt, PNG dots to 0.18 px; SVG and PNG repeat byte for byte; 7 of 7 planted mistakes caught. KNOWN FAIL: two-circle crossings are 0.15 pt off at the default samples (0.009 pt at 200), and ortho(y:) turns opposite to rotate(y:). A still box moved to 16 places in 24 frames as other contents moved; a hidden rectangle plus floating held it.",
+            "example": "examples/cetz-figure-geometry",
+            "scope": "2D figures, tree, ortho and a 24-frame sequence to SVG and PNG, offline, Linux x86_64 only. Default two-circle crossings and ortho y sense fail. No perspective, booleans, PDF or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-14-discovery.md",
       "summary": "Drawing library for Typst with a TikZ- and Processing-inspired API (paths, shapes, transforms, tree layout, 3D projection), compiled by the typst CLI to SVG, PNG or PDF. Programmatic figures sit in the same source as the typeset text, without a TeX install.",
       "use_when": [
@@ -2686,13 +2737,13 @@
       ],
       "avoid_when": [
         "Text-defined box-and-arrow diagrams: use d2, graphviz or pikchr",
-        "Motion: stills only; per-frame typst compiles are untested, use svg or d3 scenes"
+        "Long or interactive motion: it draws stills, or short sequences as pages; use svg or d3 scenes"
       ],
       "pairs_with": [
         "typst",
         "resvg"
       ],
-      "license": "LGPL-3.0",
+      "license": "LGPL-3.0-or-later",
       "install": {
         "macos": "brew install typst; #import \"@preview/cetz:0.5.3\" downloads from the Typst registry on first compile (vendor for offline)",
         "check_command": "typst --version"
@@ -2708,7 +2759,11 @@
         "sources": [
           "https://github.com/cetz-package/cetz"
         ]
-      }
+      },
+      "skill": "skills/cetz/SKILL.md",
+      "examples": [
+        "cetz-figure-geometry"
+      ]
     },
     {
       "id": "chainner",
@@ -6605,20 +6660,34 @@
       "notes": [
         "2026-12-19: Documentation assessed only; nothing installed or run.",
         "2026-12-19: The install guide documents aarch64-apple-darwin release binaries (unsigned, Gatekeeper prompt) and cargo-binstall; cargo install builds from source and needs protobuf.",
-        "2026-12-19: Many checks target font distribution; which subset matters for a VCR font-acceptance step is not yet chosen."
+        "2026-12-19: Many checks target font distribution; which subset matters for a VCR font-acceptance step is not yet chosen.",
+        "2026-12-29: Installed the official Linux x86_64 release binary 1.9.3 (asset fontspector-1.9.3-x86_64-unknown-linux-gnu.tar.gz under tag fontspector-v1.9.3); it needs the system's libssl 3 and libz, and the archive carries no licence file (the repository's LICENSE is Apache-2.0).",
+        "2026-12-29: The VCR subset is now chosen: examples/fontspector-font-acceptance/acceptance.toml (19 checks). It refused 23 of 31 broken fonts and accepted 6 of 8 good ones; built-in profiles are poor gates (universal fails all 8 good fonts).",
+        "2026-12-29: Correction to use_when: missing glyphs are checked only when has_unicodes is configured. Files not named *.ttf or *.otf (WOFF2, TTC, .TTF) and unknown check ids exit 0 without being judged.",
+        "2026-12-29: Without --skip-network the universal profile posts the font's family name to namecheck.fontdata.com over plain HTTP."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "1.9.3",
+            "command": "examples/fontspector-font-acceptance/run.sh",
+            "result": "19-check allow-list: refused 23 of 31 single-fault copies (each fault confirmed with fontTools 4.69.1) and accepted 6 of 8 shipped OFL fonts (KNOWN FAIL: Inter 700 fsSelection, Archivo Black typoAscender; 8 faults missed, among them a letter mapped to the wrong glyph, wrong unitsPerEm and damaged outlines). universal exits 1 on 8 of 8 good fonts, googlefonts 8 of 8, opentype 3 of 8. WOFF2, TTC, .TTF and .txt inputs, unknown check ids and misspelt configuration exit 0. freetype_rasterizer passed a font where FreeType refused 33 of 94 ASCII characters. Untouched fonts in the broken slots: 0 of 31 refused.",
+            "example": "examples/fontspector-font-acceptance",
+            "scope": "19-check allow-list on 8 good and 31 broken TTFs, exit codes, JSON; misses 8 faults, refuses 2 good fonts; no OTF, CJK, colour or family checks; Linux x86_64 only, not macOS"
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-08-discovery.md",
       "summary": "Rust CLI successor to fontbakery that checks font files against OpenType, Universal and Google Fonts profiles and writes reports. It judges a font before a scene uses it, which fonttools and harfbuzz do not; many checks matter only to font producers, so a VCR subset is needed.",
       "use_when": [
-        "Check a supplied or pinned font for missing glyphs, metrics and naming before a scene uses it"
+        "Check a supplied TTF for metrics, naming, embedding, axis faults and the code points you configure before use"
       ],
       "avoid_when": [
         "Subset or instance a font: use fonttools",
@@ -6647,7 +6716,11 @@
           "https://raw.githubusercontent.com/fonttools/fontspector/main/INSTALLATION.md",
           "https://crates.io/crates/fontspector"
         ]
-      }
+      },
+      "examples": [
+        "fontspector-font-acceptance"
+      ],
+      "skill": "skills/fontspector/SKILL.md"
     },
     {
       "id": "fonttools",
@@ -7112,13 +7185,26 @@
         "2026-12-29: accurate seeking and repeatable frames are the project's own statements and were not checked here.",
         "2026-12-29: not on npm, and the project is about two months old. The main branch reorganised its files after the v1.0.0 tag while package.json still says 1.0.0. Pin commit c3aaa68745cd, which is what this assessment read, not the tag.",
         "2026-12-29: some effects must be drawn with fx.render(renderer, scene, camera) in place of renderer.render, which affects how they combine with other passes.",
-        "2026-12-29: the project's website, brand and images are outside the MIT licence (NOTICE.md)."
+        "2026-12-29: the project's website, brand and images are outside the MIT licence (NOTICE.md).",
+        "2026-12-29: evidence run, correcting three notes above. A kept instance that is reset and replayed is not repeatable: 9 of 106 effects then depend on what was drawn before. A new instance per frame repeats.",
+        "2026-12-29: 34 effects have seek() at run time, not 30: darkchain-detonation, ground-freeze-study, ice-lance-study and ice-shield-study lack it in their type files. All but plasma-dart matched stepping.",
+        "2026-12-29: 10 effects always return an opaque frame and 34 more look wrong when a transparent render is laid over a colour. The lists are in examples/gamedevs-vfx-effects/expected/sweep.json."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "00gamedevs-vfx 1.0.0 at commit c3aaa68745cd712c7aee22b79733e6100cc2407a; three 0.187.0; Chromium 159.0.8154.112",
+            "command": "examples/gamedevs-vfx-effects/run.sh",
+            "result": "partial: six effects rebuilt and seeded per frame, 12 distinct 720x270 frames, shuffled and 3 fresh browsers identical; both deliberate mistakes (no seed, reused instance) break the match. Sweep of 106 effects at 3 times: 0 differ on a new instance, no NaN or WebGL error, 33 of 34 seek() equal stepping. KNOWN FAIL: 9 change with earlier draws on a kept instance; 10 always opaque and 34 wrong laid over grey; plasma-dart seek off by 3 levels in 2 pixels.",
+            "example": "examples/gamedevs-vfx-effects",
+            "scope": "Rebuilt per frame, first 2 s, fixed camera, software WebGL, Linux x86_64. Fails on a kept instance and as a transparent layer. Not impact-frame, hit(), stop(), GPU or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
       "checked_at": "2026-12-29",
@@ -7142,7 +7228,7 @@
       ],
       "license": "MIT (code); project website, brand and images excluded",
       "install": {
-        "macos": "pnpm add github:00vchannel/00GameDevs-VFX-Library#c3aaa68745cd712c7aee22b79733e6100cc2407a three@^0.186",
+        "macos": "pnpm add github:00vchannel/00GameDevs-VFX-Library#c3aaa68745cd712c7aee22b79733e6100cc2407a three@0.187.0",
         "check_command": "pnpm ls 00gamedevs-vfx"
       },
       "assessment": {
@@ -7166,7 +7252,11 @@
           "https://github.com/00vchannel/00GameDevs-VFX-Library/tree/c3aaa68745cd712c7aee22b79733e6100cc2407a/types/effects",
           "https://github.com/00vchannel/00GameDevs-VFX-Library/tree/v1.0.0"
         ]
-      }
+      },
+      "skill": "skills/gamedevs-vfx/SKILL.md",
+      "examples": [
+        "gamedevs-vfx-effects"
+      ]
     },
     {
       "id": "gdal",
@@ -15804,18 +15894,31 @@
       ],
       "notes": [
         "2026-12-19: release date not read; GitHub releases API was not reachable from this run. The Homebrew formula does not set OIDN_APPS, so the CMake default (ON) should install oidnDenoise; not checked on a machine.",
-        "2026-12-19: per-frame denoising may flicker across a sequence and CPU and GPU devices may differ bit for bit; temporal stability is not claimed upstream."
+        "2026-12-19: per-frame denoising may flicker across a sequence and CPU and GPU devices may differ bit for bit; temporal stability is not claimed upstream.",
+        "2026-12-29: check command changed from `oidnDenoise -h`, which prints the help but exits 1, to `--ld`, which lists devices and exits 0 (2.5.1, Linux x86_64). The official Linux archive needs no install; the release files are dated 2026-08-13.",
+        "2026-12-29: flicker confirmed. On a still shot with a new seed per frame the per-pixel change fell 5 times, but 32-pixel blotches did not fall. The 2.5.1 documentation says the RT filter is not temporally stable. The same bytes came from reruns and from 1, 2 and 4 CPU threads; CPU against GPU is untested.",
+        "2026-12-29: accepted without an error and wrong: renders made with Mitsuba's gaussian pixel filter (almost no denoising), one infinite pixel, linear renders passed as --ldr, guides upside down or swapped."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "2.5.1",
+            "command": "examples/oidn-denoise-render/run.sh",
+            "result": "Eight 4 spp 192x128 frames against a 192 spp reference: mean sRGB RMS error 0.0745 raw, 0.0472 best blur, 0.0257 denoised, 0.0187 with albedo and normal guides (raw 32 spp 0.0294); same order by FLIP, 8 of 8 seeds. HDR flat fields keep their mean within 0.5%. Same bytes from 6 runs. Swapped or upside-down guides are worse than none. KNOWN FAIL: a still shot does not hold still; flicker falls 5x per pixel but not in 32 px blocks.",
+            "example": "examples/oidn-denoise-render",
+            "scope": "oidnDenoise CLI, CPU, Linux x86_64: small Mitsuba stills with PFM input; sequences still flicker. No macOS, GPU, API, lightmaps, glass, hair or motion blur."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-09-discovery.md",
-      "summary": "C/C++ library and oidnDenoise CLI that remove Monte Carlo noise from a ray-traced beauty pass, optionally guided by albedo and normal AOVs, so a render can stop at far fewer samples. The CLI reads and writes little-endian PFM unless rebuilt with OpenImageIO.",
+      "summary": "C/C++ library and oidnDenoise CLI that remove Monte Carlo noise from a ray-traced beauty pass, optionally guided by albedo and normal AOVs, so a render can stop at far fewer samples. The release CLI reads little-endian PFM and PHM only (no EXR, PNG or alpha) and each frame is denoised alone.",
       "use_when": [
         "Clean a low-sample mitsuba-3, pov-ray or Blender frame before compositing",
         "Denoise with albedo and normal AOVs, which g-mic and imagemagick cannot use"
@@ -15830,10 +15933,10 @@
         "blender",
         "openimageio-oiiotool"
       ],
-      "license": "Apache-2.0 (code and trained weights, RenderKit/oidn-weights)",
+      "license": "Apache-2.0 (code and trained weights, RenderKit/oidn-weights); release archive bundles oneTBB (Apache-2.0) and the DPC++ runtime (Apache-2.0 with LLVM exceptions)",
       "install": {
         "macos": "brew install open-image-denoise (formula builds with OIDN_APPS on by default; Metal device off, CPU only)",
-        "check_command": "oidnDenoise -h"
+        "check_command": "oidnDenoise --ld"
       },
       "assessment": {
         "date": "2026-12-19",
@@ -15850,7 +15953,11 @@
           "https://github.com/RenderKit/oidn-weights",
           "https://raw.githubusercontent.com/Homebrew/homebrew-core/master/Formula/o/open-image-denoise.rb"
         ]
-      }
+      },
+      "examples": [
+        "oidn-denoise-render"
+      ],
+      "skill": "skills/open-image-denoise/SKILL.md"
     },
     {
       "id": "open3d",

@@ -14,21 +14,40 @@
     "2026-12-19: Documentation assessed only; nothing installed or run.",
     "2026-12-19: The preview GUI is on by default for single files; headless runs must pass -preview=false (README).",
     "2026-12-19: Byte-identical reruns, and the effect of face and text detection on determinism, are unverified. Stills only: seam carving is not temporally stable across frames.",
-    "2026-12-19: Homebrew 1.6.1 is from the README badge; formulae.brew.sh was unreachable."
+    "2026-12-19: Homebrew 1.6.1 is from the README badge; formulae.brew.sh was unreachable.",
+    "2026-12-29: Run on Linux, v1.6.1. Plain go install fails without Wayland, X11, Vulkan and EGL headers; -tags nowayland,novulkan,nox11,noopengl builds a windowless binary (cgo still needed). In that build, leaving out -preview=false exits 0 with an empty file.",
+    "2026-12-29: Corrects the summary: -textDetect crashes (nil pointer, exit 2) once it finds text, unless -debug or a mask is also given. A drawn face was wrecked with -faceDetect on, with no warning; real faces untested. Protect with -mask.",
+    "2026-12-29: Reruns are byte-identical, idle and under load, with a mask and with -textDetect -debug.",
+    "2026-12-29: Silent faults: the same file as input and output is deleted; -square 320x320 on a 320x180 still gives 569x320; any mask level above 0 counts as white; stdout is always JPEG; EXIF orientation and ICC are dropped. WebP and GIF output fail although the README lists webp.",
+    "2026-12-29: -rmask left a sliver of the object (16 of 2,448 px), and a masked object can still change when enlarging."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
+  "examples": [
+    "caire-aspect-change"
+  ],
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "caire v1.6.1 (Go 1.27.5; Python 3.12, NumPy 2.6.0, Pillow 13.0.0 for checks)",
+        "command": "examples/caire-aspect-change/run.sh",
+        "result": "partial: 8 of 10 checks pass, 2 KNOWN FAIL. 9 of 9 sizes exact; 320x180 to 180x180 with a mask keeps disc and title pixel-identical (disc aspect 1.00, plain scale 0.57, no mask 0.43); inverted mask caught. First seam equals the brute-force minimum on 20 of 20 images; 12 and 8 seams equal our own carver. Reruns identical. Fails: -textDetect crashes (exit 2, empty file); -rmask leaves 16 px of the object. A straight wire bends 15.6 px.",
+        "example": "examples/caire-aspect-change",
+        "scope": "Drawn 320x180 stills, windowless build, Linux x86_64. Mask route holds when narrowing; text detection and object removal fail. Not macOS, real faces, photographs, large stills or folders."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "skill": "skills/caire/SKILL.md",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-07-discovery.md",
-  "summary": "Go CLI and library for seam-carving resize that shrinks or enlarges a still in either direction while protecting detected faces (embedded Pigo), text and masked regions. It suits aspect-ratio versions of a master still when a crop would cut the subject, but bends straight lines and needs art-direction review.",
+  "summary": "Go CLI and library for seam-carving resize that shrinks or enlarges a still in either direction while a mask keeps chosen areas intact. Face (embedded Pigo) and text detection exist, but text detection crashes in 1.6.1 without -debug. It suits aspect-ratio versions of a master still when a crop would cut the subject, but bends straight lines and needs art-direction review.",
   "use_when": [
-    "Change a still's aspect ratio while keeping faces or text intact, where a crop cuts the subject",
-    "Remove a masked region from a still by carving seams through it"
+    "Change a still's aspect ratio while masked subjects stay intact, where a crop cuts one of them",
+    "Thin out a masked region from a still by carving seams through it, checking for remains"
   ],
   "avoid_when": [
     "Plain scale, crop or pad: use imagemagick or libvips",
@@ -38,7 +57,7 @@
     "imagemagick",
     "libvips"
   ],
-  "license": "MIT (GitHub)",
+  "license": "MIT",
   "install": {
     "macos": "brew install caire",
     "check_command": "caire -help"

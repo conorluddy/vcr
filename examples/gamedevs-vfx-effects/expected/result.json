@@ -1,0 +1,21 @@
+{
+  "effects_in_catalogue": 107,
+  "tiles": 6,
+  "frames": 12,
+  "frames_expected": 12,
+  "distinct_frames": 12,
+  "shuffled_matches_sequential": true,
+  "fresh_browser_matches": [
+    true,
+    true,
+    true
+  ],
+  "wrong_input_unseeded_still_matches": false,
+  "wrong_input_reused_instance_still_matches": false,
+  "variation_seed_repeats": [
+    true,
+    true
+  ],
+  "size_6_draws_size_2": true,
+  "console_errors": 0
+}

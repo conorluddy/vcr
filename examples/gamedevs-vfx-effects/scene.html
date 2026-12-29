@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Six library effects drawn for a requested time</title>
+<style>html, body { margin: 0; background: #0b0e14; overflow: hidden; } canvas { display: block; }</style>
+<canvas id="sheet" width="720" height="270"></canvas>
+<script type="module">
+  import { advance, createStage, draw, drawFresh, mount } from "./output/lab.js";
+  import { TILES, DURATION } from "./tiles.js";
+
+  const [WIDTH, HEIGHT] = [240, 135];
+  const context = document.querySelector("#sheet").getContext("2d");
+  const stage = createStage(WIDTH, HEIGHT);
+  // One spare instance per effect keeps its compiled shaders alive, so a rebuild per frame stays cheap.
+  const spares = TILES.map((id) => mount(stage, id));
+  for (const spare of spares) draw(stage, spare);
+  let mode = "fresh";
+
+  window.__scene = {
+    duration: DURATION,
+    seek(t) {
+      context.fillStyle = "#0b0e14";
+      context.fillRect(0, 0, 720, 270);
+      TILES.forEach((id, index) => {
+        if (mode === "reused") {
+          // Wrong on purpose: one instance, reset and replayed.
+          spares[index].fx.reset();
+          if (t > 0) advance(stage, spares[index], 0, t, 0);
+          draw(stage, spares[index]);
+        } else drawFresh(stage, id, t, mode === "unseeded" ? { seed: null } : {});
+        context.drawImage(stage.renderer.domElement, (index % 3) * WIDTH, Math.floor(index / 3) * HEIGHT);
+      });
+    },
+    /** "fresh" is the recipe. "unseeded" and "reused" are the deliberate mistakes check.ts makes. */
+    setMode(next) { mode = next; },
+  };
+</script>

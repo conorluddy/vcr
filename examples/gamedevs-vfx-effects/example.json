@@ -1,0 +1,8 @@
+{
+  "id": "gamedevs-vfx-effects",
+  "title": "00GameDevs VFX effects drawn for a requested frame time",
+  "summary": "Six library effects rebuilt from a fixed seed on every seek match in any order and in a fresh browser; a sweep of all 106 placeable effects lists which drift when an instance is kept, which are opaque and which composite wrongly.",
+  "status": "not-validated",
+  "tools": ["gamedevs-vfx"],
+  "run": "./run.sh"
+}

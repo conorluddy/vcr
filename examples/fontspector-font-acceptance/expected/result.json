@@ -1,0 +1,896 @@
+{
+ "version": "fontspector 1.9.3",
+ "faults": 31,
+ "allow_list_checks": 19,
+ "allow_list_catches": 23,
+ "allow_list_misses": [
+  "family-name-duplicated",
+  "gsub-removed",
+  "instances-removed",
+  "letter-mapped-to-wrong-glyph",
+  "letter-zero-advance",
+  "outline-bytes-overwritten",
+  "table-checksum-wrong",
+  "upem-1000-not-2048"
+ ],
+ "missed_by_every_profile": [
+  "letter-mapped-to-wrong-glyph",
+  "table-checksum-wrong"
+ ],
+ "missed_by_both_gates": [
+  "family-name-duplicated",
+  "gsub-removed",
+  "instances-removed",
+  "letter-mapped-to-wrong-glyph",
+  "upem-1000-not-2048"
+ ],
+ "opentype_alone_misses": [
+  "text-letter-unmapped",
+  "ascii-gap",
+  "letter-blank",
+  "digit-blank",
+  "letter-mapped-to-wrong-glyph",
+  "letter-zero-advance",
+  "upem-1000-not-2048",
+  "hhea-typo-mismatch",
+  "all-vertical-metrics-halved",
+  "win-metrics-too-small",
+  "family-name-duplicated",
+  "weight-class-900-on-regular",
+  "bold-file-named-regular",
+  "embedding-restricted",
+  "gpos-removed",
+  "kern-feature-removed",
+  "gsub-removed",
+  "gvar-removed",
+  "table-checksum-wrong"
+ ],
+ "good": {
+  "Inter-Regular.ttf": {
+   "group": "chosen",
+   "opentype": {
+    "exit": 0,
+    "FAIL": 0,
+    "WARN": 3,
+    "ERROR": 0
+   },
+   "universal": {
+    "exit": 1,
+    "FAIL": 1,
+    "WARN": 7,
+    "ERROR": 0,
+    "fails": [
+     "FAIL mandatory_glyphs [notdef-is-blank]"
+    ]
+   },
+   "googlefonts": {
+    "exit": 1,
+    "FAIL": 4,
+    "WARN": 15,
+    "ERROR": 0
+   },
+   "allow_list": {
+    "exit": 0,
+    "gating": []
+   },
+   "second_gate": []
+  },
+  "JetBrainsMono-Bold.ttf": {
+   "group": "chosen",
+   "opentype": {
+    "exit": 0,
+    "FAIL": 0,
+    "WARN": 3,
+    "ERROR": 0
+   },
+   "universal": {
+    "exit": 1,
+    "FAIL": 2,
+    "WARN": 9,
+    "ERROR": 0,
+    "fails": [
+     "FAIL nested_components [found-nested-components]",
+     "FAIL transformed_components [transformed-components]"
+    ]
+   },
+   "googlefonts": {
+    "exit": 1,
+    "FAIL": 5,
+    "WARN": 21,
+    "ERROR": 0
+   },
+   "allow_list": {
+    "exit": 0,
+    "gating": []
+   },
+   "second_gate": []
+  },
+  "NotoSansArabic-Regular.ttf": {
+   "group": "chosen",
+   "opentype": {
+    "exit": 0,
+    "FAIL": 0,
+    "WARN": 2,
+    "ERROR": 0
+   },
+   "universal": {
+    "exit": 1,
+    "FAIL": 1,
+    "WARN": 7,
+    "ERROR": 0,
+    "fails": [
+     "FAIL mandatory_glyphs [notdef-is-blank]"
+    ]
+   },
+   "googlefonts": {
+    "exit": 1,
+    "FAIL": 7,
+    "WARN": 12,
+    "ERROR": 0
+   },
+   "allow_list": {
+    "exit": 0,
+    "gating": []
+   },
+   "second_gate": []
+  },
+  "Recursive-Variable.ttf": {
+   "group": "chosen",
+   "opentype": {
+    "exit": 1,
+    "FAIL": 3,
+    "WARN": 1,
+    "ERROR": 0
+   },
+   "universal": {
+    "exit": 1,
+    "FAIL": 5,
+    "WARN": 7,
+    "ERROR": 0,
+    "fails": [
+     "FAIL base_has_width [zero-width-bases]",
+     "FAIL name/family_and_style_max_length [instance-too-long]",
+     "FAIL opentype/fvar/regular_coords_correct [no-regular-instance]",
+     "FAIL opentype/varfont/valid_default_instance_nameids [invalid-default-instance-postscript-name]",
+     "FAIL opentype/varfont/valid_default_instance_nameids [invalid-default-instance-subfamily-name]"
+    ]
+   },
+   "googlefonts": {
+    "exit": 1,
+    "FAIL": 14,
+    "WARN": 13,
+    "ERROR": 0
+   },
+   "allow_list": {
+    "exit": 0,
+    "gating": []
+   },
+   "second_gate": []
+  },
+  "Inter-Bold.ttf": {
+   "group": "held",
+   "opentype": {
+    "exit": 1,
+    "FAIL": 3,
+    "WARN": 3,
+    "ERROR": 0
+   },
+   "universal": {
+    "exit": 1,
+    "FAIL": 4,
+    "WARN": 7,
+    "ERROR": 0,
+    "fails": [
+     "FAIL mandatory_glyphs [notdef-is-blank]",
+     "FAIL opentype/fsselection [bad-BOLD]",
+     "FAIL opentype/fsselection [bad-REGULAR]",
+     "FAIL opentype/mac_style [bad-BOLD]"
+    ]
+   },
+   "googlefonts": {
+    "exit": 1,
+    "FAIL": 8,
+    "WARN": 15,
+    "ERROR": 0
+   },
+   "allow_list": {
+    "exit": 1,
+    "gating": [
+     "FAIL opentype/fsselection [bad-BOLD]",
+     "FAIL opentype/fsselection [bad-REGULAR]"
+    ]
+   },
+   "second_gate": []
+  },
+  "EBGaramond-Regular.ttf": {
+   "group": "held",
+   "opentype": {
+    "exit": 0,
+    "FAIL": 0,
+    "WARN": 2,
+    "ERROR": 0
+   },
+   "universal": {
+    "exit": 1,
+    "FAIL": 1,
+    "WARN": 7,
+    "ERROR": 0,
+    "fails": [
+     "FAIL mandatory_glyphs [notdef-is-blank]"
+    ]
+   },
+   "googlefonts": {
+    "exit": 1,
+    "FAIL": 5,
+    "WARN": 14,
+    "ERROR": 0
+   },
+   "allow_list": {
+    "exit": 0,
+    "gating": []
+   },
+   "second_gate": []
+  },
+  "ArchivoBlack-Regular.ttf": {
+   "group": "held",
+   "opentype": {
+    "exit": 1,
+    "FAIL": 2,
+    "WARN": 4,
+    "ERROR": 0
+   },
+   "universal": {
+    "exit": 1,
+    "FAIL": 4,
+    "WARN": 10,
+    "ERROR": 0,
+    "fails": [
+     "FAIL integer_ppem_if_hinted [bad-flags]",
+     "FAIL mandatory_glyphs [notdef-is-blank]",
+     "FAIL opentype/maxadvancewidth [mismatch]",
+     "FAIL opentype/monospace [bad-advanceWidthMax]"
+    ]
+   },
+   "googlefonts": {
+    "exit": 1,
+    "FAIL": 9,
+    "WARN": 17,
+    "ERROR": 0
+   },
+   "allow_list": {
+    "exit": 1,
+    "gating": [
+     "FAIL typoascender_exceeds_Agrave [typoAscender]"
+    ]
+   },
+   "second_gate": []
+  },
+  "NotoSansDevanagari-Regular.ttf": {
+   "group": "held",
+   "opentype": {
+    "exit": 0,
+    "FAIL": 0,
+    "WARN": 5,
+    "ERROR": 0
+   },
+   "universal": {
+    "exit": 1,
+    "FAIL": 1,
+    "WARN": 9,
+    "ERROR": 0,
+    "fails": [
+     "FAIL mandatory_glyphs [notdef-is-blank]"
+    ]
+   },
+   "googlefonts": {
+    "exit": 1,
+    "FAIL": 6,
+    "WARN": 13,
+    "ERROR": 0
+   },
+   "allow_list": {
+    "exit": 0,
+    "gating": []
+   },
+   "second_gate": "not run: marks have no width of their own"
+  }
+ },
+ "broken": {
+  "text-letter-unmapped": {
+   "allow_list": [
+    "FAIL has_unicodes [missing-unicodes]"
+   ],
+   "exit": 1,
+   "opentype": [],
+   "universal": [
+    "FAIL case_mapping [missing-case-counterparts]"
+   ],
+   "googlefonts": [
+    "FAIL case_mapping [missing-case-counterparts]"
+   ],
+   "second_gate": [
+    "é draws nothing or has no width"
+   ]
+  },
+  "ascii-gap": {
+   "allow_list": [
+    "FAIL has_unicodes [missing-unicodes]"
+   ],
+   "exit": 1,
+   "opentype": [],
+   "universal": [],
+   "googlefonts": [],
+   "second_gate": [
+    "2 draws nothing or has no width",
+    "4 draws nothing or has no width",
+    "7 draws nothing or has no width"
+   ]
+  },
+  "letter-blank": {
+   "allow_list": [
+    "FAIL empty_letters [empty-letter]"
+   ],
+   "exit": 1,
+   "opentype": [],
+   "universal": [
+    "FAIL empty_letters [empty-letter]"
+   ],
+   "googlefonts": [],
+   "second_gate": [
+    "M draws nothing or has no width"
+   ]
+  },
+  "digit-blank": {
+   "allow_list": [
+    "FAIL contour_count [no-contour]"
+   ],
+   "exit": 1,
+   "opentype": [],
+   "universal": [
+    "FAIL contour_count [no-contour]"
+   ],
+   "googlefonts": [
+    "FAIL contour_count [no-contour]"
+   ],
+   "second_gate": [
+    "7 draws nothing or has no width"
+   ]
+  },
+  "letter-mapped-to-wrong-glyph": {
+   "allow_list": [],
+   "exit": 0,
+   "opentype": [],
+   "universal": [],
+   "googlefonts": [],
+   "second_gate": []
+  },
+  "letter-zero-advance": {
+   "allow_list": [],
+   "exit": 0,
+   "opentype": [],
+   "universal": [
+    "FAIL base_has_width [zero-width-bases]"
+   ],
+   "googlefonts": [
+    "FAIL base_has_width [zero-width-bases]"
+   ],
+   "second_gate": [
+    "M draws nothing or has no width"
+   ]
+  },
+  "upem-out-of-range": {
+   "allow_list": [
+    "FAIL freetype_rasterizer [freetype-crash]",
+    "FAIL opentype/unitsperem [out-of-range]"
+   ],
+   "exit": 1,
+   "opentype": [
+    "FAIL opentype/unitsperem [out-of-range]"
+   ],
+   "universal": [
+    "FAIL freetype_rasterizer [freetype-crash]",
+    "FAIL opentype/unitsperem [out-of-range]"
+   ],
+   "googlefonts": [
+    "FAIL freetype_rasterizer [freetype-crash]",
+    "FAIL googlefonts/unitsperem [large-value]",
+    "FAIL googlefonts/vertical_metrics [bad-hhea-range]",
+    "FAIL opentype/unitsperem [out-of-range]"
+   ],
+   "second_gate": [
+    "unreadable: OSError"
+   ]
+  },
+  "upem-1000-not-2048": {
+   "allow_list": [],
+   "exit": 0,
+   "opentype": [],
+   "universal": [],
+   "googlefonts": [
+    "FAIL googlefonts/vertical_metrics [bad-hhea-range]"
+   ],
+   "second_gate": []
+  },
+  "hhea-typo-mismatch": {
+   "allow_list": [
+    "FAIL os2_metrics_match_hhea [ascender]",
+    "FAIL os2_metrics_match_hhea [descender]"
+   ],
+   "exit": 1,
+   "opentype": [],
+   "universal": [
+    "FAIL os2_metrics_match_hhea [ascender]",
+    "FAIL os2_metrics_match_hhea [descender]"
+   ],
+   "googlefonts": [
+    "FAIL googlefonts/vertical_metrics [bad-hhea-range]",
+    "FAIL os2_metrics_match_hhea [ascender]",
+    "FAIL os2_metrics_match_hhea [descender]"
+   ],
+   "second_gate": []
+  },
+  "all-vertical-metrics-halved": {
+   "allow_list": [
+    "FAIL typoascender_exceeds_Agrave [typoAscender]"
+   ],
+   "exit": 1,
+   "opentype": [],
+   "universal": [
+    "WARN typoascender_exceeds_Agrave [typoAscender]"
+   ],
+   "googlefonts": [
+    "FAIL googlefonts/vertical_metrics [bad-hhea-range]",
+    "WARN typoascender_exceeds_Agrave [typoAscender]"
+   ],
+   "second_gate": []
+  },
+  "win-metrics-too-small": {
+   "allow_list": [
+    "FAIL family/win_ascent_and_descent [ascent]",
+    "FAIL family/win_ascent_and_descent [descent]"
+   ],
+   "exit": 1,
+   "opentype": [],
+   "universal": [
+    "FAIL family/win_ascent_and_descent [ascent]",
+    "FAIL family/win_ascent_and_descent [descent]"
+   ],
+   "googlefonts": [
+    "FAIL family/win_ascent_and_descent [ascent]",
+    "FAIL family/win_ascent_and_descent [descent]"
+   ],
+   "second_gate": []
+  },
+  "family-name-empty": {
+   "allow_list": [
+    "FAIL opentype/name/empty_records [empty-record]"
+   ],
+   "exit": 1,
+   "opentype": [
+    "FAIL opentype/name/empty_records [empty-record]"
+   ],
+   "universal": [
+    "FAIL opentype/name/empty_records [empty-record]"
+   ],
+   "googlefonts": [
+    "FAIL googlefonts/canonical_filename [bad-filename]",
+    "FAIL googlefonts/family_name_compliance [starts-with-not-uppercase]",
+    "FAIL googlefonts/font_names [bad-names]",
+    "FAIL opentype/name/empty_records [empty-record]"
+   ],
+   "second_gate": []
+  },
+  "family-name-missing": {
+   "allow_list": [
+    "FAIL opentype/name/match_familyname_fullfont [mismatch-font-names]"
+   ],
+   "exit": 1,
+   "opentype": [
+    "ERROR opentype/family/consistent_family_name [-]",
+    "ERROR opentype/family/max_4_fonts_per_family_name [-]",
+    "FAIL opentype/name/match_familyname_fullfont [mismatch-font-names]"
+   ],
+   "universal": [
+    "ERROR opentype/family/consistent_family_name [-]",
+    "ERROR opentype/family/max_4_fonts_per_family_name [-]",
+    "FAIL opentype/name/match_familyname_fullfont [mismatch-font-names]"
+   ],
+   "googlefonts": [
+    "ERROR googlefonts/cjk_vertical_metrics [-]",
+    "ERROR googlefonts/family_name_compliance [-]",
+    "ERROR googlefonts/name/rfn [-]",
+    "ERROR googlefonts/render_own_name [-]",
+    "ERROR googlefonts/repo/dirname_matches_nameid_1 [-]",
+    "ERROR googlefonts/vertical_metrics [-]",
+    "ERROR opentype/family/consistent_family_name [-]",
+    "ERROR opentype/family/max_4_fonts_per_family_name [-]",
+    "FAIL googlefonts/canonical_filename [bad-filename]",
+    "FAIL googlefonts/font_names [bad-names]",
+    "FAIL opentype/name/match_familyname_fullfont [mismatch-font-names]"
+   ],
+   "second_gate": []
+  },
+  "family-name-duplicated": {
+   "allow_list": [],
+   "exit": 0,
+   "opentype": [],
+   "universal": [],
+   "googlefonts": [
+    "ERROR googlefonts/font_names [-]",
+    "ERROR googlefonts/weightclass [-]"
+   ],
+   "second_gate": []
+  },
+  "weight-class-900-on-regular": {
+   "allow_list": [
+    "FAIL field_values [incorrect-field-values]"
+   ],
+   "exit": 1,
+   "opentype": [],
+   "universal": [],
+   "googlefonts": [
+    "FAIL googlefonts/weightclass [bad-value]"
+   ],
+   "second_gate": []
+  },
+  "bold-file-named-regular": {
+   "allow_list": [
+    "FAIL field_values [incorrect-field-values]"
+   ],
+   "exit": 1,
+   "opentype": [],
+   "universal": [],
+   "googlefonts": [
+    "FAIL googlefonts/weightclass [bad-value]"
+   ],
+   "second_gate": []
+  },
+  "bold-flag-on-regular": {
+   "allow_list": [
+    "FAIL opentype/fsselection [bad-BOLD]",
+    "FAIL opentype/fsselection [bad-REGULAR]",
+    "FAIL opentype/fsselection [fsselection-macstyle-bold]"
+   ],
+   "exit": 1,
+   "opentype": [
+    "FAIL opentype/fsselection [bad-BOLD]",
+    "FAIL opentype/fsselection [bad-REGULAR]",
+    "FAIL opentype/fsselection [fsselection-macstyle-bold]"
+   ],
+   "universal": [
+    "FAIL opentype/fsselection [bad-BOLD]",
+    "FAIL opentype/fsselection [bad-REGULAR]",
+    "FAIL opentype/fsselection [fsselection-macstyle-bold]"
+   ],
+   "googlefonts": [
+    "FAIL opentype/fsselection [bad-BOLD]",
+    "FAIL opentype/fsselection [bad-REGULAR]",
+    "FAIL opentype/fsselection [fsselection-macstyle-bold]"
+   ],
+   "second_gate": []
+  },
+  "embedding-restricted": {
+   "allow_list": [
+    "FAIL googlefonts/fstype [drm]"
+   ],
+   "exit": 1,
+   "opentype": [],
+   "universal": [],
+   "googlefonts": [
+    "FAIL googlefonts/fstype [drm]"
+   ],
+   "second_gate": []
+  },
+  "gpos-removed": {
+   "allow_list": [
+    "FAIL has_features [missing-feature]"
+   ],
+   "exit": 1,
+   "opentype": [],
+   "universal": [
+    "WARN gpos_kerning_info [lacks-kern-info]"
+   ],
+   "googlefonts": [
+    "WARN gpos_kerning_info [lacks-kern-info]"
+   ],
+   "second_gate": []
+  },
+  "kern-feature-removed": {
+   "allow_list": [
+    "FAIL has_features [missing-feature]"
+   ],
+   "exit": 1,
+   "opentype": [],
+   "universal": [],
+   "googlefonts": [],
+   "second_gate": []
+  },
+  "gsub-removed": {
+   "allow_list": [],
+   "exit": 0,
+   "opentype": [],
+   "universal": [
+    "WARN unreachable_glyphs [unreachable-glyphs]"
+   ],
+   "googlefonts": [
+    "WARN soft_dotted [soft-dotted]",
+    "WARN unreachable_glyphs [unreachable-glyphs]"
+   ],
+   "second_gate": []
+  },
+  "axis-default-above-max": {
+   "allow_list": [
+    "FAIL opentype/fvar/valid_range [invalid-default]",
+    "FAIL opentype/weight_class_fvar [bad-weight-class]"
+   ],
+   "exit": 1,
+   "opentype": [
+    "FAIL opentype/fvar/valid_range [invalid-default]",
+    "FAIL opentype/varfont/valid_default_instance_nameids [missing-default-instance]",
+    "FAIL opentype/weight_class_fvar [bad-weight-class]"
+   ],
+   "universal": [
+    "FAIL opentype/fvar/valid_range [invalid-default]",
+    "FAIL opentype/varfont/valid_default_instance_nameids [missing-default-instance]",
+    "FAIL opentype/weight_class_fvar [bad-weight-class]"
+   ],
+   "googlefonts": [
+    "FAIL googlefonts/axisregistry/fvar_axis_defaults [not-registered]",
+    "FAIL opentype/fvar/valid_range [invalid-default]",
+    "FAIL opentype/varfont/valid_default_instance_nameids [missing-default-instance]",
+    "FAIL opentype/weight_class_fvar [bad-weight-class]"
+   ],
+   "second_gate": []
+  },
+  "axis-min-above-max": {
+   "allow_list": [
+    "FAIL opentype/fvar/valid_range [invalid-default]",
+    "FAIL opentype/fvar/valid_range [invalid-range]"
+   ],
+   "exit": 1,
+   "opentype": [
+    "FAIL opentype/fvar/valid_range [invalid-default]",
+    "FAIL opentype/fvar/valid_range [invalid-range]",
+    "FAIL opentype/varfont/valid_default_instance_nameids [missing-default-instance]"
+   ],
+   "universal": [
+    "FAIL opentype/fvar/valid_range [invalid-default]",
+    "FAIL opentype/fvar/valid_range [invalid-range]",
+    "FAIL opentype/varfont/valid_default_instance_nameids [missing-default-instance]"
+   ],
+   "googlefonts": [
+    "FAIL opentype/fvar/valid_range [invalid-default]",
+    "FAIL opentype/fvar/valid_range [invalid-range]",
+    "FAIL opentype/varfont/valid_default_instance_nameids [missing-default-instance]"
+   ],
+   "second_gate": []
+  },
+  "instances-removed": {
+   "allow_list": [],
+   "exit": 0,
+   "opentype": [
+    "FAIL opentype/varfont/valid_default_instance_nameids [missing-default-instance]"
+   ],
+   "universal": [
+    "FAIL opentype/varfont/valid_default_instance_nameids [missing-default-instance]"
+   ],
+   "googlefonts": [
+    "FAIL opentype/varfont/valid_default_instance_nameids [missing-default-instance]"
+   ],
+   "second_gate": []
+  },
+  "instance-outside-axis": {
+   "allow_list": [
+    "FAIL opentype/fvar/axis_ranges_correct [wght-out-of-range]"
+   ],
+   "exit": 1,
+   "opentype": [
+    "FAIL opentype/fvar/axis_ranges_correct [wght-out-of-range]"
+   ],
+   "universal": [
+    "FAIL opentype/fvar/axis_ranges_correct [wght-out-of-range]"
+   ],
+   "googlefonts": [
+    "FAIL opentype/fvar/axis_ranges_correct [wght-out-of-range]"
+   ],
+   "second_gate": []
+  },
+  "gvar-removed": {
+   "allow_list": [
+    "ERROR overlaps_bit [-]"
+   ],
+   "exit": 1,
+   "opentype": [],
+   "universal": [
+    "ERROR overlaps_bit [-]"
+   ],
+   "googlefonts": [
+    "ERROR overlaps_bit [-]"
+   ],
+   "second_gate": []
+  },
+  "stat-removed": {
+   "allow_list": [
+    "FAIL opentype/STAT/ital_axis [no-stat-table]"
+   ],
+   "exit": 1,
+   "opentype": [
+    "FAIL opentype/STAT/ital_axis [no-stat-table]"
+   ],
+   "universal": [
+    "FAIL opentype/STAT/ital_axis [no-stat-table]",
+    "FAIL required_tables [required-tables]"
+   ],
+   "googlefonts": [
+    "ERROR googlefonts/STAT/compulsory_axis_values [-]",
+    "FAIL googlefonts/STAT/axisregistry [missing-stat]",
+    "FAIL opentype/STAT/ital_axis [no-stat-table]",
+    "FAIL required_tables [required-tables]"
+   ],
+   "second_gate": []
+  },
+  "weight-class-not-axis-default": {
+   "allow_list": [
+    "FAIL field_values [incorrect-field-values]",
+    "FAIL opentype/weight_class_fvar [bad-weight-class]"
+   ],
+   "exit": 1,
+   "opentype": [
+    "FAIL opentype/weight_class_fvar [bad-weight-class]"
+   ],
+   "universal": [
+    "FAIL opentype/weight_class_fvar [bad-weight-class]"
+   ],
+   "googlefonts": [
+    "FAIL opentype/weight_class_fvar [bad-weight-class]"
+   ],
+   "second_gate": []
+  },
+  "table-checksum-wrong": {
+   "allow_list": [],
+   "exit": 0,
+   "opentype": [],
+   "universal": [],
+   "googlefonts": [],
+   "second_gate": [
+    "unreadable: AssertionError"
+   ]
+  },
+  "outline-bytes-overwritten": {
+   "allow_list": [],
+   "exit": 0,
+   "opentype": "crash, exit 101, no report",
+   "universal": "crash, exit 101, no report",
+   "googlefonts": "crash, exit 101, no report",
+   "second_gate": [
+    "unreadable: AssertionError"
+   ]
+  },
+  "file-truncated": {
+   "allow_list": [
+    "FAIL has_features [missing-feature]"
+   ],
+   "exit": 1,
+   "opentype": [
+    "WARN opentype/STAT/ital_axis [no-stat-table]"
+   ],
+   "universal": [
+    "WARN gpos_kerning_info [lacks-kern-info]",
+    "WARN opentype/STAT/ital_axis [no-stat-table]",
+    "WARN unreachable_glyphs [unreachable-glyphs]"
+   ],
+   "googlefonts": [
+    "WARN gpos_kerning_info [lacks-kern-info]",
+    "WARN opentype/STAT/ital_axis [no-stat-table]",
+    "WARN soft_dotted [soft-dotted]",
+    "WARN unreachable_glyphs [unreachable-glyphs]"
+   ],
+   "second_gate": [
+    "unreadable: TTLibError"
+   ]
+  }
+ },
+ "should_be_refused": {
+  "woff2 file": {
+   "exit": 0
+  },
+  "ttc file": {
+   "exit": 0
+  },
+  "upper-case .TTF": {
+   "exit": 0
+  },
+  "text file .txt": {
+   "exit": 0
+  },
+  "woff2 renamed .ttf": {
+   "exit": 1
+  },
+  "ttc renamed .ttf": {
+   "exit": 1
+  },
+  "text file .ttf": {
+   "exit": 1
+  },
+  "empty .ttf": {
+   "exit": 1
+  },
+  "missing file": {
+   "exit": 1
+  },
+  "unknown -c id": {
+   "exit": 0
+  },
+  "two ids joined by a comma": {
+   "exit": 0
+  },
+  "-c id outside the profile": {
+   "exit": 0
+  },
+  "misspelt id in a TOML profile": {
+   "exit": 0
+  },
+  "unknown profile": {
+   "exit": 1
+  },
+  "digits missing, configured": {
+   "exit": 1
+  },
+  "digits missing, no configuration": {
+   "exit": 0
+  },
+  "digits missing, config key misspelt": {
+   "exit": 0
+  },
+  "digits missing, codepoints as strings": {
+   "exit": 0
+  },
+  "digits missing, config for another file": {
+   "exit": 0
+  }
+ },
+ "command_line": {
+  "FAIL, default threshold": 1,
+  "FAIL, -e error": 0,
+  "WARN, default threshold": 0,
+  "WARN, -e warn": 1,
+  "unknown option": 2,
+  "-c unitsperem in googlefonts runs": [
+   "googlefonts/unitsperem",
+   "opentype/unitsperem"
+  ],
+  "report keys": [
+   "results",
+   "summary"
+  ],
+  "check keys": [
+   "check_id",
+   "check_name",
+   "check_rationale",
+   "filename",
+   "hotfix_available",
+   "section",
+   "sourcefix_available",
+   "subresults",
+   "worst_status"
+  ],
+  "finding keys": [
+   "code",
+   "message",
+   "metadata",
+   "severity"
+  ],
+  "namecheck, network allowed": 1,
+  "namecheck asks for": true,
+  "namecheck, --skip-network": 0,
+  "freetype_rasterizer on damaged outlines": 0,
+  "ASCII characters (of 94) FreeType refuses to draw there": 33,
+  "--hotfix exit": 1,
+  "--hotfix changed the input file": true
+ },
+ "checks_failed": [
+  "allow-list accepts Inter-Bold.ttf",
+  "allow-list accepts ArchivoBlack-Regular.ttf",
+  "allow-list refuses every fault"
+ ]
+}

@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Effect measurements</title>
+<script type="module">
+  import * as lab from "./output/lab.js";
+  window.lab = lab;
+  window.stage = lab.createStage(160, 90);
+  document.body.append(window.stage.renderer.domElement);
+  // openScenePage waits for this; check.ts calls lab.examine itself.
+  window.__scene = { duration: 0, seek() {} };
+</script>

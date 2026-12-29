@@ -1,0 +1,8 @@
+{
+  "id": "caire-aspect-change",
+  "title": "Changing a still's aspect ratio by seam carving, with a mask over what must survive",
+  "summary": "caire takes a drawn 320x180 still to 180x180 and eight other sizes: masked disc and title stay pixel-identical when narrowed, seams match a brute-force minimum; text detection crashes, removal leaves remains, moving sequences break.",
+  "status": "not-validated",
+  "tools": ["caire"],
+  "run": "./run.sh"
+}
