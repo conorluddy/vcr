@@ -1,0 +1,64 @@
+{
+  "versions": {
+    "newton": "1.9.0",
+    "warp-lang": "1.20.1",
+    "numpy": "2.5.5"
+  },
+  "checks": {
+    "every baked number is finite": true,
+    "free fall within 1 mm of the stepped formula after 1 s": true,
+    "swing": {
+      "period within 2% of a hanging chain": true,
+      "never swings wider than 10% over its start": true,
+      "energy climbs less than 0.1% of m g L": true
+    },
+    "catenary": {
+      "within 5 mm of the catenary": true,
+      "stretch under 0.2%": true,
+      "at rest": true
+    },
+    "drape": {
+      "touches the sphere, never closer than its 10 mm radius less 1 mm": true,
+      "triangles stay outside the sphere": true,
+      "grid edges stretch less than 5%": true,
+      "energy climbs less than 1% of what the fall releases": true
+    },
+    "second process on one core gives the same bytes": true,
+    "24 fps and 60 fps bakes share every common frame, bytes equal": true
+  },
+  "wrong inputs that must fail": {
+    "swing with the default 10 iterations": [
+      "energy climbs less than 0.1% of m g L",
+      "never swings wider than 10% over its start",
+      "period within 2% of a hanging chain"
+    ],
+    "catenary with 4 substeps, 5 iterations": [
+      "stretch under 0.2%",
+      "within 5 mm of the catenary"
+    ],
+    "catenary with tri_ke 10": [
+      "stretch under 0.2%",
+      "within 5 mm of the catenary"
+    ],
+    "drape with 2 substeps, 10 iterations": [
+      "energy climbs less than 1% of what the fall releases",
+      "grid edges stretch less than 5%",
+      "touches the sphere, never closer than its 10 mm radius less 1 mm"
+    ],
+    "free fall with 100 substeps is over 50 mm off": true,
+    "free fall from 100 m up is over 50 mm off": true
+  },
+  "accepted without an error": {
+    "tri_ke 1000 times higher changes the strip's length by under 2 mm": true,
+    "that strip is still over 3% too long": true,
+    "tri_drag and tri_lift 50 change nothing": true,
+    "8 substeps instead of 12 moves folds by over 50 mm within 30 frames": true,
+    "default edge_ke keeps the sheet's edge above the sphere's centre": true,
+    "default particle_radius throws the sheet over 0.3 m up": true,
+    "default self-contact margin blows a 1 m sheet past 2 m in one frame": true,
+    "no collide() call lets the sheet pass through the sphere": true
+  },
+  "refused": {
+    "no color() call": "model.particle_color_groups is empty! When using the SolverVBD you must call ModelBuilder.color() or ModelBuilder.set_coloring() before calling ModelBuilder.finalize()."
+  }
+}

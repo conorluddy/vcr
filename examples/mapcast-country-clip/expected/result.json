@@ -1,0 +1,135 @@
+{
+  "format": {
+    "frames": 30,
+    "size": "640x360",
+    "rate": "24/1",
+    "seconds": 1.25,
+    "pixels": "yuv420p"
+  },
+  "frames_that_move": 18,
+  "moving_frames_closest_to_their_own_still": 18,
+  "repeat_under_load_same_frames": true,
+  "places_wrong_pixels": 0,
+  "places_control_linear_latitude_fails": true,
+  "lesotho_left_unfilled": true,
+  "fills_in_data_order": true,
+  "fills_within_8_of_ramp": false,
+  "fills_within_8_of_legend": false,
+  "video_tags": {
+    "matrix": "bt470bg",
+    "range": "tv",
+    "primaries": "unknown"
+  },
+  "video_matches_still_as_tagged": true,
+  "video_matches_still_read_as_709": false,
+  "fetches_with_full_cache": 0,
+  "empty_cache": {
+    "exit": 1,
+    "fetches": [
+      "ne_10m_admin_0_countries.geojson"
+    ],
+    "file": false
+  },
+  "names": {
+    "asked": 255,
+    "refused": [
+      "Macedonia"
+    ],
+    "wrong_country": [
+      "United Kingdom -> Dhekelia",
+      "Netherlands -> Sint Maarten",
+      "Cuba -> USNB Guantanamo Bay"
+    ]
+  },
+  "names_find_their_country_or_fail": false,
+  "iso_a3_codes": {
+    "asked": 238,
+    "wrong_country": 0
+  },
+  "short_or_misspelt": {
+    "United": "Dhekelia",
+    "South": "S. Sudan",
+    "Austri": "Austria",
+    "Nig": "Nigeria",
+    "SLO": "Slovakia",
+    "(empty)": "Dhekelia",
+    "DR Congo": "error",
+    "Holland": "error",
+    "Swaziland": "error"
+  },
+  "united_kingdom_scene": {
+    "exit": 0,
+    "warned": false,
+    "draws": [
+      "Dhekelia",
+      "France",
+      "Ireland"
+    ]
+  },
+  "GBR_in_data": [
+    "United Kingdom",
+    "France"
+  ],
+  "pacific_pairs_framed_the_short_way": false,
+  "meridian": {
+    "Russia: far part in frame": true,
+    "Russia: wrong pixels under 2% of the fill": true,
+    "Fiji: far part in frame": false,
+    "Fiji: wrong pixels under 2% of the fill": true,
+    "USA: far part in frame": false,
+    "degrees_framed": {
+      "Japan and USA": 271,
+      "Fiji and Samoa": 352
+    }
+  },
+  "land_missing_from_paper_map": {
+    "China, with USA first": true,
+    "Canada, with Japan first": true
+  },
+  "gilgit_drawn_in_india": {
+    "India alone": true,
+    "India and Nepal": false,
+    "India, pov default": false
+  },
+  "crimea_with_both_in_scene": [
+    "Russia"
+  ],
+  "accepted_without_error": {
+    "unknown keys change nothing": true,
+    "misspelt colour draws black": true,
+    "null value drawn as 0": true,
+    "500 drawn as the maximum 100": true,
+    "short hex ramp draws black": true,
+    "start after the end leaves it unfilled": true,
+    "unknown font falls back": true
+  },
+  "schema_accepts": {
+    "the scene": true,
+    "unknown key": false,
+    "null value": false,
+    "value over the maximum": true,
+    "misspelt colour": true,
+    "misspelt country": true
+  },
+  "odd_width_mp4": {
+    "exit": 1
+  },
+  "fps_23.976": {
+    "exit": 0,
+    "frames": "12",
+    "rate": "2997/125"
+  },
+  "gif_asked_160x90": {
+    "exit": 0,
+    "says": "160x90",
+    "is": "80x45",
+    "rate": "50/3"
+  },
+  "tiles_misplaced_pixels": 0,
+  "satellite_fill_depends_on_ground": true,
+  "missing_tile": {
+    "exit": 0,
+    "warning": "warning: 1 map tiles could not be downloaded; those areas will look blurry",
+    "credit": "credit: NASA Blue Marble (public domain, via NASA GIBS)"
+  }
+}

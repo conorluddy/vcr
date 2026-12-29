@@ -1,0 +1,8 @@
+{
+  "id": "textstat-script-readability",
+  "title": "textstat readability counts and scores against hand counts of short scripts",
+  "summary": "On two plain scripts the counts, Flesch, Flesch-Kincaid and SMOG scores equal hand counts and the published formulas. Coleman-Liau, a natural narration script with short sentences and numbers, and reading time do not.",
+  "status": "not-validated",
+  "tools": ["textstat"],
+  "run": "./run.sh"
+}

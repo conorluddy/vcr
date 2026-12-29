@@ -1,0 +1,322 @@
+{
+ "passed": "10 of 16",
+ "failed": [
+  "psf_default_export_keeps_characters",
+  "padding_keeps_pixels",
+  "code_page_font_right_without_labelling",
+  "bdf_keeps_all_comments",
+  "image_size_is_honoured",
+  "banner_opens_bdf"
+ ],
+ "checks": {
+  "hand_written_bdf_read_the_same_by_freetype": true,
+  "bdf_to_bdf_keeps_every_glyph": true,
+  "psf_and_hex_keep_every_glyph": true,
+  "bmfont_keeps_every_encoded_glyph": true,
+  "bmfont_ink_is_white_on_clear": true,
+  "kerning_reaches_bmfont": true,
+  "code_page_font_right_after_labelling": true,
+  "pixijs_draws_wanted_cases_exactly": true,
+  "banner_and_render_match_drawing": true,
+  "wrong_input_is_caught": true,
+  "psf_default_export_keeps_characters": false,
+  "padding_keeps_pixels": false,
+  "code_page_font_right_without_labelling": false,
+  "bdf_keeps_all_comments": false,
+  "image_size_is_honoured": false,
+  "banner_opens_bdf": false
+ },
+ "browser": {
+  "matches_reference_exactly": {
+   "title_1x": true,
+   "title_4x": true,
+   "xml_4x": true,
+   "grid_4x": true,
+   "spacing_4x": true,
+   "kerning_4x": true,
+   "console_psf_2x": true,
+   "console_oem_label_2x": true,
+   "console_fnt_label_2x": true,
+   "console_oem_direct_2x": false,
+   "padding_4x": false,
+   "packed_4x": false,
+   "linear_4x": false,
+   "linear_spacing_4x": false,
+   "emoji_4x": false,
+   "wrong_input_4x": false
+  },
+  "cases_as_wanted": true,
+  "only_two_colours": {
+   "title_4x": true,
+   "linear_4x": false
+  },
+  "linear_edges_change_with_spacing": true,
+  "emoji_left_out_entirely": true,
+  "every_case_same_in_shuffled_order": true
+ },
+ "facts": {
+  "hand_written_bdf": {
+   "own_reader": {
+    "missing": [],
+    "extra": [],
+    "ink": [],
+    "advance": []
+   },
+   "freetype": {
+    "missing": [],
+    "extra": [],
+    "ink": [],
+    "advance": []
+   }
+  },
+  "bdf_to_bdf": {
+   "glyphs": 18,
+   "own_reader": {
+    "missing": [],
+    "extra": [],
+    "ink": [],
+    "advance": []
+   },
+   "freetype": {
+    "missing": [],
+    "extra": [],
+    "ink": [],
+    "advance": []
+   },
+   "comments": [
+    "Second line of the notice"
+   ]
+  },
+  "psf_to_hex": {
+   "missing": [],
+   "extra": [],
+   "ink": [],
+   "advance": []
+  },
+  "hex_to_psf_count0_raw": {
+   "missing": [],
+   "extra": [],
+   "ink": [],
+   "advance": []
+  },
+  "hex_to_bdf": {
+   "missing": [],
+   "extra": [],
+   "ink": [],
+   "advance": []
+  },
+  "hex_to_psf_default": {
+   "glyphs": 256,
+   "characters_in_unicode_table": 0,
+   "drawn_characters_at_their_position": 6,
+   "slots_holding_the_solid_block": 250
+  },
+  "proportional_to_hex": {
+   "exit": 1,
+   "says": "ERROR: This format only supports character-cell or multi-cell fonts."
+  },
+  "bmfont_colours": [
+   "0,0,0,0",
+   "255,255,255,255"
+  ],
+  "bmfont_common": {
+   "lineHeight": "11",
+   "base": "8"
+  },
+  "bmfont_page_file": "Fixture Title/Fixture_Title_Medium_11_0.png",
+  "bmfont_xoffset_of_j": "-2",
+  "bmfont": {
+   "title": {
+    "chars": 17,
+    "pages": [
+     "23x32"
+    ],
+    "missing": [
+     "ornament"
+    ],
+    "extra": [],
+    "ink": [],
+    "advance": []
+   },
+   "grid": {
+    "chars": 17,
+    "pages": [
+     "320x11"
+    ],
+    "missing": [
+     "ornament"
+    ],
+    "extra": [],
+    "ink": [],
+    "advance": []
+   },
+   "spacing": {
+    "chars": 17,
+    "pages": [
+     "29x29",
+     "29x29"
+    ],
+    "missing": [
+     "ornament"
+    ],
+    "extra": [],
+    "ink": [],
+    "advance": []
+   },
+   "padding": {
+    "chars": 17,
+    "pages": [
+     "23x32"
+    ],
+    "missing": [
+     "ornament"
+    ],
+    "extra": [],
+    "ink": [
+     "U+0069",
+     "U+006C",
+     "U+006F",
+     "U+20AC"
+    ],
+    "advance": []
+   },
+   "packed": {
+    "chars": 17,
+    "pages": [
+     "16x20"
+    ],
+    "missing": [
+     "ornament"
+    ],
+    "extra": [],
+    "ink": [
+     "U+0041",
+     "U+0054",
+     "U+0056",
+     "U+0066",
+     "U+0067",
+     "U+0069",
+     "U+006A",
+     "U+006C",
+     "U+006F",
+     "U+00E9",
+     "U+1F600",
+     "U+20AC",
+     "U+2500",
+     "U+2502",
+     "U+250C",
+     "U+2588"
+    ],
+    "advance": []
+   },
+   "sized": {
+    "chars": 17,
+    "pages": [
+     "8x93"
+    ],
+    "missing": [
+     "ornament"
+    ],
+    "extra": [],
+    "ink": [],
+    "advance": []
+   }
+  },
+  "bmfont_second_run_with_overwrite": {
+   "now_points_at": "Fixture Title/Fixture_Title_Medium_11_0.0.png",
+   "png_files": 2
+  },
+  "kerning": [
+   "86 65 -2"
+  ],
+  "kerning_to_bdf": "dropped, no warning",
+  "oem_direct_ids": {
+   "unicode": [
+    "U+20A7",
+    "U+2500",
+    "U+2502",
+    "U+250C",
+    "U+2510",
+    "U+2588"
+   ],
+   "code_page_437": {
+    "missing": [],
+    "extra": [],
+    "ink": [],
+    "advance": []
+   }
+  },
+  "oem_label_ids": {
+   "missing": [],
+   "extra": [],
+   "ink": [],
+   "advance": [],
+   "other_chars_with_ink": 0
+  },
+  "fnt_label_ids": {
+   "missing": [],
+   "extra": [],
+   "ink": [],
+   "advance": [],
+   "other_chars_with_ink": 0
+  },
+  "pcf": {
+   "warned": false,
+   "wrong_in_freetype": [
+    "U+0041",
+    "U+0054",
+    "U+0056",
+    "U+0066",
+    "U+0067",
+    "U+0069",
+    "U+006A",
+    "U+006C",
+    "U+006F",
+    "U+00E9",
+    "U+20AC",
+    "U+2500",
+    "U+2502",
+    "U+250C",
+    "U+2588"
+   ],
+   "latin_only_wrong_in_freetype": []
+  },
+  "banner_yaff_matches_drawing": true,
+  "banner_missing_character": {
+   "exit": 0,
+   "stderr": "",
+   "ink_drawn": 44
+  },
+  "banner_bdf": {
+   "exit": 1,
+   "says": "ERROR: scale is an invalid keyword for load_bdf"
+  },
+  "render_bdf_matches_drawing": true,
+  "wrong_input": {
+   "bdf": {
+    "missing": [],
+    "extra": [],
+    "ink": [
+     "U+0041"
+    ],
+    "advance": [
+     "U+0056"
+    ]
+   },
+   "bmfont": {
+    "missing": [
+     "ornament"
+    ],
+    "extra": [],
+    "ink": [
+     "U+0041"
+    ],
+    "advance": [
+     "U+0056"
+    ]
+   }
+  },
+  "version_command": "monobit v0.54",
+  "version_installed": "0.55.1"
+ }
+}

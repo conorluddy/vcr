@@ -1,0 +1,272 @@
+{
+  "version": "0.7.13",
+  "checks": {
+    "1_counts": "pass",
+    "2_flesch_kincaid_smog": "pass",
+    "3_coleman_liau": "KNOWN FAIL",
+    "4_narration_counts": "KNOWN FAIL",
+    "5_lines_as_sentences": "pass",
+    "6_reading_time": "KNOWN FAIL",
+    "7_no_dictionary_raises": "pass",
+    "8_repeatable_offline": "pass",
+    "9_wrong_hand_count_rejected": "pass"
+  },
+  "scripts": {
+    "prose": {
+      "hand": {
+        "sentences": 5,
+        "words": 47,
+        "syllables": 55,
+        "letters": 176
+      },
+      "textstat": {
+        "sentences": 5,
+        "words": 47,
+        "syllables": 55,
+        "letters": 176
+      },
+      "published_formula_on_hand_counts": {
+        "flesch_reading_ease": 98.29,
+        "flesch_kincaid_grade": 1.88,
+        "smog_index": 3.13,
+        "coleman_liau_index": 3.07
+      },
+      "textstat_scores": {
+        "flesch_reading_ease": 98.29,
+        "flesch_kincaid_grade": 1.88,
+        "smog_index": 3.13,
+        "coleman_liau_index": 2.77
+      },
+      "reading_time_s": 2.67,
+      "reading_time_implies_words_per_minute": 1055,
+      "grade_range_scoring_each_sentence_alone": [
+        0.5,
+        3.7
+      ]
+    },
+    "explainer": {
+      "hand": {
+        "sentences": 5,
+        "words": 60,
+        "syllables": 100,
+        "letters": 297
+      },
+      "textstat": {
+        "sentences": 5,
+        "words": 60,
+        "syllables": 100,
+        "letters": 297
+      },
+      "published_formula_on_hand_counts": {
+        "flesch_reading_ease": 53.66,
+        "flesch_kincaid_grade": 8.76,
+        "smog_index": 10.36,
+        "coleman_liau_index": 10.84
+      },
+      "textstat_scores": {
+        "flesch_reading_ease": 53.66,
+        "flesch_kincaid_grade": 8.76,
+        "smog_index": 10.36,
+        "coleman_liau_index": 10.44
+      },
+      "reading_time_s": 4.5,
+      "reading_time_implies_words_per_minute": 801,
+      "grade_range_scoring_each_sentence_alone": [
+        7.6,
+        11.9
+      ]
+    },
+    "narration": {
+      "hand": {
+        "sentences": 9,
+        "words": 42,
+        "syllables": 57,
+        "letters": 157
+      },
+      "textstat": {
+        "sentences": 6,
+        "words": 42,
+        "syllables": 49,
+        "letters": 157
+      },
+      "published_formula_on_hand_counts": {
+        "flesch_reading_ease": 87.28,
+        "flesch_kincaid_grade": 2.24,
+        "smog_index": 6.94,
+        "coleman_liau_index": -0.16
+      },
+      "textstat_scores": {
+        "flesch_reading_ease": 101.03,
+        "flesch_kincaid_grade": 0.91,
+        "smog_index": 5.46,
+        "coleman_liau_index": 1.65
+      },
+      "reading_time_s": 2.51,
+      "reading_time_implies_words_per_minute": 1003,
+      "grade_range_scoring_each_sentence_alone": [
+        -3.4,
+        4.3
+      ]
+    },
+    "narration-spoken": {
+      "hand": {
+        "sentences": 9,
+        "words": 46,
+        "syllables": 57,
+        "letters": 191
+      },
+      "textstat": {
+        "sentences": 5,
+        "words": 46,
+        "syllables": 57,
+        "letters": 191
+      },
+      "published_formula_on_hand_counts": {
+        "flesch_reading_ease": 96.82,
+        "flesch_kincaid_grade": 1.03,
+        "smog_index": 5.03,
+        "coleman_liau_index": 2.82
+      },
+      "textstat_scores": {
+        "flesch_reading_ease": 92.67,
+        "flesch_kincaid_grade": 2.62,
+        "smog_index": 5.68,
+        "coleman_liau_index": 5.07
+      },
+      "reading_time_s": 2.98,
+      "reading_time_implies_words_per_minute": 926,
+      "grade_range_scoring_each_sentence_alone": [
+        -3.4,
+        4.0
+      ]
+    },
+    "workaround": {
+      "hand_grade": 1.03,
+      "lines_as_sentences": 1.03,
+      "textstat_alone": 2.62
+    }
+  },
+  "traps": {
+    "bullets_no_full_stop": {
+      "sentences": "hand 4, textstat 1",
+      "grade": 4.92
+    },
+    "bullets_with_full_stop": {
+      "sentences": "hand 4, textstat 4",
+      "grade": -0.05
+    },
+    "short_sentences": {
+      "sentences": "hand 4, textstat 1",
+      "grade": 1.03
+    },
+    "abbreviation_mid_sentence": {
+      "sentences": "hand 1, textstat 2",
+      "grade": -0.75
+    },
+    "decimal": {
+      "sentences": "hand 1, textstat 2",
+      "grade": 3.28
+    },
+    "year": {
+      "syllables": "hand 8, textstat 4",
+      "grade": -2.23
+    },
+    "hyphen": {
+      "words": "hand 5, textstat 5",
+      "grade": 0.52
+    },
+    "em_dash_unspaced": {
+      "words": "hand 7, textstat 6",
+      "grade": -1.45
+    },
+    "em_dash_spaced": {
+      "words": "hand 7, textstat 7",
+      "grade": -1.06
+    },
+    "straight_apostrophe": {
+      "syllables": "hand 4, textstat 4",
+      "grade": -2.23
+    },
+    "curly_apostrophe": {
+      "syllables": "hand 4, textstat 4",
+      "grade": -2.23
+    },
+    "markup": {
+      "letters": "hand 22, textstat 26",
+      "grade": 0.52
+    },
+    "caption_two_short_words": {
+      "sentences": 1,
+      "words": 2,
+      "syllables": 2,
+      "letters": 9,
+      "grade": -3.01,
+      "ease": 120.21
+    },
+    "caption_two_long_words": {
+      "sentences": 1,
+      "words": 2,
+      "syllables": 10,
+      "letters": 25,
+      "grade": 44.19,
+      "ease": -218.19
+    },
+    "empty": {
+      "sentences": 0,
+      "words": 0,
+      "syllables": 0,
+      "letters": 0,
+      "grade": 0.0,
+      "ease": 0.0
+    },
+    "only_spaces": {
+      "sentences": 1,
+      "words": 0,
+      "syllables": 0,
+      "letters": 0,
+      "grade": 0.0,
+      "ease": 0.0
+    }
+  },
+  "empty_text_standard": "0th and 1st grade",
+  "language": {
+    "en_US": 53.66,
+    "en-US": 63.53,
+    "en-US syllables": 93,
+    "de": 70.5,
+    "de syllables": 100,
+    "pt": 57.89,
+    "pt syllables": 97,
+    "german": {
+      "sentences": 1,
+      "words": 8,
+      "syllables": 9,
+      "letters": 30,
+      "ease": 106.19,
+      "grade": 0.8
+    },
+    "xx": "KeyError",
+    "xx coleman_liau": 10.44,
+    "en_US again": 53.66
+  },
+  "rounding": {
+    "set_to_0": 9.0,
+    "set_to_none": 8.76
+  },
+  "cached_list": {
+    "first_call": 11,
+    "second_call_after_caller_clears_it": 0
+  },
+  "no_dictionary": {
+    "syllable_count": "LookupError",
+    "flesch_reading_ease": "LookupError",
+    "flesch_kincaid_grade": "LookupError",
+    "smog_index": "LookupError",
+    "text_standard": "LookupError",
+    "sentence_count": "returned 1",
+    "lexicon_count": "returned 6",
+    "coleman_liau_index": "returned 0.5333333333333314",
+    "reading_time": "returned 0.33787",
+    "files_written_to_home": []
+  }
+}

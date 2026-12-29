@@ -1,0 +1,18 @@
+{
+  "width": 640,
+  "height": 360,
+  "duration": 1.25,
+  "fps": 24,
+  "basemap": "paper",
+  "camera": "static",
+  "data": {
+    "title": "Example index",
+    "scheme": ["#ffe14d", "#b30000"],
+    "min": 0,
+    "max": 100,
+    "values": {
+      "Tanzania": 5, "Zambia": 20, "Malawi": 35, "Mozambique": 50,
+      "Zimbabwe": 65, "Botswana": 75, "Namibia": 90, "South Africa": 100
+    }
+  }
+}

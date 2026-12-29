@@ -1,0 +1,8 @@
+{
+  "id": "pureimage-node-frames",
+  "title": "pureimage Canvas 2D frames compared with Chromium's canvas",
+  "summary": "Draw 51 Canvas 2D features and a 24-frame sequence with pure JavaScript in Node and compare every pixel with Chromium's canvas and with exact geometry; lists what is missing, ignored or wrong.",
+  "status": "not-validated",
+  "tools": ["pureimage"],
+  "run": "./run.sh"
+}

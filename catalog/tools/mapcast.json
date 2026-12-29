@@ -17,16 +17,29 @@
     "2026-12-28: disputed borders follow the highlighted country's official view by default. Set pov to default for a neutral view, and check this for each brief.",
     "2026-12-28: video frames are captured as JPEG at quality 95 before H.264 encoding; only PNG stills avoid that step. The source shows no alpha output.",
     "2026-12-28: the imagery credit is printed after each render. Sentinel-2 imagery is CC BY 4.0 and must be credited: the satellite basemap uses it above zoom 8, and the sentinel basemap at every zoom.",
-    "2026-12-28: data maps accept country names only, and a state with the flag style gets a plain fill and a warning."
+    "2026-12-28: data maps accept country names only, and a state with the flag style gets a plain fill and a warning.",
+    "2026-12-29: \"United Kingdom\", \"Netherlands\" and \"Cuba\" fill a small dependent territory instead, with exit 0. ISO alpha-3 codes work, also in data maps, which corrects the 2026-12-28 note that data maps accept names only.",
+    "2026-12-29: fills are blended with the ground, so they match neither the colour asked for nor the legend. Countries on both sides of the Pacific are framed the long way round.",
+    "2026-12-29: corrects the 2026-12-28 note on disputed borders: the highlighted country's view applies only when the scene has one country; with several, Natural Earth's default view is used."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "0.1.1",
+        "command": "examples/mapcast-country-clip/run.sh",
+        "result": "30 frames, 640x360, 24 fps, 0 fetches; 0 wrong of 207,934 pixels against world-atlas (1,902 with linear latitude); repeat identical under load; 18 of 18 moving frames right. Known fails: fills 18 to 37 of 255 off the ramp; 3 of 255 names find another country; read as BT.709, fills up to 13 off; Japan with USA framed over 271 degrees.",
+        "example": "examples/mapcast-country-clip",
+        "scope": "Offline paper map, static camera, data fills to MP4, Linux x86_64. Positions and repeat hold; colours, 3 names and Pacific pairs fail. No real imagery, flags, regions, globe or fly."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-28",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-28-discovery.md",
   "summary": "Node CLI that turns a short JSON scene into a map clip: countries traced, filled, flagged or coloured by data, or states traced and filled, over satellite imagery or a parchment map. Camera moves include a push-in, a globe dive and flights between countries. It writes MP4, GIF, PNG or JPEG, --at renders one moment as a still, and mapcast schema prints the scene format.",
   "use_when": [
@@ -46,8 +59,8 @@
   ],
   "license": "MIT (code); Natural Earth and Blue Marble public domain; Sentinel-2 imagery CC BY 4.0; fonts OFL-1.1",
   "install": {
-    "macos": "pnpm dlx mapcast (Node 20 or later; FFmpeg for video; downloads Chromium on first run)",
-    "check_command": "pnpm dlx mapcast schema"
+    "macos": "pnpm add mapcast@0.1.1 (Node 20 or later; FFmpeg for video; downloads Chromium by itself if Playwright has none)",
+    "check_command": "node_modules/.bin/mapcast schema"
   },
   "assessment": {
     "date": "2026-12-28",
@@ -70,5 +83,9 @@
       "https://raw.githubusercontent.com/21prnv/mapcast/HEAD/src/geo.js",
       "https://registry.npmjs.org/mapcast"
     ]
-  }
+  },
+  "skill": "skills/mapcast/SKILL.md",
+  "examples": [
+    "mapcast-country-clip"
+  ]
 }

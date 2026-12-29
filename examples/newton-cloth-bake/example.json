@@ -1,0 +1,12 @@
+{
+  "id": "newton-cloth-bake",
+  "title": "Newton cloth baked per frame on the CPU, compared with formulas",
+  "summary": "Python venv: SolverVBD cloth falls, swings, hangs as a catenary and drapes over a sphere; checked against formulas, stretch and penetration limits and a byte-equal rerun, then drawn with NumPy and Pillow.",
+  "status": "validated",
+  "validated_on": {
+    "date": "2026-12-29",
+    "hostname": "vm"
+  },
+  "tools": ["newton-physics"],
+  "run": "./run.sh"
+}
