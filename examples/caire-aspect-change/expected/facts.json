@@ -1,0 +1,235 @@
+{
+ "caire": "1.6.1",
+ "checks": {
+  "exact_sizes": "pass",
+  "mask_protects_disc_and_title": "pass",
+  "inverted_mask_is_caught": "pass",
+  "mask_beats_scale_and_crop": "pass",
+  "first_seam_is_optimal": "pass",
+  "matches_own_seam_carving": "pass",
+  "text_detection_protects_title": "KNOWN FAIL",
+  "rmask_removes_object": "KNOWN FAIL",
+  "alpha_survives": "pass",
+  "reruns_identical": "pass"
+ },
+ "facts": {
+  "sizes": {
+   "narrower": "180x180",
+   "wider": "427x180",
+   "shorter": "320x120",
+   "taller": "320x260",
+   "both_smaller": "140x140",
+   "both_larger": "360x210",
+   "narrower_taller": "260x220",
+   "wider_shorter": "400x150",
+   "beyond_double": "660x180"
+  },
+  "pixel_identical": {
+   "narrower": {
+    "disc": true,
+    "title": true
+   },
+   "wider": {
+    "disc": true,
+    "title": true
+   },
+   "shorter": {
+    "disc": true,
+    "title": true
+   },
+   "taller": {
+    "disc": true,
+    "title": true
+   },
+   "both_larger": {
+    "disc": true,
+    "title": true
+   },
+   "narrower_taller": {
+    "disc": true,
+    "title": true
+   },
+   "wider_shorter": {
+    "disc": true,
+    "title": false
+   },
+   "beyond_double": {
+    "disc": false,
+    "title": true
+   },
+   "inverted": {
+    "disc": false,
+    "title": false
+   }
+  },
+  "disc_aspect": {
+   "caire_mask": 1.0,
+   "caire_no_mask": 0.43,
+   "plain_scale": 0.57,
+   "both_smaller_mask": 1.0,
+   "inverted_mask": null
+  },
+  "subjects_span_px": 294,
+  "wire_bend_px": {
+   "input": 1.9,
+   "caire_mask": 15.6,
+   "caire_no_mask": 6.9,
+   "plain_scale": 1.4
+  },
+  "first_seam": {
+   "images": 20,
+   "caire_optimal": 20,
+   "control_left_column_optimal": 0
+  },
+  "equals_own_carver": {
+   "width_minus_12": true,
+   "height_minus_8": true
+  },
+  "text_detect": {
+   "exit": 2,
+   "output": "empty",
+   "nil_pointer": true
+  },
+  "text_detect_with_debug": {
+   "exit": 0,
+   "disc": false,
+   "title": false
+  },
+  "title_white_pixels": {
+   "input": 420,
+   "textDetect_debug": 420,
+   "no_protection": 417,
+   "plain_scale": 165
+  },
+  "disc_pixels_left": {
+   "input": 2448,
+   "minus_30": 1210,
+   "minus_60": 17,
+   "minus_70": 16,
+   "margin_16_minus_90": 0
+  },
+  "hidden_colour_under_transparency_changes_result": true,
+  "preview_flag_left_out": {
+   "exit": 0,
+   "output": "empty"
+  },
+  "perc": {
+   "320x180 width 25": "240x180",
+   "320x180 width 25 height 25": "240x135",
+   "180x180 width 25": "135x135",
+   "width 120 exit": 1,
+   "180x180 is a plain scale": true
+  },
+  "square": {
+   "160 90": "90x90",
+   "320 320": "569x320",
+   "320 320 exit": 0,
+   "width only exit": 1
+  },
+  "mask_wrong_size": {
+   "exit": 1,
+   "output": "missing"
+  },
+  "mask_grey_1_equals_white": true,
+  "mask_black_16_protects_disc": false,
+  "mask_wider_than_target": {
+   "target": 150,
+   "disc": false,
+   "title": false
+  },
+  "space_after_bool_flag_drops_mask": true,
+  "flags_that_change_nothing": true,
+  "blur_and_sobel_change_result": [
+   true,
+   true
+  ],
+  "16_bit_input": {
+   "input_mode": "I;16",
+   "output_mode": "RGB"
+  },
+  "stdout_of_rgba_png": {
+   "format": "JPEG",
+   "mode": "RGB"
+  },
+  "jpeg": {
+   "input": "320x180 with orientation 6, quality 80, ICC",
+   "output": "300x180",
+   "orientation": null,
+   "icc": false,
+   "quantisation_all_ones": true
+  },
+  "output_extension": {
+   "gif": {
+    "exit": 1,
+    "output": "missing"
+   },
+   "webp": {
+    "exit": 1,
+    "output": "missing"
+   },
+   "PNG": {
+    "exit": 1,
+    "output": "missing"
+   }
+  },
+  "in_and_out_the_same_file": {
+   "exit": 1,
+   "file": "missing"
+  },
+  "streaked_columns": {
+   "input": 0,
+   "wider_1.3x": 28,
+   "beyond_double_2.06x": 182
+  },
+  "drawn_face_faceDetect_same_as_without": true,
+  "still_wire_jumps_px_per_frame": {
+   "input": 0.0,
+   "plain_scale": 0.0,
+   "caire_per_frame": 8.0
+  },
+  "moving_disc_left_edge": {
+   "input": [
+    20,
+    28,
+    36,
+    44,
+    52,
+    60,
+    68,
+    76
+   ],
+   "caire_per_frame": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ]
+  },
+  "still_wire_x_at_row_90": {
+   "input": [
+    168.5,
+    168.5,
+    168.5,
+    168.5,
+    168.5,
+    168.5,
+    168.5,
+    168.5
+   ],
+   "caire_per_frame": [
+    87.5,
+    88.0,
+    87.0,
+    85.0,
+    87.0,
+    86.5,
+    87.5,
+    85.0
+   ]
+  }
+ }
+}

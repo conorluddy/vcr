@@ -1,0 +1,10 @@
+{
+  "id": "fontspector-font-acceptance",
+  "title": "Does fontspector refuse a broken font and accept a good one?",
+  "summary": "A 19-check allow-list for fontspector refuses 23 of 31 deliberately broken fonts and accepts 6 of 8 shipped open fonts; the default profile fails all 8. WOFF2, TTC and .TTF files, misspelt check ids and misspelt configuration all exit 0 unjudged.",
+  "status": "not-validated",
+  "tools": [
+    "fontspector"
+  ],
+  "run": "./run.sh"
+}

@@ -1,0 +1,102 @@
+{
+  "typst": "0.15.1",
+  "cetz": "0.5.3",
+  "cetz_licence_field": "LGPL-3.0-or-later",
+  "package_files": 50,
+  "checks": {
+    "page_640x360": true,
+    "coordinates_and_anchors": true,
+    "line_meets_circle": true,
+    "two_circles_200_samples": true,
+    "two_circles_default_samples": false,
+    "bezier_ends_and_controls": true,
+    "bezier_50_percent_is_by_length": true,
+    "arc_centre_and_end": true,
+    "arc_follows_ellipse": true,
+    "translate_rotate_scale": true,
+    "scale_rotate_translate": true,
+    "stroke_and_text_ignore_scale": true,
+    "arrow_ink_stops_at_line_end": true,
+    "short_line_head_starts_behind_line": true,
+    "tree_even_and_centred": true,
+    "tree_origin_is_leftmost_node": true,
+    "ortho_default_is_isometric": true,
+    "ortho_is_Rx_Ry_Rz_with_y_reversed": true,
+    "ortho_y_turns_like_rotate_y": false,
+    "rotate_y_is_right_handed": true,
+    "text_sits_on_anchor": true,
+    "comma_lifts_digits_with_center": true,
+    "comma_leaves_digits_with_mid": true,
+    "png_is_1280x720": true,
+    "png_dots_on_points": true,
+    "png_arrow_tip_at_line_end": true,
+    "svg_same_bytes_twice": true,
+    "png_same_bytes_twice": true
+  },
+  "planted_mistakes_caught": {
+    "unit": true,
+    "y-down": true,
+    "radius": true,
+    "order": true,
+    "tip": true,
+    "ortho": true,
+    "anchor": true
+  },
+  "probes": {
+    "unit": {
+      "page_pt": [
+        28.35,
+        28.35
+      ],
+      "stroke_cut_off_pt": 2.0
+    },
+    "stroke": {
+      "page_pt": [
+        20.0,
+        20.0
+      ],
+      "stroke_cut_off_pt": 2.0
+    },
+    "stroke-padded": {
+      "page_pt": [
+        24.0,
+        24.0
+      ],
+      "stroke_cut_off_pt": 0
+    },
+    "empty": {
+      "page_pt": [
+        1.0,
+        1.0
+      ],
+      "stroke_cut_off_pt": null
+    },
+    "tree_anchor_0_puts_root_on_origin": true
+  },
+  "sequence": {
+    "box_with_fix_none": {
+      "frames": 24,
+      "places": 16,
+      "frames_off_place": 24,
+      "largest_shift_pt": 268.3
+    },
+    "box_with_fix_guard": {
+      "frames": 24,
+      "places": 4,
+      "frames_off_place": 5,
+      "largest_shift_pt": 40.0
+    },
+    "box_with_fix_floating": {
+      "frames": 24,
+      "places": 1,
+      "frames_off_place": 0,
+      "largest_shift_pt": 0.0
+    },
+    "pages_equal_single_frames": true,
+    "distinct_frames": 24
+  },
+  "offline": {
+    "vendored_copy_compiles": true,
+    "without_it": "fails"
+  }
+}

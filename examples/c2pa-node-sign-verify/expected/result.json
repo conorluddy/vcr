@@ -1,0 +1,248 @@
+{
+  "versions": {
+    "@contentauth/c2pa-node": "0.12.5",
+    "c2pa-rs inside it": "0.92.9",
+    "@trustnxt/c2pa-ts": "0.14.1"
+  },
+  "checks": {
+    "1_c2pa_ts_validates_signature_and_content_hash_in_png_jpeg_mp4": true,
+    "2_title_generator_action_and_source_type_exact_in_both_readers": true,
+    "3_pixels_frames_and_audio_unchanged": true,
+    "4_one_changed_byte_is_invalid_to_both_readers": true,
+    "4_changed_picture_byte_also_fails_the_pixel_comparison": true,
+    "5_expired_and_wrong_purpose_signers_refused_and_invalid_to_both_readers": true,
+    "6_edit_intent_keeps_first_manifest_as_parent": true,
+    "7_trust_matches_openssl_for_root_unrelated_root_and_missing_intermediate": true,
+    "8_plain_sign_and_read_makes_no_request": true,
+    "8_counter_sees_a_request_when_there_is_one": true
+  },
+  "recorded": {
+    "c2pa_ts_success_codes": {
+      "png": [
+        "assertion.dataHash.match",
+        "assertion.hashedURI.match",
+        "claimSignature.validated"
+      ],
+      "jpg": [
+        "assertion.dataHash.match",
+        "assertion.hashedURI.match",
+        "claimSignature.validated"
+      ],
+      "mp4": [
+        "assertion.bmffHash.match",
+        "assertion.hashedURI.match",
+        "claimSignature.validated"
+      ]
+    },
+    "one_changed_byte": {
+      "png picture": {
+        "c2pa_node": "Invalid, assertion.dataHash.mismatch",
+        "c2pa_ts": "invalid, assertion.dataHash.mismatch"
+      },
+      "png claim_title": {
+        "c2pa_node": "Invalid, claimSignature.mismatch",
+        "c2pa_ts": "invalid, claimSignature.mismatch"
+      },
+      "png source_type": {
+        "c2pa_node": "Invalid, assertion.hashedURI.mismatch",
+        "c2pa_ts": "invalid, assertion.hashedURI.mismatch"
+      },
+      "jpg picture": {
+        "c2pa_node": "Invalid, assertion.dataHash.mismatch",
+        "c2pa_ts": "invalid, assertion.dataHash.mismatch"
+      },
+      "jpg claim_title": {
+        "c2pa_node": "Invalid, claimSignature.mismatch",
+        "c2pa_ts": "invalid, claimSignature.mismatch"
+      },
+      "jpg source_type": {
+        "c2pa_node": "Invalid, assertion.hashedURI.mismatch",
+        "c2pa_ts": "invalid, assertion.hashedURI.mismatch"
+      },
+      "mp4 picture": {
+        "c2pa_node": "Invalid, assertion.bmffHash.mismatch",
+        "c2pa_ts": "invalid, assertion.bmffHash.mismatch"
+      },
+      "mp4 claim_title": {
+        "c2pa_node": "Invalid, claimSignature.mismatch",
+        "c2pa_ts": "invalid, claimSignature.mismatch"
+      },
+      "mp4 source_type": {
+        "c2pa_node": "Invalid, assertion.hashedURI.mismatch",
+        "c2pa_ts": "invalid, assertion.hashedURI.mismatch"
+      }
+    },
+    "bad_certificates": {
+      "expired": {
+        "LocalSigner": "the certificate was not valid at time of signing",
+        "CallbackSigner": "the certificate was not valid at time of signing",
+        "output_file_bytes_after_refusal": 0
+      },
+      "tlsonly": {
+        "LocalSigner": "the certificate is invalid",
+        "CallbackSigner": "the certificate is invalid",
+        "output_file_bytes_after_refusal": 0
+      },
+      "readers on a file signed by signer": {
+        "c2pa_node": "Trusted",
+        "c2pa_ts": "valid"
+      },
+      "readers on a file signed by expired": {
+        "c2pa_node": "Invalid, signingCredential.untrusted, signingCredential.expired",
+        "c2pa_ts": "invalid, signingCredential.expired"
+      },
+      "readers on a file signed by tlsonly": {
+        "c2pa_node": "Invalid, signingCredential.untrusted, signingCredential.invalid",
+        "c2pa_ts": "invalid, signingCredential.invalid"
+      },
+      "key of another certificate": {
+        "sign": "the signature does not match the provided data or public key",
+        "sign_without_verifyAfterSign": "ok",
+        "readers": {
+          "c2pa_node": "Invalid, claimSignature.mismatch",
+          "c2pa_ts": "invalid, claimSignature.mismatch"
+        }
+      }
+    },
+    "second_signing": {
+      "signed again as c2pa.created, without edit intent": {
+        "c2pa_node": "Trusted",
+        "c2pa_ts": "valid",
+        "manifests_left": 1
+      },
+      "one byte changed inside the parent manifest": {
+        "c2pa_node": "Invalid, in ingredient: ingredient.manifest.mismatch, in ingredient: claimSignature.mismatch",
+        "c2pa_ts": "valid"
+      },
+      "tampered JPEG signed again with edit intent": {
+        "c2pa_node": "Trusted",
+        "c2pa_ts": "valid",
+        "failures_stored_on_the_ingredient": [
+          "signingCredential.untrusted",
+          "assertion.dataHash.mismatch"
+        ]
+      }
+    },
+    "trust": {
+      "no root configured": "Valid, signingCredential.untrusted",
+      "test root as PEM text": "Trusted",
+      "unrelated root": "Valid, signingCredential.untrusted",
+      "test root, intermediate left out when signing": "Valid, signingCredential.untrusted",
+      "test root as a file path": "Valid, signingCredential.untrusted",
+      "file path that does not exist": "Valid, signingCredential.untrusted"
+    },
+    "network": {
+      "LocalSigner with a timestamp URL": {
+        "sign": "internal error (the sync http resolver is not implemented)",
+        "requests": []
+      },
+      "CallbackSigner with a timestamp URL that answers 500": {
+        "sign": "internal error (service responded with an HTTP error (status = 500, content-type = None))",
+        "requests": [
+          "POST /tsa"
+        ]
+      },
+      "sign with a remote manifest URL, not embedded": {
+        "requests": []
+      },
+      "read it with default settings": {
+        "c2pa_node": "Trusted",
+        "c2pa_ts": "no manifest",
+        "requests": [
+          "GET /manifest.c2pa"
+        ]
+      },
+      "read it with remoteManifestFetch false": {
+        "c2pa_node": "must fetch remote manifests from url http://127.0.0.1:PORT/manifest.c2pa",
+        "requests": []
+      }
+    },
+    "after_other_tools": {
+      "ffmpeg -c copy": {
+        "c2pa_node": "no manifest",
+        "c2pa_ts": "no manifest"
+      },
+      "sharp PNG with keepMetadata": {
+        "c2pa_node": "no manifest",
+        "c2pa_ts": "no manifest"
+      },
+      "sharp JPEG with keepMetadata": {
+        "c2pa_node": "no manifest",
+        "c2pa_ts": "no manifest"
+      }
+    },
+    "misspellings": {
+      "label c2pa.action, no other action": {
+        "sign": "manifest failed validation with: failures: assertion.action.malformed: first action must be created or opened",
+        "file_left_behind": {
+          "c2pa_node": "Invalid, assertion.action.malformed",
+          "c2pa_ts": "valid"
+        }
+      },
+      "action c2pa.craeted": {
+        "sign": "manifest failed validation with: failures: assertion.action.malformed: first action must be created or opened",
+        "file_left_behind": {
+          "c2pa_node": "Invalid, assertion.action.malformed",
+          "c2pa_ts": "valid"
+        }
+      },
+      "digitalSourceType left out": {
+        "sign": "manifest failed validation with: failures: assertion.action.malformed: c2pa.created action must have a digitalSourceType",
+        "file_left_behind": {
+          "c2pa_node": "Invalid, assertion.action.malformed",
+          "c2pa_ts": "valid"
+        }
+      },
+      "digitalSourceType ending in Mediax": {
+        "sign": "ok",
+        "file_left_behind": {
+          "c2pa_node": "Trusted",
+          "c2pa_ts": "valid"
+        }
+      },
+      "extra label c2pa.metdata": {
+        "sign": "ok",
+        "file_left_behind": {
+          "c2pa_node": "Trusted",
+          "c2pa_ts": "valid"
+        }
+      },
+      "unknown manifest field titel": {
+        "sign": "ok",
+        "file_left_behind": {
+          "c2pa_node": "Trusted",
+          "c2pa_ts": "valid"
+        }
+      }
+    },
+    "wrong_mime_type": {
+      "source.png as image/jpeg": "asset could not be parsed: Could not parse input JPEG",
+      "source.jpg as image/png": "asset could not be parsed: invalid header: expected [89, 50, 4E, 47, 0D, 0A, 1A, 0A], got [FF, D8, FF, DB, 00, 43, 00, 03]",
+      "source.mp4 as image/png": "asset could not be parsed: invalid header: expected [89, 50, 4E, 47, 0D, 0A, 1A, 0A], got [00, 00, 00, 20, 66, 74, 79, 70]",
+      "source.png as image/jpg": "type is unsupported",
+      "source.mp4 as video/quicktime": "ok"
+    },
+    "output_path_same_as_input": {
+      "png": {
+        "threw": true,
+        "bytes_left": 0
+      },
+      "jpg": {
+        "threw": true,
+        "bytes_left": 0
+      },
+      "mp4": {
+        "threw": true,
+        "bytes_left": 0
+      },
+      "buffer in, buffer out": {
+        "c2pa_node": "Trusted",
+        "c2pa_ts": "valid"
+      }
+    },
+    "rerun": {
+      "same_size": true,
+      "same_bytes": false
+    }
+  }
+}

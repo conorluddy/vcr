@@ -17,13 +17,26 @@
     "2026-12-29: accurate seeking and repeatable frames are the project's own statements and were not checked here.",
     "2026-12-29: not on npm, and the project is about two months old. The main branch reorganised its files after the v1.0.0 tag while package.json still says 1.0.0. Pin commit c3aaa68745cd, which is what this assessment read, not the tag.",
     "2026-12-29: some effects must be drawn with fx.render(renderer, scene, camera) in place of renderer.render, which affects how they combine with other passes.",
-    "2026-12-29: the project's website, brand and images are outside the MIT licence (NOTICE.md)."
+    "2026-12-29: the project's website, brand and images are outside the MIT licence (NOTICE.md).",
+    "2026-12-29: evidence run, correcting three notes above. A kept instance that is reset and replayed is not repeatable: 9 of 106 effects then depend on what was drawn before. A new instance per frame repeats.",
+    "2026-12-29: 34 effects have seek() at run time, not 30: darkchain-detonation, ground-freeze-study, ice-lance-study and ice-shield-study lack it in their type files. All but plasma-dart matched stepping.",
+    "2026-12-29: 10 effects always return an opaque frame and 34 more look wrong when a transparent render is laid over a colour. The lists are in examples/gamedevs-vfx-effects/expected/sweep.json."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "00gamedevs-vfx 1.0.0 at commit c3aaa68745cd712c7aee22b79733e6100cc2407a; three 0.187.0; Chromium 159.0.8154.112",
+        "command": "examples/gamedevs-vfx-effects/run.sh",
+        "result": "partial: six effects rebuilt and seeded per frame, 12 distinct 720x270 frames, shuffled and 3 fresh browsers identical; both deliberate mistakes (no seed, reused instance) break the match. Sweep of 106 effects at 3 times: 0 differ on a new instance, no NaN or WebGL error, 33 of 34 seek() equal stepping. KNOWN FAIL: 9 change with earlier draws on a kept instance; 10 always opaque and 34 wrong laid over grey; plasma-dart seek off by 3 levels in 2 pixels.",
+        "example": "examples/gamedevs-vfx-effects",
+        "scope": "Rebuilt per frame, first 2 s, fixed camera, software WebGL, Linux x86_64. Fails on a kept instance and as a transparent layer. Not impact-frame, hit(), stop(), GPU or macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
   "checked_at": "2026-12-29",
@@ -47,7 +60,7 @@
   ],
   "license": "MIT (code); project website, brand and images excluded",
   "install": {
-    "macos": "pnpm add github:00vchannel/00GameDevs-VFX-Library#c3aaa68745cd712c7aee22b79733e6100cc2407a three@^0.186",
+    "macos": "pnpm add github:00vchannel/00GameDevs-VFX-Library#c3aaa68745cd712c7aee22b79733e6100cc2407a three@0.187.0",
     "check_command": "pnpm ls 00gamedevs-vfx"
   },
   "assessment": {
@@ -71,5 +84,9 @@
       "https://github.com/00vchannel/00GameDevs-VFX-Library/tree/c3aaa68745cd712c7aee22b79733e6100cc2407a/types/effects",
       "https://github.com/00vchannel/00GameDevs-VFX-Library/tree/v1.0.0"
     ]
-  }
+  },
+  "skill": "skills/gamedevs-vfx/SKILL.md",
+  "examples": [
+    "gamedevs-vfx-effects"
+  ]
 }

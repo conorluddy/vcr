@@ -1,0 +1,8 @@
+{
+  "id": "cetz-figure-geometry",
+  "title": "CeTZ figure geometry and frame sequence",
+  "summary": "Compiles a CeTZ 0.5.3 figure offline to SVG and PNG and compares parsed positions with separately calculated geometry, then draws a 24-frame sequence with three ways of holding the canvas size.",
+  "status": "not-validated",
+  "tools": ["cetz"],
+  "run": "./run.sh"
+}

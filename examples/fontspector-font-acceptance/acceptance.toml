@@ -1,0 +1,35 @@
+# fontspector profile: the checks that decide whether VCR accepts a font. Exact ids only; a misspelt id is
+# only a log warning, so check.py also asserts that every id here produced a result.
+[sections]
+"The text can be set" = [
+  "has_unicodes",      # needs [has_unicodes] in the configuration; without it: SKIP, exit 0
+  "has_features",      # same; list "kern" when the design relies on kerning
+  "empty_letters",
+  "contour_count",     # WARN on good fonts; only its FAIL (no-contour) gates
+]
+"Lines sit where CSS expects" = [
+  "opentype/unitsperem",
+  "os2_metrics_match_hhea",
+  "family/win_ascent_and_descent",
+  "typoascender_exceeds_Agrave",
+]
+"The file is what its name says" = [
+  "field_values",      # same; pin "OS/2.usWeightClass" to the weight that was ordered
+  "opentype/fsselection",
+  "opentype/name/empty_records",
+  "opentype/name/match_familyname_fullfont",
+  "googlefonts/fstype",
+]
+"Axes are usable" = [
+  "opentype/fvar/valid_range",
+  "opentype/fvar/axis_ranges_correct",
+  "opentype/weight_class_fvar",
+  "opentype/STAT/ital_axis",
+  "overlaps_bit",      # WARN on good fonts; ERRORs when gvar is gone
+]
+"FreeType can open it" = ["freetype_rasterizer"]
+
+[[overrides.typoascender_exceeds_Agrave]]
+code = "typoAscender"
+status = "FAIL"
+reason = "A line box shorter than its accented capitals clips in a browser scene."

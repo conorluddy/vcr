@@ -1,0 +1,8 @@
+{
+  "id": "oidn-denoise-render",
+  "title": "Low-sample path-traced frames denoised with oidnDenoise, measured against a reference",
+  "summary": "Pinned release binary plus a Python venv: eight 4-sample Mitsuba frames denoised with and without albedo and normal guides, compared with a 192-sample reference, flat fields of known mean, wrong guides, bad files and flicker.",
+  "status": "not-validated",
+  "tools": ["open-image-denoise"],
+  "run": "./run.sh"
+}

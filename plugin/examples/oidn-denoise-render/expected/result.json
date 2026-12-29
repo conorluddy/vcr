@@ -1,0 +1,108 @@
+{
+  "version": "2.5.1",
+  "quality": {
+    "denoised_beats_noisy_of_8": 8,
+    "guided_beats_denoised_of_8": 8,
+    "denoised_beats_best_blur_of_8": 8,
+    "flip_same_order_of_8": 8,
+    "guided_4spp_beats_raw_32spp": true,
+    "prefiltered_no_worse_than_guided": true
+  },
+  "worse_than_no_guides": {
+    "guides_upside_down": true,
+    "guides_swapped": true,
+    "srgb_as_hdr": true
+  },
+  "gaussian_pixel_filter_keeps_most_noise": true,
+  "ldr_clips_highlights_to_1": [
+    true,
+    true
+  ],
+  "albedo_above_1_same_as_clipped": true,
+  "flat_hdr_mean_within_2pc": true,
+  "flat_hdr_noise_down_10x": true,
+  "flat_ldr_brightened_over_10pc": [
+    "--ldr 0.3 k=4",
+    "--ldr 0.3 k=1"
+  ],
+  "flat_square_darkened_over_10pc": [
+    1,
+    2
+  ],
+  "pfm": {
+    "mitsuba_file_reads_the_same": true,
+    "mitsuba_file_denoises_the_same": true,
+    "mitsuba_reads_output_the_same": true,
+    "everything_upside_down_is_fine": true
+  },
+  "distinct_outputs_of_6_runs": 1,
+  "flicker_falls_3x_per_pixel": true,
+  "still_shot_holds_still": false,
+  "flicker_of_32px_blocks_hardly_falls": true,
+  "bad_files": {
+    "missing guide": {
+      "exit": 1,
+      "message": "Error: cannot open image file: 'none.pfm'"
+    },
+    "guide of another size": {
+      "exit": 1,
+      "message": "Error: image size mismatch"
+    },
+    "big-endian": {
+      "exit": 1,
+      "message": "Error: big-endian PFM images are not supported"
+    },
+    "RGBA with a PF4 header": {
+      "exit": 1,
+      "message": "Error: invalid PFM image"
+    },
+    "EXR input": {
+      "exit": 1,
+      "message": "Error: cannot load unsupported image file format: 'none.exr'"
+    },
+    "PNG output": {
+      "exit": 1,
+      "message": "Error: cannot write unsupported image file format: 'out.png'"
+    },
+    "--hdr with --srgb": {
+      "exit": 1,
+      "message": "Error: hdr and srgb modes cannot be enabled at the same time"
+    },
+    "help": {
+      "exit": 1,
+      "message": ""
+    },
+    "RGBA bytes with a PF header": {
+      "exit": 0,
+      "message": "",
+      "picture": "wrong"
+    },
+    "no -o": {
+      "exit": 0,
+      "message": ""
+    },
+    "--alb without a colour image": {
+      "exit": 0,
+      "message": "",
+      "picture": "wrong"
+    },
+    "one NaN pixel": {
+      "exit": 0,
+      "message": "",
+      "picture": "ok",
+      "after_clipping_to_20": "ok"
+    },
+    "one infinite pixel": {
+      "exit": 0,
+      "message": "",
+      "picture": "wrong",
+      "after_clipping_to_20": "ok"
+    },
+    "one pixel of 1e6": {
+      "exit": 0,
+      "message": "",
+      "picture": "wrong",
+      "after_clipping_to_20": "ok"
+    }
+  }
+}
