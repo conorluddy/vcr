@@ -1,0 +1,251 @@
+{
+ "pack": "1.0.0",
+ "sounds": 320,
+ "sounds of each kind": {
+  "impact": 20,
+  "whoosh": 12,
+  "loudest": 132,
+  "arrival": 19,
+  "first": 126,
+  "parts": 11
+ },
+ "failing a per-file check": {
+  "mono-centred": [
+   "swish-medium",
+   "zip-out-hard",
+   "boom-hit-soft",
+   "boom-hit-strong",
+   "shimmer-medium-soft",
+   "sting-airy-long",
+   "sting-bold-long",
+   "sting-bold-short",
+   "sting-minimal-long",
+   "sting-playful-long",
+   "sting-tech-long",
+   "sting-tech-short",
+   "sting-warm-short",
+   "celebration-applause-big",
+   "celebration-applause-small"
+  ],
+  "sync-other": [
+   "faller-4s-soft",
+   "riser-4s-strong",
+   "bass-808-long",
+   "bass-808-medium",
+   "bass-808-short",
+   "notification-message-in-clear",
+   "notification-message-in-soft",
+   "notification-message-out-clear",
+   "notification-message-out-soft",
+   "notification-success-bubble",
+   "sting-bold-short",
+   "sting-warm-short",
+   "time-timer"
+  ],
+  "format": [
+   "move-bounce",
+   "move-spring"
+  ],
+  "sync-impact": [
+   "impact-deep-soft",
+   "cinematic-drum-massive",
+   "cinematic-metal-big",
+   "cinematic-slam-massive"
+  ],
+  "loudness": [
+   "data-countup-short"
+  ]
+ },
+ "intensity pairs compared": 95,
+ "miss by over half a frame when placed by file start": 91,
+ "instant sounds at half level over half a frame before their sync point": [
+  "impact-deep-soft",
+  "cinematic-drum-massive",
+  "cinematic-metal-big",
+  "cinematic-slam-massive",
+  "boom-drop-medium",
+  "boom-drop-strong",
+  "boom-hit-medium",
+  "boom-hit-soft",
+  "boom-hit-strong",
+  "appear-poof",
+  "click-toggle-firm",
+  "click-toggle-medium",
+  "click-toggle-on-firm",
+  "click-toggle-on-medium",
+  "click-toggle-on-soft",
+  "writing-chalk-tick",
+  "writing-marker-tick",
+  "writing-pen-tick",
+  "writing-pencil-tick",
+  "sting-airy-short",
+  "sting-bold-long",
+  "sting-minimal-short",
+  "sting-tech-long",
+  "sting-warm-long",
+  "sting-warm-short",
+  "celebration-confetti",
+  "time-timer",
+  "money-card-tap",
+  "money-register",
+  "digital-decrypt"
+ ],
+ "beat sheet": [
+  {
+   "moment": "reveal after a build, cut short by the film's start",
+   "frame": 30,
+   "chosen": [
+    "riser-2s-soft"
+   ]
+  },
+  {
+   "moment": "a panel slides across in 0.45 s",
+   "frame": 90,
+   "chosen": [
+    "whoosh-medium-soft"
+   ]
+  },
+  {
+   "moment": "an icon drops into a grid",
+   "frame": 135,
+   "chosen": [
+    "impact-light-firm"
+   ]
+  },
+  {
+   "moment": "a card collapses into a button",
+   "frame": 195,
+   "chosen": [
+    "reverse-whoosh-short-soft"
+   ]
+  },
+  {
+   "moment": "a big title slams in",
+   "frame": 240,
+   "chosen": [
+    "cinematic-drum-big"
+   ]
+  },
+  {
+   "moment": "a slow camera push of 1.4 s, sound at rate 1.1",
+   "frame": 345,
+   "chosen": [
+    "whoosh-slow-soft"
+   ]
+  },
+  {
+   "moment": "the logo at the end",
+   "frame": 405,
+   "chosen": [
+    "sting-warm-short"
+   ]
+  }
+ ],
+ "on the beat": {
+  "sync points on the beats, numpy": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "sync points on the beats, ffmpeg": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "file starts on the beats, numpy": [
+   false,
+   false,
+   true,
+   false,
+   true,
+   false,
+   false
+  ],
+  "file starts on the beats, ffmpeg": [
+   false,
+   false,
+   true,
+   false,
+   true,
+   false,
+   false
+  ],
+  "movie, mp4, against its flashes": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
+  ]
+ },
+ "schema accepts": {
+  "a missing sync": false,
+  "an unknown meets": false,
+  "a misspelt fits_second": true,
+  "a sync point after the end of the file": true,
+  "a true peak of +6": true
+ },
+ "wrong file rejected by": {
+  "16-bit": [
+   "format"
+  ],
+  "44,100 Hz": [
+   "format"
+  ],
+  "another sound": [
+   "length",
+   "loudness",
+   "true-peak"
+  ],
+  "dc offset 0.01": [
+   "dc",
+   "edges"
+  ],
+  "gain up 3 dB": [
+   "loudness",
+   "true-peak"
+  ],
+  "right channel inverted": [
+   "mono-fold"
+  ],
+  "tail cut at the loudest moment": [
+   "length",
+   "loudness",
+   "edges"
+  ]
+ },
+ "main sync points moved by 100 ms and rejected": "32 of 32",
+ "checks": {
+  "inventory": true,
+  "schema": true,
+  "format": false,
+  "length": true,
+  "loudness": false,
+  "true-peak": true,
+  "sync-impact": false,
+  "sync-whoosh": true,
+  "sync-other": false,
+  "dc": true,
+  "edges": true,
+  "mono-fold": true,
+  "mono-centred": false,
+  "meter-agrees": true,
+  "duplicates": true,
+  "intensity": true,
+  "choose": true,
+  "placement": false,
+  "movie": false,
+  "mix-level": true,
+  "wrong-input": true
+ }
+}

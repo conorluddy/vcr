@@ -12,16 +12,27 @@
   ],
   "notes": [
     "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
-    "2026-12-19: CLI verbs (export, info, listexport, extract) confirmed in tools/assimp_cmd source; how well materials, skinning and animation survive conversion varies by format and is unverified."
+    "2026-12-19: CLI verbs (export, info, listexport, extract) confirmed in tools/assimp_cmd source; how well materials, skinning and animation survive conversion varies by format and is unverified.",
+    "2026-12-29: Built from the v6.0.6 source on Linux. Conversion to GLB exits 0 while storing sRGB colours as linear, leaving FBX in file units unless -gs is given, linking textures by path and moving an animated file's node at (1,1,1) to the origin. -fglb writes glTF 1.0; assimp version prints 6.0 without the patch number."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "6.0.6",
+        "command": "examples/assimp-convert-check/run.sh",
+        "result": "Seven OBJ, DAE, FBX, 3DS and PLY inputs convert with 0 validator errors; 36 triangles, area 0.364, UVs, normals, names, 2 s animation and two-bone skins match. Known fails: FBX 100 times too big without -gs; sRGB 0.8 0.4 0.2 stored as linear; textures linked, not embedded; five influences not normalised without -lbw; truncated OBJ exits 0 with 12 of 36 triangles; node at (1,1,1) moved to the origin in an animated DAE.",
+        "example": "examples/assimp-convert-check",
+        "scope": "Partial: small hand-written OBJ, DAE, ASCII FBX, 3DS and PLY to GLB, judged in three.js 0.186.1, Linux x86_64. Not macOS, binary FBX, real exported files, morphs or PBR."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-11-30-discovery.md",
   "summary": "Open Asset Import Library with an assimp CLI that imports 40+ formats (FBX, OBJ, DAE, 3DS, PLY) and exports glTF/GLB and others (assimp export in.fbx out.glb), plus info, listexport and extract verbs. It is the brew route from stock-asset formats to glTF without Blender.",
   "use_when": [
@@ -38,7 +49,7 @@
     "f3d",
     "three-js"
   ],
-  "license": "BSD-3-Clause, bundled code under CC-PDDC, MIT, BSL-1.0, Unlicense and Zlib (Homebrew licence field)",
+  "license": "BSD-3-Clause, bundled code under CC-PDDC, MIT, BSL-1.0, Unlicense and Zlib (Homebrew licence field); the 6.0.6 archive also bundles ISC (earcut) and BSD (poly2tri) code",
   "install": {
     "macos": "brew install assimp",
     "check_command": "assimp version"
@@ -56,5 +67,9 @@
       "https://raw.githubusercontent.com/Homebrew/homebrew-core/main/Formula/a/assimp.rb",
       "https://github.com/assimp/assimp/blob/master/tools/assimp_cmd/code/Main.cpp"
     ]
-  }
+  },
+  "skill": "skills/assimp/SKILL.md",
+  "examples": [
+    "assimp-convert-check"
+  ]
 }

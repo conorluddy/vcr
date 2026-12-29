@@ -1,0 +1,39 @@
+{
+  "name": "vcr-watercolour",
+  "version": "1",
+  "pad": 32,
+  "params": {
+    "route-opacity": { "type": "number", "default": 0.9, "min": 0, "max": 1 },
+    "town-opacity": { "type": "number", "default": 1, "min": 0, "max": 1 },
+    "label-opacity": { "type": "number", "default": 1, "min": 0, "max": 1 }
+  },
+  "sources": {
+    "glazing": { "type": "brush", "src": "file:watercolor_glazing.myb" },
+    "inter": { "type": "font", "url": "file:inter.ttf" },
+    "basemap": { "type": "pmtiles", "url": "file:tiles.pmtiles", "on-missing": "error" }
+  },
+  "nodes": {
+    "paper": { "op": "solid", "color": "#fbf6e6" },
+    "grain": { "op": "noise", "type": "value", "scale-px": 1.8, "octaves": 3, "seed": 7,
+      "low-color": "#ffffff00", "high-color": "#5b4a2c", "opacity": 0.16, "anchor": "world" },
+    "earth_f": { "op": "features", "source": "basemap", "layer": "earth" },
+    "earth": { "op": "fill-dabs", "features": "@earth_f", "color": "#d9c48d", "opacity": 0.2, "radius-px": 9,
+      "hardness": 0.4, "spacing-px": 7, "position-jitter": 0.9, "size-jitter": 0.5, "opacity-jitter": 0.5, "value-jitter": 0.1 },
+    "water_f": { "op": "features", "source": "basemap", "layer": "water" },
+    "water": { "op": "fill-dabs", "features": "@water_f", "color": "#5876a0", "opacity": 0.4, "radius-px": 7,
+      "hardness": 0.5, "spacing-px": 5, "position-jitter": 0.9, "size-jitter": 0.4, "opacity-jitter": 0.3, "value-jitter": 0.08 },
+    "pools": { "op": "noise", "type": "perlin", "scale-px": 90, "octaves": 3, "seed": 7,
+      "low-color": "#fffaf000", "high-color": "#fffaf0", "opacity": 0.55, "anchor": "world" },
+    "brush": { "op": "brush-file", "src": "@glazing" },
+    "route_f": { "op": "features", "source": "basemap", "layer": "roads" },
+    "route": { "op": "line", "features": "@route_f", "brush": "@brush", "color": "#8e2415", "radius-px": 2, "dtime": 0.2,
+      "opacity": "$route-opacity", "pressure-base": 0.8, "pressure-jitter": 0.2 },
+    "towns_f": { "op": "features", "source": "basemap", "layer": "places" },
+    "towns": { "op": "circles", "features": "@towns_f", "radius": 6, "color": "#3a2a22", "opacity": "$town-opacity" },
+    "fonts": { "op": "fonts", "font-stacks": { "Inter": ["@inter"] } },
+    "labels": { "op": "text", "features": "@towns_f", "fonts": "@fonts", "font": "Inter", "text": ["get", "name"],
+      "size": 26, "color": "#2b2019", "anchor": "left", "offset-em": [0.5, 0], "opacity": "$label-opacity" },
+    "out": { "op": "stack", "layers": ["@paper", "@grain", "@earth", "@water", "@pools", "@route", "@towns", "@labels"] }
+  },
+  "output": "@out"
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body{margin:0;background:#fff}canvas{display:block}#labels{position:absolute;inset:0;font:14px sans-serif;color:#222}#labels span{position:absolute}</style>
+<canvas id="c" width="1440" height="520"></canvas><div id="labels"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
+import { MTLLoader } from "three/addons/loaders/MTLLoader.js";
+import { ColladaLoader } from "three/addons/loaders/ColladaLoader.js";
+import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
+import { TDSLoader } from "three/addons/loaders/TDSLoader.js";
+import { PLYLoader } from "three/addons/loaders/PLYLoader.js";
+
+const dir = "output/work/";
+// Resolves when every texture the loader asked for has arrived or failed.
+async function withManager(load) {
+  const manager = new THREE.LoadingManager();
+  const failed = [];
+  manager.onError = (url) => failed.push(url.split("/").slice(-2).join("/"));
+  const idle = new Promise((resolve) => { manager.onLoad = resolve; });
+  manager.itemStart("hold");
+  const result = await load(manager);
+  manager.itemEnd("hold");
+  await idle;
+  return { ...result, failed };
+}
+async function open(file) {
+  const kind = file.split(".").pop();
+  return withManager(async (manager) => {
+    if (kind === "glb") { const g = await new GLTFLoader(manager).setPath(dir).loadAsync(file); return { root: g.scene, clips: g.animations }; }
+    if (kind === "dae") { const c = await new ColladaLoader(manager).setPath(dir).loadAsync(file); return { root: c.scene, clips: c.scene.animations }; }
+    if (kind === "fbx") { const f = await new FBXLoader(manager).setPath(dir).loadAsync(file); return { root: f, clips: f.animations }; }
+    if (kind === "3ds") return { root: await new TDSLoader(manager).setPath(dir).loadAsync(file), clips: [] };
+    if (kind === "obj") {
+      const materials = await new MTLLoader(manager).setPath(dir).loadAsync("prop.mtl");
+      materials.preload();
+      return { root: await new OBJLoader(manager).setMaterials(materials).setPath(dir).loadAsync(file), clips: [] };
+    }
+    const geometry = await new PLYLoader(manager).setPath(dir).loadAsync(file);
+    return { root: new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ vertexColors: true })), clips: [] };
+  });
+}
+function pose(root, clips, t) {
+  if (clips.length > 0) {
+    const mixer = new THREE.AnimationMixer(root);
+    const action = mixer.clipAction(clips[0]);
+    action.setLoop(THREE.LoopOnce, 1).clampWhenFinished = true;
+    action.play();
+    mixer.setTime(t);
+  }
+  root.updateMatrixWorld(true);
+  root.traverse((o) => { if (o.isSkinnedMesh) o.skeleton.update(); });
+}
+function sampler(texture) {
+  if (!texture?.image) return null;
+  const canvas = document.createElement("canvas");
+  canvas.width = texture.image.width; canvas.height = texture.image.height;
+  const g = canvas.getContext("2d");
+  g.drawImage(texture.image, 0, 0);
+  return (u, v) => [...g.getImageData(Math.floor(u * canvas.width), Math.floor((texture.flipY ? 1 - v : v) * canvas.height), 1, 1).data].slice(0, 3);
+}
+/** assimp writes the source's sRGB numbers where glTF wants linear ones; read them as sRGB again. */
+function repairColours(root) {
+  const seen = new Set();
+  root.traverse((o) => {
+    if (!o.isMesh || seen.has(o.material)) return;
+    seen.add(o.material);
+    const [r, g, b] = o.material.color.toArray();
+    o.material.color.setRGB(r, g, b, THREE.SRGBColorSpace);
+  });
+}
+/** Plain numbers for every triangle corner, in world space, as three.js would draw them at time t. */
+window.__measure = async (file, t, fixColours = false) => {
+  let model;
+  try { model = await open(file); } catch (error) { return { error: String(error).slice(0, 200) }; }
+  const { root, clips, failed } = model;
+  pose(root, clips, t);
+  if (fixColours) repairColours(root);
+  const meshes = [], nodes = [];
+  root.traverse((o) => {
+    nodes.push([o.name, o.parent?.name ?? ""]);
+    if (!o.isMesh) return;
+    const g = o.geometry, position = g.attributes.position;
+    const index = g.index ? [...g.index.array] : Array.from({ length: position.count }, (_, i) => i);
+    const normalMatrix = new THREE.Matrix3().getNormalMatrix(o.matrixWorld);
+    const materials = Array.isArray(o.material) ? o.material : [o.material];
+    const sample = materials.map((m) => sampler(m.map))[0];
+    const corners = index.map((i) => {
+      const p = o.getVertexPosition(i, new THREE.Vector3()).applyMatrix4(o.matrixWorld);
+      const raw = g.attributes.normal ? new THREE.Vector3().fromBufferAttribute(g.attributes.normal, i) : null;
+      return {
+        p: p.toArray(), nl: raw?.length() ?? null, n: raw?.applyMatrix3(normalMatrix).normalize().toArray() ?? null,
+        texel: sample && g.attributes.uv ? sample(g.attributes.uv.getX(i), g.attributes.uv.getY(i)) : null,
+        c: g.attributes.color ? [g.attributes.color.getX(i), g.attributes.color.getY(i), g.attributes.color.getZ(i)] : null,
+        w: g.attributes.skinWeight ? new THREE.Vector4().fromBufferAttribute(g.attributes.skinWeight, i).toArray() : null,
+        i,
+      };
+    });
+    const ancestors = [];
+    for (let a = o.parent; a; a = a.parent) ancestors.push(a.name);
+    meshes.push({ name: o.name, ancestors, mirrored: o.matrixWorld.determinant() < 0, skinned: !!o.isSkinnedMesh, vertices: position.count,
+      color: materials[0].color.toArray(), textured: !!materials[0].map, corners });
+  });
+  return { meshes, nodes, failed, duration: clips[0]?.duration ?? 0, clips: clips.length };
+};
+
+// === PICTURE: the source through three.js's own loader above, assimp's GLB below, one camera for all ===
+const CELLS = ["prop.obj", "prop.dae", "prop.fbx", "prop.fbx -gs", "prop.3ds", "prop.ply", "arm.dae", "arm.fbx -gs"];
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, preserveDrawingBuffer: true });
+renderer.setScissorTest(true);
+renderer.autoClear = false;
+const drawn = [];
+if (new URLSearchParams(location.search).get("draw") !== "0") {
+  for (const [column, label] of CELLS.entries()) for (const row of [0, 1]) {
+    const [source, flag] = label.split(" ");
+    const file = row === 0 ? source : `${source.replace(".", "-")}${flag ? "-gs" : ""}.glb`;
+    const text = document.createElement("span");
+    text.textContent = row === 0 ? `${source} (three.js)` : `assimp ${flag ?? ""} GLB`;
+    text.style.left = `${column * 180 + 8}px`; text.style.top = `${row * 260 + 6}px`;
+    document.getElementById("labels").append(text);
+    const model = await open(file);
+    // three.js leaves FBX in file units and 3DS in Z-up; the picture corrects only its own top row.
+    const holder = new THREE.Group();
+    if (row === 0 && source.endsWith("fbx")) holder.scale.setScalar(0.01);
+    if (row === 0 && source.endsWith("3ds")) holder.rotation.x = -Math.PI / 2;
+    holder.add(model.root);
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xe9e9e4);
+    const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+    sun.position.set(-0.4, 0.8, 1);
+    scene.add(holder, sun, new THREE.AmbientLight(0xffffff, 1.1));
+    const camera = new THREE.PerspectiveCamera(30, 180 / 260, 0.01, 100);
+    if (source.startsWith("arm")) { camera.position.set(0.7, 1, 3); camera.lookAt(-0.12, 0.5, 0); }
+    else { camera.position.set(0.95, 0.7, 1.5); camera.lookAt(0.52, 0.22, 0.3); }
+    drawn.push({ ...model, holder, scene, camera, column, row });
+  }
+}
+window.__scene = {
+  duration: 2,
+  seek(t) {
+    renderer.setScissor(0, 0, 1440, 520);
+    renderer.clear();
+    for (const d of drawn) {
+      pose(d.root, d.clips, t);
+      d.holder.updateMatrixWorld(true);
+      renderer.setViewport(d.column * 180, (1 - d.row) * 260, 178, 258);
+      renderer.setScissor(d.column * 180, (1 - d.row) * 260, 178, 258);
+      renderer.render(d.scene, d.camera);
+    }
+  },
+};
+</script>

@@ -1,0 +1,8 @@
+{
+  "id": "assimp-convert-check",
+  "title": "Older 3D formats to GLB with the assimp CLI, checked against known geometry",
+  "summary": "Partial: assimp 6.0.6 converts small OBJ, DAE, FBX, 3DS and PLY models. Shape, UVs, normals, names, animation and skin hold; colours, FBX units, textures and a node at (1,1,1) do not.",
+  "status": "not-validated",
+  "tools": ["assimp"],
+  "run": "./run.sh"
+}

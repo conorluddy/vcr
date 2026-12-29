@@ -1,0 +1,9 @@
+{
+  "id": "ezu-painted-map",
+  "title": "ezu paints a watercolour map from a local PMTiles archive",
+  "summary": "ezu 0.15.0 paints a 1920x1080 plate and a 3x3-tile mosaic from Natural Earth land, typed towns and a route; positions are judged against separately projected coordinates, tile edges for seams, and repeat, one-thread and offline runs for equal bytes.",
+  "status": "validated",
+  "tools": ["ezu"],
+  "run": "./run.sh",
+  "validated_on": { "date": "2026-12-29", "hostname": "vm" }
+}

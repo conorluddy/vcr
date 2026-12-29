@@ -1,0 +1,167 @@
+{
+ "version": "6.0",
+ "checks": [
+  {
+   "check": "0 inputs are well formed (three.js's own loaders)",
+   "pass": true,
+   "observed": {
+    "obj": "ok: size 0.4 x 0.34 x 0.15, 36 triangles",
+    "dae": "ok: size 0.4 x 0.34 x 0.15, 36 triangles",
+    "fbx": "ok: size 0.4 x 0.34 x 0.15, 36 triangles",
+    "3ds": "ok: size 0.4 x 0.15 x 0.34, 36 triangles",
+    "ply": "ok: size 0.4 x 0.34 x 0.15, 36 triangles"
+   }
+  },
+  {
+   "check": "1 converts, and the Khronos validator reports no errors",
+   "pass": true,
+   "observed": {
+    "prop.obj": "ok: exit 0, 0 errors, 0 warnings",
+    "prop.dae": "ok: exit 0, 0 errors, 0 warnings",
+    "prop.fbx": "ok: exit 0, 0 errors, 0 warnings",
+    "prop.3ds": "ok: exit 0, 0 errors, 0 warnings",
+    "prop.ply": "ok: exit 0, 0 errors, 0 warnings",
+    "arm.dae": "ok: exit 0, 0 errors, 1 warnings NODE_SKINNED_MESH_NON_ROOT",
+    "arm.fbx": "ok: exit 0, 0 errors, 1 warnings NODE_SKINNED_MESH_NON_ROOT"
+   }
+  },
+  {
+   "check": "2 world bounds in metres, Y-up",
+   "pass": false,
+   "observed": {
+    "obj": "ok: (0.3,0,0.25)..(0.7,0.34,0.4)",
+    "dae": "ok: (0.3,0,0.25)..(0.7,0.34,0.4)",
+    "fbx": "FAIL: (30,0,25)..(70,34,40)",
+    "3ds": "ok: (0.3,0,0.25)..(0.7,0.34,0.4)",
+    "ply": "ok: (0.3,0,0.25)..(0.7,0.34,0.4)"
+   }
+  },
+  {
+   "check": "3 triangles, area and outward winding (scale divided out)",
+   "pass": true,
+   "observed": {
+    "obj": "ok: 36 triangles, area 0.364, volume 0.0083, scale 1",
+    "dae": "ok: 36 triangles, area 0.364, volume 0.0083, scale 1",
+    "fbx": "ok: 36 triangles, area 0.364, volume 0.0083, scale 100",
+    "3ds": "ok: 36 triangles, area 0.364, volume 0.0083, scale 1",
+    "ply": "ok: 36 triangles, area 0.364, volume 0.0083, scale 1"
+   }
+  },
+  {
+   "check": "4a front-face texels: bottom left, bottom right, top right, top left",
+   "pass": true,
+   "observed": {
+    "obj": "ok: blue yellow green red",
+    "dae": "ok: blue yellow green red",
+    "fbx": "ok: blue yellow green red",
+    "3ds": "ok: blue yellow green red"
+   }
+  },
+  {
+   "check": "4b GLB is self-contained",
+   "pass": false,
+   "observed": {
+    "obj": "FAIL: textures/quad.png",
+    "dae": "FAIL: textures/quad.png",
+    "fbx": "FAIL: textures\\quad.png",
+    "3ds": "FAIL: textures/quad.png"
+   }
+  },
+  {
+   "check": "5 normals are unit length and agree with the faces",
+   "pass": true,
+   "observed": {
+    "obj": "ok: 108 corners",
+    "dae": "ok: 108 corners",
+    "fbx": "ok: 108 corners",
+    "3ds": "ok: 108 corners",
+    "ply": "ok: 108 corners"
+   }
+  },
+  {
+   "check": "6 sRGB 0.8 0.4 0.2 arrives as linear 0.604 0.133 0.033",
+   "pass": false,
+   "observed": {
+    "obj": "FAIL: 0.8 0.4 0.2",
+    "dae": "FAIL: 0.8 0.4 0.2",
+    "fbx": "FAIL: 0.8 0.4 0.2",
+    "3ds": "FAIL: 0.8 0.4 0.2",
+    "ply": "FAIL: 0.8 0.4 0.2"
+   }
+  },
+  {
+   "check": "7 part names kept, Lid under Base",
+   "pass": true,
+   "observed": {
+    "obj": "ok: Base Lid Wing; Lid under Base: false; 4 nodes",
+    "dae": "ok: Base Lid Wing; Lid under Base: true; 4 nodes",
+    "fbx": "ok: Base Lid Wing; Lid under Base: true; 4 nodes",
+    "3ds": "ok: Base Lid Wing; Lid under Base: false; 4 nodes"
+   }
+  },
+  {
+   "check": "8 animation timing and pose",
+   "pass": true,
+   "observed": {
+    "dae": "ok: duration 2 s, 30 degrees at 0.25 s: true, 75 degrees at 1.25 s: true",
+    "fbx": "ok: duration 2 s, 30 degrees at 0.25 s: true, 75 degrees at 1.25 s: true"
+   }
+  },
+  {
+   "check": "9 skinning",
+   "pass": false,
+   "observed": {
+    "dae": "ok: root, elbow, tip in place: true true true",
+    "fbx": "ok: root, elbow, tip in place: true true true",
+    "five influences": "FAIL: 4 vertices with weights that do not add up to 1 in the file; sums after GLTFLoader 1"
+   }
+  },
+  {
+   "check": "10 bad input gives a failure exit code and no GLB",
+   "pass": false,
+   "observed": {
+    "missing.fbx": "ok: exit 10, no GLB",
+    "empty.dae": "ok: exit 10, no GLB",
+    "garbage.fbx": "ok: exit 10, no GLB",
+    "truncated.dae": "ok: exit 10, no GLB",
+    "truncated.fbx": "ok: exit 10, no GLB",
+    "truncated.obj": "FAIL: exit 0, GLB written",
+    "no-such-folder/bad.glb": "ok: exit 11, no GLB"
+   }
+  },
+  {
+   "check": "11 a node at (1,1,1) in an animated file stays there",
+   "pass": false,
+   "observed": {
+    "dae": "FAIL: at (0,0,0)"
+   }
+  },
+  {
+   "check": "12 -gs brings an FBX to metres",
+   "pass": true,
+   "observed": {
+    "centimetre file": "ok: (0.3,0,0.25)..(0.7,0.34,0.4)",
+    "metre file": "ok: (0.3,0,0.25)..(0.7,0.34,0.4)"
+   }
+  }
+ ],
+ "recorded": {
+  "-fglb": "Error: THREE.GLTFLoader: Legacy binary file detected.",
+  "-fglb2": "glTF 2.0",
+  "metre FBX without -gs": "(0.3,0,0.25)..(0.7,0.34,0.4)",
+  "arm at 1 s after -gs": "true true true",
+  "missing MTL": "exit 0, colours 0.6/0.6/0.6 0.6/0.6/0.6 0.6/0.6/0.6, images none, not loaded none",
+  "missing texture": "exit 0, colours 1/1/1 0.8/0.4/0.2 0.8/0.4/0.2, images textures/absent.png, not loaded textures/absent.png",
+  "five influences with -lbw": "0 validator errors",
+  "colours after setRGB(..., SRGBColorSpace) in three.js": "1/1/1 0.604/0.133/0.033 0.604/0.133/0.033",
+  "truncated OBJ": "exit 0, 12 of 36 triangles",
+  "extensions": "KHR_materials_specular KHR_materials_volume KHR_materials_ior FB_ngon_encoding"
+ },
+ "flipped-V input": {
+  "bounds": true,
+  "surface": true,
+  "normals": true,
+  "texels": false,
+  "seen": "red green yellow blue"
+ }
+}
