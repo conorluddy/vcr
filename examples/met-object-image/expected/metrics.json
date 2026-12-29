@@ -1,0 +1,73 @@
+{
+  "checks": {
+    "record identity: id, title, artist, accession number": true,
+    "isPublicDomain is true": true,
+    "both image URLs are https on images.metmuseum.org": true,
+    "both download and decode as JPEG": true,
+    "original edges >= 2000 px, small is smaller": true,
+    "small and original aspect within 1%": true,
+    "original aspect within 3% of record measurements": true
+  },
+  "negativeControls": {
+    "restricted record is rejected on licence and image checks": true,
+    "width/height swapped original is rejected on both aspect checks": true
+  },
+  "dimensions": {
+    "original": "4000x3184",
+    "small": "599x477"
+  },
+  "behaviour": {
+    "restricted": {
+      "status": 200,
+      "isPublicDomain": false,
+      "primaryImage": "",
+      "primaryImageSmall": "",
+      "listedByHasImagesTrue": true
+    },
+    "wrongId": {
+      "status": 404,
+      "message": "ObjectID not found"
+    },
+    "nonNumericId": {
+      "status": 400,
+      "message": "could not parse objectID"
+    },
+    "searchListedId": {
+      "listed": true,
+      "status": 404,
+      "message": "Not a valid object"
+    },
+    "silentlyIgnored": {
+      "isPublicDomain=true": true,
+      "isPublicDomain=false": true,
+      "hasImage=true (misspelled)": true,
+      "hasImages=banana": true,
+      "isHighlight=TRUE": true,
+      "departmentId=999": true
+    },
+    "correctSpellingNarrows": {
+      "hasImages=true": true,
+      "isHighlight=true": true
+    },
+    "medium": {
+      "lowercaseTotal": 0,
+      "capitalisedHasResults": true
+    },
+    "offset10000ObjectIds": null,
+    "retiredV1SearchStatus": 410,
+    "imageWithoutFollowingRedirect": {
+      "status": 302,
+      "bytes": 0
+    },
+    "badImagePathStatus": 404,
+    "measurementElements": [
+      "Glazing",
+      "Overall"
+    ],
+    "rateLimitHeaders": [],
+    "darkSurround": {
+      "trimRemovesOver3PercentOfWidth": true,
+      "trimmedAspectWithin1PercentOfMeasurements": true
+    }
+  }
+}

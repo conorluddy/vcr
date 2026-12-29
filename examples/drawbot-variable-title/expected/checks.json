@@ -1,0 +1,12 @@
+{
+  "drawBotVersion": "3.132",
+  "checks": {
+    "1_ninePagesAt960x320": true,
+    "2_outlinesMatchHarfBuzzWithin1Unit": true,
+    "3_advancesMatchHarfBuzzWithin1Unit": true,
+    "4_ninePngsAt960x320AndInkWithin2px": true,
+    "5_framesDifferAndWidthAndAreaChange": true,
+    "6_twoProcessesSameFactsAndPixels": true
+  },
+  "glyphComparisons": 63
+}

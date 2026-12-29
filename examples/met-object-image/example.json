@@ -1,0 +1,9 @@
+{
+  "id": "met-object-image",
+  "title": "Met object record, licence flag and image",
+  "summary": "Anonymous GETs for one pinned Met object: the record says isPublicDomain true, both image URLs decode as JPEG with the work's proportions, and restricted, wrong-id and search-filter behaviour is recorded.",
+  "status": "validated",
+  "tools": ["met-open-access-api"],
+  "run": "./run.sh",
+  "validated_on": { "date": "2026-12-29", "hostname": "MAC-218F58.station" }
+}

@@ -10,16 +10,28 @@
     "image-processing"
   ],
   "notes": [
-    "2026-12-19: collectionapi.metmuseum.org and metmuseum.github.io were not reachable from this session, so the API shape, the 80 requests per second limit and the image policy page are from the lead and unverified. Keep the record JSON with each downloaded image."
+    "2026-12-19: collectionapi.metmuseum.org and metmuseum.github.io were not reachable from this session, so the API shape, the 80 requests per second limit and the image policy page are from the lead and unverified. Keep the record JSON with each downloaded image.",
+    "2026-12-29: From MAC-218F58.station the API and docs were reachable. Confirmed: keyless JSON, isPublicDomain per record, restricted records return 200 with empty image strings, docs ask for at most 80 requests per second (no rate-limit header seen, not tested). /v1/search is retired (410); use /v1.1/search, which ignores unknown filters, isPublicDomain included.",
+    "2026-12-29: images.metmuseum.org redirects (302) to images2.metmuseum.org. The image policy page on www.metmuseum.org answered a scripted GET with 429 and a Vercel Security Checkpoint, so it is still unread; the CC0-where-public-domain statement rests on the API docs and the openaccess README."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "MAC-218F58.station",
+        "version": "n/a",
+        "command": "examples/met-object-image/run.sh",
+        "result": "Object 436535: isPublicDomain true, JPEGs 4000x3184 and 599x477 decode, aspect within 3% of measurements; 7/7 checks and 2/2 negative controls, 24 requests. Restricted 488978: 200 with empty image strings.",
+        "example": "examples/met-object-image",
+        "scope": "One public-domain object's record and image, live, macOS arm64; not legal status, other objects' images, search relevance, additionalImages, CSV, rate limit or Linux."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-06-discovery.md",
   "summary": "Keyless JSON API for The Metropolitan Museum of Art's collection, plus a CC0 CSV dump on GitHub; each object record carries isPublicDomain and image links. It gives museum-grade public-domain artwork with a per-record licence flag, unlike Openverse's mixed sources.",
   "use_when": [
@@ -49,5 +61,9 @@
       "https://github.com/metmuseum/openaccess",
       "https://raw.githubusercontent.com/metmuseum/openaccess/master/README.md"
     ]
-  }
+  },
+  "examples": [
+    "met-object-image"
+  ],
+  "skill": "skills/met-open-access-api/SKILL.md"
 }

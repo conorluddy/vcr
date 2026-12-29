@@ -1,0 +1,82 @@
+{
+  "checks": {
+    "cc0SearchReturnsOnlyCc0": true,
+    "cc0HasImageReturnsOnlyCc0WithWebUrl": true,
+    "recordIsCc0WithThreeRenditions": true,
+    "webDimensionsEqualRecord": true,
+    "webByteCountEqualsRecordFilesize": false
+  },
+  "web": {
+    "format": "jpeg",
+    "width": 748,
+    "height": 893,
+    "statedFilesize": 402404,
+    "downloadedBytes": 405819
+  },
+  "observed": {
+    "wrongId": {
+      "status": 404,
+      "body": "{\"detail\":\"Artwork not found\"}"
+    },
+    "copyrightedWork": {
+      "id": 124245,
+      "licence": "Copyrighted",
+      "images": {},
+      "hasCopyrightText": true
+    },
+    "cc0WorkWithoutImage": {
+      "id": 145413,
+      "licence": "CC0",
+      "images": {},
+      "hasCopyrightText": false
+    },
+    "cc0=0": {
+      "everyItemCopyrighted": true,
+      "sameTotalAsCopyrighted": true
+    },
+    "cc0=false": {
+      "everyItemCopyrighted": true,
+      "sameTotalAsCopyrighted": true
+    },
+    "copyrighted=0": {
+      "everyItemCopyrighted": true,
+      "sameTotalAsCopyrighted": true
+    },
+    "ccO": {
+      "sameTotalAsUnfiltered": true,
+      "listedInInfoParameters": false
+    },
+    "CC0": {
+      "sameTotalAsUnfiltered": true,
+      "listedInInfoParameters": false
+    },
+    "license=cc0": {
+      "sameTotalAsUnfiltered": true,
+      "listedInInfoParameters": false
+    },
+    "share_license_status=CC0": {
+      "sameTotalAsUnfiltered": true,
+      "listedInInfoParameters": false
+    },
+    "has_image=true": {
+      "sameTotalAsUnfiltered": true,
+      "listedInInfoParameters": true
+    },
+    "cc0 alone includes works without images": true,
+    "type=painting": {
+      "total": 0
+    },
+    "type=Painting": {
+      "hasResults": true
+    },
+    "unknownFieldsName": {
+      "status": 500
+    },
+    "limit=0": {
+      "returned": 1000
+    },
+    "limit=5000": {
+      "returned": 1000
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "internetarchive-item-rights",
+  "title": "ia finds an archive.org item, reads its rights and downloads one file",
+  "summary": "Anonymous ia 5.13.0 search, metadata and single-file download of a 138 KB NASA photo, hashes matched to metadata; restricted file refused with 403; missing items and files, unmatched globs and altered local copies exit 0.",
+  "status": "validated",
+  "tools": ["internetarchive"],
+  "run": "./run.sh",
+  "validated_on": {
+    "date": "2026-12-29",
+    "hostname": "MAC-218F58.station"
+  }
+}

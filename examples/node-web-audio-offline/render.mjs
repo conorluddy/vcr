@@ -1,12 +1,12 @@
 // Renders one second of a 440 Hz tone with a gain envelope, offline, in Node. Writes float samples and a 16-bit WAV.
 import { writeFileSync } from "node:fs";
 import { OfflineAudioContext } from "node-web-audio-api";
-const [, , name] = process.argv;
+const [, , name, frequency = "440"] = process.argv;
 const rate = 48000;
 const context = new OfflineAudioContext(1, rate, rate);
 const oscillator = context.createOscillator();
 const gain = context.createGain();
-oscillator.frequency.value = 440;
+oscillator.frequency.value = Number(frequency);
 gain.gain.setValueAtTime(0, 0);
 gain.gain.linearRampToValueAtTime(0.5, 0.05);
 gain.gain.setValueAtTime(0.5, 0.8);

@@ -1,0 +1,9 @@
+certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.22
+internetarchive==5.13.0
+jsonpatch==1.49
+jsonpointer==3.13
+requests==2.34.2
+tqdm==4.70.2
+urllib3==2.8.1

@@ -1,0 +1,65 @@
+{
+  "warningsShownByDefault": false,
+  "control100And400And900AllDiffer": true,
+  "wght5000": {
+    "sameAsMaximum900": true,
+    "fontVariationsReturns": 5000
+  },
+  "wghtMinus50": {
+    "sameAsMinimum100": true,
+    "fontVariationsReturns": -50
+  },
+  "misspeltAxisWgth": {
+    "sameAsDefault": true,
+    "echoedByFontVariations": true
+  },
+  "missingFontPathSameInkAsLucidaGrande": true,
+  "missingFontNameSameInkAsLucidaGrande": true,
+  "staticFontIgnoresWght": true,
+  "whenWarningsEnabled": [
+    "*** DrawBot warning: not font could be found for 'nope/missing.ttf' ***",
+    "*** DrawBot warning: font: 'nope/missing.ttf' can't be found, using the fallback font 'LucidaGrande' ***",
+    "*** DrawBot warning: variation axis 'wgth' not available for 'VCRFixtureTitle-Regular' ***"
+  ],
+  "globalFontVariationsIgnoredByBezierPathText": true,
+  "fontStateCarriesToNextPage": false,
+  "pngWithoutMultipage": {
+    "files": [
+      "a.png"
+    ],
+    "inkIsLastPage": true
+  },
+  "page100.7x50.4": {
+    "widthReported": 100.7,
+    "pngSize": [
+      100,
+      50
+    ]
+  },
+  "misspeltSaveOptionImageresolution144PngSize": [
+    64,
+    64
+  ],
+  "gifFrameDurationsMs": {
+    "1/30s": [
+      30,
+      30,
+      30
+    ],
+    "0.029s": [
+      20,
+      20,
+      20
+    ],
+    "0.005s": [
+      0,
+      0,
+      0
+    ]
+  },
+  "mp4RateAndFrames": {
+    "1/30s x6": "30/1,6",
+    "0.1,0.5,1.0s": "10/1,3"
+  },
+  "mp4OddWidth": "raised DrawBotError"
+}

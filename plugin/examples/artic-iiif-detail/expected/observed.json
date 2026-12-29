@@ -1,0 +1,46 @@
+{
+  "cropPx": {
+    "status": 403,
+    "reason": "allowlist policy"
+  },
+  "cropPct": {
+    "status": 403,
+    "reason": "allowlist policy"
+  },
+  "publicWidth844": {
+    "status": 403,
+    "reason": "allowlist policy"
+  },
+  "publicWidth2000": {
+    "status": 403,
+    "reason": "allowlist policy"
+  },
+  "restrictedFlag": false,
+  "restrictedWidth843": {
+    "status": 200,
+    "size": "843x1019"
+  },
+  "restrictedWidth1686": {
+    "status": 307,
+    "location": "/b272df73-a965-ac37-4172-be4e99483637/full/843,/0/default.jpg"
+  },
+  "smallOriginalWidth": 557,
+  "smallWidth400": {
+    "status": 200,
+    "size": "400x552"
+  },
+  "smallWidth843": {
+    "status": 403,
+    "reason": "scales in excess of 100%"
+  },
+  "smallWidth1686": {
+    "status": 307,
+    "location": "/1753b638-d4fb-8e45-3db9-92dde7f053da/full/843,/0/default.jpg"
+  },
+  "missingImage": {
+    "status": 404,
+    "reason": "NoSuchFileException"
+  },
+  "missingArtwork": 404,
+  "malformedArtworkId": 400
+}

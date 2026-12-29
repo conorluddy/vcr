@@ -1,0 +1,15 @@
+{
+  "version": "2.3.0",
+  "samples": 48000,
+  "frequency_within_2_hz": true,
+  "sustain_rms_matches_half_scale_sine": true,
+  "envelope_order": true,
+  "every_sample_within_one_16_bit_step_of_formula": true,
+  "separate_processes_identical": true,
+  "wav": {
+    "codec": "pcm_s16le",
+    "sample_rate": "48000",
+    "channels": 1,
+    "duration": 1
+  }
+}

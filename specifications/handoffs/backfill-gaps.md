@@ -1,15 +1,12 @@
 # Handoff: gaps left after the backfill and evidence waves
 
-The 2026-11-23/24 backfill (PRs #235–#250) and the fourteen evidence waves of 2026-12-28/29 (PRs #393–#409) took the catalogue to 369 of 386 tools with a toolkit guide. This file lists what is left open: tools with no guide, guides without a passing run, partial evidence worth a second fixture, facts nobody verified, and process gaps. Delete a line when its item is resolved. When the file is empty, delete it and its pointer in `AGENTS.md`.
+The 2026-11-23/24 backfill (PRs #235–#250) and the fourteen evidence waves of 2026-12-28/29 (PRs #393–#409) took the catalogue to 369 of 386 tools with a toolkit guide; a local Mac run on 2026-12-29 added six, for 375. This file lists what is left open: tools with no guide, guides without a passing run, partial evidence worth a second fixture, facts nobody verified, and process gaps. Delete a line when its item is resolved. When the file is empty, delete it and its pointer in `AGENTS.md`.
 
 Resume with the `backfill` skill for tool work, and with `evidence` or `guide` for one-off follow-ups. Always read the live catalogue first (`pnpm vcr tools status --json`). The counts here were true on 2026-12-29 only; lines about single tools in sections 2 to 6 date from 2026-11-24 unless they say otherwise.
 
-## 1. Tools without a guide (17)
+## 1. Tools without a guide (11)
 
-- **Site refused by the cloud container (11):** `artic-api`, `cma-open-access-api`, `met-open-access-api`, `internetarchive` (their own sites), `trustmark` (cai-watermark.adobe.net), `audioseal`, `rclip`, `pocket-tts` (huggingface.co), `beat-this` (cloud.cp.jku.at), `sam2` (dl.fbaipublicfiles.com), `ctc-forced-aligner` (huggingface.co; its default weights are also non-commercial). Run them on a machine that can reach the site, or allow the host.
-- **Needs other hardware or system software (4):** `axe-simulator` and `drawbot` (a Mac), `maestro` (a phone or simulator), `node-web-audio-api` (libpipewire on Linux; `examples/node-web-audio-offline` is ready to run on a Mac).
-- **`overturemaps`:** releases stay public for 60 days at most, so a fixture cannot be repeated, and the data is ODbL. Needs a decision.
-- **`zpup`:** deferred on 2026-11-27 until it has a few months of stable releases; overlaps `heerich`.
+The list, the reason for each and a plan for closing them on a local Mac are in [`local-tool-gaps.md`](local-tool-gaps.md).
 
 ## 2. Unproven guides, still `listed-in-prd` (19)
 

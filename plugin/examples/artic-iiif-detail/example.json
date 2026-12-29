@@ -1,0 +1,8 @@
+{
+  "id": "artic-iiif-detail",
+  "title": "Art Institute of Chicago: public-domain work and detail by IIIF address",
+  "summary": "Partial: one public-domain work downloads at documented widths; crop by IIIF address is refused by the server's allowlist, so the detail is cropped locally.",
+  "status": "not-validated",
+  "tools": ["artic-api"],
+  "run": "./run.sh"
+}

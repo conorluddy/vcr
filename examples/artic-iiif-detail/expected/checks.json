@@ -1,0 +1,11 @@
+{
+  "record 27992 is public domain with an image_id": true,
+  "record license_text names CC0 and CC BY": true,
+  "info.json size equals the record's 9310x6237": true,
+  "full/843 decodes to 843x565": true,
+  "negative control: the full/400 file fails the 843x565 check": true,
+  "claim: pixel region by IIIF address returns a 600 px wide JPEG": false,
+  "claim: percent region by IIIF address returns a 200 px wide JPEG": false,
+  "local crop of full/1686 is 217x145 and matches full/843": true,
+  "negative control: an area shifted 200 px does not match": true
+}

@@ -1,0 +1,118 @@
+{
+  "checks": {
+    "download_is_jpeg": true,
+    "download_matches_size_md5_sha1": true,
+    "download_writes_only_the_named_file": true,
+    "ia_equals_curl": true,
+    "lending_item_has_no_licence_or_rights": true,
+    "negative_control_rejects_one_changed_byte": true,
+    "no_file_name_selects_every_file": true,
+    "nothing_written_to_home": true,
+    "photo_file_pinned": true,
+    "photo_rights_fields": true,
+    "restricted_download_fails_and_leaves_no_file": true,
+    "rights_item_has_rights_but_no_licenseurl": true,
+    "search_includes_pinned_item": true,
+    "uploader_field_is_an_email": true,
+    "user_agent_anonymous": true,
+    "user_agent_has_no_user_host_or_email": true,
+    "version_is_5_13_0": true
+  },
+  "observed": {
+    "altered_local_file_checksum": {
+      "exit": 0,
+      "still_altered": true
+    },
+    "altered_local_file_plain": {
+      "exit": 0,
+      "still_altered": true
+    },
+    "download": {
+      "exit": 0,
+      "files": [
+        "Ap11KSC69P632/Ap11-KSC-69P-632.jpg"
+      ]
+    },
+    "download_nonexistent_file": {
+      "exit": 0,
+      "files": [],
+      "silent": false
+    },
+    "download_nonexistent_item": {
+      "exit": 0,
+      "files": [],
+      "silent": false
+    },
+    "download_one_good_one_missing": {
+      "exit": 0,
+      "files": [
+        "Ap11KSC69P632/Ap11-KSC-69P-632.jpg"
+      ],
+      "silent": false
+    },
+    "download_quiet_missing_file": {
+      "exit": 0,
+      "files": [],
+      "silent": true
+    },
+    "download_unmatched_format": {
+      "exit": 0,
+      "files": [],
+      "silent": false
+    },
+    "download_unmatched_glob": {
+      "exit": 0,
+      "files": [],
+      "silent": false
+    },
+    "lending": {
+      "access-restricted-item": "true",
+      "licenseurl": null,
+      "private_file_flag": "true",
+      "private_file_has_md5": true,
+      "rights": null
+    },
+    "list_nonexistent": {
+      "exit": 1,
+      "stdout": ""
+    },
+    "metadata_exists_nonexistent_exit": 1,
+    "metadata_nonexistent": {
+      "exit": 0,
+      "stdout": "{}"
+    },
+    "missing_config_file_falls_back_to_home": true,
+    "photo": {
+      "creator": "NASA",
+      "date": "1969-07-16",
+      "identifier": "Ap11KSC69P632",
+      "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "mediatype": "image",
+      "rights": null
+    },
+    "photo_file": {
+      "format": "JPEG",
+      "md5": "2051fd34c5c985de643dd662bfbdbb7a",
+      "name": "Ap11-KSC-69P-632.jpg",
+      "sha1": "b560654f6ba4cfe6defed750731b32c48770fb33",
+      "size": "138413",
+      "source": "original"
+    },
+    "restricted_download": {
+      "exit": 1,
+      "files": [],
+      "status": "403"
+    },
+    "rights_only": {
+      "creator": "NASA",
+      "identifier": "S69-39815",
+      "licenseurl": null,
+      "rights": "Public Domain"
+    },
+    "search_no_match": {
+      "exit": 0,
+      "stdout": ""
+    },
+    "version": "5.13.0"
+  }
+}
