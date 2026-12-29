@@ -1,0 +1,8 @@
+{
+  "id": "plinkfx-sound-effects",
+  "title": "The whole plinkfx catalogue rendered and measured",
+  "summary": "All 274 named plinkfx sounds, four takes each, export to 48 kHz mono WAV with the same bytes from two processes; FFmpeg and numpy measure peaks, edges, DC, loudness and onsets, and three effects are placed on picture cues.",
+  "status": "not-validated",
+  "tools": ["plinkfx"],
+  "run": "./run.sh"
+}
