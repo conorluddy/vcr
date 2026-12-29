@@ -1,0 +1,10 @@
+{
+  "id": "ctc-forced-aligner-word-starts",
+  "title": "ctc-forced-aligner word starts on narration with known word positions",
+  "summary": "Synthetic word clips joined at known offsets; default CLI starts pass with short gaps and fail after pauses. Non-commercial CC-BY-NC-4.0 model, private testing only. macOS.",
+  "status": "not-validated",
+  "tools": [
+    "ctc-forced-aligner"
+  ],
+  "run": "./run.sh"
+}

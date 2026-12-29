@@ -1,0 +1,104 @@
+{
+ "checks": {
+  "48k_stereo_within_40ms": true,
+  "joined": {
+   "shape_ok": true,
+   "shifted_+0.5s_rejected": true,
+   "shifted_-0.5s_rejected": true,
+   "starts_pass": true,
+   "starts_within_100ms": 11
+  },
+  "paused": {
+   "shape_ok": true,
+   "shifted_+0.5s_rejected": true,
+   "shifted_-0.5s_rejected": true,
+   "starts_pass": false,
+   "starts_within_100ms": 1
+  },
+  "posthoc_joined_star_segment_within_100ms": 12,
+  "posthoc_paused_star_segment_within_100ms": 12,
+  "rerun_within_1ms": true
+ },
+ "probes": {
+  "capitalised_no_romanize": {
+   "raises": null,
+   "segments": 12
+  },
+  "cyrillic_no_romanize": {
+   "raises": "AssertionError"
+  },
+  "digits": {
+   "digit_word_duration_ms": 0,
+   "raises": null,
+   "segments": 13
+  },
+  "empty": {
+   "raises": null
+  },
+  "extra_word": {
+   "raises": null,
+   "segments": 13
+  },
+  "language_en": {
+   "raises": null,
+   "same_starts_as_eng": true,
+   "segments": 12
+  },
+  "language_fra": {
+   "raises": null,
+   "same_starts_as_eng": true,
+   "segments": 12
+  },
+  "language_xxx": {
+   "raises": null,
+   "same_starts_as_eng": true,
+   "segments": 12
+  },
+  "library_default_star_segment": {
+   "raises": null,
+   "same_starts_as_cli_default": false,
+   "segments": 12
+  },
+  "long_lead": {
+   "first_start_stays_within_1s_of_shifted": true,
+   "other_starts_within_100ms_of_shifted": true
+  },
+  "missing_word": {
+   "raises": null,
+   "segments": 11
+  },
+  "no_romanize": {
+   "raises": null,
+   "segments": 12
+  },
+  "only_digits": {
+   "raises": null,
+   "segments": 3
+  },
+  "punctuation_only_word": {
+   "raises": null,
+   "segments": 13
+  },
+  "repeated_word": {
+   "raises": null,
+   "segments": 13
+  },
+  "right": {
+   "mean_score_above_wrong": true,
+   "raises": null,
+   "segments": 12
+  },
+  "same_stem_transcript": {
+   "exit_code": 0,
+   "transcript_overwritten": true
+  },
+  "silent_audio": {
+   "raises": null,
+   "segments": 12
+  },
+  "wholly_wrong": {
+   "raises": null,
+   "segments": 12
+  }
+ }
+}

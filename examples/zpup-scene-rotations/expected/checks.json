@@ -1,0 +1,184 @@
+{
+  "version": "1.4.0",
+  "views": {
+    "a": {
+      "faces": 3,
+      "paths": 3,
+      "worstPx": 0.0048,
+      "pass": true
+    },
+    "b": {
+      "faces": 3,
+      "paths": 3,
+      "worstPx": 0.0046,
+      "pass": true
+    }
+  },
+  "depth": [
+    {
+      "compared": 45014,
+      "overlapped": 1236,
+      "wrong": 0
+    },
+    {
+      "compared": 44759,
+      "overlapped": 1348,
+      "wrong": 0
+    },
+    {
+      "compared": 44982,
+      "overlapped": 1911,
+      "wrong": 0
+    },
+    {
+      "compared": 44992,
+      "overlapped": 1368,
+      "wrong": 0
+    },
+    {
+      "compared": 44627,
+      "overlapped": 2413,
+      "wrong": 0
+    },
+    {
+      "compared": 45004,
+      "overlapped": 946,
+      "wrong": 0
+    },
+    {
+      "compared": 44755,
+      "overlapped": 1566,
+      "wrong": 0
+    },
+    {
+      "compared": 44891,
+      "overlapped": 2740,
+      "wrong": 0
+    }
+  ],
+  "controls": {
+    "viewBAgainstViewASvgFails": true,
+    "xFirstRotationOrderFails": true,
+    "farthestBoxRayCastDisagrees": true
+  },
+  "probes": {
+    "emptyObject": {
+      "outcome": "threw",
+      "name": "ZpupValidationError",
+      "issues": 3
+    },
+    "jsonStringInsteadOfObject": {
+      "outcome": "threw",
+      "name": "ZpupValidationError",
+      "issues": 1
+    },
+    "noChildren": {
+      "outcome": "rendered",
+      "shapes": 0,
+      "sameAsUnrotatedBox": false,
+      "warnings": 1
+    },
+    "misspeltSceneKey": {
+      "outcome": "threw",
+      "name": "ZpupValidationError",
+      "issues": 1
+    },
+    "misspeltRotateAxis": {
+      "outcome": "threw",
+      "name": "ZpupValidationError",
+      "issues": 1
+    },
+    "misspeltNodeKey": {
+      "outcome": "threw",
+      "name": "ZpupValidationError",
+      "issues": 1
+    },
+    "rotateAsArray": {
+      "outcome": "threw",
+      "name": "ZpupValidationError",
+      "issues": 1
+    },
+    "radiansForThirtyDegrees": {
+      "outcome": "rendered",
+      "shapes": 2,
+      "sameAsUnrotatedBox": false,
+      "warnings": 1
+    },
+    "fullTurnsAccepted": {
+      "outcome": "rendered",
+      "shapes": 1,
+      "sameAsUnrotatedBox": true,
+      "warnings": 0
+    },
+    "infiniteAngle": {
+      "outcome": "threw",
+      "name": "ZpupValidationError",
+      "issues": 1
+    },
+    "zeroWidthBox": {
+      "outcome": "rendered",
+      "shapes": 1,
+      "sameAsUnrotatedBox": false,
+      "warnings": 0
+    },
+    "negativeWidthBox": {
+      "outcome": "threw",
+      "name": "ZpupValidationError",
+      "issues": 1
+    },
+    "zeroZoom": {
+      "outcome": "threw",
+      "name": "ZpupValidationError",
+      "issues": 1
+    },
+    "boxFarOffImage": {
+      "outcome": "rendered",
+      "shapes": 1,
+      "sameAsUnrotatedBox": false,
+      "warnings": 1
+    },
+    "negativeScaleMirrors": {
+      "outcome": "rendered",
+      "shapes": 1,
+      "sameAsUnrotatedBox": false,
+      "warnings": 0
+    },
+    "visibleAsString": {
+      "outcome": "threw",
+      "name": "ZpupValidationError",
+      "issues": 1
+    },
+    "intersectingBoxes": {
+      "outcome": "rendered",
+      "shapes": 6,
+      "sameAsUnrotatedBox": false,
+      "warnings": 1
+    },
+    "misspeltOption": {
+      "outcome": "threw",
+      "name": "ZpupValidationError",
+      "issues": 1
+    },
+    "defaultStroke": {
+      "faceWidthPx": 40,
+      "strokeAttribute": "1"
+    },
+    "fillsForOneDeclaredColour": [
+      "#6699d9",
+      "#4b87d2",
+      "#3377cc"
+    ],
+    "rasterSizeOf40pxBox": "42x42",
+    "rasterSizeOfZeroWidthBox": "2x42",
+    "sharedEdgeAlpha": {
+      "stroke0": 207,
+      "stroke1": 253
+    },
+    "intersectingBoxesByRayCast": {
+      "wrong": 143,
+      "overlapped": 939,
+      "warnings": 1
+    },
+    "checkSceneOnEmptyObjectDoesNotThrow": true
+  }
+}

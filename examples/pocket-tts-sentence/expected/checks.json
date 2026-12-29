@@ -1,0 +1,77 @@
+{
+ "runs": {
+  "run1": {
+   "G1_format": true,
+   "G2_duration": true,
+   "G3_level": true,
+   "G4_tail": true,
+   "G5_transcript": true
+  },
+  "run2": {
+   "G1_format": true,
+   "G2_duration": true,
+   "G3_level": true,
+   "G4_tail": true,
+   "G5_transcript": true
+  },
+  "offline": {
+   "G1_format": true,
+   "G2_duration": true,
+   "G3_level": true,
+   "G4_tail": true,
+   "G5_transcript": true
+  }
+ },
+ "G0_hashes": true,
+ "G6_other_sentence_passes": false,
+ "G7_fresh_download_with_dead_proxies": {
+  "fails": true,
+  "connection_error": true
+ },
+ "probes": {
+  "empty_text": {
+   "exit": 1,
+   "file_left": false
+  },
+  "punctuation_only_text": {
+   "exit": 0,
+   "file_left": true,
+   "max_length_warning": false
+  },
+  "japanese_text": {
+   "exit": 0,
+   "file_left": true,
+   "max_length_warning": false
+  },
+  "misspelt_voice": {
+   "exit": 1,
+   "file_left": false
+  },
+  "misspelt_language": {
+   "exit": 1,
+   "file_left": false
+  },
+  "temperature_minus_1": {
+   "exit": 1,
+   "file_left": true
+  },
+  "eos_threshold_minus_50": {
+   "exit": 0,
+   "file_left": true,
+   "under_2_s": true,
+   "max_length_warning": false
+  },
+  "eos_threshold_50": {
+   "exit": 0,
+   "file_left": true,
+   "under_2_s": false,
+   "max_length_warning": true
+  },
+  "eos_threshold_50_quiet": {
+   "exit": 0,
+   "file_left": true,
+   "under_2_s": false,
+   "max_length_warning": false
+  }
+ }
+}

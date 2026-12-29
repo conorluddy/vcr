@@ -1,6 +1,6 @@
-# Handoff: the last 11 tools, for an agent on a local Mac
+# Handoff: the last 2 tools, for an agent on a local Mac
 
-Written 2026-12-29, after fourteen evidence waves in a Linux cloud container (PRs #393 to #409). 369 of 386 catalogued tools had a guide. The other 17 were left because that container could not reach a site, was not a Mac, or lacked a decision. Group 1 (six tools) was closed on a Mac on 2026-12-29: four validated, two partial. 11 remain, in groups 2 and 3 below.
+Written 2026-12-29, after fourteen evidence waves in a Linux cloud container (PRs #393 to #409). 369 of 386 catalogued tools had a guide. The other 17 were left because that container could not reach a site, was not a Mac, or lacked a decision. On 2026-12-29 a Mac closed 15 of them: group 1 (four validated, two partial), group 2 (three validated, four partial) and two of group 3 (both validated). Two remain, both simulator tools, in group 3 below.
 
 **Goal:** give each tool below an honest result (validated, partial, failed or blocked) from a run on this machine, with a guide where the result is a pass or a partial. A failure is a good answer. Delete a tool's row when its result is merged; delete this file and its pointers in `AGENTS.md` and `backfill-gaps.md` when the tables are empty.
 
@@ -11,7 +11,7 @@ Paste this to start or resume:
 > Read `specifications/handoffs/local-tool-gaps.md` and do the next group that is not finished. Ask me the questions for that group first, all at once. Use the `evidence` skill for each tool, then the `guide` skill if it passes or partly passes. Stop after opening one pull request for the group.
 
 1. Pull `main`, run `pnpm install --frozen-lockfile`, then `pnpm vcr doctor` and `pnpm vcr tools status`.
-2. Confirm what is still open. This should print the 11 ids below, minus any already done:
+2. Confirm what is still open. This should print the 2 ids below, minus any already done:
    ```sh
    jq -r 'select(.skill | not) | .id' catalog/tools/*.json
    ```
@@ -19,32 +19,20 @@ Paste this to start or resume:
 
 Everything in the tables comes from the catalogue cards, most of them written from documentation only. Check it against the installed version and correct the card with a dated note.
 
-## Ask the person first
+## Decisions taken on 2026-12-29
 
-| Tool | Question |
+The person asked for groups 2 and 3 to run unattended, so these defaults were taken without further questions. Each can be revisited.
+
+| Tool | Decision |
 | --- | --- |
-| `axe-simulator` | May I add a third-party Homebrew tap (`cameroncooke/axe`)? Current releases are GPL-3.0. |
-| `maestro` | May I install it, with Java 17 or later if missing? The documented installer pipes a remote script to `bash`; read it first, or use a pinned release archive. |
-| `pocket-tts` | Is a Hugging Face login wanted? Only the voice-sample route needs one, plus accepting terms. Skip that route by default. |
-| `ctc-forced-aligner` | May I download the default model (1.26 GB, CC-BY-NC-4.0) for private testing? If not, it stays deferred. |
-| `overturemaps` | Is a fixture acceptable whose download cannot be repeated after 60 days, using ODbL data? |
-| `zpup` | Is it time to look again? It was deferred on 2026-11-27 as 11 days old. |
+| `axe-simulator` | No Homebrew tap: the pinned release archive (AXe 2.3.0, GPL-3.0-only) runs unpacked in ignored `output/`. An agent built a fixture and reported a pass, then the tool was deferred before integration. That work was left uncommitted on the Mac under the ignored `output/deferred-axe-simulator/`; if it is gone, start again. |
+| `maestro` | No system-wide install or Java. Not started: the person's own simulators were in use. |
+| `pocket-tts` | No Hugging Face login. The voice-sample route is out of scope. |
+| `ctc-forced-aligner` | The default model (1.26 GB, CC-BY-NC-4.0) is downloaded for private testing only. |
+| `overturemaps` | The fixture pins a release that goes offline after about 60 days and asserts only facts that do not depend on the release. |
+| `zpup` | Looked at again; it now has a release more than a week old. |
 
-Also ask before any other system-wide install (`brew`, global `pip` or `npm`), sign-in or model over 1 GB. Project-local pinned installs inside an example's ignored `output/` do not need a question.
-
-## Group 2: models that need a download
-
-| Tool | Suggested claim | Watch for |
-| --- | --- | --- |
-| `beat-this` | Beats and downbeats on a synthetic click track at a known tempo and metre, within 70 ms | Pin `--model final0`. `--gpu=-1` forces the CPU |
-| `trustmark` | A payload survives JPEG and resize, and an unmarked image is not reported as marked | Usable payload is 40 to 75 bits, not 100. Pin model files by hash |
-| `audioseal` | A mark is detected in speech after AAC, and not in clean speech | The default model suits speech at 16 and 24 kHz. Music is not covered |
-| `rclip` | Text queries rank the right image first in a small generated folder | A score is not proof of a match. It keeps an index of searched folders, so point it at a copy |
-| `sam2` | One click follows an object with a known generated mask across a clip (IoU per frame) | Install from the official repository; the PyPI package `sam2` is from a third party. Set `SAM2_BUILD_CUDA=0` |
-| `pocket-tts` | A supplied voice reads one sentence; duration and a transcript check | Weights and each voice have separate terms, some non-commercial. Never clone a voice without explicit consent |
-| `ctc-forced-aligner` | Word starts against known times, compared with `echogarden` and `whisperx` | Only if the person approved the non-commercial model |
-
-Download each model once, record its URL, size, hash and licence, then prove that a second run works with the network off.
+Still ask before any system-wide install (`brew`, global `pip` or `npm`), sign-in or model over 1 GB. Project-local pinned installs inside an example's ignored `output/` do not need a question.
 
 ## Group 3: phones, simulators and decisions
 
@@ -52,8 +40,6 @@ Download each model once, record its URL, size, hash and licence, then prove tha
 | --- | --- | --- |
 | `axe-simulator` | A scripted tap and swipe on a stock simulator app, recorded to a clip | Recordings follow the simulator's clock, so never claim identical frames. `axe agent` needs a third-party key: out of scope |
 | `maestro` | The same short flow replayed three times, ending on the same screen each time | It drives the app; another tool records |
-| `overturemaps` | One small box of buildings to GeoJSON, inside the box and valid | Always pass `--bbox` or `--within`: without them it downloads the whole dataset. Credit the sources per theme |
-| `zpup` | A JSON scene to SVG at two rotations, corners against a hand projection | Overlaps `heerich`; say when to choose which |
 
 Use a throwaway simulator, stock apps and invented content. Do not use the person's phone, accounts or data.
 
@@ -76,7 +62,7 @@ Use a throwaway simulator, stock apps and invented content. Do not use the perso
 3. Re-run every new fixture from a deleted `output/`, then `pnpm typecheck && pnpm validate && pnpm test`. Tests time out on an overloaded machine, so run them after the fixtures.
 4. Remove the finished rows here and update the counts in `backfill-gaps.md` and `AGENTS.md`, then open one pull request. The person decides on merging.
 
-**Plugin size:** 15,317 KB of a 16,384 KB cap on 2026-12-29. Recent tools added 50 to 60 KB each, so the remaining 11 would nearly fill it. Aim for under 40 KB of committed files per tool. If the cap gets close, ask; do not raise it.
+**Plugin size:** 15,317 KB of a 16,384 KB cap on 2026-12-29. Recent tools added 50 to 60 KB each, so watch the cap. Aim for under 40 KB of committed files per tool. If the cap gets close, ask; do not raise it.
 
 ## Not part of this handoff
 

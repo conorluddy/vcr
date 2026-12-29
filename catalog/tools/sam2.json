@@ -13,16 +13,30 @@
   "notes": [
     "2026-12-26: install from the official repository. The PyPI package named sam2 is published by a third party.",
     "2026-12-26: the README examples use CUDA. Setting SAM2_BUILD_CUDA=0 skips the CUDA extension, but Apple silicon speed and results are unverified.",
-    "2026-12-26: no tagged release was found; the last announced checkpoints, SAM 2.1, date from 2024-09-30. The first prompt, a click or box, must come from a person or another model. Keep the masks as source files, since results can vary by device."
+    "2026-12-26: no tagged release was found; the last announced checkpoints, SAM 2.1, date from 2024-09-30. The first prompt, a click or box, must come from a person or another model. Keep the masks as source files, since results can vary by device.",
+    "2026-12-29: Fixture sam2-click-track-mask partial (commit 2b90b9f5, sam2.1_hiera_tiny, CPU): one click held a moving shape at mean IoU 0.994, and 0.991 beside a look-alike; a bar that split the shape lost it for the rest of the clip (mean 0.507) without an error. A second click recovered it.",
+    "2026-12-29: Correction to the install note: the README download script fetches every checkpoint; the fixture downloads only sam2.1_hiera_tiny.pt and installs non-editable from a pinned source tarball with --no-build-isolation. CUDA-only hole filling is skipped with a warning. LICENSE_cctorch (BSD-3-Clause) covers that unbuilt component.",
+    "2026-12-29: Apple silicon: CPU validated within the fixture; one ungated MPS run gave the same mask pixels on two clips.",
+    "2026-12-29: Toolkit guide written at skills/sam2/SKILL.md from the partial fixture."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "MAC-218F58.station",
+        "version": "SAM-2 1.0 at commit 2b90b9f5ceec907a1c18123530e92e794ad901a4; sam2.1_hiera_tiny; torch 2.15.0",
+        "command": "examples/sam2-click-track-mask/run.sh",
+        "result": "Partial. One click, 24 generated 384x288 frames, CPU: IoU mean/min 0.9938/0.9909 clean, 0.9913/0.9763 with a look-alike; occlusion by a bar FAILED, 0.5074/0.0 (lost from frame 14). Reruns identical, ran behind dead proxies.",
+        "example": "examples/sam2-click-track-mask",
+        "scope": "One-click video mask on generated shapes, CPU, macOS arm64, tiny model: clean and look-alike pass; splitting occluder fails. No footage, soft edges, boxes, multi-object, MPS or CUDA."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-26",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-23-discovery.md",
   "summary": "Meta's Segment Anything Model 2, a Python library with checkpoints. Given a click or box on one frame, its video predictor follows that object and returns a mask for every frame; it also segments stills. That makes a per-frame matte from supplied footage.",
   "use_when": [
@@ -41,8 +55,8 @@
   ],
   "license": "Apache-2.0 (code and model checkpoints)",
   "install": {
-    "macos": "git clone the repository, then SAM2_BUILD_CUDA=0 pip install -e . and run the checkpoint download script",
-    "check_command": "python -c \"import sam2\""
+    "macos": "examples/sam2-click-track-mask/run.sh builds output/venv, installs the official repository at commit 2b90b9f5 with SAM2_BUILD_CUDA=0 and downloads sam2.1_hiera_tiny.pt",
+    "check_command": "examples/sam2-click-track-mask/output/venv/bin/python -c \"import sam2\""
   },
   "assessment": {
     "date": "2026-12-26",
@@ -58,5 +72,9 @@
       "https://raw.githubusercontent.com/facebookresearch/sam2/HEAD/LICENSE",
       "https://pypi.org/pypi/sam2/json"
     ]
-  }
+  },
+  "skill": "skills/sam2/SKILL.md",
+  "examples": [
+    "sam2-click-track-mask"
+  ]
 }

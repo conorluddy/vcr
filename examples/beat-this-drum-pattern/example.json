@@ -1,0 +1,10 @@
+{
+  "id": "beat-this-drum-pattern",
+  "title": "Beat This! beats and downbeats on trimmed drum-and-chord patterns (partial)",
+  "summary": "beat-this 1.1.0 final0 on CPU: all beats within 70 ms on 100, 140 and 76 BPM generated patterns; downbeats right in 4/4, three extra downbeats at the end of the 3/4 one.",
+  "status": "not-validated",
+  "tools": [
+    "beat-this"
+  ],
+  "run": "./run.sh"
+}

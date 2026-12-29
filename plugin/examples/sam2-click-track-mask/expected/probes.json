@@ -1,0 +1,16 @@
+{
+ "background_click_no_error_and_near_whole_frame": true,
+ "leave_and_return_recovered": true,
+ "logits_cast_to_bool_selects_over_90_percent": true,
+ "negative_frame_index_accepted": true,
+ "negative_only_no_error_and_empty_mask": true,
+ "no_checkpoint_runs_and_is_wrong": true,
+ "numbering_gaps_accepted": true,
+ "occlusion_never_reacquired_while_fully_visible": true,
+ "odd_size_returned_at_input_size": true,
+ "outside_click_no_error_and_empty_mask": true,
+ "png_in_jpeg_folder_skipped_silently": true,
+ "png_only_and_prefixed_names_raise": true,
+ "second_click_recovers_frames_16_to_23": true,
+ "single_frame_clip_works": true
+}

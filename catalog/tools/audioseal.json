@@ -11,16 +11,29 @@
   ],
   "notes": [
     "2026-12-26: the README says the default model suits 16 kHz and 24 kHz audio and, at 48 kHz, most speech. Music and mixed soundtracks are not covered, so mark the narration before mixing.",
-    "2026-12-26: checkpoints download from Hugging Face on first use, so fetch them once and keep them. Survival through a platform's re-encode was not checked."
+    "2026-12-26: checkpoints download from Hugging Face on first use, so fetch them once and keep them. Survival through a platform's re-encode was not checked.",
+    "2026-12-29: audioseal 0.2.1 does not import with torch 2.16.0 (torch.jit.script is missing), so the plain `uv pip install audioseal` line may not work; the fixture pins torch 2.15.0. 0.2.2 (published 2026-12-29) was not tried.",
+    "2026-12-29: correction to the 2026-12-26 note on 24 kHz and 48 kHz: nothing is resampled, and a mark made at one rate was read only at that rate (made at 24 kHz, read at 16 or 48 kHz: 0/6). Unmarked speech in int16 range was reported as marked.",
+    "2026-12-29: MIT for the weights rests on the Hugging Face model card (license: mit) and the README's 2024-04-02 update; the README's licence section names only the code. Inaudibility was not tested by ear (SNR 26 to 32 dB)."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "MAC-218F58.station",
+        "version": "0.2.1",
+        "command": "examples/audioseal-speech-aac/run.sh",
+        "result": "torch 2.15.0 CPU, six synthetic utterances at 16 kHz: marked detected 6/6 with exact 16-bit message after AAC 64k; unmarked fraction <= 0.054; SNR 26.0-31.9 dB; negative control rejected; offline rerun same. Probes: int16-scale unmarked speech reads as marked; wrong rate, pitch shift and 24k-made marks read at 16k are missed silently.",
+        "example": "examples/audioseal-speech-aac",
+        "scope": "Synthetic 16 kHz speech, AAC round trip, macOS arm64 CPU: mark detected, unmarked not. Not natural speech, music, platform re-encodes, attacks, audibility or streaming."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-26",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-24-discovery.md",
   "summary": "Python library from Meta that adds an inaudible watermark to speech and detects it later, sample by sample, optionally with a 16-bit message. The mark sits in the waveform, so unlike a C2PA manifest it is not lost when file metadata is removed.",
   "use_when": [
@@ -54,5 +67,9 @@
       "https://raw.githubusercontent.com/facebookresearch/audioseal/HEAD/LICENSE",
       "https://pypi.org/pypi/audioseal/json"
     ]
-  }
+  },
+  "examples": [
+    "audioseal-speech-aac"
+  ],
+  "skill": "skills/audioseal/SKILL.md"
 }

@@ -1,0 +1,21 @@
+{
+  "a": {
+    "beats_match": false,
+    "downbeats_match": false,
+    "metre_match": false
+  },
+  "b": {
+    "beats_match": false,
+    "downbeats_match": false,
+    "metre_match": false
+  },
+  "c": {
+    "beats_match": false,
+    "downbeats_match": false,
+    "metre_match": false
+  },
+  "rerun_identical": true,
+  "wrong_tempo_rejected": true,
+  "wrong_metre_rejected": true,
+  "checker_accepts_truth_plus_50ms": true
+}

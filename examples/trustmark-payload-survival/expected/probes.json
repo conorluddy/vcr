@@ -1,0 +1,128 @@
+{
+  "payload_12_chars": [
+    "ID-000420",
+    true,
+    1
+  ],
+  "payload_non_ascii": [
+    "Cafi-,1",
+    true,
+    1
+  ],
+  "payload_outer_spaces": [
+    "AB",
+    true,
+    1
+  ],
+  "payload_empty": [
+    "",
+    false,
+    -1
+  ],
+  "rgba_input": "raises RuntimeError",
+  "greyscale_input": "raises RuntimeError",
+  "tiny_64px": [
+    "",
+    false,
+    -1
+  ],
+  "tiny_16px": [
+    "",
+    false,
+    -1
+  ],
+  "flat_grey": [
+    "ID-00042",
+    true,
+    1
+  ],
+  "flat_white": [
+    "ID-00042",
+    true,
+    1
+  ],
+  "flat_black": [
+    "",
+    false,
+    -1
+  ],
+  "wide_5_to_1_changed_columns": [
+    960,
+    1439
+  ],
+  "wide_5_to_1_roundtrip": [
+    "ID-00042",
+    true,
+    1
+  ],
+  "wide_5_to_1_left_half_crop": [
+    "",
+    false,
+    -1
+  ],
+  "half_size_q50": [
+    "ID-00042",
+    true,
+    1
+  ],
+  "half_size_q20": [
+    "ID-00042",
+    true,
+    1
+  ],
+  "quarter_size": [
+    "ID-00042",
+    true,
+    1
+  ],
+  "rotate_90": [
+    "",
+    false,
+    -1
+  ],
+  "rotate_90_with_ROTATION": [
+    "ID-00042",
+    true,
+    1
+  ],
+  "rotate_5_degrees": [
+    "",
+    false,
+    -1
+  ],
+  "centre_crop_minus_5_percent": [
+    "ID-00042",
+    true,
+    1
+  ],
+  "centre_crop_minus_20_percent": [
+    "ID-00042",
+    true,
+    1
+  ],
+  "mirrored": [
+    "ID-00042",
+    true,
+    1
+  ],
+  "Q_mark_read_by_P_decoder": [
+    "",
+    false,
+    -1
+  ],
+  "BCH_5_mark_read_by_BCH_SUPER_instance": [
+    "ID-00042",
+    true,
+    1
+  ],
+  "use_ECC_false_on_unmarked": {
+    "bits": 100,
+    "detected": true
+  },
+  "flat_unmarked_detected_of_100": 0,
+  "stripes_recovered_of_10": 10,
+  "constructor_offline_without_weights": {
+    "exit_code": 0,
+    "last_line": "constructed True False"
+  }
+}

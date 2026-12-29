@@ -1,0 +1,10 @@
+{
+  "id": "sam2-click-track-mask",
+  "title": "SAM 2 one-click object mask carried through a generated clip",
+  "summary": "SAM 2.1 hiera-tiny on CPU follows one clicked shape through 24 generated frames, scored by IoU against the generator's masks. Partial: a bar that splits the shape loses it for good. Downloads about 210 MB plus PyTorch.",
+  "status": "not-validated",
+  "tools": [
+    "sam2"
+  ],
+  "run": "./run.sh"
+}

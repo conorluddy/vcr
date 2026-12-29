@@ -1,0 +1,9 @@
+{
+ "clean_iou": true,
+ "clean_rerun_masks_identical": true,
+ "distractor_iou": true,
+ "distractor_not_taken": true,
+ "negative_control_other_object_fails": true,
+ "negative_control_shifted_truth_fails": true,
+ "occlusion_iou": false
+}

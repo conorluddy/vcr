@@ -222,6 +222,16 @@ Tier 3 of the catalogue tree: runnable fixtures, loaded one at a time. Each dire
 | `met-object-image` | met-open-access-api | one public-domain object: record, licence flag and two JPEGs match its proportions; restricted objects return empty image strings, search ignores unknown filters and lists ids that 404; macOS (2026-12-29) |
 | `internetarchive-item-rights` | internetarchive | ia 5.13.0 searches, reads rights fields and downloads a 138 KB photo with md5/sha1 matching metadata; restricted file 403; missing items and files exit 0; needs network; macOS (2026-12-29) |
 | `drawbot-variable-title` | drawbot | variable-font title, one page per frame, wght/wdth by frame: 63 glyph outlines and advances match HarfBuzz; probes record silent font fallback and axis clamping; macOS only (2026-12-29) |
+| `zpup-scene-rotations` | zpup | JSON box scenes to SVG: corners within 0.005 px of a hand projection at two rotations, depth order of non-intersecting boxes equals a ray cast at 8 views; intersecting boxes paint wrong with only a warning; macOS (2026-12-29) |
+| `overturemaps-buildings-bbox` | overturemaps | 2.2.0 buildings for a 330 m box: all valid and intersecting by a separate geometry test, same ids in three formats; filter is envelope-only, lat,lon order gives an empty file with exit 0; needs network, ODbL data; macOS (2026-12-29) |
+| `rclip-text-query-rank` | rclip | 11 text and 2 image queries rank the intended generated PNG first; large BMPs with equal head, tail and size share a vector; macOS (2026-12-29) |
+| `audioseal-speech-aac` | audioseal | mark and 16-bit message detected after AAC 64k on 6 synthetic utterances, unmarked not; int16-scale and wrong-rate inputs give silent wrong answers; macOS (2026-12-29) |
+| `trustmark-payload-survival` | trustmark | partial: payload survives 50% + JPEG q75 on 5 of 6 generated images, one fails even lossless; 12 of 400 unmarked decodes report detected; macOS (2026-12-29) |
+| `beat-this-click-track` | beat-this | fail: clicks at 120, 90, 128 BPM get every beat but extras in silence and wrong downbeats; kept as the record of that claim; macOS (2026-12-29) |
+| `beat-this-drum-pattern` | beat-this | partial: trimmed drum-and-chord patterns, every beat within 70 ms at 100, 140, 76 BPM; 4/4 downbeats exact, 3/4 has 3 extra; claim chosen after informal trials; macOS (2026-12-29) |
+| `sam2-click-track-mask` | sam2 | partial: one click follows a deforming textured shape at mean IoU 0.994, and 0.991 past a look-alike; a bar that splits the shape loses it for good, with no error; macOS (2026-12-29) |
+| `pocket-tts-sentence` | pocket-tts | 4.0.1 on CPU, supplied voice marius, no login: 15-word sentence to 24 kHz WAV, whisper.cpp hears it with at most 1 word error, offline rerun; no cloning; macOS (2026-12-29) |
+| `ctc-forced-aligner-word-starts` | ctc-forced-aligner | partial: non-commercial model; default CLI word starts 11/12 within 100 ms with short gaps, 1/12 after pauses; macOS (2026-12-29) |
 
 The original six were validated on the primary Mac on 2026-10-26; later rows give their own dates. Browser examples use `packages/capture`; their scenes expose `window.__scene = { duration, seek }` and schedule canvas renders on an animation frame.
 

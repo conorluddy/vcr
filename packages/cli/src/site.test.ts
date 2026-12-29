@@ -115,7 +115,8 @@ function recordedHostnames(): string[] {
 function listFiles(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const path = join(directory, entry.name);
-    if (entry.isDirectory()) return entry.name === "node_modules" ? [] : listFiles(path);
+    // Ignored `output/` holds venvs and model caches after local fixture runs: hundreds of thousands of files.
+    if (entry.isDirectory()) return entry.name === "node_modules" || entry.name === "output" ? [] : listFiles(path);
     return [path];
   });
 }

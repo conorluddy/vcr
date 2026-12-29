@@ -13,13 +13,27 @@
     "2026-12-29: Overture keeps a data release public for at most 60 days, so --release cannot repeat a download after that. Keep the downloaded file with the scene.",
     "2026-12-29: data licences are separate from the tool's MIT licence. Buildings, base, divisions and transportation use OpenStreetMap data under ODbL; places and addresses mix licences by source. Read the attribution page for each theme used.",
     "2026-12-29: with neither --bbox nor --within, the command downloads the whole dataset for that type.",
-    "2026-12-29: docs.overturemaps.org was unreachable, so the attribution and release pages were read from their source in the OvertureMaps/docs repository."
+    "2026-12-29: docs.overturemaps.org was unreachable, so the attribution and release pages were read from their source in the OvertureMaps/docs repository.",
+    "2026-12-29: fixture overturemaps-buildings-bbox passed on 2.2.0 (macOS arm64). The box filter compares feature envelopes, not geometry: a box inside a building's envelope but outside its outline returned the building.",
+    "2026-12-29: a lat,lon box and an open-ocean box write an empty FeatureCollection with exit 0. Each -o download also writes <output>.state containing the absolute output path.",
+    "2026-12-29: buildings in the fixture box carried CC-BY-4.0 (Esri Community Maps) and public-domain (USGS) sources beside ODbL ones; credit by the per-feature sources property as well as the theme.",
+    "2026-12-29: Toolkit guide written at skills/overturemaps/SKILL.md from the passing fixture."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "MAC-218F58.station",
+        "version": "2.2.0",
+        "command": "examples/overturemaps-buildings-bbox/run.sh",
+        "result": "13 of 13 checks pass on release 2026-12-16.0: 102 buildings (88 KB GeoJSON) all valid and intersecting the box by a separate geometry test, equal to those found in a larger download; same ids in geojson, geojsonseq, geoparquet; shifted-box control fails. lat,lon order gives an empty file, exit 0; filter is by envelope. Python 3.12.13, shapely 2.2.0, pyarrow 27.0.0.",
+        "example": "examples/overturemaps-buildings-bbox",
+        "scope": "Buildings for one 330 m box, macOS arm64, CPU: validity, intersection, format parity. Filter is envelope-only, so intersection is not guaranteed elsewhere; no other types, accuracy or Linux."
+      }
+    ]
   },
   "adapter_maturity": "none",
   "checked_at": "2026-12-29",
@@ -67,5 +81,9 @@
       "https://raw.githubusercontent.com/OvertureMaps/docs/HEAD/docs/_generated_attribution.mdx",
       "https://raw.githubusercontent.com/OvertureMaps/docs/HEAD/docs/release-calendar.mdx"
     ]
-  }
+  },
+  "examples": [
+    "overturemaps-buildings-bbox"
+  ],
+  "skill": "skills/overturemaps/SKILL.md"
 }

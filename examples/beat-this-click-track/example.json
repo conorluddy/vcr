@@ -1,0 +1,10 @@
+{
+  "id": "beat-this-click-track",
+  "title": "Beat This! beats and downbeats on generated click tracks (recorded failure)",
+  "summary": "beat-this 1.1.0 final0 on CPU against 120, 90 and 128 BPM accented clicks: extra beats in silence and wrong downbeats. Drum-and-chord versions, added afterwards, match inside the sounding span.",
+  "status": "not-validated",
+  "tools": [
+    "beat-this"
+  ],
+  "run": "./run.sh"
+}

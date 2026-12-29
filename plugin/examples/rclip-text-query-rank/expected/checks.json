@@ -1,0 +1,97 @@
+{
+ "version": "rclip 5.1.5",
+ "dead_proxy_blocks_download": true,
+ "text_top1": {
+  "a red circle": {
+   "want": "01.png",
+   "got": "01.png"
+  },
+  "a blue square": {
+   "want": "02.png",
+   "got": "02.png"
+  },
+  "a green triangle": {
+   "want": "03.png",
+   "got": "03.png"
+  },
+  "a yellow star": {
+   "want": "04.png",
+   "got": "04.png"
+  },
+  "black and white stripes": {
+   "want": "05.png",
+   "got": "05.png"
+  },
+  "a checkerboard": {
+   "want": "06.png",
+   "got": "06.png"
+  },
+  "a purple heart": {
+   "want": "07.png",
+   "got": "07.png"
+  },
+  "the word DOG": {
+   "want": "08.png",
+   "got": "08.png"
+  },
+  "the word PIZZA": {
+   "want": "09.png",
+   "got": "09.png"
+  },
+  "a red square": {
+   "want": "10.png",
+   "got": "10.png"
+  },
+  "a blue circle": {
+   "want": "11.png",
+   "got": "11.png"
+  }
+ },
+ "text_all_correct": true,
+ "negative_control_rotated_expectation_fails": true,
+ "image_top1:circle.png": {
+  "want": "01.png",
+  "got": "01.png"
+ },
+ "image_top1:star.png": {
+  "want": "04.png",
+  "got": "04.png"
+ },
+ "image_query_omits_itself": true,
+ "nonsense_query_returns_every_file": true,
+ "some_nonsense_query_outscores_some_correct_match": false,
+ "top_999_returns": 11,
+ "bare_filename_is_searched_as_text": true,
+ "exit:missing_query_file": 1,
+ "exit:unknown_option": 2,
+ "exit:top_zero": 2,
+ "negation:not_in_text:top1": "11.png",
+ "negation:subtract_option:top1": "11.png",
+ "written_words_vs_shape_top1": "words.png",
+ "empty_folder": {
+  "exit": 0,
+  "stdout": "[]"
+ },
+ "broken_files": {
+  "exit": 0,
+  "results": [
+   "good.png"
+  ],
+  "warned": [
+   "cut.png",
+   "text.jpg",
+   "zero.png"
+  ]
+ },
+ "added_file_hidden_with_no_indexing": true,
+ "added_file_found_by_default": true,
+ "replaced_file_reindexed": true,
+ "deleted_file_still_listed_with_no_indexing": true,
+ "deleted_file_dropped_by_default": true,
+ "same_size_and_time_edit_is_missed": true,
+ "twins_differ_but_share_head_tail_size": true,
+ "second_large_bmp_gets_first_ones_score": true,
+ "wrong_vector_follows_the_file_to_another_folder": true,
+ "clean_index_scores_square_higher_by_over_0.1": true,
+ "some_absent_subject_outscores_some_correct_match": true
+}
