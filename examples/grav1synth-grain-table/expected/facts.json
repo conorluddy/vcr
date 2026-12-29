@@ -1,0 +1,148 @@
+{
+  "checks": {
+    "01 grain off equals the clean encode (MKV, MP4, IVF)": "pass",
+    "02 table strength within 10% on eight steps": "pass",
+    "02b wrong inputs fail check 02 (doubled table, clean file)": "pass",
+    "03 ISO strength within 10% of the points read back": "pass",
+    "03b ISO 3200 stronger than ISO 800 on every step": "KNOWN FAIL",
+    "04 libaom and dav1d agree on every grain-on pixel": "pass",
+    "05 grain changes every frame and repeats exactly between decodes": "pass",
+    "06 grows by less than 64 bytes a frame": "pass",
+    "07 inspect returns the written points, coefficients and flags": "pass",
+    "08 removed file equals the clean encode in pixels and video packets": "pass",
+    "09 a second application replaces the first": "pass",
+    "10 mkv: streams, audio, timestamps, duration and colour tags kept": "pass",
+    "11 mkv: audio language and film title kept": "KNOWN FAIL",
+    "10 mp4: streams, audio, timestamps, duration and colour tags kept": "pass",
+    "11 mp4: audio language and film title kept": "KNOWN FAIL",
+    "12 chroma strength within 10%, and none from a luma-only table": "pass",
+    "13 10-bit: grain off exact, strength within 10%": "pass",
+    "14 mkv: a table that changes at 1 s changes at frame 24": "KNOWN FAIL",
+    "14 mp4: a table that changes at 1 s changes at frame 24": "KNOWN FAIL",
+    "14 ivf: a table that changes at 1 s changes at frame 24": "KNOWN FAIL",
+    "15 inspect gives the change at 1 s": "KNOWN FAIL",
+    "16 full range: black and white unchanged where the table asks for none": "KNOWN FAIL",
+    "17 non-zero exit: H.264 input": "pass",
+    "17 non-zero exit: missing input": "pass",
+    "17 non-zero exit: broken second table entry": "KNOWN FAIL",
+    "17 non-zero exit: existing output, no -y": "pass",
+    "17 non-zero exit: input is output": "KNOWN FAIL",
+    "18 a failed run with -y leaves the previous output intact": "KNOWN FAIL",
+    "19 mp4: the av1C header says the stream has film grain": "KNOWN FAIL",
+    "20 diff estimate reproduces the strength within 25%": "KNOWN FAIL"
+  },
+  "recorded": {
+    "inspect on a file without grain": {
+      "exit": 0,
+      "table written": false
+    },
+    "whole file byte-identical after remove": {
+      "mkv": false,
+      "mp4": false,
+      "ivf": false
+    },
+    "mkv audio language after apply": null,
+    "mkv film title after apply": "Film",
+    "mp4 audio language after apply": "und",
+    "mp4 film title after apply": "Film",
+    "generate touches chroma": {
+      "default": false,
+      "--chroma": true
+    },
+    "timed table in mkv": {
+      "changes at frame": 25,
+      "later frames at the old strength": [
+        32
+      ],
+      "frames without grain": 0
+    },
+    "timed table in mp4": {
+      "changes at frame": 3,
+      "later frames at the old strength": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "frames without grain": 40
+    },
+    "timed table in ivf": {
+      "changes at frame": null,
+      "later frames at the old strength": [],
+      "frames without grain": 0
+    },
+    "timed table read back": [
+      [
+        0,
+        20000000
+      ],
+      [
+        20000000,
+        30000000
+      ]
+    ],
+    "table that ends at 0.5 s": {
+      "exit": 0,
+      "frames without grain": 33,
+      "warning": false
+    },
+    "full-range black and white after apply": {
+      "0": 16.0,
+      "255": 235.0
+    },
+    "failures": {
+      "H.264 input": {
+        "exit": 101,
+        "previous output kept": false
+      },
+      "missing input": {
+        "exit": 1,
+        "previous output kept": true
+      },
+      "broken second table entry": {
+        "exit": 0,
+        "previous output kept": false
+      },
+      "broken table header": {
+        "exit": 1,
+        "previous output kept": false
+      },
+      "existing output, no -y": {
+        "exit": 1,
+        "previous output kept": true
+      },
+      "input is output": {
+        "exit": 0,
+        "previous output kept": true
+      }
+    },
+    "film_grain flag shown by ffprobe": {
+      "hand.mp4": 0,
+      "hand.mkv": 0,
+      "hand.ivf": 1
+    },
+    "re-encoding with FFmpeg bakes the grain in": true,
+    "MKV, then IVF, then MP4 with the original audio": {
+      "film_grain flag": 1,
+      "audio language": "fra",
+      "film title": "Film",
+      "timestamps within 1 ms": true,
+      "same frames as the timed MKV": true
+    },
+    "ffmpeg -export_side_data film_grain shows": "no grain",
+    "timed table, keyframe on the change, first entry ending one tick early": {
+      "changes at frame": 24,
+      "later frames at the old strength": [],
+      "frames without grain": 0
+    },
+    "ISO 800 at 640x360: scale at mid grey": 2,
+    "ISO 3200 at 640x360: scale at mid grey": 3,
+    "ISO 800 at 1920x1080: scale at mid grey": 4,
+    "ISO 3200 at 1920x1080: scale at mid grey": 8,
+    "exit on an encode with several tile groups": 101,
+    "diff on 1080x1920": {
+      "exit": 1,
+      "data length mismatch": true
+    }
+  }
+}

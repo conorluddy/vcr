@@ -1,0 +1,186 @@
+{
+  "version": "2.2.0",
+  "checks": {
+    "streets": true,
+    "lengths": true,
+    "simplify": true,
+    "routes": true,
+    "routeLine": true,
+    "times": true,
+    "imputed": true,
+    "projected": true,
+    "nearest": true,
+    "graphml": true,
+    "networkFile": true,
+    "features": true,
+    "offline": true,
+    "repeat": true,
+    "frames": true
+  },
+  "failed": [],
+  "counts": {
+    "directed segments": 146,
+    "nodes kept": 22,
+    "edges kept": 64,
+    "route pairs compared": 924,
+    "still samples": 1677,
+    "still samples wrong": 0
+  },
+  "routes 12 to 82": {
+    "shortest: m, s, streets": [
+      1279.2,
+      152.8,
+      [
+        "South Road",
+        "Fourth Avenue",
+        "North Circus",
+        "Cooper's Close"
+      ]
+    ],
+    "quickest: m, s, streets": [
+      1551.1,
+      133.3,
+      [
+        "South Road",
+        "First Avenue",
+        "Skyway",
+        "High Terrace",
+        "Cooper's Close"
+      ]
+    ]
+  },
+  "controls": {
+    "node moved by 10 m: lengths agree": false,
+    "one-way street reversed: streets agree": false,
+    "one-way street reversed: pairs with another route cost": true,
+    "latitude first: route line accepted": false
+  },
+  "traps": {
+    "default load: edges that are not streets": 4,
+    "default load: 33 to 24, metres (streets only)": "333 (448)",
+    "default load: route to the island goes by ferry": true,
+    "default load: river kept": false,
+    "default load: footpath and private drive kept": [
+      true,
+      true
+    ],
+    "island point on the mainland graph": "node 35, 713 m away",
+    "island kept: nearest node and route": "node 93, None",
+    "island kept: route_to_gdf of no route": "TypeError: 'NoneType' object is not iterable",
+    "point in Paris": "node 45, 1742 km away",
+    "latitude first": "node 15, 9758 km away",
+    "degrees on a projected graph": "node 12, 5017 km away",
+    "route from a node to itself": "[12]",
+    "start at a plain corner (node 11)": "NodeNotFound: Source 11 is not in G",
+    "half way along Ring Road": "node 35, 345 m away; nearest_edges (15, 45, 0)",
+    "edge_attrs_differ=['maxspeed'] keeps node 61": true,
+    "straight edges without a geometry attribute": 48,
+    "13 to 14, seconds: speeds before, after simplifying": [
+      24.0,
+      19.9
+    ],
+    "quickest 22 to 23, metres: weight given, weight left out": [
+      309,
+      262
+    ],
+    "quickest 22 to 14 makes the forbidden right turn": true,
+    "motorway without oneway: directed edges": 2,
+    "maxspeed text to km/h, fallback 99": {
+      "50": 50.0,
+      "30 mph": 48.3,
+      "10 knots": 10.0,
+      "DE:urban": 50.0,
+      "walk": 99.0,
+      "none": 99.0,
+      "50;30": 99.0,
+      "50|30": 40.0
+    },
+    "no maxspeed anywhere": "ValueError: This graph's edges have no preexisting 'maxspeed' attribute values so you must pass `hwy_speeds` or `fallback`",
+    "way with a missing node": "ValueError: Some edges missing nodes, possibly due to input data clipping issue.",
+    "separate ring, retain_all: nodes before, after simplifying": [
+      6,
+      2
+    ],
+    "halfway in degrees is this share of the metres": 0.439,
+    "projected 12 to 82, metres: length attribute, drawn line": [
+      1279.2,
+      1280.0
+    ],
+    "12 to 82 on the ellipsoid, metres": 1280.4,
+    "network.geojson speed_kph, 12 to 13 and 21 to 12": [
+      "'50.0'",
+      "[50.0, 30.0]"
+    ],
+    "network.geojson length is a number": true,
+    "GeoPackage edges: graph, default, directed": [
+      64,
+      37,
+      64
+    ],
+    "GeoPackage oneway comes back as": [
+      "False",
+      "True"
+    ],
+    "GeoPackage merged osmid comes back as": "'[1001, 1007]'",
+    "GraphML own attributes come back as": [
+      "'False'",
+      "'3'",
+      "'007'"
+    ],
+    "GraphML bool('False')": true,
+    "primary (90) and service (10) merged, 4 hash seeds: guessed km/h": [
+      "['primary', 'service'] 90",
+      "['service', 'primary'] 10"
+    ],
+    "nearest_nodes with plain `pip install osmnx`": [
+      "scikit-learn must be installed as an optional dependency to search an unprojected graph.",
+      "scipy must be installed as an optional dependency to search a projected graph."
+    ],
+    "save_graphml without a path writes": [
+      "data/graph.graphml"
+    ]
+  },
+  "online": {
+    "no network: graph_from_xml": {
+      "outcome": "ok",
+      "asked": [],
+      "pauses": [],
+      "files": []
+    },
+    "no network: features_from_xml": {
+      "outcome": "ok",
+      "asked": [],
+      "pauses": [],
+      "files": []
+    },
+    "no network: graph_from_bbox": {
+      "outcome": "ProxyError",
+      "asked": [
+        "GET https://8.8.8.8/resolve",
+        "GET https://overpass-api.de/api/status",
+        "POST https://overpass-api.de/api/interpreter"
+      ],
+      "pauses": [
+        60
+      ],
+      "files": []
+    },
+    "no network: graph_from_place": {
+      "outcome": "ProxyError",
+      "asked": [
+        "GET https://nominatim.openstreetmap.org/search"
+      ],
+      "pauses": [
+        1
+      ],
+      "files": []
+    },
+    "stand-in: default query asks for": "[\"highway\"][\"area\"!~\"yes\"][\"highway\"!~\"abandoned|construction|no|planned|platform|proposed|raceway|razed|rest_area|services\"]",
+    "stand-in: written to the working folder": [
+      "cache/<sha1>.json"
+    ],
+    "stand-in: second call sees the map edit": false,
+    "stand-in: requests for two calls": 1,
+    "stand-in: use_cache=False sees the map edit": true
+  }
+}

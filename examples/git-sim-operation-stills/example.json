@@ -1,0 +1,8 @@
+{
+  "id": "git-sim-operation-stills",
+  "title": "git-sim before and after stills of a merge, cherry-pick, rebase and reset, judged against real Git",
+  "summary": "Commits, parents and labels are read off the drawn SVG and compared with a repository where Git ran the command; the clean merge and rebase match, and six cases git-sim gets wrong or leaves out are recorded.",
+  "status": "not-validated",
+  "tools": ["git-sim"],
+  "run": "./run.sh"
+}

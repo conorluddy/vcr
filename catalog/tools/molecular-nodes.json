@@ -13,16 +13,29 @@
   ],
   "notes": [
     "2026-12-25: the README calls the Python API experimental and subject to change between versions. Molecule.fetch downloads structures, so keep the files in the project.",
-    "2026-12-25: needs Python 3.13 and bpy 5.2.x; PyPI lists macOS arm64 wheels for bpy 5.2.0 to 5.2.6 and no Intel macOS wheel for 5.x. Repeatability of Cycles output is unverified."
+    "2026-12-25: needs Python 3.13 and bpy 5.2.x; PyPI lists macOS arm64 wheels for bpy 5.2.0 to 5.2.6 and no Intel macOS wheel for 5.x. Repeatability of Cycles output is unverified.",
+    "2026-12-29: PyPI also has a Linux x86_64 wheel for bpy 5.2.x (403 MB for 5.2.6). In the fixture, Cycles on the CPU gave identical pixels across processes and frame orders.",
+    "2026-12-29: without a GPU the default setup aborts the process at the first render (exit 134), even with Cycles on the CPU, and the preset's compositor leaves one black pixel mid-frame. scene.render.use_compositing = False avoids both.",
+    "2026-12-29: GPL-3.0-or-later, as are nodebpy and Blender's bpy (GPL-3.0); MDAnalysis and GridDataFormats are LGPL-3.0-or-later. databpy names no licence. Rendered pictures are a separate matter for a person to judge."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "520.3.0",
+        "command": "examples/molecular-nodes-structure-render/run.sh",
+        "result": "pass: 112 atoms from PDB and mmCIF at file position / 10 within 0.0000002 units, elements, chains, secondary structure and 107 bonds as written; 104 to 106 atoms in each of three pictures within 0.47 px of separate camera maths; both chain colours within 2 levels and only at their own chain; 12 PNG frames and a 12-frame H.264 MP4 at 256x144; pixels identical in a second process in reverse order, for one frame alone and for a 640x360 still; no connection attempt; a file with x and y exchanged is rejected.",
+        "example": "examples/molecular-nodes-structure-render",
+        "scope": "112-atom PDB and mmCIF to cartoon still and turntable, bpy 5.2.6, Cycles on CPU, Linux x86_64 without a GPU. No EEVEE, surfaces, MD files, real PDB entries or macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-25",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-19-discovery.md",
   "summary": "Blender extension and Python package that imports PDB, AlphaFold, molecular-dynamics, oxDNA and density-map data, styles it with Geometry Nodes and renders it. The Python API drives Blender through the bpy module: animation() writes MP4 or GIF, and snapshot(path, frame=n) called per frame gives an image sequence.",
   "use_when": [
@@ -57,5 +70,9 @@
       "https://pypi.org/pypi/molecularnodes/json",
       "https://pypi.org/pypi/bpy/json"
     ]
-  }
+  },
+  "skill": "skills/molecular-nodes/SKILL.md",
+  "examples": [
+    "molecular-nodes-structure-render"
+  ]
 }

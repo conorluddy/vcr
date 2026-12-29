@@ -1,0 +1,130 @@
+{
+ "checks": {
+  "1 atoms, fixture.pdb": "pass",
+  "1 atoms, fixture.cif": "pass",
+  "1 bonds from CONECT are the chemistry's": "pass",
+  "2 places, turn1": "pass",
+  "2 places, turn5": "pass",
+  "2 places, model2": "pass",
+  "3 chain colours": "pass",
+  "4 frames": "pass",
+  "4 video": "pass",
+  "5 second process, reverse order": "pass",
+  "5 frame 9 alone": "pass",
+  "5 still repeats": "pass",
+  "6 no connection attempt": "pass",
+  "7 control: exchanged axes are rejected": "pass"
+ },
+ "recorded": {
+  "video": [
+   "h264",
+   12,
+   256,
+   144,
+   "12/1"
+  ],
+  "bonds": {
+   "chemistry": 107,
+   "PDB with CONECT": 107,
+   "PDB without": 104,
+   "mmCIF": 104
+  },
+  "no HELIX or SHEET records": {
+   "helix atoms of 71": 61,
+   "strand atoms of 35": 20
+  },
+  "mmCIF helix id H1 instead of HELX_P1": {
+   "helix atoms": 0,
+   "loop atoms": 71,
+   "warnings": 0
+  },
+  "altloc": {
+   "atoms": 112,
+   "kept": "A, occupancy 0.30",
+   "warnings": 0
+  },
+  "hydrogens": {
+   "atoms": 2,
+   "bonded": 1
+  },
+  "nanometres": {
+   "size against angstrom": 0.1,
+   "warnings": 0
+  },
+  "styles": {
+   "all atoms": {
+    "points": 112,
+    "error": "",
+    "warnings": 0
+   },
+   "chain B": {
+    "points": 35,
+    "error": "",
+    "warnings": 0
+   },
+   "matches nothing": {
+    "points": 0,
+    "error": "",
+    "warnings": 0
+   },
+   "misspelt": {
+    "points": 112,
+    "error": "",
+    "warnings": 1
+   },
+   "wrong colour": {
+    "points": 112,
+    "error": "",
+    "warnings": 1
+   },
+   "wrong option": {
+    "points": null,
+    "error": "TypeError",
+    "warnings": 0
+   },
+   "wrong style": {
+    "points": null,
+    "error": "ValueError",
+    "warnings": 0
+   }
+  },
+  "broken.pdb": "ValueError",
+  "missing file": "OSError",
+  "fetch": "ProxyError",
+  "model after load": 1,
+  "scene frame after load": 1,
+  "model after one snapshot": 2,
+  "model at scene frame": {
+   "0": 1,
+   "1": 2,
+   "2": 2,
+   "3": 2,
+   "99": 2
+  },
+  "molecules after a second Canvas()": 1,
+  "default canvas": [
+   "BLENDER_EEVEE",
+   [
+    1280,
+    720
+   ]
+  ],
+  "fetch tried the network": true,
+  "black pixels in an empty scene": {
+   "on": 1,
+   "off": 0
+  },
+  "look_at on every frame moves the camera": true,
+  "AgX changes the given colours": true,
+  "exit codes": {
+   "nocamera": 1,
+   "badpath": 1
+  },
+  "default Cycles samples": 256,
+  "files left by failed renders": [],
+  "versions": {
+   "blender": "5.2.6 LTS",
+   "molecularnodes": "520.3.0"
+  }
+ }
+}

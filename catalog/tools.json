@@ -7779,16 +7779,31 @@
       "notes": [
         "2026-12-25: the default output is an interactive HTML page opened in a viewer hosted at initialcommit.com. For unattended use put the global flags before the subcommand, as in git-sim -d --img-format svg merge <branch>: there -d stops anything opening, but after branch or tag it means delete. The flag --open-in local only avoids the hosted viewer and still opens a browser. Whether other paths contact the network was not fully checked.",
         "2026-12-25: SVG output keeps elements the command removed, tagged data-phase=\"removed\", for its own viewer to hide. Hide them for an after-state still, or use PNG.",
-        "2026-12-25: output depends on the state of the repository it runs in, so keep a fixture repository. The core package also installs an MCP server and a Claude Code hook command, which VCR does not need."
+        "2026-12-25: output depends on the state of the repository it runs in, so keep a fixture repository. The core package also installs an MCP server and a Claude Code hook command, which VCR does not need.",
+        "2026-12-29: correction from the 0.4.0 source and the evidence run: --img-format svg never opens anything, -d or not. The command line has no telemetry, version check or upload; only the default HTML page opens the hosted viewer, with the graph in the link fragment, and its Share menu can store the graph there. fetch, pull, push, clone and ls-remote run real Git against the remote.",
+        "2026-12-29: the SVG holds the before and the after state together, so both stills come from one file. New elements are data-phase=\"after\", and labels carry data-dx and data-dy back to where they were.",
+        "2026-12-29: git-sim does not change refs, HEAD, index or status, but a merge leaves loose objects in .git/objects. It ignores GIT_CEILING_DIRECTORIES and takes the nearest repository above the working folder.",
+        "2026-12-29: pictures that are wrong with exit 0: a conflicting cherry-pick drawn as finished, a rebase that copies a commit Git would skip, and histories past -n cut without a mark. See the example.",
+        "2026-12-29: needs libEGL.so.1 on Linux. --animate was not tested: manimpango has no Linux wheel and needs the system package pangocairo. git-sim wire-agents edits the settings of every coding agent on the machine; do not run it."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "0.4.0 (skia-python 144.1, Python 3.13.18, Git 2.43.0; stills drawn in Chromium 159.0.8154.112)",
+            "command": "examples/git-sim-operation-stills/run.sh",
+            "result": "Partial: 29 of 37 checks hold. Commits, parents and labels read off the drawing equal real Git before and after a clean merge and rebase; a merge drawing judged against a rebase gives 5 differences. git-sim's PNG matches the after still (at most 1 differing pixel outside text; the before still at least 6,763). Same SVG bytes twice, no connection, refs, HEAD, index and status unchanged. KNOWN FAIL: cherry-pick and reset leave out the other branch (--all repairs only cherry-pick); a conflicting cherry-pick is drawn as finished; a rebase copies a commit Git skips; a 7-commit branch is cut at 5 without a mark; subjects are cut at 40 characters without a mark.",
+            "example": "examples/git-sim-operation-stills",
+            "scope": "Linux x86_64: SVG and PNG stills of merge, cherry-pick, rebase and hard reset on 5 to 10 commit repositories; no --animate, HTML viewer, live, network commands, dark mode or macOS"
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-20-discovery.md",
       "summary": "Python CLI that draws what a Git command such as merge, rebase or reset would do to a repository, as a commit graph in SVG, PNG, JPEG or HTML. With --animate it renders MP4 or WebM through Manim. It shows a single operation, where gource shows a whole history.",
       "use_when": [
@@ -7807,7 +7822,7 @@
       "license": "GPL-2.0",
       "install": {
         "macos": "uv tool install git-sim (Python 3.10 or later); --animate needs git-sim[extras] and Manim system packages",
-        "check_command": "git-sim --help"
+        "check_command": "git-sim --version"
       },
       "assessment": {
         "date": "2026-12-25",
@@ -7822,7 +7837,11 @@
           "https://raw.githubusercontent.com/initialcommit-com/git-sim/HEAD/LICENSE",
           "https://pypi.org/pypi/git-sim/json"
         ]
-      }
+      },
+      "skill": "skills/git-sim/SKILL.md",
+      "examples": [
+        "git-sim-operation-stills"
+      ]
     },
     {
       "id": "gl-react",
@@ -8720,18 +8739,32 @@
         "media-inspection"
       ],
       "notes": [
-        "2026-12-19: README documents a --replace flag that may postdate crates.io 0.2.0; prefer a pinned git revision if it is needed. macOS arm64 build untested. Grain is synthesised by the decoder, so check playback with a dav1d-based decoder."
+        "2026-12-19: README documents a --replace flag that may postdate crates.io 0.2.0; prefer a pinned git revision if it is needed. macOS arm64 build untested. Grain is synthesised by the decoder, so check playback with a dav1d-based decoder.",
+        "2026-12-29: 0.2.0 assumes millisecond timestamps. A table that changes over time only lands in MKV; in MP4 it runs early and most frames get no grain, in IVF it never changes. A table for the whole film works in all three.",
+        "2026-12-29: the clip flag is always set, so on full-range video black 0 becomes 16 and white 255 becomes 235. Use it on limited-range encodes.",
+        "2026-12-29: MP4 and MKV headers keep saying no film grain and the audio language is lost. Copying the video to IVF and muxing it with the original audio fixed both.",
+        "2026-12-29: corrected: there is no --version option, 0.2.0 has no --replace flag (apply replaces existing grain), and the ISO route is the generate command, not apply. FFmpeg libraries are linked, so a binary built against a GPL FFmpeg is GPL-2.0-or-later in combination."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "0.2.0",
+            "command": "examples/grav1synth-grain-table/run.sh",
+            "result": "Partial: 17 of 30 checks pass. Grain off (dav1d 1.4.1) equals the clean encode in every pixel; grain sd on 8 grey steps within 0.24% of the AV1 spec formula (10-bit 0.2%, chroma 0.2%); libaom 3.8.2 agrees with dav1d; 15 bytes a frame; remove restores every video packet. Fail: ISO 3200 no stronger than ISO 800 on two steps at 640x360, audio language lost (MKV, MP4), timed tables (MKV one stray frame, MP4 40 of 48 frames bare, IVF never changes), inspect times rounded to seconds, full-range black 0 to 16 and white 255 to 235, broken second table entry and same path exit 0, failed run destroys the old output, av1C says no grain, diff 28% off on the darkest step.",
+            "example": "examples/grav1synth-grain-table",
+            "scope": "Whole-film grain on limited-range SVT-AV1 8/10-bit: exact and removable. Timed tables, full range, headers and tags fail. Synthetic 640x360; Linux x86_64"
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-05-discovery.md",
-      "summary": "Rust CLI that inspects, applies, removes and estimates AV1 film grain synthesis tables on an existing encode: inspect dumps a table, apply adds grain from a table or an ISO strength, diff estimates one from a source and its denoised copy. It lets a deliberate grain look ship as signalled grain instead of encoded noise.",
+      "summary": "Rust CLI that inspects, applies, generates, removes and estimates AV1 film grain synthesis tables on an existing encode: inspect dumps a table, apply adds grain from a table, generate adds it from an ISO strength, diff estimates a table from a source and its denoised copy. It lets a deliberate grain look ship as signalled grain instead of encoded noise.",
       "use_when": [
         "Add or confirm signalled film grain on an AV1 delivery file after encoding",
         "Estimate a grain table from a source and denoised copy before an svt-av1 encode"
@@ -8745,10 +8778,10 @@
         "ab-av1",
         "ffmpeg-ffprobe"
       ],
-      "license": "MIT (GitHub licence detection, crates.io)",
+      "license": "MIT (shipped LICENSE file, 0.2.0); links FFmpeg libraries",
       "install": {
         "macos": "cargo install grav1synth (needs FFmpeg headers: brew install ffmpeg)",
-        "check_command": "grav1synth --version"
+        "check_command": "grav1synth --help"
       },
       "assessment": {
         "date": "2026-12-19",
@@ -8763,7 +8796,11 @@
           "https://raw.githubusercontent.com/rust-av/grav1synth/main/README.md",
           "https://crates.io/api/v1/crates/grav1synth"
         ]
-      }
+      },
+      "skill": "skills/grav1synth/SKILL.md",
+      "examples": [
+        "grav1synth-grain-table"
+      ]
     },
     {
       "id": "griffo",
@@ -14308,16 +14345,29 @@
       ],
       "notes": [
         "2026-12-25: the README calls the Python API experimental and subject to change between versions. Molecule.fetch downloads structures, so keep the files in the project.",
-        "2026-12-25: needs Python 3.13 and bpy 5.2.x; PyPI lists macOS arm64 wheels for bpy 5.2.0 to 5.2.6 and no Intel macOS wheel for 5.x. Repeatability of Cycles output is unverified."
+        "2026-12-25: needs Python 3.13 and bpy 5.2.x; PyPI lists macOS arm64 wheels for bpy 5.2.0 to 5.2.6 and no Intel macOS wheel for 5.x. Repeatability of Cycles output is unverified.",
+        "2026-12-29: PyPI also has a Linux x86_64 wheel for bpy 5.2.x (403 MB for 5.2.6). In the fixture, Cycles on the CPU gave identical pixels across processes and frame orders.",
+        "2026-12-29: without a GPU the default setup aborts the process at the first render (exit 134), even with Cycles on the CPU, and the preset's compositor leaves one black pixel mid-frame. scene.render.use_compositing = False avoids both.",
+        "2026-12-29: GPL-3.0-or-later, as are nodebpy and Blender's bpy (GPL-3.0); MDAnalysis and GridDataFormats are LGPL-3.0-or-later. databpy names no licence. Rendered pictures are a separate matter for a person to judge."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "520.3.0",
+            "command": "examples/molecular-nodes-structure-render/run.sh",
+            "result": "pass: 112 atoms from PDB and mmCIF at file position / 10 within 0.0000002 units, elements, chains, secondary structure and 107 bonds as written; 104 to 106 atoms in each of three pictures within 0.47 px of separate camera maths; both chain colours within 2 levels and only at their own chain; 12 PNG frames and a 12-frame H.264 MP4 at 256x144; pixels identical in a second process in reverse order, for one frame alone and for a 640x360 still; no connection attempt; a file with x and y exchanged is rejected.",
+            "example": "examples/molecular-nodes-structure-render",
+            "scope": "112-atom PDB and mmCIF to cartoon still and turntable, bpy 5.2.6, Cycles on CPU, Linux x86_64 without a GPU. No EEVEE, surfaces, MD files, real PDB entries or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-19-discovery.md",
       "summary": "Blender extension and Python package that imports PDB, AlphaFold, molecular-dynamics, oxDNA and density-map data, styles it with Geometry Nodes and renders it. The Python API drives Blender through the bpy module: animation() writes MP4 or GIF, and snapshot(path, frame=n) called per frame gives an image sequence.",
       "use_when": [
@@ -14352,7 +14402,11 @@
           "https://pypi.org/pypi/molecularnodes/json",
           "https://pypi.org/pypi/bpy/json"
         ]
-      }
+      },
+      "skill": "skills/molecular-nodes/SKILL.md",
+      "examples": [
+        "molecular-nodes-structure-render"
+      ]
     },
     {
       "id": "monobit",
@@ -14967,16 +15021,30 @@
         "2026-12-28: the Three.js adapter converts only standard, physical and basic materials. Meshes with other types, such as ShaderMaterial, are skipped with a console warning unless convertMaterial supplies one. BatchedMesh, instanced morph targets and skinned instancing are unsupported.",
         "2026-12-28: on WebGL 2 a procedural material graph falls back to the material constants and maps, reported only as unsupported-backend in diagnostics. Set backend to webgpu so a missing WebGPU fails instead of changing the look.",
         "2026-12-28: speed and WebGPU support in headless Chromium are unknown. The published timing (64 samples at 1080p in about 12 s) is the author's own, on an M4 Max.",
-        "2026-12-28: the retired react-three-gpu-pathtracer record was dropped because Blender and POV-Ray give path-traced frames through a CLI. This one must show that keeping the Three.js scene is worth the browser route."
+        "2026-12-28: the retired react-three-gpu-pathtracer record was dropped because Blender and POV-Ray give path-traced frames through a CLI. This one must show that keeping the Three.js scene is worth the browser route.",
+        "2026-12-29: runs in headless Chromium 159 on software WebGPU (SwiftShader). WebGL 2 on SwiftShader also renders, but took 118 s where WebGPU took 6 s. Nothing here measures speed on a GPU.",
+        "2026-12-29: light units differ from three.js without a message. PointLight intensity is read as the radiance of a ball of radius 0.25 (0.196 times as bright) and AmbientLight as radiance (pi times too bright). Directional, spot and rect area lights match.",
+        "2026-12-29: the skipped-with-a-warning rule covers mesh materials only. HemisphereLight, LightProbe, Points, Line, Sprite, fog and a cube scene.environment are dropped silently.",
+        "2026-12-29: determinism confirmed for WebGPU on one machine: same bytes from a second browser and out of order. PNG export is graded with AgX unless engine.display.toneMapping is 'linear'. The 'random' sampling pattern never finished compiling on SwiftShader."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "0.4.0",
+            "command": "examples/mutracer-threejs-still/run.sh",
+            "result": "Three.js 0.187.0 scenes on SwiftShader WebGPU, Chromium 159.0.8154.112: furnace 0.5004 for 0.5; directional, spot and rect lights within 0.1% of formula; shadow edges within 0.002 px; sRGB texture exact with linear tone mapping; outline overlap with WebGLRenderer 0.997; alpha 0/255; same bytes from a second browser out of order; noise slope -0.48. KNOWN FAIL: point light 0.196x, ambient light 3.13x, seven object kinds dropped silently, 'random' pattern never compiled.",
+            "example": "examples/mutracer-threejs-still",
+            "scope": "Small Three.js stills on software WebGPU, Linux x86_64; point and ambient light units wrong. No GPU, speed, macOS, denoiser, MaterialX, skinning or instancing."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-28",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-28-discovery.md",
       "summary": "TypeScript path tracer for the browser that converts a Three.js scene and follows its edits. converge() renders a fixed number of samples, then the image exports as PNG or float pixels. It covers OpenPBR materials, MaterialX files, depth of field, dispersion and transparent backgrounds. WebGPU is the main backend; the WebGL 2 fallback lacks Open Image Denoise and procedural MaterialX graphs.",
       "use_when": [
@@ -14996,7 +15064,7 @@
       ],
       "license": "MIT (code); bundled Open Image Denoise weights and adapted OpenPBR code Apache-2.0",
       "install": {
-        "macos": "pnpm add @meimu/mutracer three",
+        "macos": "pnpm add @meimu/mutracer@0.4.0 three@0.187.0",
         "check_command": "pnpm ls @meimu/mutracer"
       },
       "assessment": {
@@ -15020,7 +15088,11 @@
           "https://raw.githubusercontent.com/pissang/mutracer/HEAD/docs/material-graphs.md",
           "https://registry.npmjs.org/@meimu/mutracer"
         ]
-      }
+      },
+      "examples": [
+        "mutracer-threejs-still"
+      ],
+      "skill": "skills/mutracer/SKILL.md"
     },
     {
       "id": "nakkash",
@@ -17070,7 +17142,7 @@
       "name": "OSMnx",
       "category": "A11. Maps and geodata",
       "tier": "candidate",
-      "role": "OSM features for a named place",
+      "role": "Street networks, routes and OSM features",
       "official_url": "https://github.com/gboeing/osmnx",
       "automation_route": "library-or-runtime",
       "capabilities": [
@@ -17079,18 +17151,32 @@
       ],
       "notes": [
         "2026-12-19: triaged from documentation only; nothing installed or run.",
-        "2026-12-19: results change as OSM is edited and Overpass rate-limits; ODbL attribution applies to the finished video."
+        "2026-12-19: results change as OSM is edited and Overpass rate-limits; ODbL attribution applies to the finished video.",
+        "2026-12-29: graph_from_xml applies no street filter: buildings, rivers and ferries in the file become edges and routes use them. Choose highway types before simplifying (see the guide).",
+        "2026-12-29: plain `pip install osmnx` lacks scikit-learn and SciPy, which nearest_nodes needs; install osmnx[neighbors].",
+        "2026-12-29: the download route was not tested (Overpass and Nominatim are refused here). Responses are cached in ./cache in the working directory and reused without asking again.",
+        "2026-12-29: wheels of dependencies bundle GEOS (LGPL-2.1); certifi is MPL-2.0. This matters when redistributing the environment, not for rendered output."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "2.2.0",
+            "command": "examples/osmnx-route-geojson/run.sh",
+            "result": "All 15 checks pass: 146 directed segments and their haversine lengths equal an own graph's; 22 nodes and 64 edges after simplifying, no point lost; costs of 924 routes by distance and time equal an own Dijkstra's within 1e-6; route lines in order, lon/lat, 1279.2 m and 1551.1 m; UTM within 1 mm; GraphML round trip and three processes equal, one with no network; 0 of 1677 still samples wrong. 3 of 3 wrong inputs caught.",
+            "example": "examples/osmnx-route-geojson",
+            "scope": "Local OSM XML of an invented town to street and route GeoJSON, offline, Linux x86_64; no Overpass or Nominatim download, real city, PBF, plotting or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-11-28-discovery.md",
-      "summary": "Python package that fetches OpenStreetMap street networks, buildings and other features for a place name, point or polygon from the Overpass API and returns graphs or GeoDataFrames, ready to save as GeoJSON. It also computes routes along the network, a common source for animated route lines.",
+      "summary": "Python package that turns OpenStreetMap data, fetched by place name, point or polygon from the Overpass API or read from a local OSM XML file, into street graphs and GeoDataFrames ready to save as GeoJSON. It also computes routes along the network, a common source for animated route lines.",
       "use_when": [
         "Fetch one city's streets, buildings or water as GeoJSON for a map scene",
         "Compute a route along real streets for an animated route line"
@@ -17107,7 +17193,7 @@
       ],
       "license": "MIT (code); OpenStreetMap data is ODbL and needs attribution",
       "install": {
-        "macos": "pip install osmnx in a Python 3.12+ venv",
+        "macos": "uv pip install \"osmnx[neighbors]==2.2.0\" (Python 3.12 or later)",
         "check_command": "python -c \"import osmnx; print(osmnx.__version__)\""
       },
       "assessment": {
@@ -17122,7 +17208,11 @@
           "https://github.com/gboeing/osmnx",
           "https://pypi.org/pypi/osmnx/json"
         ]
-      }
+      },
+      "skill": "skills/osmnx/SKILL.md",
+      "examples": [
+        "osmnx-route-geojson"
+      ]
     },
     {
       "id": "overturemaps",
@@ -20865,16 +20955,29 @@
         "colour-management"
       ],
       "notes": [
-        "2026-12-19: cameras without spectral data fall back to metadata matrices; byte-identical output across versions unverified."
+        "2026-12-19: cameras without spectral data fall back to metadata matrices; byte-identical output across versions unverified.",
+        "2026-12-29: --headroom is plain gain (default 6: ACES 1.0 sits at 1/6 of the sensor range). By default the brightest pixel becomes white when it lies at 75 to 100 % of the range, so exposure can differ between frames; --adjust-maximum-threshold 0 stops it.",
+        "2026-12-29: BaselineExposure in a DNG is ignored; box or illuminant white balance with a DNG's own matrix crashes; a missing path or unknown extension exits 0. The fallback to metadata matrices is announced on stderr, exit 0.",
+        "2026-12-29: No PyPI wheel and no conda-forge package; the fixture builds v2.3.0 from source. The check command exits 1 when the spectral data folder is not found."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "2.3.0",
+            "command": "examples/rawtoaces-dng-ingest/run.sh",
+            "result": "22 of 30 checks on generated Bayer DNGs. Default command: 24 patches within 0.0005 of the formula, two matrices at 4000 K, 4 orientations, soft and hard crop, AP0 chromaticities and container flag right; spectral route at D55 mean delta E 2000 0.81, worst 2.16. KNOWN FAIL: a patch at 85 % of range brightens the rest 1.18 times; unclipped red cut at 4.65 instead of 6.66; --highlight-mode 1 darkens to 0.47 times; BaselineExposure ignored; --wb-method box segfaults with a DNG matrix; missing and .txt inputs exit 0; 1 pixel edge bleed at the crop. Wrong matrix, neutral and 5 % exposure all refused by the patch check.",
+            "example": "examples/rawtoaces-dng-ingest",
+            "scope": "Generated DNGs to ACES2065-1 EXR: colour, exposure, crop, orientation, failures; no real camera file judged, no lens correction; Linux x86_64 source build only, not macOS"
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-18-discovery.md",
       "summary": "Academy Software Foundation CLI (with C++ and Python APIs) that converts camera RAW to ACES2065-1 image data in ACES container files, using measured camera spectral sensitivities where available and metadata matrices otherwise. The scene-linear ingest step for photographed plates and textures.",
       "use_when": [
@@ -20890,7 +20993,7 @@
         "openexr",
         "openimageio-oiiotool"
       ],
-      "license": "Apache-2.0 (LICENSE, Homebrew formula)",
+      "license": "Apache-2.0 (LICENSE); spectral data Apache-2.0, its CIE 1931 table CC-BY-4.0; links LibRaw (LGPL-2.1)",
       "install": {
         "macos": "brew install rawtoaces (arm64 bottles; the formula bundles rawtoaces-data)",
         "check_command": "rawtoaces --list-cameras"
@@ -20899,7 +21002,7 @@
         "date": "2026-12-19",
         "assessed_by": "triage-routine",
         "version_seen": "2.3.0 (git tag v2.3.0, Homebrew)",
-        "last_release": "unverified",
+        "last_release": "2026-11-19 (tag v2.3.0 commit date)",
         "maintenance": "active",
         "verdict": "keep",
         "rationale": "Apache-2.0 ASWF project; tag v2.3.0 with a Homebrew core formula whose test runs `rawtoaces --list-cameras`. Fills scene-linear RAW ingest ahead of opencolorio, where rawtherapee-cli is display-referred. Only useful with camera RAW input.",
@@ -20908,7 +21011,11 @@
           "https://raw.githubusercontent.com/AcademySoftwareFoundation/rawtoaces/HEAD/LICENSE",
           "https://github.com/AcademySoftwareFoundation/rawtoaces"
         ]
-      }
+      },
+      "skill": "skills/rawtoaces/SKILL.md",
+      "examples": [
+        "rawtoaces-dng-ingest"
+      ]
     },
     {
       "id": "rclip",

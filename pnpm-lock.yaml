@@ -652,6 +652,18 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  examples/git-sim-operation-stills:
+    devDependencies:
+      playwright:
+        specifier: 1.64.1
+        version: 1.64.1
+      sharp:
+        specifier: 0.35.5
+        version: 0.35.5(@types/node@26.6.5)
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   examples/gl-react-shader:
     dependencies:
       buffer:
@@ -1260,6 +1272,34 @@ importers:
       esbuild:
         specifier: 0.25.12
         version: 0.25.12
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  examples/mutracer-threejs-still:
+    dependencies:
+      '@meimu/mutracer':
+        specifier: 0.4.0
+        version: 0.4.0(@types/three@0.187.0)(three@0.187.0)
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@types/three':
+        specifier: 0.187.0
+        version: 0.187.0
+      '@vcr/capture':
+        specifier: workspace:*
+        version: link:../../packages/capture
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright:
+        specifier: 1.64.1
+        version: 1.64.1
+      sharp:
+        specifier: 0.35.5
+        version: 0.35.5(@types/node@26.6.5)
       tsx:
         specifier: 4.23.15
         version: 4.23.15
@@ -4746,6 +4786,17 @@ packages:
 
   '@mediapipe/tasks-vision@0.10.17':
     resolution: {integrity: sha512-CZWV/q6TTe8ta61cZXjfnnHsfWIdFhms03M9T7Cnd5y2mdpylJM0rF1qRq+wsQVRMLz1OYPVEBU9ph2Bx8cxrg==}
+
+  '@meimu/mutracer@0.4.0':
+    resolution: {integrity: sha512-V8x7vfjfpHljQ3BuD1AL4uCAnIaSADZDH2YJ7tKGKO7/bwWRggobkvsVRapcTiZXWVhkQgY8U1+RuuLE/H8BgQ==}
+    peerDependencies:
+      '@types/three': '>=0.150.0'
+      three: '>=0.150.0'
+    peerDependenciesMeta:
+      '@types/three':
+        optional: true
+      three:
+        optional: true
 
   '@mermaid-js/layout-tidy-tree@1.0.1':
     resolution: {integrity: sha512-suZgFgQQHYuAxiEiNVgPJwOoXi/keXV6DghCL3rT4K9DmX7xYQ2XZI2suiBVs/fj1gn/OoXIWB2DFSmeY7trvw==}
@@ -11216,6 +11267,9 @@ packages:
   ohash@2.0.12:
     resolution: {integrity: sha512-65S/5gk9YSsaRjcyf7Nfa6h/d3E8/1gslpXfI4W7Dxn/oap8IKRuNT5VXkLQ1YFKIEg4apRY4Pj6aiwFzrDdmw==}
 
+  oidn-webgpu@0.6.2:
+    resolution: {integrity: sha512-g+n5sLNthHIuixPav76Ya1axX9iZayk+dJXeszQuPqPqPdIZFca0F4XLdGVZeQZcwdFdi46AHIqnVX023SXUog==}
+
   ol@10.11.0:
     resolution: {integrity: sha512-OJ+lrx7kx/1O7Xx18Ff9QkVnwZIEL0OuhJQSy2sYgzzDvyZ2qHvuZEGAajbSstUyBwaS1OtQ4RWnY84tRMDdqg==}
 
@@ -16419,6 +16473,14 @@ snapshots:
       - werift
 
   '@mediapipe/tasks-vision@0.10.17': {}
+
+  '@meimu/mutracer@0.4.0(@types/three@0.187.0)(three@0.187.0)':
+    dependencies:
+      '@webgpu/types': 0.1.74
+      oidn-webgpu: 0.6.2
+    optionalDependencies:
+      '@types/three': 0.187.0
+      three: 0.187.0
 
   '@mermaid-js/layout-tidy-tree@1.0.1(mermaid@12.3.0)':
     dependencies:
@@ -23804,6 +23866,10 @@ snapshots:
   ogl@1.0.11: {}
 
   ohash@2.0.12: {}
+
+  oidn-webgpu@0.6.2:
+    dependencies:
+      '@petamoriken/float16': 3.9.3
 
   ol@10.11.0:
     dependencies:

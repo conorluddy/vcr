@@ -1,0 +1,8 @@
+{
+  "id": "rawtoaces-dng-ingest",
+  "title": "rawtoaces turns a camera RAW into a scene-linear ACES EXR plate",
+  "summary": "Pinned rawtoaces on generated Bayer DNGs of known colour: patch values, exposure, highlights, white balance, spectral route, orientation, crop, broken inputs, judged against colour-science. No real camera file is judged.",
+  "status": "not-validated",
+  "tools": ["rawtoaces"],
+  "run": "./run.sh"
+}

@@ -1,0 +1,165 @@
+{
+ "checks": {
+  "baseline_exposure": false,
+  "clipped_white": true,
+  "crop_hard": true,
+  "crop_orientation": true,
+  "crop_soft": true,
+  "failed_write_fails": true,
+  "fallback_is_said": true,
+  "header": true,
+  "headroom_is_gain": true,
+  "highlight_default": false,
+  "highlight_mode1": false,
+  "highlight_recipe": true,
+  "linearity": true,
+  "missing_fails": false,
+  "not_raw_fails": false,
+  "orientation": true,
+  "overwrite": true,
+  "patches": true,
+  "repeatable": true,
+  "spectral": true,
+  "spectral_auto": true,
+  "spectral_refuses": true,
+  "steady_exposure_default": false,
+  "steady_exposure_threshold0": true,
+  "surround_stays_out": false,
+  "truncated_fails": true,
+  "two_matrices": true,
+  "wb_box": false,
+  "wb_custom": true,
+  "wrong_inputs_caught": true
+ },
+ "passed": "22 of 30",
+ "rawtoaces": "2.3.0",
+ "recorded": {
+  "baseline_exposure_plus_1_times": 1.0,
+  "batch_good_bad_good": {
+   "exit": 1,
+   "written": [
+    true,
+    false,
+    false
+   ]
+  },
+  "bright_default_other_patches_times": 1.18,
+  "bright_threshold0_other_patches_times": 1.0,
+  "camera_files_not_judged": {
+   "BatteryPark.NEF": {
+    "exit": 0,
+    "fallback": false,
+    "size": [
+     2616,
+     3899
+    ]
+   },
+   "blackmagic_cinema_camera_cinemadng.dng": {
+    "exit": 0,
+    "fallback": true,
+    "size": [
+     1350,
+     2400
+    ]
+   }
+  },
+  "failed_write_exit": 1,
+  "fallback_exit": [
+   0,
+   0
+  ],
+  "hard_crop": {
+   "data": [
+    0,
+    0,
+    287,
+    191
+   ],
+   "display": [
+    0,
+    0,
+    287,
+    191
+   ]
+  },
+  "header": {
+   "channels": [
+    "B",
+    "G",
+    "R"
+   ],
+   "chromaticities": true,
+   "compression": "NO_COMPRESSION",
+   "container_flag": 1,
+   "half": true
+  },
+  "headroom_1_gives_white": 0.167,
+  "highlight_default_greys_times": 1.0,
+  "highlight_mode1_greys_times": 0.47,
+  "highlight_recipe_greys_times": 1.0,
+  "illuminant_with_dng_matrix_exit": -11,
+  "listed_camera_default_ignores_dng_matrix": true,
+  "mirrored_orientation_right": {
+   "2": true,
+   "4": true,
+   "5": true,
+   "7": true
+  },
+  "missing_exit": {
+   "alone": 0,
+   "beside_a_good_file": 0
+  },
+  "not_raw_exit": {
+   "text.dng": 1,
+   "text.txt": 0
+  },
+  "past_half_limit": {
+   "exit": 0,
+   "infinite_pixels": true,
+   "said": false
+  },
+  "recipe_leaves_clipped_white_neutral": false,
+  "relative_output_dir_is_beside": "input",
+  "same_base_name": {
+   "exit": 1,
+   "exit_with_overwrite": 0,
+   "files": 1
+  },
+  "soft_crop": {
+   "data": [
+    0,
+    0,
+    303,
+    207
+   ],
+   "display": [
+    8,
+    8,
+    295,
+    199
+   ]
+  },
+  "spectral_auto_illuminant": "d55",
+  "surround_reaches_in_pixels": 1,
+  "truncated": {
+   "25": {
+    "exit": 1,
+    "exr": false
+   },
+   "50": {
+    "exit": 1,
+    "exr": false
+   },
+   "75": {
+    "exit": 1,
+    "exr": false
+   },
+   "95": {
+    "exit": 1,
+    "exr": false
+   }
+  },
+  "wb_box_exit": -11,
+  "wrong_illuminant_accepted": true
+ }
+}
