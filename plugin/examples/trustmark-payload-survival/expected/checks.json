@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "capacity_is_61_bits": true,
+    "lossless_6_of_6": false,
+    "psnr_at_least_40_db": false,
+    "psnr_tools_agree_0_1_db": true,
+    "survives_half_size_q75_6_of_6": false,
+    "no_false_positive_clean_200": false,
+    "no_false_positive_reencoded_200": false,
+    "negative_control_wrong_payload_fails": true
+  },
+  "observed": {
+    "recovered_lossless_of_6": 5,
+    "recovered_after_transform_of_6": 5,
+    "min_psnr_db": 36.3,
+    "false_positives_of_200": {
+      "clean": 4,
+      "reencoded": 8
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "a": {
+    "before": 0,
+    "after": 1
+  },
+  "b": {
+    "before": 0,
+    "after": 0
+  },
+  "c": {
+    "before": 0,
+    "after": 1
+  }
+}

@@ -688,16 +688,29 @@
       ],
       "notes": [
         "2026-12-26: the README says the default model suits 16 kHz and 24 kHz audio and, at 48 kHz, most speech. Music and mixed soundtracks are not covered, so mark the narration before mixing.",
-        "2026-12-26: checkpoints download from Hugging Face on first use, so fetch them once and keep them. Survival through a platform's re-encode was not checked."
+        "2026-12-26: checkpoints download from Hugging Face on first use, so fetch them once and keep them. Survival through a platform's re-encode was not checked.",
+        "2026-12-29: audioseal 0.2.1 does not import with torch 2.16.0 (torch.jit.script is missing), so the plain `uv pip install audioseal` line may not work; the fixture pins torch 2.15.0. 0.2.2 (published 2026-12-29) was not tried.",
+        "2026-12-29: correction to the 2026-12-26 note on 24 kHz and 48 kHz: nothing is resampled, and a mark made at one rate was read only at that rate (made at 24 kHz, read at 16 or 48 kHz: 0/6). Unmarked speech in int16 range was reported as marked.",
+        "2026-12-29: MIT for the weights rests on the Hugging Face model card (license: mit) and the README's 2024-04-02 update; the README's licence section names only the code. Inaudibility was not tested by ear (SNR 26 to 32 dB)."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "MAC-218F58.station",
+            "version": "0.2.1",
+            "command": "examples/audioseal-speech-aac/run.sh",
+            "result": "torch 2.15.0 CPU, six synthetic utterances at 16 kHz: marked detected 6/6 with exact 16-bit message after AAC 64k; unmarked fraction <= 0.054; SNR 26.0-31.9 dB; negative control rejected; offline rerun same. Probes: int16-scale unmarked speech reads as marked; wrong rate, pitch shift and 24k-made marks read at 16k are missed silently.",
+            "example": "examples/audioseal-speech-aac",
+            "scope": "Synthetic 16 kHz speech, AAC round trip, macOS arm64 CPU: mark detected, unmarked not. Not natural speech, music, platform re-encodes, attacks, audibility or streaming."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-24-discovery.md",
       "summary": "Python library from Meta that adds an inaudible watermark to speech and detects it later, sample by sample, optionally with a 16-bit message. The mark sits in the waveform, so unlike a C2PA manifest it is not lost when file metadata is removed.",
       "use_when": [
@@ -731,7 +744,11 @@
           "https://raw.githubusercontent.com/facebookresearch/audioseal/HEAD/LICENSE",
           "https://pypi.org/pypi/audioseal/json"
         ]
-      }
+      },
+      "examples": [
+        "audioseal-speech-aac"
+      ],
+      "skill": "skills/audioseal/SKILL.md"
     },
     {
       "id": "audiowaveform",
@@ -1237,16 +1254,31 @@
       "notes": [
         "2026-12-19: Triage assessment from documentation only; nothing was installed, run or tested.",
         "2026-12-19: Lead said the checkpoint licence was unverified; the README states the published weights are MIT. Checkpoints (about 78 MB each) come from a JKU cloud share; pin --model final0 and cache them.",
-        "2026-12-19: CPU determinism and Apple MPS use are unverified; --gpu=-1 forces CPU."
+        "2026-12-19: CPU determinism and Apple MPS use are unverified; --gpu=-1 forces CPU.",
+        "2026-12-29: Fixture examples/beat-this-click-track failed (beat-this 1.1.0, final0, CPU, macOS arm64). On 120, 90 and 128 BPM accented clicks every click got a beat within 70 ms, but extra beats appeared in the surrounding silence and downbeats were wrong on all three. No evidence entry and no guide.",
+        "2026-12-29: Same grids as synthesised drums and chords (added after the failure, not gating) matched beats and downbeats inside the sounding span, still with extra beats in silence. A new fixture could predeclare that claim; recorded music is untested.",
+        "2026-12-29: Silent traps seen: 40 BPM reported near 79 and 240 near 120; accented 2/4 numbered as 4/4; a folder with an unreadable file exits 0; inputs sharing a stem overwrite one .beats; --gpu without CUDA falls back to CPU unannounced.",
+        "2026-12-29: Install correction: `pip install beat-this` alone could not load a WAV here (torchaudio 2.11 wants torchcodec; soundfile is not a declared dependency). Add soundfile. `beat_this --help` does not catch this. Pin --model final0 (81,058,141 bytes, SHA-256 8c328b45...8331).",
+        "2026-12-29: Second fixture examples/beat-this-drum-pattern (claim chosen after informal post-result trials) is partial; toolkit guide written at skills/beat-this/SKILL.md. The click-track failure stands."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "MAC-218F58.station",
+            "version": "1.1.0",
+            "command": "examples/beat-this-drum-pattern/run.sh",
+            "result": "Partial. final0, CPU. Trimmed generated patterns, inside the sounding span: beats 64/64, 60/60, 32/32 within 70 ms (worst 52.9 ms). Downbeats 16/16 (100 BPM 4/4) and 8/8 (76 BPM 4/4) pass; 140 BPM 3/4 KNOWN FAIL 23 for 20. One extra beat at file end on both 4/4 tracks (not gating). Rerun byte-identical; wrong tempo and metre rejected. torch 2.16.0, Python 3.12.13, macOS arm64.",
+            "example": "examples/beat-this-drum-pattern",
+            "scope": "Generated drum patterns, CPU, macOS arm64: beats pass; downbeats pass in 4/4, fail in 3/4. No recorded music. Pure clicks fail (beat-this-click-track)."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-11-30-discovery.md",
       "summary": "Neural beat and downbeat tracker (ISMIR 2024) driven by the beat_this CLI or a Python File2Beats API; writes a .beats TSV of beat and downbeat times per file or folder. Gives downbeats without DBN post-processing, which aubio and librosa do not.",
       "use_when": [
@@ -1265,7 +1297,7 @@
       ],
       "license": "MIT (code and published model weights, per README); some training data has other terms",
       "install": {
-        "macos": "uv pip install beat-this in a venv (pulls torch and torchaudio); checkpoints download on first run",
+        "macos": "uv pip install beat-this==1.1.0 soundfile in a venv (pulls torch and torchaudio; soundfile is needed to load audio); checkpoints download on first run",
         "check_command": "beat_this --help"
       },
       "assessment": {
@@ -1281,7 +1313,12 @@
           "https://raw.githubusercontent.com/CPJKU/beat_this/main/README.md",
           "https://pypi.org/pypi/beat-this/json"
         ]
-      }
+      },
+      "examples": [
+        "beat-this-click-track",
+        "beat-this-drum-pattern"
+      ],
+      "skill": "skills/beat-this/SKILL.md"
     },
     {
       "id": "bezier-easing",
@@ -3881,16 +3918,29 @@
       "notes": [
         "2026-11-27: deferred, no fixture. The default model MahmoudAshraf/mms-300m-1130-forced-aligner is CC-BY-NC-4.0 (Hugging Face metadata) and model.safetensors is 1.26 GB, so it fails both the licence and size rules for a worker fixture. Revisit if a freely licensed alignment checkpoint under 1 GB is confirmed to work with the tool, or if the person approves the NC download for private use.",
         "2026-11-27: lead said 1.0.2 on PyPI; repository HEAD 277720f (2026-11-24) is newer and the README installs from git. Code licence confirmed BSD-2-Clause by GitHub.",
-        "Claim planned if revived: align a known transcript to macOS say speech, word starts in order within a predeclared tolerance; compare with echogarden and whisperx (whisperx-word-timing: 10/10 within 0.20 s)."
+        "Claim planned if revived: align a known transcript to macOS say speech, word starts in order within a predeclared tolerance; compare with echogarden and whisperx (whisperx-word-timing: 10/10 within 0.20 s).",
+        "2026-12-29: NON-COMMERCIAL. The default model MahmoudAshraf/mms-300m-1130-forced-aligner (revision 49402e9577b1, model.safetensors 1261930388 bytes, sha256 9aa5229a1af4d7714285cfa14bcaab6af2a39a9e810b475722b24975d5cb1dab) is CC-BY-NC-4.0. Downloaded for private testing only under a one-off approval; output made with it must not be assumed usable commercially. No alternative model was run or licence-checked.",
+        "2026-12-29: the PyPI package ctc-forced-aligner 1.0.2 is by another publisher (deskpai), not this repository; install from GitHub at a pinned commit. Tested 0.3.0 at 37bce4777bb17cba925e4d780a46c52aeb84f467 (2026-12-13). Dependencies include Unidecode (GPL-2.0-or-later) and uroman (permissive, with a publication acknowledgement requirement).",
+        "2026-12-29: fixture partial. CLI default --star_frequency edges puts word starts up to 509 ms early after pauses; segment (tried after the planned run) gave 12/12 within 100 ms. Outputs are named after the audio stem and can overwrite a .txt transcript."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "MAC-218F58.station",
+            "version": "0.3.0 (commit 37bce4777bb17cba925e4d780a46c52aeb84f467)",
+            "command": "examples/ctc-forced-aligner-word-starts/run.sh",
+            "result": "Default CLI, CC-BY-NC-4.0 model: starts within 100 ms 11/12 with 0.05 s gaps (pass), 1/12 with 0.3-0.8 s pauses (KNOWN FAIL, up to 509 ms early). 48 kHz stereo, rerun, offline and negative control pass. Post hoc: --star_frequency segment 12/12 on both.",
+            "example": "examples/ctc-forced-aligner-word-starts",
+            "scope": "Synthetic English words, CPU, macOS arm64, non-commercial model. Default starts fail after pauses. Not real speech, ends, other languages or models."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-11-27",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-11-24-discovery.md",
       "summary": "Python CLI and library that aligns a known transcript to audio with a CTC model at word, sentence or character level and writes JSON segments. It needs no pronunciation dictionary and covers 1,130 languages. The default model is non-commercial licensed and 1.26 GB, which limits use.",
       "use_when": [
@@ -3906,7 +3956,7 @@
       ],
       "license": "BSD-2-Clause (code); default model weights CC-BY-NC-4.0, checked separately",
       "install": {
-        "macos": "pip install git+https://github.com/MahmoudAshraf97/ctc-forced-aligner.git in a venv; needs FFmpeg; model downloads required",
+        "macos": "pip install the GitHub archive of a pinned commit (not the PyPI package of the same name) in a venv; needs FFmpeg and a C++ compiler; model downloads required",
         "check_command": "ctc-forced-aligner --help"
       },
       "assessment": {
@@ -3921,7 +3971,11 @@
           "https://github.com/MahmoudAshraf97/ctc-forced-aligner",
           "https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner"
         ]
-      }
+      },
+      "skill": "skills/ctc-forced-aligner/SKILL.md",
+      "examples": [
+        "ctc-forced-aligner-word-starts"
+      ]
     },
     {
       "id": "d2",
@@ -17409,13 +17463,27 @@
         "2026-12-29: Overture keeps a data release public for at most 60 days, so --release cannot repeat a download after that. Keep the downloaded file with the scene.",
         "2026-12-29: data licences are separate from the tool's MIT licence. Buildings, base, divisions and transportation use OpenStreetMap data under ODbL; places and addresses mix licences by source. Read the attribution page for each theme used.",
         "2026-12-29: with neither --bbox nor --within, the command downloads the whole dataset for that type.",
-        "2026-12-29: docs.overturemaps.org was unreachable, so the attribution and release pages were read from their source in the OvertureMaps/docs repository."
+        "2026-12-29: docs.overturemaps.org was unreachable, so the attribution and release pages were read from their source in the OvertureMaps/docs repository.",
+        "2026-12-29: fixture overturemaps-buildings-bbox passed on 2.2.0 (macOS arm64). The box filter compares feature envelopes, not geometry: a box inside a building's envelope but outside its outline returned the building.",
+        "2026-12-29: a lat,lon box and an open-ocean box write an empty FeatureCollection with exit 0. Each -o download also writes <output>.state containing the absolute output path.",
+        "2026-12-29: buildings in the fixture box carried CC-BY-4.0 (Esri Community Maps) and public-domain (USGS) sources beside ODbL ones; credit by the per-feature sources property as well as the theme.",
+        "2026-12-29: Toolkit guide written at skills/overturemaps/SKILL.md from the passing fixture."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "MAC-218F58.station",
+            "version": "2.2.0",
+            "command": "examples/overturemaps-buildings-bbox/run.sh",
+            "result": "13 of 13 checks pass on release 2026-12-16.0: 102 buildings (88 KB GeoJSON) all valid and intersecting the box by a separate geometry test, equal to those found in a larger download; same ids in geojson, geojsonseq, geoparquet; shifted-box control fails. lat,lon order gives an empty file, exit 0; filter is by envelope. Python 3.12.13, shapely 2.2.0, pyarrow 27.0.0.",
+            "example": "examples/overturemaps-buildings-bbox",
+            "scope": "Buildings for one 330 m box, macOS arm64, CPU: validity, intersection, format parity. Filter is envelope-only, so intersection is not guaranteed elsewhere; no other types, accuracy or Linux."
+          }
+        ]
       },
       "adapter_maturity": "none",
       "checked_at": "2026-12-29",
@@ -17463,7 +17531,11 @@
           "https://raw.githubusercontent.com/OvertureMaps/docs/HEAD/docs/_generated_attribution.mdx",
           "https://raw.githubusercontent.com/OvertureMaps/docs/HEAD/docs/release-calendar.mdx"
         ]
-      }
+      },
+      "examples": [
+        "overturemaps-buildings-bbox"
+      ],
+      "skill": "skills/overturemaps/SKILL.md"
     },
     {
       "id": "oxipng",
@@ -19223,16 +19295,29 @@
       "notes": [
         "2026-12-26: huggingface.co was unreachable. The lead reports the weights as CC-BY-4.0 behind an access form; confirm that before any production. The 4.0.1 source shows a voice sample needs the gated weights: accept the terms on the model page and log in with hf auth login, or it raises an error. Supplied voices fall back to ungated weights.",
         "2026-12-26: each supplied voice has its own licence, listed on the project's tts-voices page, and some are non-commercial per the lead. Check the voice before use.",
-        "2026-12-26: the project prohibits cloning a voice without explicit, lawful consent and presenting output as a genuine recording. No seed option is known, so keep the WAV as the source asset."
+        "2026-12-26: the project prohibits cloning a voice without explicit, lawful consent and presenting output as a genuine recording. No seed option is known, so keep the WAV as the source asset.",
+        "2026-12-29: confirmed the English weights in kyutai/pocket-tts-without-voice-cloning are declared CC-BY-4.0 and download anonymously; the card adds a prohibited-use list. Supplied voice marius (voice-donations, CC0) ran; cosette (Expresso) and jean (EARS) are CC-BY-NC per tts-voices. Voice cloning was not attempted.",
+        "2026-12-29: unpinned install of 4.0.1 resolves tokenizers 1.0.1, which fails at model load (no get_vocab_size). Pin tokenizers==0.23.3; the install field was corrected from a bare uv tool install.",
+        "2026-12-29: no CLI seed option in 4.0.1. torch.manual_seed through the Python API usually, not always, repeated samples across processes. Unreadable text (punctuation, Japanese, emoji) still gives a WAV with exit 0."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "MAC-218F58.station",
+            "version": "4.0.1",
+            "command": "examples/pocket-tts-sentence/run.sh",
+            "result": "pass: 24 kHz mono 16-bit WAV, 4.6 to 5.32 s for 15 words; whisper.cpp base.en heard it with 0 or 1 word errors (limit 1); offline rerun passed; needs tokenizers 0.23.3 (1.0.1 fails to load)",
+            "example": "examples/pocket-tts-sentence",
+            "scope": "English sentence, voice marius, CPU, macOS arm64: format, duration, level, transcript, offline rerun. Not cloning, other voices or languages, serve, quality by ear."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-26-discovery.md",
       "summary": "Text-to-speech from Kyutai that runs on a CPU. pocket-tts generate writes a WAV in English, French, German, Portuguese, Italian, Spanish or Dutch, from a supplied voice or a short voice sample. The sample option can keep one consenting narrator across a series.",
       "use_when": [
@@ -19248,9 +19333,9 @@
         "whisperx",
         "audioseal"
       ],
-      "license": "MIT (code); weights and each voice carry separate terms",
+      "license": "MIT (code); weights CC-BY-4.0 plus a use policy; each voice separate, some non-commercial",
       "install": {
-        "macos": "uv tool install pocket-tts (Python 3.10 or later; needs PyTorch 2.5 or later); voice samples also need a Hugging Face login",
+        "macos": "pip install pocket-tts==4.0.1 tokenizers==0.23.3 in a project venv (Python 3.10 or later); voice cloning from a sample also needs a Hugging Face login and accepted terms",
         "check_command": "pocket-tts --help"
       },
       "assessment": {
@@ -19267,7 +19352,11 @@
           "https://pypi.org/pypi/pocket-tts/json",
           "https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/p/pocket-tts.rb"
         ]
-      }
+      },
+      "skill": "skills/pocket-tts/SKILL.md",
+      "examples": [
+        "pocket-tts-sentence"
+      ]
     },
     {
       "id": "postprocessing",
@@ -21227,16 +21316,31 @@
       ],
       "notes": [
         "2026-12-26: the first run downloads an OpenCLIP ViT-B/32 model from Hugging Face; the README says it comes with its own model card and attribution, which were not read. Later searches run offline unless a query is a URL.",
-        "2026-12-26: it keeps an index of the folders it searches. Stills only, so extract frames before searching a video. Scores rank results and do not prove a match."
+        "2026-12-26: it keeps an index of the folders it searches. Stills only, so extract frames before searching a video. Scores rank results and do not prove a match.",
+        "2026-12-29: Fixture rclip-text-query-rank passed with rclip 5.1.5 from the PyPI wheel in a venv (5.1.6 was under a week old; Homebrew untested). Text and image queries reran with dead proxies after the model download.",
+        "2026-12-29: Model is DataComp ViT-B-32-256, MIT per the repository files, about 959 MB downloaded and 1.5 GB on disk. The wheel also bundles LibRaw 0.22.3 under CDDL-1.0; license field corrected.",
+        "2026-12-29: Silent failures: large uncompressed files with equal head, tail and size share one vector; same size and time edits are missed; --no-indexing lists deleted files; a picture of words can outrank the shape; every query returns results.",
+        "2026-12-29: RCLIP_DATADIR moves the index and model but Core ML still writes a cache under the home directory; redirect HOME and CFFIXED_USER_HOME too.",
+        "2026-12-29: Toolkit guide written at skills/rclip/SKILL.md from the passing fixture."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "MAC-218F58.station",
+            "version": "5.1.5",
+            "command": "examples/rclip-text-query-rank/run.sh",
+            "result": "11 of 11 text queries and 2 of 2 image queries ranked the intended file first; rotated expectation failed. Correct text scores 0.269 to 0.376. Two different BMPs with equal first MiB, last KiB and size shared one vector (0.187; 0.358 with an empty index). A picture of the words RED CIRCLE outranked a red circle. An absent subject scored 0.291. Core ML indexing, ONNX queries, macOS 26.6 arm64.",
+            "example": "examples/rclip-text-query-rank",
+            "scope": "Top-1 ranking of 11 generated shape and word PNGs by text and 2 image queries, macOS arm64 wheel; no photographs, large folders, HEIF/RAW, UI or score threshold. Index reuse can be wrong."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-26-discovery.md",
       "summary": "Command-line search over the person's own image folders by content, from a text query, an example image or a mix of both. Everything runs locally, and --json prints scored file paths that an agent can read. No tagging or import is needed.",
       "use_when": [
@@ -21253,7 +21357,7 @@
         "exiftool",
         "sharp"
       ],
-      "license": "MIT; the downloaded model carries its own notices",
+      "license": "MIT; the wheel bundles LibRaw under CDDL-1.0; the downloaded model is MIT with its own use notes",
       "install": {
         "macos": "brew install rclip",
         "check_command": "rclip --help"
@@ -21272,7 +21376,11 @@
           "https://pypi.org/pypi/rclip/json",
           "https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/r/rclip.rb"
         ]
-      }
+      },
+      "examples": [
+        "rclip-text-query-rank"
+      ],
+      "skill": "skills/rclip/SKILL.md"
     },
     {
       "id": "react-spring",
@@ -22637,16 +22745,30 @@
       "notes": [
         "2026-12-26: install from the official repository. The PyPI package named sam2 is published by a third party.",
         "2026-12-26: the README examples use CUDA. Setting SAM2_BUILD_CUDA=0 skips the CUDA extension, but Apple silicon speed and results are unverified.",
-        "2026-12-26: no tagged release was found; the last announced checkpoints, SAM 2.1, date from 2024-09-30. The first prompt, a click or box, must come from a person or another model. Keep the masks as source files, since results can vary by device."
+        "2026-12-26: no tagged release was found; the last announced checkpoints, SAM 2.1, date from 2024-09-30. The first prompt, a click or box, must come from a person or another model. Keep the masks as source files, since results can vary by device.",
+        "2026-12-29: Fixture sam2-click-track-mask partial (commit 2b90b9f5, sam2.1_hiera_tiny, CPU): one click held a moving shape at mean IoU 0.994, and 0.991 beside a look-alike; a bar that split the shape lost it for the rest of the clip (mean 0.507) without an error. A second click recovered it.",
+        "2026-12-29: Correction to the install note: the README download script fetches every checkpoint; the fixture downloads only sam2.1_hiera_tiny.pt and installs non-editable from a pinned source tarball with --no-build-isolation. CUDA-only hole filling is skipped with a warning. LICENSE_cctorch (BSD-3-Clause) covers that unbuilt component.",
+        "2026-12-29: Apple silicon: CPU validated within the fixture; one ungated MPS run gave the same mask pixels on two clips.",
+        "2026-12-29: Toolkit guide written at skills/sam2/SKILL.md from the partial fixture."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "MAC-218F58.station",
+            "version": "SAM-2 1.0 at commit 2b90b9f5ceec907a1c18123530e92e794ad901a4; sam2.1_hiera_tiny; torch 2.15.0",
+            "command": "examples/sam2-click-track-mask/run.sh",
+            "result": "Partial. One click, 24 generated 384x288 frames, CPU: IoU mean/min 0.9938/0.9909 clean, 0.9913/0.9763 with a look-alike; occlusion by a bar FAILED, 0.5074/0.0 (lost from frame 14). Reruns identical, ran behind dead proxies.",
+            "example": "examples/sam2-click-track-mask",
+            "scope": "One-click video mask on generated shapes, CPU, macOS arm64, tiny model: clean and look-alike pass; splitting occluder fails. No footage, soft edges, boxes, multi-object, MPS or CUDA."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-23-discovery.md",
       "summary": "Meta's Segment Anything Model 2, a Python library with checkpoints. Given a click or box on one frame, its video predictor follows that object and returns a mask for every frame; it also segments stills. That makes a per-frame matte from supplied footage.",
       "use_when": [
@@ -22665,8 +22787,8 @@
       ],
       "license": "Apache-2.0 (code and model checkpoints)",
       "install": {
-        "macos": "git clone the repository, then SAM2_BUILD_CUDA=0 pip install -e . and run the checkpoint download script",
-        "check_command": "python -c \"import sam2\""
+        "macos": "examples/sam2-click-track-mask/run.sh builds output/venv, installs the official repository at commit 2b90b9f5 with SAM2_BUILD_CUDA=0 and downloads sam2.1_hiera_tiny.pt",
+        "check_command": "examples/sam2-click-track-mask/output/venv/bin/python -c \"import sam2\""
       },
       "assessment": {
         "date": "2026-12-26",
@@ -22682,7 +22804,11 @@
           "https://raw.githubusercontent.com/facebookresearch/sam2/HEAD/LICENSE",
           "https://pypi.org/pypi/sam2/json"
         ]
-      }
+      },
+      "skill": "skills/sam2/SKILL.md",
+      "examples": [
+        "sam2-click-track-mask"
+      ]
     },
     {
       "id": "satellite-js",
@@ -26544,25 +26670,39 @@
       "notes": [
         "2026-12-19: triaged from documentation only; nothing installed or run.",
         "2026-12-19: GitHub reports NOASSERTION; the LICENSE file is MIT with an Adobe notice. Model files download from S3 at first use (moved April 2026); pin them by hash. No CLI is documented.",
-        "2026-12-29: evidence blocked. Model files come from cai-watermark.adobe.net, which the session's network policy refused; nothing was run. From the 0.9.2 source: 100 bits is the raw packet, and the usable payload with error correction is 40 to 75 bits (61 by default)."
+        "2026-12-29: evidence blocked. Model files come from cai-watermark.adobe.net, which the session's network policy refused; nothing was run. From the 0.9.2 source: 100 bits is the raw packet, and the usable payload with error correction is 40 to 75 bits (61 by default).",
+        "2026-12-29: the block above is lifted: the model host was reachable in a later session. Fixture trustmark-payload-survival is partial: 5 of 6 marked images survive 50% + JPEG q75, one fails even lossless, and 12 of 400 decodes of unmarked images report detected.",
+        "2026-12-29: corrected the summary: 'at any resolution' is too strong, 64 px and 16 px images did not round-trip. Long and non-ASCII text payloads are altered without error and decode with detected true.",
+        "2026-12-29: toolkit guide written at skills/trustmark/SKILL.md from the partial fixture."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "MAC-218F58.station",
+            "version": "0.9.2",
+            "command": "examples/trustmark-payload-survival/run.sh",
+            "result": "Partial. 5 of 6 generated 1024x768 images return the payload after 50% Lanczos + JPEG q75; the stripes image fails even lossless (PSNR 36.3 dB, visibly damaged; others 40.9 to 50.8). Unmarked: detected true on 4 of 200 clean and 8 of 200 re-encoded. Wrong-payload control fails as required. Model Q, BCH_5, torch 2.16.0, CPU.",
+            "example": "examples/trustmark-payload-survival",
+            "scope": "Generated images, model Q, CPU, macOS arm64: payload after half-size q75 and false detection. Failed: 1 of 6 marks, 12 of 400 unmarked decodes. No photos, video or C2PA."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-11-29-discovery.md",
-      "summary": "Adobe's Python library that hides and recovers a short payload (40 to 75 bits after BCH error correction, from a 100-bit packet) in image pixels, at any resolution, on CPU. It survives metadata stripping, so it can point back to a C2PA manifest after upload removes it.",
+      "summary": "Adobe's Python library that hides and recovers a short payload (40 to 75 bits after BCH error correction, from a 100-bit packet) in image pixels, on CPU. It survives metadata stripping, so it can point back to a C2PA manifest, but `detected` alone is not proof of a mark.",
       "use_when": [
         "Mark a poster, thumbnail or still with an ID that survives metadata stripping",
         "Link a still to its C2PA manifest alongside c2patool"
       ],
       "avoid_when": [
         "Writing or reading manifests: use c2patool or c2pa-ts",
-        "Video watermarking: robustness to frame-by-frame re-encode is unverified"
+        "Video watermarking: robustness to frame-by-frame re-encode is unverified",
+        "Treating `detected` alone as proof of a mark: check the schema and look the payload up"
       ],
       "pairs_with": [
         "c2patool",
@@ -26570,7 +26710,7 @@
       ],
       "license": "MIT (LICENSE; README says it covers code and downloaded model files)",
       "install": {
-        "macos": "pip install trustmark in a venv (pulls PyTorch; models download on first use)"
+        "macos": "python3.12 -m venv output/venv && output/venv/bin/python -m pip install -r requirements.txt inside examples/trustmark-payload-survival (trustmark==0.9.2; models download on first use)"
       },
       "assessment": {
         "date": "2026-12-19",
@@ -26586,7 +26726,11 @@
           "https://raw.githubusercontent.com/adobe/trustmark/main/README.md",
           "https://pypi.org/pypi/trustmark/json"
         ]
-      }
+      },
+      "skill": "skills/trustmark/SKILL.md",
+      "examples": [
+        "trustmark-payload-survival"
+      ]
     },
     {
       "id": "ttconv",
@@ -28673,18 +28817,29 @@
       "notes": [
         "2026-11-27: Triage reason: defer. Package is 11 days old (first publish 2026-11-16, 1.0.0 on 2026-11-24), one author, 25 stars, API still moving; overlaps heerich, which already has validated voxel-to-SVG evidence. Revisit after a few months of stable releases or if a Zdog-style JSON scene is requested.",
         "2026-11-27: Lead said version unverified; npm shows 1.0.1 (2026-11-25), MIT, repository pushed 2026-11-25. No install or fixture run.",
-        "2026-11-27: Legacy schema value used for a listed-only candidate; this is not evidence of PRD inclusion."
+        "2026-11-27: Legacy schema value used for a listed-only candidate; this is not evidence of PRD inclusion.",
+        "2026-12-29: Re-checked and run. Latest is @zpup/core 1.4.0 (published 2026-12-07), MIT, no runtime dependencies, last push 2026-12-07, 26 stars, one author. The role and summary hold for what ran. 'No DOM' holds; 'MCP server' is the separate @zpup/mcp package and was not exercised. SMIL turntable (renderSpinSvg) not exercised. The avoid_when line pointing to heerich applies to voxel work only."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "validated",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "MAC-218F58.station",
+            "version": "1.4.0",
+            "command": "examples/zpup-scene-rotations/run.sh",
+            "result": "Box corners matched an independent projection at two rotations (worst 0.0048 and 0.0046 px); 0 wrong pixels against a ray cast for three non-intersecting boxes at 8 views; byte-identical reruns; 3 negative controls failed as required. Intersecting boxes: 143 wrong pixels, warning only.",
+            "example": "examples/zpup-scene-rotations",
+            "scope": "Boxes in JSON to SVG, orthographic, Node 22, macOS arm64: corners and depth order of non-intersecting boxes. No round shapes, paths, shading, outline or spin."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-11-27",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-11-22-discovery.md",
-      "summary": "Small JavaScript library that takes a JSON scene of flat-shaded pseudo-3D shapes and returns a static SVG from any rotation without a DOM; a SMIL turntable variant and an MCP server exist. Zdog-like look an agent can write without code. Not yet exercised in VCR.",
+      "summary": "Small JavaScript library that takes a JSON scene of flat-shaded pseudo-3D shapes and returns a static SVG from any rotation without a DOM; a SMIL turntable variant and an MCP server exist. Zdog-like look an agent can write without code. VCR has checked boxes only (2026-12-29).",
       "license": "MIT",
       "install": {
         "macos": "pnpm add @zpup/core",
@@ -28713,7 +28868,11 @@
           "https://github.com/rxolve/zpup",
           "https://www.npmjs.com/package/@zpup/core"
         ]
-      }
+      },
+      "skill": "skills/zpup/SKILL.md",
+      "examples": [
+        "zpup-scene-rotations"
+      ]
     }
   ]
 }

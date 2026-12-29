@@ -1,0 +1,14 @@
+{
+  "id": "audioseal-speech-aac",
+  "title": "AudioSeal watermark on synthetic speech through an AAC round trip",
+  "summary": "audioseal 0.2.1 on CPU: six synthetic Kokoro utterances at 16 kHz are marked, AAC 64 kb/s coded, decoded and detected with their 16-bit message; unmarked speech is not detected. Silent-failure probes.",
+  "status": "validated",
+  "tools": [
+    "audioseal"
+  ],
+  "run": "./run.sh",
+  "validated_on": {
+    "date": "2026-12-29",
+    "hostname": "MAC-218F58.station"
+  }
+}

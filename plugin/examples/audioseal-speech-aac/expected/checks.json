@@ -1,0 +1,10 @@
+{
+  "utterances": 6,
+  "marked_detected_before_aac": true,
+  "marked_detected_after_aac": true,
+  "unmarked_not_detected_before_aac": true,
+  "unmarked_not_detected_after_aac": true,
+  "message_exact_after_aac": true,
+  "snr_at_least_20_db": true,
+  "aac_applied": true
+}

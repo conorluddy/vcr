@@ -1,0 +1,10 @@
+{
+  "id": "trustmark-payload-survival",
+  "title": "TrustMark payload through a half-size JPEG, and unmarked images",
+  "summary": "Partial: 5 of 6 generated images carry the payload through 50% + JPEG q75; one fails even lossless, and 12 of 400 unmarked decodes report detected. trustmark 0.9.2, model Q, CPU.",
+  "status": "not-validated",
+  "tools": [
+    "trustmark"
+  ],
+  "run": "./run.sh"
+}

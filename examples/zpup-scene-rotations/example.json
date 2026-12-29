@@ -1,0 +1,9 @@
+{
+  "id": "zpup-scene-rotations",
+  "title": "zpup JSON box scene at two rotations against a hand projection",
+  "summary": "@zpup/core 1.4.0 renders JSON box scenes to SVG; corners match an independent projection to 2 decimals and box depth order matches a ray cast on resvg pixels.",
+  "status": "validated",
+  "tools": ["zpup"],
+  "run": "./run.sh",
+  "validated_on": { "date": "2026-12-29", "hostname": "MAC-218F58.station" }
+}

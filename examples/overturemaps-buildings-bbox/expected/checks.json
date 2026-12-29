@@ -1,0 +1,66 @@
+{
+  "checks": {
+    "version_2_2_0": true,
+    "count_between_10_and_2000": true,
+    "all_polygonal": true,
+    "all_valid": true,
+    "all_envelopes_overlap_box": true,
+    "all_polygons_intersect_box": true,
+    "id_sources_dataset_licence": true,
+    "complete_against_larger_box": true,
+    "three_formats_same_ids": true,
+    "edge_features_not_clipped": true,
+    "control_shifted_box_fails_envelope": true,
+    "control_shifted_box_fails_intersection": true,
+    "control_bowtie_is_invalid": true
+  },
+  "probes": {
+    "box_in_envelope_outside_polygon_still_returns_feature": true,
+    "lat_lon_order": {
+      "exit": 0,
+      "features": 0
+    },
+    "open_ocean": {
+      "exit": 0,
+      "features": 0
+    },
+    "zero_area": {
+      "exit": 0,
+      "features": "some"
+    },
+    "east_less_than_west": {
+      "exit": 2,
+      "file": "none"
+    },
+    "across_antimeridian": {
+      "exit": 2,
+      "file": "none"
+    },
+    "misspelt_type": {
+      "exit": 2,
+      "file": "none"
+    },
+    "unlisted_release": {
+      "exit": 2,
+      "file": "none"
+    },
+    "state_file_beside_output": true,
+    "dead_proxies": {
+      "exit": 1,
+      "file": "none"
+    },
+    "dead_proxy_for_s3_only": {
+      "exit": 0,
+      "all_features": true
+    },
+    "aws_endpoint_url_ignored": true,
+    "injected_unreachable_s3": {
+      "exit": 1,
+      "file": "none"
+    },
+    "injected_failure_mid_write": {
+      "raised": true,
+      "parses_with_features": 5
+    }
+  }
+}

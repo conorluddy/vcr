@@ -1,0 +1,14 @@
+{
+  "id": "pocket-tts-sentence",
+  "title": "Pocket TTS reads one sentence on CPU in a supplied voice",
+  "summary": "Pocket TTS 4.0.1 reads a 15-word sentence with the CC0-sourced voice marius from anonymous downloads; whisper.cpp recovers it, offline rerun passes. No voice cloning.",
+  "status": "validated",
+  "tools": [
+    "pocket-tts"
+  ],
+  "run": "./run.sh",
+  "validated_on": {
+    "date": "2026-12-29",
+    "hostname": "MAC-218F58.station"
+  }
+}
