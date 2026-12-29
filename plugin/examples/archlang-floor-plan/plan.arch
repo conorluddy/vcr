@@ -1,0 +1,28 @@
+# Two-room flat. SPLIT is the one number the fixture edits.
+plan "Two-room flat" {
+  units mm
+  paper A3 landscape
+  scale 1:100
+  north up
+  dims auto all
+  theme { font: "Inter, sans-serif" }
+  let W = 9000
+  let H = 6000
+  let SPLIT = 5400
+  let BATH = 2400
+  room id=living  at (0, 0) size SPLIT x H label "Living" at (SPLIT / 2, 3000) uses living
+  room id=bedroom at (SPLIT, 0) size W - SPLIT x H - BATH label "Bedroom" at (SPLIT + 1000, 400) uses bedroom
+  room id=bath    at (SPLIT, H - BATH) size W - SPLIT x BATH label "Bath" at ((SPLIT + W) / 2, 4450) uses bath
+  walls from rooms exterior 200 partition 100
+  door id=entry on living.bottom at 1500 from start width 900 swing into living
+  door id=bed_door between living and bedroom at 2900 from start width 800 swing into bedroom
+  door id=bath_door between living and bath at 1200 from start width 800 swing into bath
+  window id=win_w on living.left at 3000 from start width 2000
+  window id=win_n on bedroom.top at center width 1500
+  window id=win_e on bath.right at center width 600
+  furniture sofa id=sofa in living anchor top flush size 2000x900
+  furniture bed id=bed in bedroom anchor right flush size 2000x1600
+  furniture wc id=wc in bath anchor right flush size 700x400
+  furniture basin id=basin in bath anchor top flush size 600x450
+  furniture bathtub id=tub in bath anchor bottom flush size 1700x700
+}

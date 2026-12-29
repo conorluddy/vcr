@@ -16,18 +16,31 @@
   "notes": [
     "2026-12-26: the lead gave 1.0.1; the changelog and npm SDK show 1.1.0, released 2026-12-25. Its notes say some 1.0.0 scenes draw differently, so pin the version. The project began in November 2026.",
     "2026-12-26: the GPU path approximates the CPU reference, so leave --gpu off for repeatable frames; repeatability was not checked. Its flash check does not replace iris-pse-detection.",
-    "2026-12-26: nakkash skill install writes agent skills into a project, which VCR does not need."
+    "2026-12-26: nakkash skill install writes agent skills into a project, which VCR does not need.",
+    "2026-12-29: evidence on 1.0.0 (2026-12-20). On Linux video is AV1 in MP4 only; MOV and H.264 need `nakkash codecs fetch` (Cisco OpenH264, not tried), ProRes with alpha is macOS only. Leaving `bg` out gives opaque black; `#00000000` gives straight-alpha PNG. Linux x86_64 has a release archive, pinned by sha256 in the example.",
+    "2026-12-29: correction: contrast and flash findings carry no fix line. The flash rule reads 16 cell means: it missed red flashes and a frame flashing as swapped stripes, and flagged a block of 3 % of the frame.",
+    "2026-12-29: 1.1.0 redraws mask feather, faux italic, CFF letters and downscaled pictures; 1.2.0 redraws sideways, HLG and PQ clips (changelog, not run)."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "1.0.0",
+        "command": "examples/nakkash-lower-third/run.sh",
+        "result": "19 of 23 checks. 50 PNG frames: easing within 0.01 px of formulas, colours within 1 level, title ink edges equal to Pillow, reruns byte-identical, straight alpha with a clear bg; AV1 MP4 25/1, bt709. check reported 17 of 17 planned faults, 1 false alarm in 8 controls. Failed: alpha without bg, MOV, one exit code, one flash control.",
+        "example": "examples/nakkash-lower-third",
+        "scope": "Linux x86_64, CPU: rects, text, one image to PNG and AV1 MP4, and check. Fails: MOV, alpha without bg, a flash control. No sound, effects, 3D, --gpu, macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-26",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-25-discovery.md",
-  "summary": "Rust command that renders a JSON scene to numbered PNG frames, MP4 or MOV with no browser. nakkash check first reports layers leaving the frame, text too faint or brief to read, and flashing, each with a fix, and exits 1 on errors. Small edits are single commands.",
+  "summary": "Rust command that renders a JSON scene to numbered PNG frames or video with no browser. nakkash check first reports layers leaving the frame, text too faint or brief to read, and flashing, some with a fix line, and exits 1 on errors, 0 on warnings. Small edits are single commands.",
   "use_when": [
     "Title card, lower third or social clip that fits a data-driven template",
     "Many variants of one scene, each checked before it renders"
@@ -41,7 +54,7 @@
     "ffmpeg-ffprobe",
     "iris-pse-detection"
   ],
-  "license": "MIT OR Apache-2.0; prebuilt binaries embed Inter (OFL-1.1)",
+  "license": "MIT OR Apache-2.0; prebuilt binaries embed Inter (OFL-1.1); optional OpenH264 has Cisco's binary licence",
   "install": {
     "macos": "cargo install --locked nakkash (Rust 1.92 or later), or the Apple silicon binary from GitHub Releases",
     "check_command": "nakkash --help"
@@ -62,5 +75,9 @@
       "https://registry.npmjs.org/@nakkash/sdk",
       "https://registry.npmjs.org/hyperframes"
     ]
-  }
+  },
+  "skill": "skills/nakkash/SKILL.md",
+  "examples": [
+    "nakkash-lower-third"
+  ]
 }

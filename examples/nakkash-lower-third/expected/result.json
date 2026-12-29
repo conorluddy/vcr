@@ -1,0 +1,59 @@
+{
+  "version": "nakkash 1.0.0",
+  "checks": {
+    "main scene passes nakkash check": true,
+    "opaque": true,
+    "plate out-cubic": true,
+    "marker cubic-bezier": true,
+    "pip out-back": true,
+    "logo fade and place": true,
+    "flat colours": true,
+    "title against Pillow": true,
+    "no bg gives straight alpha": false,
+    "bg #00000000 gives straight alpha": true,
+    "frame alone equals frame in sequence": true,
+    "second run on one thread identical": true,
+    "mp4 frames, rate, tags, colour, marker": true,
+    "mov frames, rate, tags, colour, marker": false,
+    "judge rejects wrong place": true,
+    "judge rejects wrong ease": true,
+    "judge rejects wrong colour": true,
+    "judge rejects wrong size": true,
+    "judge rejects wrong time": true,
+    "judge rejects wrong image": true,
+    "judge rejects premultiplied alpha": true,
+    "every promised fault caught with its exit code": false,
+    "no false alarm on a control": false
+  },
+  "rejected_by": {
+    "wrong place": [
+      "plate out-cubic"
+    ],
+    "wrong ease": [
+      "plate out-cubic"
+    ],
+    "wrong colour": [
+      "pip out-back",
+      "flat colours"
+    ],
+    "wrong size": [
+      "title against Pillow"
+    ],
+    "wrong time": [
+      "marker cubic-bezier"
+    ],
+    "wrong image": [
+      "logo fade and place"
+    ]
+  },
+  "recorded": {
+    "mov_exit": 2,
+    "transparent_scene_to_mp4": {
+      "exit": 0,
+      "pix_fmt": "yuv420p"
+    },
+    "prores_on_linux_exit": 2,
+    "render_of_scene_that_fails_check_exit": 0,
+    "check_after_fix_line_exit": 0
+  }
+}

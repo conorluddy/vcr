@@ -12,20 +12,32 @@
   ],
   "notes": [
     "2026-12-27: the lead gives 1.79.0; npm shows 1.80.0, published 2026-12-27. Its changelog says --strict can now fail plans that passed, and six releases appeared in six days, so pin a version.",
-    "2026-12-27: PNG and PDF need optional packages (@resvg/resvg-js, pdfkit) that --install adds. Use the archlang command, not arch, which is a system command on macOS and Linux.",
+    "2026-12-27: PNG and PDF use optional packages (@resvg/resvg-js, pdfkit). Use the archlang command, not arch, which is a system command on macOS and Linux.",
     "2026-12-27: the README says the same text gives the same bytes; not checked here. The unscoped npm package archlang is a different project, per the lead.",
-    "2026-12-27: plans are drawings, not permit documents or a building-code check. The GLB preview comes from the separate package archlang-3d."
+    "2026-12-27: plans are drawings, not permit documents or a building-code check. The GLB preview comes from the separate package archlang-3d.",
+    "2026-12-29: corrections from the 1.75.0 run: npm and pnpm install the optional packages by default; --install only runs the package manager when one is missing. Same text gave the same SVG, DXF and PNG bytes in two processes on one machine.",
+    "2026-12-29: --json does not report every geometry error. Plain compile exits 0 on several wrong plans; with typed walls, a window on a partition or off its wall line passes --strict too. Use walls from rooms."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "partial",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "1.75.0",
+        "command": "examples/archlang-floor-plan/run.sh",
+        "result": "Two states of a 9x6 m flat against hand values: walls 0 mm2 off in SVG and DXF; openings, areas and scale match; same bytes twice; no network attempt. One edited number changed 82 of 250 elements in the same order. 48-frame slide: partition within 0.36 px at 1920x1080. KNOWN FAIL: with dims auto all, the partition-thickness figure moved to another wall after the edit (25 of 26 dimensions as expected). Ten wrong inputs rejected by the reader; six faulty typed-wall or misspelt plans passed --strict.",
+        "example": "examples/archlang-floor-plan",
+        "scope": "One flat, two states, SVG/PNG/DXF and a slide in Chromium 159, Linux x86_64. Failed: thickness figure jumps on edit. Not PDF, storeys, curves, CAD import or macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-27",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-27-discovery.md",
-  "summary": "Text language and CLI for floor plans. archlang compile turns a .arch file of rooms, walls, doors, windows and furniture into a dimensioned SVG, PNG, PDF or DXF, and --json reports geometry errors with codes. Rooms and openings are named, so an agent can change one dimension and recompile. Unlike general diagram languages it knows walls, openings and areas.",
+  "summary": "Text language and CLI for floor plans. archlang compile turns a .arch file of rooms, walls, doors, windows and furniture into a dimensioned SVG, PNG, PDF or DXF, and --json reports many geometry errors with codes. Rooms and openings are named, so an agent can change one dimension and recompile. Unlike general diagram languages it knows walls, openings and areas.",
   "use_when": [
     "A scene needs a measured floor plan, such as a property or renovation explainer",
     "A plan changes step by step on screen: edit one number and recompile each state",
@@ -41,10 +53,10 @@
     "svg",
     "playwright"
   ],
-  "license": "MIT; optional CJK font package is OFL-1.1",
+  "license": "MIT; optional packages: @resvg/resvg-js MPL-2.0, pdfkit MIT, CJK font OFL-1.1",
   "install": {
-    "macos": "pnpm add @chanmeng666/archlang (Node 18 or later)",
-    "check_command": "pnpm exec archlang --help"
+    "macos": "pnpm add @chanmeng666/archlang@1.75.0 (Node 18 or later)",
+    "check_command": "pnpm exec archlang --version"
   },
   "assessment": {
     "date": "2026-12-27",
@@ -60,5 +72,9 @@
       "https://raw.githubusercontent.com/ChanMeng666/archlang/HEAD/CHANGELOG.md",
       "https://registry.npmjs.org/@chanmeng666%2farchlang"
     ]
-  }
+  },
+  "skill": "skills/archlang/SKILL.md",
+  "examples": [
+    "archlang-floor-plan"
+  ]
 }

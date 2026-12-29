@@ -1,0 +1,8 @@
+{
+  "id": "depthflow-parallax-still",
+  "title": "A still and a supplied depth map to a looping parallax shot with DepthFlow",
+  "summary": "DepthFlow on software OpenGL, installed without PyTorch: marker positions per depth plane against a hand-worked ray formula, loop seam, edge smear, repeat runs and depth-map traps. Colour tags fail.",
+  "status": "not-validated",
+  "tools": ["depthflow"],
+  "run": "./run.sh"
+}

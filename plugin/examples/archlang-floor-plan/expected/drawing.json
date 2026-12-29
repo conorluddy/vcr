@@ -1,0 +1,61 @@
+{
+  "archlang": "1.75.0",
+  "a_exit_codes_strict": [
+    0,
+    0
+  ],
+  "a_svg_faults": [],
+  "a_dxf_faults": [],
+  "a_json_area_faults": [],
+  "b_exit_codes_strict": [
+    0,
+    0
+  ],
+  "b_svg_faults": [
+    "unexpected y 3550..3650",
+    "missing x 4550..4650"
+  ],
+  "b_dxf_faults": [
+    "dxf unexpected y 3550..3650",
+    "dxf missing x 4550..4650"
+  ],
+  "b_json_area_faults": [],
+  "png_exit_code": 0,
+  "png_width": 1920,
+  "png_wrong_points": [],
+  "same_element_sequence": true,
+  "elements": 250,
+  "elements_changed": 82,
+  "ids_in_svg": [
+    "poche",
+    "A-FLOR",
+    "A-FURN",
+    "A-WALL",
+    "A-DOOR",
+    "A-GLAZ",
+    "A-ANNO-TEXT",
+    "A-ANNO-DIMS"
+  ],
+  "viewbox_unchanged": true,
+  "elements_in_parts_that_stay": {
+    "entry": 3,
+    "win_w": 6,
+    "win_e": 6,
+    "bed": 7,
+    "wc": 5
+  },
+  "parts_that_changed_but_must_stay": [],
+  "source_lines_changed": 1,
+  "same_bytes_twice": [
+    "svg",
+    "dxf",
+    "png"
+  ],
+  "guard_attempts_by_archlang": "none",
+  "guard_control_records": [
+    "socket",
+    "process"
+  ],
+  "wrong_inputs": 10,
+  "wrong_inputs_accepted": []
+}
