@@ -1,0 +1,10 @@
+{
+  "id": "suba-caption-retime",
+  "title": "suba retimes captions against synthetic speech at known times",
+  "summary": "Partial: a fixed offset, 23.976 against 25 fps and an added scene are right to 0.026 s, and wrong files are refused. A removed scene is cut in the wrong place, 0.1% drift is taken for a cut, and tags and ASS styles are lost, all with exit 0.",
+  "status": "not-validated",
+  "tools": [
+    "suba"
+  ],
+  "run": "./run.sh"
+}

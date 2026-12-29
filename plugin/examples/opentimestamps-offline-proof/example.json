@@ -1,0 +1,8 @@
+{
+  "id": "opentimestamps-offline-proof",
+  "title": "OpenTimestamps proofs, read and exercised without the real network",
+  "summary": "Shipped .ots proofs read by a separate parser, then a clip taken through stamp, upgrade and verify against a stand-in calendar and node on loopback. No real calendar, block or attestation was used.",
+  "status": "not-validated",
+  "tools": ["opentimestamps-client"],
+  "run": "./run.sh"
+}

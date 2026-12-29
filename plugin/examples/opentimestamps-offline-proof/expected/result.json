@@ -1,0 +1,506 @@
+{
+ "versions": {
+  "opentimestamps-client": "0.8.0",
+  "opentimestamps": "0.5.0"
+ },
+ "stand-ins only": "no real calendar, no Bitcoin node, no real attestation",
+ "checks": {
+  "1 parser and ots info agree on 6 shipped proofs": true,
+  "1 published transaction id found in gdp2q25": true,
+  "1 two-calendars has the operations the README prints": true,
+  "2 five shipped proofs tied to exact bytes": true,
+  "3 stamp": {
+   "exit 0 and proof written": true,
+   "one 32-byte body to each calendar": true,
+   "both calendars get the same value": true,
+   "value is not the file sha256": true,
+   "file name not in path or headers": true,
+   "same file again sends another value": true,
+   "proof holds the file sha256": true,
+   "parser reaches the bytes the calendars received": true
+  },
+  "4 pending proof does not verify": true,
+  "5 upgrade": {
+   "exit 0": true,
+   "old proof kept as .bak": true,
+   "parser path from file sha256 ends at the header's merkle root": true
+  },
+  "6 verify": {
+   "exit 0, height and date": true,
+   "one byte changed in the MP4": true,
+   "nonce changed in the proof": true,
+   "height changed in the proof": true,
+   "no node configured": true,
+   "node down": true,
+   "header root has one changed bit": true
+  },
+  "7 media": {
+   "renamed copy verifies": true,
+   "stream copy refused": true,
+   "re-encode refused": true
+  }
+ },
+ "8 real calendar and real block": "NOT RUN: calendars unreachable from here, and a stamp is public for ever",
+ "failed": [],
+ "recorded": {
+  "shipped": {
+   "hello-world.txt": {
+    "file_hash": "sha256",
+    "operations": 38,
+    "attestations": [
+     "BitcoinBlockHeaderAttestation(358391)"
+    ],
+    "ots_info_agrees": true,
+    "hashlib_agrees": true,
+    "right_file": {
+     "exit": 1,
+     "says": [
+      "Not checking Bitcoin attestation; Bitcoin disabled",
+      "To verify manually, check that Bitcoin block 358391 has merkleroot <hash>"
+     ]
+    },
+    "one_byte_changed": {
+     "exit": 1,
+     "says": [
+      "File does not match original!"
+     ]
+    },
+    "tied_to_bytes": true
+   },
+   "bad-stamp.txt": {
+    "file_hash": "sha256",
+    "operations": 38,
+    "attestations": [
+     "BitcoinBlockHeaderAttestation(358391)"
+    ],
+    "ots_info_agrees": true,
+    "hashlib_agrees": true,
+    "right_file": {
+     "exit": 1,
+     "says": [
+      "Not checking Bitcoin attestation; Bitcoin disabled",
+      "To verify manually, check that Bitcoin block 358391 has merkleroot <hash>"
+     ]
+    },
+    "one_byte_changed": {
+     "exit": 1,
+     "says": [
+      "File does not match original!"
+     ]
+    },
+    "tied_to_bytes": true
+   },
+   "two-calendars.txt": {
+    "file_hash": "sha256",
+    "operations": 10,
+    "attestations": [
+     "PendingAttestation('https://alice.btc.calendar.opentimestamps.org')",
+     "PendingAttestation('https://bob.btc.calendar.opentimestamps.org')"
+    ],
+    "ots_info_agrees": true,
+    "hashlib_agrees": true,
+    "right_file": {
+     "exit": 1,
+     "says": [
+      "Ignoring attestation from calendar https://alice.btc.calendar.opentimestamps.org: Calendar not in whitelist",
+      "Ignoring attestation from calendar https://bob.btc.calendar.opentimestamps.org: Calendar not in whitelist"
+     ]
+    },
+    "one_byte_changed": {
+     "exit": 1,
+     "says": [
+      "File does not match original!"
+     ]
+    },
+    "tied_to_bytes": true
+   },
+   "incomplete.txt": {
+    "file_hash": "sha256",
+    "operations": 6,
+    "attestations": [
+     "PendingAttestation('https://alice.btc.calendar.opentimestamps.org')"
+    ],
+    "ots_info_agrees": true,
+    "hashlib_agrees": true,
+    "right_file": {
+     "exit": 1,
+     "says": [
+      "Ignoring attestation from calendar https://alice.btc.calendar.opentimestamps.org: Calendar not in whitelist"
+     ]
+    },
+    "one_byte_changed": {
+     "exit": 1,
+     "says": [
+      "File does not match original!"
+     ]
+    },
+    "tied_to_bytes": true
+   },
+   "gdp2q25-2nd.pdf": {
+    "file_hash": "sha256",
+    "operations": 40,
+    "attestations": [
+     "BitcoinBlockHeaderAttestation(912095)"
+    ],
+    "ots_info_agrees": true
+   },
+   "sha1/a-or-b": {
+    "file_hash": "sha1",
+    "operations": 73,
+    "attestations": [
+     "PendingAttestation('https://finney.calendar.eternitywall.com')",
+     "BitcoinBlockHeaderAttestation(466906)",
+     "PendingAttestation('https://bob.btc.calendar.opentimestamps.org')",
+     "PendingAttestation('https://alice.btc.calendar.opentimestamps.org')"
+    ],
+    "ots_info_agrees": true,
+    "hashlib_agrees": true,
+    "right_file": {
+     "exit": 1,
+     "says": [
+      "Not checking Bitcoin attestation; Bitcoin disabled",
+      "To verify manually, check that Bitcoin block 466906 has merkleroot <hash>"
+     ]
+    },
+    "one_byte_changed": {
+     "exit": 1,
+     "says": [
+      "File does not match original!"
+     ]
+    },
+    "tied_to_bytes": true
+   }
+  },
+  "SHA-1 proof accepts two different files": true,
+  "stamp": {
+   "exit": 0,
+   "says": [
+    "Submitting to remote calendar CAL_A",
+    "Submitting to remote calendar CAL_B"
+   ]
+  },
+  "request": {
+   "line": "POST /digest",
+   "headers": {
+    "Accept-Encoding": "identity",
+    "Content-Type": "application/x-www-form-urlencoded",
+    "Content-Length": "32",
+    "Accept": "application/vnd.opentimestamps.v1",
+    "User-Agent": "OpenTimestamps-Client/0.8.0",
+    "Connection": "close"
+   }
+  },
+  "nonce": {
+   "step": "append",
+   "bytes": 16,
+   "differs per stamp": true
+  },
+  "verify, pending": {
+   "exit": 1,
+   "says": [
+    "Assuming target filename is 'clip.mp4'",
+    "Calendar CAL_A: Pending confirmation in Bitcoin blockchain",
+    "Calendar CAL_B: Pending confirmation in Bitcoin blockchain"
+   ]
+  },
+  "verify and upgrade ask": {
+   "line": "GET /timestamp/<commitment>",
+   "commitment is the value the calendar promised to look after": true
+  },
+  "info, pending: exit": 0,
+  "upgrade, pending": {
+   "exit": 1,
+   "says": [
+    "Calendar CAL_A: Pending confirmation in Bitcoin blockchain",
+    "Calendar CAL_B: Pending confirmation in Bitcoin blockchain",
+    "Failed! Timestamp not complete"
+   ]
+  },
+  "upgrade, calendar not in whitelist": {
+   "exit": 1,
+   "says": [
+    "Ignoring attestation from calendar CAL_A: Calendar not in whitelist",
+    "Ignoring attestation from calendar CAL_B: Calendar not in whitelist",
+    "Failed! Timestamp not complete"
+   ]
+  },
+  "upgrade --dry-run": {
+   "exit": 0,
+   "says": [
+    "Calendar CAL_B: Pending confirmation in Bitcoin blockchain",
+    "Got 1 attestation(s) from CAL_A",
+    "Success! Timestamp complete"
+   ],
+   "file unchanged": true
+  },
+  "verify succeeds through the calendar, file stays pending": {
+   "first": {
+    "exit": 0,
+    "says": [
+     "Assuming target filename is 'verified-only.mp4'",
+     "Got 1 attestation(s) from CAL_A",
+     "Ignoring attestation from calendar CAL_B: Calendar not in whitelist",
+     "Success! Bitcoin block 101 attests existence as of 2020-01-02 UTC"
+    ]
+   },
+   "proof file unchanged": true,
+   "calendar gone, cache kept": {
+    "exit": 0,
+    "says": [
+     "Assuming target filename is 'verified-only.mp4'",
+     "Got 1 attestation(s) from cache",
+     "Success! Bitcoin block 101 attests existence as of 2020-01-02 UTC"
+    ]
+   },
+   "calendar gone, no cache": {
+    "exit": 1,
+    "says": [
+     "Assuming target filename is 'verified-only.mp4'",
+     "Ignoring attestation from calendar CAL_A: Calendar not in whitelist",
+     "Ignoring attestation from calendar CAL_B: Calendar not in whitelist"
+    ]
+   }
+  },
+  "upgrade": {
+   "exit": 0,
+   "says": [
+    "Calendar CAL_B: Pending confirmation in Bitcoin blockchain",
+    "Got 1 attestation(s) from CAL_A",
+    "Success! Timestamp complete"
+   ]
+  },
+  "upgrade again, second calendar now confirmed": {
+   "exit": 0,
+   "says": [
+    "Success! Timestamp complete"
+   ],
+   "second calendar asked": false
+  },
+  "verify": {
+   "exit": 0,
+   "says": [
+    "Assuming target filename is 'clip.mp4'",
+    "Success! Bitcoin block 101 attests existence as of 2020-01-02 UTC"
+   ]
+  },
+  "RPC calls to the node": [
+   "getblockcount",
+   "getblockhash",
+   "getblockheader"
+  ],
+  "verify refuses": {
+   "one byte changed in the MP4": {
+    "exit": 1,
+    "says": [
+     "File does not match original!"
+    ]
+   },
+   "nonce changed in the proof": {
+    "exit": 1,
+    "says": [
+     "Bitcoin verification failed: Digest does not match merkleroot"
+    ]
+   },
+   "height changed in the proof": {
+    "exit": 1,
+    "says": [
+     "Bitcoin block height 99 not found; 101 is highest known block"
+    ]
+   },
+   "no node configured": {
+    "exit": 1,
+    "says": [
+     "Assuming target filename is 'clip.mp4'",
+     "Could not connect to Bitcoin node: Cookie file unusable ([Errno] No such file or directory: '<output>/home/.bitcoin/.cookie') and rpcpassword not specified in the configuration file: '<output>/home/.bitcoin/bitcoin.conf'"
+    ]
+   },
+   "node down": {
+    "exit": 1,
+    "says": [
+     "Assuming target filename is 'clip.mp4'",
+     "Could not connect to local Bitcoin node: [Errno] Connection refused"
+    ]
+   },
+   "header root has one changed bit": {
+    "exit": 1,
+    "says": [
+     "Assuming target filename is 'clip.mp4'",
+     "Bitcoin verification failed: Digest does not match merkleroot"
+    ]
+   }
+  },
+  "--no-bitcoin on a complete, correct proof": {
+   "exit": 1,
+   "says": [
+    "Assuming target filename is 'clip.mp4'",
+    "Not checking Bitcoin attestation; Bitcoin disabled",
+    "To verify manually, check that Bitcoin block 101 has merkleroot <hash>"
+   ]
+  },
+  "same proof read in Tokyo time": "Success! Bitcoin block 101 attests existence as of 2020-01-03 JST",
+  "made-up header (no proof of work, year 2020) for shipped 2015 proofs": {
+   "hello-world says": "Success! Bitcoin block 358391 attests existence as of 2020-01-02 UTC",
+   "bad-stamp says": "Bitcoin verification failed: Digest does not match merkleroot"
+  },
+  "verify when only the proof was renamed": {
+   "exit": 1,
+   "says": [
+    "Assuming target filename is 'moved.mp4'",
+    "Could not open target: [Errno] No such file or directory: 'moved.mp4'"
+   ]
+  },
+  "verify -d with the digest alone": 0,
+  "stamp: one -c, -m left at 2": {
+   "exit": 1,
+   "says": [
+    "m (2) cannot be greater than available calendar (1) neither less or equal 0"
+   ],
+   "proof written": false,
+   "hash already sent": false
+  },
+  "stamp: one good, one down, -m 2": {
+   "exit": 1,
+   "says": [
+    "Submitting to remote calendar CAL_A",
+    "Submitting to remote calendar http://127.0.0.1:9",
+    "Failed to create timestamp: need at least 2 attestations but received 1 within timeout"
+   ],
+   "proof written": false,
+   "hash already sent": true
+  },
+  "stamp: one good, one down, -m 1": {
+   "exit": 0,
+   "says": [
+    "Submitting to remote calendar CAL_A",
+    "Submitting to remote calendar http://127.0.0.1:9"
+   ],
+   "proof written": true,
+   "hash already sent": true
+  },
+  "stamp: one good, one never answers, -m 1": {
+   "exit": 0,
+   "says": [
+    "Submitting to remote calendar CAL_A",
+    "Submitting to remote calendar CAL_SLOW"
+   ],
+   "proof written": true,
+   "hash already sent": true
+  },
+  "stamp: one good, one nonsense, -m 2": {
+   "exit": 1,
+   "says": [
+    "Submitting to remote calendar CAL_A",
+    "Submitting to remote calendar CAL_NONSENSE",
+    "Failed to create timestamp: need at least 2 attestations but received 1 within timeout"
+   ],
+   "proof written": false,
+   "hash already sent": true
+  },
+  "-v on stamp shows the failed calendar": true,
+  "calendar lies when stamping": {
+   "stamp": 0,
+   "upgrade": {
+    "exit": 0,
+    "says": [
+     "Success! Timestamp complete"
+    ]
+   },
+   "honest calendar asked": false,
+   "verify": {
+    "exit": 1,
+    "says": [
+     "Assuming target filename is 'lied.mp4'",
+     "Bitcoin verification failed: Digest does not match merkleroot"
+    ]
+   },
+   "prune --no-verify --discard btc": {
+    "exit": 0,
+    "says": [
+     "Success! Timestamp pruned"
+    ]
+   },
+   "upgrade with prune's .bak in the way": {
+    "exit": 1,
+    "says": [
+     "Got 1 attestation(s) from CAL_A",
+     "Could not backup timestamp: 'lied.mp4.ots.bak' already exists"
+    ]
+   },
+   "upgrade after deleting it": {
+    "exit": 0,
+    "says": [
+     "Got 1 attestation(s) from CAL_A",
+     "Success! Timestamp complete"
+    ]
+   },
+   "verify after that": 0
+  },
+  "prune when the false block sits on the shared value": {
+   "exit": 1,
+   "says": [
+    "Failed! Nothing has been discarded"
+   ]
+  },
+  "a false answer stays in the cache": {
+   "upgrade, calendar lies": {
+    "exit": 0,
+    "says": [
+     "Got 1 attestation(s) from CAL_C",
+     "Success! Timestamp complete"
+    ]
+   },
+   "verify": 1,
+   "calendar honest again, original proof restored": {
+    "exit": 0,
+    "says": [
+     "Got 1 attestation(s) from cache",
+     "Success! Timestamp complete"
+    ],
+    "calendar asked": false,
+    "verify": 1
+   },
+   "same with --no-cache": {
+    "exit": 0,
+    "says": [
+     "Got 1 attestation(s) from CAL_C",
+     "Success! Timestamp complete"
+    ],
+    "verify": 0
+   }
+  },
+  "stamp over an existing .ots, with a second file": {
+   "exit": 1,
+   "says": [
+    "Submitting to remote calendar CAL_A",
+    "Submitting to remote calendar CAL_B",
+    "Failed to create timestamp 'clip.mp4.ots': [Errno] File exists: 'clip.mp4.ots'"
+   ],
+   "old proof untouched": true,
+   "hash already sent": true,
+   "second file got a proof": false
+  },
+  "two files in one stamp": {
+   "requests per calendar": 1,
+   "own nonce each": true,
+   "other file's sha256 inside the proof": false,
+   "proofs can be linked (same attested values)": true
+  },
+  "stamp --wait stopped before the block": {
+   "hash already sent": true,
+   "proof written": false
+  },
+  "stamp --wait until the block": {
+   "exit": 0,
+   "verify": 0
+  },
+  "upgrade --wait, calendar not in whitelist": "still running after 4 s, stopped here",
+  "cache": {
+   "default without XDG_CACHE_HOME": "$HOME/.cache/ots",
+   "top folder": [
+    "ots"
+   ],
+   "saved answers": 2,
+   "each named after its commitment": true
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "seizurecheck-flash-verdicts",
+  "title": "seizurecheck: named-guideline flash verdicts against known clips",
+  "summary": "partial: WCAG 2.3.1 verdict right on 28 formula clips and 10 benchmark cases, six that IRIS passed among them, with matching times and areas. The same frames as BT.709 H.264 can flip the verdict near 10%. Clips flash: stills only.",
+  "status": "not-validated",
+  "tools": [
+    "seizurecheck"
+  ],
+  "run": "./run.sh"
+}

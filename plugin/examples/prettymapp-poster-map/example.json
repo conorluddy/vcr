@@ -1,0 +1,8 @@
+{
+  "id": "prettymapp-poster-map",
+  "title": "prettymapp draws a poster map from an OSM file on disk",
+  "summary": "prettymapp 0.7.0 against an own WGS84 projection: an invented town from local OSM XML as round, square, 16:9 and transparent stills in a preset and an own palette, checked for place, order, colour, street width, stretch, title, SVG and repeats, plus the features it drops without an error.",
+  "status": "not-validated",
+  "tools": ["prettymapp"],
+  "run": "./run.sh"
+}

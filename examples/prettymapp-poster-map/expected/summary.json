@@ -1,0 +1,212 @@
+{
+ "versions": {
+  "prettymapp": "0.7.0",
+  "osmnx": "2.2.0",
+  "matplotlib": "3.11.2"
+ },
+ "checks": {
+  "size": true,
+  "areas": false,
+  "streets": true,
+  "positions": true,
+  "aspect": true,
+  "widths": true,
+  "edge": false,
+  "contour": true,
+  "title": true,
+  "svg": false,
+  "transparent": true,
+  "geojson": true,
+  "repeat": true,
+  "offline": true
+ },
+ "failed": [
+  "areas",
+  "edge",
+  "svg"
+ ],
+ "caught": {
+  "one building moved 10 m": true,
+  "no latitude correction": true,
+  "one colour off by one level": true,
+  "streets expected above buildings": true
+ },
+ "sizes": {
+  "round": [
+   3600,
+   3600
+  ],
+  "rect": [
+   3600,
+   3600
+  ],
+  "wide": [
+   1920,
+   1080
+  ],
+  "clear": [
+   1200,
+   1200
+  ]
+ },
+ "wrong points away from the outer rim": {
+  "round": 0,
+  "rect": 0,
+  "wide": 0,
+  "svg": 0
+ },
+ "traps": {
+  "plot": {
+   "misspelt layer in the style": [
+    "no error",
+    "water missing"
+   ],
+   "unknown landcover class in the table": [
+    "no error",
+    "building missing"
+   ],
+   "empty table to Plot": [
+    "no error",
+    "1 colour in the picture"
+   ],
+   "style given but no such feature": "no error",
+   "MultiPolygon row to Plot": [
+    "no error",
+    "buildings missing"
+   ],
+   "streets without a highway column": "KeyError: 'highway'",
+   "forest inside a park, same zorder": {
+    "park first": "drawn",
+    "forest first": "missing"
+   },
+   "hatch_c outline of a lake crosses the bridge above it": true,
+   "dots in the background": {
+    "bg_shape rectangle": "missing",
+    "bg_shape circle": "drawn"
+   },
+   "shape circle: corner of the picture": {
+    "file read without aoi": "drawn",
+    "file read with aoi": "empty"
+   },
+   "table and bounds in metres": "no error",
+   "a 100 m square given in metres": [
+    "no error",
+    "width / height 0.8"
+   ],
+   "tags": {
+    "building": "urban, drawn",
+    "building + landuse=retail": "not in the table",
+    "building + amenity=parking": "other, drawn",
+    "leisure=park + natural=scrub": "not in the table",
+    "natural=wood": "grassland, drawn",
+    "landuse=residential": "not in the table",
+    "highway=primary": "streets, drawn",
+    "highway=primary_link": "not in the table",
+    "highway=living_street": "not in the table",
+    "highway=path": "not in the table",
+    "highway=pedestrian (line)": "other, not drawn",
+    "highway=pedestrian + area=yes": "other, drawn",
+    "highway=footway + area=yes": "streets, not drawn",
+    "waterway=river (line)": "not in the table",
+    "man_made=pier (line)": "other, not drawn"
+   },
+   "file with nothing it knows": "OsmDataError: No OSM features found in the provided file.",
+   "area that misses the town": "OsmDataError: No OSM features found in the provided file.",
+   "lake with a shore way missing from the file": [
+    "no error",
+    "layers: ['urban']"
+   ],
+   "style.copy() then edit a layer: the preset itself is now": "#123456",
+   "one building added in front: others that change colour": "8 of 15",
+   "cmap of two colours, one building: colour is always the first": "drawn",
+   "title": {
+    "KALDVIK": [
+     "no error",
+     "0 glyph warnings"
+    ],
+    "ÅLESUND": [
+     "no error",
+     "0 glyph warnings"
+    ],
+    "ŁÓDŹ": [
+     "no error",
+     "1 glyph warnings"
+    ],
+    "МОСКВА": [
+     "no error",
+     "6 glyph warnings"
+    ],
+    "東京": [
+     "no error",
+     "2 glyph warnings"
+    ]
+   },
+   "title wider than the picture": {
+    "map width against no title": 0.14,
+    "ink touches": [
+     "left",
+     "right"
+    ],
+    "map width with the layout engine off": 1.01
+   },
+   "credit line at 1200 px": {
+    "map width against none": 1.0,
+    "right end of ink": "99 % of the width",
+    "text": "© OpenStreetMap / prettymapp | prettymaps"
+   },
+   "default background at 3600 px": {
+    "savefig": "13 px white at the left, 15 px not the ground colour",
+    "savefig(facecolor=bg_color)": "0 px white at the left, 2 px not the ground colour"
+   },
+   "21 maps without closing": [
+    "21 figures open",
+    "RuntimeWarning"
+   ],
+   "two SVGs without svg.hashsalt": "different",
+   "imports left files in the working folder": []
+  },
+  "online": {
+   "no network: get_aoi(coordinates)": {
+    "outcome": "ok",
+    "asked": [],
+    "pauses": [],
+    "files": []
+   },
+   "no network: get_osm_geometries_from_xml": {
+    "outcome": "ok",
+    "asked": [],
+    "pauses": [],
+    "files": []
+   },
+   "no network: get_osm_geometries": {
+    "outcome": "requests.exceptions.ProxyError",
+    "asked": [
+     "GET https://8.8.8.8/resolve",
+     "GET https://overpass-api.de/api/status",
+     "POST https://overpass-api.de/api/interpreter"
+    ],
+    "pauses": [
+     60
+    ],
+    "files": []
+   },
+   "no network: get_aoi(address)": {
+    "outcome": "prettymapp.geo.GeoCodingError",
+    "asked": [
+     "GET https://nominatim.openstreetmap.org/search"
+    ],
+    "pauses": [
+     1
+    ],
+    "files": []
+   },
+   "stand-in: same table as from the file": true,
+   "stand-in: written to the working folder": [
+    "cache/<sha1>.json"
+   ],
+   "stand-in: second call sees the map edit": false,
+   "stand-in: requests for two calls": 1,
+   "stand-in: use_cache=False sees the map edit": true
+  }
+ }
+}

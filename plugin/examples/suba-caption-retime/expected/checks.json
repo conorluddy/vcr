@@ -1,0 +1,83 @@
+{
+ "facts": {
+  "clip_s": 478.7,
+  "clip_cues": 127,
+  "long_s": 2704.8,
+  "long_cues": 712,
+  "scene_removed_at": [
+   222.8143,
+   266.25585
+  ],
+  "scene_removed_s": 43.4,
+  "scene_removed_cues": 12,
+  "scene_added_s": 44.8
+ },
+ "checks": {
+  "offset": true,
+  "frame_rate": true,
+  "drift_clip": false,
+  "drift_long": false,
+  "scene_removed": false,
+  "scene_added": true,
+  "music": true,
+  "reference": false,
+  "refuses": true,
+  "text": true,
+  "srt_tags": false,
+  "vtt_settings": false,
+  "ass_styles": false,
+  "offline": true,
+  "repeat": true,
+  "controls_fail": true
+ },
+ "lost": {
+  "srt": [
+   "<i>",
+   "</i>",
+   "<b>"
+  ],
+  "vtt": [
+   "STYLE",
+   "NOTE",
+   "cue-7",
+   "line:10% align:center",
+   "<v Ann>",
+   "<c.sign>"
+  ],
+  "ass": [
+   "Style: Sign",
+   "Speaker 1",
+   "{\\pos(960,200)\\fad(200,200)}",
+   "{\\i1}",
+   "{\\an8}",
+   ",Sign,"
+  ]
+ },
+ "probes": {
+  "zero-length cues from a missing intro": 5,
+  "cues after the end": 5,
+  "shuffled words accepted": true,
+  "late audio track: right": false,
+  "Latin-1 exit": 1,
+  "output over input": {
+   "exit": 0,
+   "input_replaced": true,
+   "backup": [],
+   "warned": false
+  },
+  "older output left by a refusal": true,
+  "ASS by offset and pysubs2": {
+   "pass": true,
+   "styles_kept": true
+  },
+  "scene cut from the edit": true
+ },
+ "ffsubsync": {
+  "0.1% drift, long": true,
+  "23.976-on-25": true,
+  "late": true,
+  "other film": false,
+  "scene_added": false,
+  "scene_removed": false
+ }
+}
