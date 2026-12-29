@@ -1,0 +1,67 @@
+{
+  "versions": {
+    "depthflow": "1.0.1",
+    "shaderflow": "0.13.0",
+    "moderngl": "5.13.0"
+  },
+  "checks": {
+    "every marker in every MP4 frame is within 0.5 px of the ray formula": true,
+    "the same with height 0.30, steady 0 and offset 0.3": true,
+    "motion against the camera grows with depth, in the right direction": true,
+    "the judge refuses an inverted depth map on position and on order": true,
+    "depth edges have no holes and the smear is as wide as the formula says within 1.5 px": true,
+    "with height 0 the rendered colour patches equal the source within 1 level": true,
+    "the loop closes: frame 48 equals frame 0 within 1 level and the seam step is no jump": true,
+    "ffprobe: H.264, 48 frames, 24/1, 640x360, 2 s, yuv420p, video only": true,
+    "the MP4 declares its colour matrix, primaries and transfer": false,
+    "two processes give the same frames and the same MP4 bytes": true
+  },
+  "facts": {
+    "torch installed": false,
+    "inverted map": {
+      "error": null,
+      "markers where the formula puts them": false,
+      "planes move apart": true
+    },
+    "16-bit PNG map": {
+      "error": null,
+      "markers where the formula puts them": false,
+      "planes move apart": false
+    },
+    "16-bit map passed as float32 0-1": {
+      "error": null,
+      "markers where the formula puts them": true,
+      "planes move apart": true
+    },
+    "half-size map of the same shape": {
+      "error": null,
+      "markers where the formula puts them": true,
+      "planes move apart": true
+    },
+    "square map for a 16:9 still": {
+      "error": null,
+      "markers where the formula puts them": false,
+      "markers torn or hidden": true
+    },
+    "map file that does not exist": {
+      "error": "FileNotFoundError"
+    },
+    "no map": {
+      "error": "ModuleNotFoundError"
+    },
+    "plain command line, no Python scene: moves": false,
+    "after h264_metadata: matrix, primaries, transfer, frames": [
+      "smpte170m",
+      "bt709",
+      "bt709",
+      "48"
+    ],
+    "4:3 still, no size named": {
+      "output": [
+        1920,
+        1080
+      ],
+      "outer 240 px each side are one stretched pixel column": true
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "archlang-floor-plan",
+  "title": "Dimensioned floor plan from text, with one number edited",
+  "summary": "ArchLang compiles a two-room flat to SVG, PNG and DXF; an independent reader compares walls, openings, areas and dimensions with hand values, then one number slides the partition over 48 frames.",
+  "status": "not-validated",
+  "tools": ["archlang"],
+  "run": "./run.sh"
+}

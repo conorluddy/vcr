@@ -1,0 +1,18 @@
+{
+  "frames": 48,
+  "distinct_plans": 25,
+  "frames_with_wrong_walls": 0,
+  "frames_with_lint_findings": 0,
+  "element_sequences": 1,
+  "label_jumps": 0,
+  "recorded_texts_that_jump": {
+    "dims_auto_all": [
+      "100",
+      "200"
+    ],
+    "labels_left_to_the_tool": [
+      "Bedroom",
+      "area"
+    ]
+  }
+}

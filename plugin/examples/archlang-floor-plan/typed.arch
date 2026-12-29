@@ -1,0 +1,15 @@
+# The same shell with walls and openings typed as coordinates, the route where mistakes get through.
+plan "Typed walls" {
+  units mm
+  paper A3 landscape
+  scale 1:100
+  dims auto all
+  wall id=ext exterior thickness 200 { (0,0) (9000,0) (9000,6000) (0,6000) close }
+  wall id=mid partition thickness 100 { (5400,0) (5400,6000) }
+  room id=living at (0,0) size 5400x6000 label "Living" uses living
+  room id=study at (5400,0) size 3600x6000 label "Study" uses office
+  door id=entry at (1500,6000) width 900 wall exterior
+  door id=d1 at (5400,3000) width 800 wall mid
+  window id=w1 at (0,3000) width 2000 wall exterior
+  window id=w2 at (9000,3000) width 1500 wall exterior
+}

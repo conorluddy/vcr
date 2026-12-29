@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;font-weight:400;src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+html,body{margin:0;overflow:hidden;background:#fff}
+#stage,#stage>svg{position:absolute;left:0;top:0;width:1920px;height:1080px}
+</style></head><body><div id="stage"></div><script type="module">
+// output/frames.json holds one compiled SVG per frame. The crop is fixed, so nothing but the plan moves.
+const { fps, svgs } = await (await fetch("output/frames.json")).json();
+const crop = "-3500 -1000 16000 9000", stage = document.getElementById("stage");
+const show = (svg, box) => { stage.innerHTML = box ? svg.replace(/viewBox="[^"]+"/, `viewBox="${box}"`) : svg; };
+await Promise.all([document.fonts.load("400 30px Inter", "0m²"), document.fonts.load("600 30px Inter", "Living")]);
+window.__sizes = (cropped) => {
+  show(svgs[0], cropped && crop);
+  const svg = stage.firstChild, scale = svg.getScreenCTM().a, [x, y, w, h] = svg.getAttribute("viewBox").split(" ").map(Number);
+  return [...svg.querySelectorAll("text")].filter((t) => +t.getAttribute("x") > x && +t.getAttribute("x") < x + w && +t.getAttribute("y") > y && +t.getAttribute("y") < y + h)
+    .map((t) => ({ text: t.textContent, px: Math.round(t.getAttribute("font-size") * scale * 10) / 10, fill: t.getAttribute("fill") }));
+};
+window.__scene = { duration: svgs.length / fps, seek(t) { show(svgs[Math.min(svgs.length - 1, Math.floor(t * fps + 1e-6))], crop); } };
+</script></body></html>

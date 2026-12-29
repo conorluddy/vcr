@@ -322,20 +322,32 @@
       ],
       "notes": [
         "2026-12-27: the lead gives 1.79.0; npm shows 1.80.0, published 2026-12-27. Its changelog says --strict can now fail plans that passed, and six releases appeared in six days, so pin a version.",
-        "2026-12-27: PNG and PDF need optional packages (@resvg/resvg-js, pdfkit) that --install adds. Use the archlang command, not arch, which is a system command on macOS and Linux.",
+        "2026-12-27: PNG and PDF use optional packages (@resvg/resvg-js, pdfkit). Use the archlang command, not arch, which is a system command on macOS and Linux.",
         "2026-12-27: the README says the same text gives the same bytes; not checked here. The unscoped npm package archlang is a different project, per the lead.",
-        "2026-12-27: plans are drawings, not permit documents or a building-code check. The GLB preview comes from the separate package archlang-3d."
+        "2026-12-27: plans are drawings, not permit documents or a building-code check. The GLB preview comes from the separate package archlang-3d.",
+        "2026-12-29: corrections from the 1.75.0 run: npm and pnpm install the optional packages by default; --install only runs the package manager when one is missing. Same text gave the same SVG, DXF and PNG bytes in two processes on one machine.",
+        "2026-12-29: --json does not report every geometry error. Plain compile exits 0 on several wrong plans; with typed walls, a window on a partition or off its wall line passes --strict too. Use walls from rooms."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "1.75.0",
+            "command": "examples/archlang-floor-plan/run.sh",
+            "result": "Two states of a 9x6 m flat against hand values: walls 0 mm2 off in SVG and DXF; openings, areas and scale match; same bytes twice; no network attempt. One edited number changed 82 of 250 elements in the same order. 48-frame slide: partition within 0.36 px at 1920x1080. KNOWN FAIL: with dims auto all, the partition-thickness figure moved to another wall after the edit (25 of 26 dimensions as expected). Ten wrong inputs rejected by the reader; six faulty typed-wall or misspelt plans passed --strict.",
+            "example": "examples/archlang-floor-plan",
+            "scope": "One flat, two states, SVG/PNG/DXF and a slide in Chromium 159, Linux x86_64. Failed: thickness figure jumps on edit. Not PDF, storeys, curves, CAD import or macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-27-discovery.md",
-      "summary": "Text language and CLI for floor plans. archlang compile turns a .arch file of rooms, walls, doors, windows and furniture into a dimensioned SVG, PNG, PDF or DXF, and --json reports geometry errors with codes. Rooms and openings are named, so an agent can change one dimension and recompile. Unlike general diagram languages it knows walls, openings and areas.",
+      "summary": "Text language and CLI for floor plans. archlang compile turns a .arch file of rooms, walls, doors, windows and furniture into a dimensioned SVG, PNG, PDF or DXF, and --json reports many geometry errors with codes. Rooms and openings are named, so an agent can change one dimension and recompile. Unlike general diagram languages it knows walls, openings and areas.",
       "use_when": [
         "A scene needs a measured floor plan, such as a property or renovation explainer",
         "A plan changes step by step on screen: edit one number and recompile each state",
@@ -351,10 +363,10 @@
         "svg",
         "playwright"
       ],
-      "license": "MIT; optional CJK font package is OFL-1.1",
+      "license": "MIT; optional packages: @resvg/resvg-js MPL-2.0, pdfkit MIT, CJK font OFL-1.1",
       "install": {
-        "macos": "pnpm add @chanmeng666/archlang (Node 18 or later)",
-        "check_command": "pnpm exec archlang --help"
+        "macos": "pnpm add @chanmeng666/archlang@1.75.0 (Node 18 or later)",
+        "check_command": "pnpm exec archlang --version"
       },
       "assessment": {
         "date": "2026-12-27",
@@ -370,7 +382,11 @@
           "https://raw.githubusercontent.com/ChanMeng666/archlang/HEAD/CHANGELOG.md",
           "https://registry.npmjs.org/@chanmeng666%2farchlang"
         ]
-      }
+      },
+      "skill": "skills/archlang/SKILL.md",
+      "examples": [
+        "archlang-floor-plan"
+      ]
     },
     {
       "id": "ardour",
@@ -4539,18 +4555,30 @@
         "effects"
       ],
       "notes": [
-        "2026-12-19: torch and transformers are hard dependencies, so the install is large even when a depth map is supplied. Whether it renders without a window on macOS, and frame equality across GPUs, are unverified."
+        "2026-12-19: torch and transformers are hard dependencies, so the install is large even when a depth map is supplied. Whether it renders without a window on macOS, and frame equality across GPUs, are unverified.",
+        "2026-12-29: corrects the note above: with a supplied depth map torch, torchvision and transformers are never imported, so `pip install --no-deps depthflow==1.0.1` plus ShaderFlow and a few small packages runs (output/ about 420 MB). ShaderFlow needs Python 3.11+. Headless on Linux works on software OpenGL (EGL, llvmpipe).",
+        "2026-12-29: accepted without an error and wrong: 16-bit PNG depth maps (read as flat on llvmpipe), depth maps of another aspect ratio, inverted maps, a 4:3 still with no size named (1920x1080 with stretched sides). MP4 output carries no colour tags; its matrix is BT.601. Neither wheel ships the AGPL text. Depth models untested: huggingface.co is refused here."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "1.0.1",
+            "command": "examples/depthflow-parallax-still/run.sh",
+            "result": "9 of 10 checks pass. 16 markers on 4 depth planes within 0.22 px of a hand-worked ray formula in all 48 MP4 frames, 0.13 px at other settings; motion against the camera grows with depth; an inverted map is refused by the judge (38 px, order reversed); no holes, edge smear 24.5 px against 24.0; loop closes at 0 levels; two runs byte-identical. KNOWN FAIL: the MP4 has no colour tags.",
+            "example": "examples/depthflow-parallax-still",
+            "scope": "Linux x86_64, llvmpipe: 640x360 H.264 loop from a drawn still and supplied 8-bit depth map, no torch. Colour tags missing. No depth models, photos, GPU, macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-18-discovery.md",
-      "summary": "Python CLI and library that turns one still plus a depth map into a 3D parallax video through a ray-marching GLSL shader, piped to FFmpeg at any resolution and frame rate, with loopable camera motion. Depth can come from bundled estimation models.",
+      "summary": "Python library and CLI that turns one still plus a depth map into a 3D parallax video through a ray-marching GLSL shader, piped to FFmpeg. Looping camera motion is written in a small Python scene; the CLI alone gives a still picture. Depth can come from downloaded estimation models.",
       "use_when": [
         "Animate a still photo with depth parallax, e.g. from a depth-anything-v2 map",
         "Need a scripted 2.5D camera move without hand-writing a displacement shader"
@@ -4564,9 +4592,9 @@
         "ffmpeg-ffprobe",
         "glslviewer"
       ],
-      "license": "AGPL-3.0 (pyproject); depends on AGPL shaderflow; depth-model weight terms checked separately",
+      "license": "AGPL-3.0 (package metadata; no licence file in the wheel); depends on AGPL-3.0 shaderflow; depth-model weight terms checked separately",
       "install": {
-        "macos": "uv tool install depthflow (Python 3.10+; pulls torch and transformers)",
+        "macos": "uv tool install depthflow (Python 3.11+; pulls torch and transformers); with your own depth maps, see the guide for the install without them",
         "check_command": "depthflow --help"
       },
       "assessment": {
@@ -4582,7 +4610,11 @@
           "https://raw.githubusercontent.com/BrokenSource/DepthFlow/HEAD/pyproject.toml",
           "https://raw.githubusercontent.com/BrokenSource/DepthFlow/HEAD/readme.md"
         ]
-      }
+      },
+      "skill": "skills/depthflow/SKILL.md",
+      "examples": [
+        "depthflow-parallax-still"
+      ]
     },
     {
       "id": "diffusion-studio-core",
@@ -15130,18 +15162,31 @@
       "notes": [
         "2026-12-26: the lead gave 1.0.1; the changelog and npm SDK show 1.1.0, released 2026-12-25. Its notes say some 1.0.0 scenes draw differently, so pin the version. The project began in November 2026.",
         "2026-12-26: the GPU path approximates the CPU reference, so leave --gpu off for repeatable frames; repeatability was not checked. Its flash check does not replace iris-pse-detection.",
-        "2026-12-26: nakkash skill install writes agent skills into a project, which VCR does not need."
+        "2026-12-26: nakkash skill install writes agent skills into a project, which VCR does not need.",
+        "2026-12-29: evidence on 1.0.0 (2026-12-20). On Linux video is AV1 in MP4 only; MOV and H.264 need `nakkash codecs fetch` (Cisco OpenH264, not tried), ProRes with alpha is macOS only. Leaving `bg` out gives opaque black; `#00000000` gives straight-alpha PNG. Linux x86_64 has a release archive, pinned by sha256 in the example.",
+        "2026-12-29: correction: contrast and flash findings carry no fix line. The flash rule reads 16 cell means: it missed red flashes and a frame flashing as swapped stripes, and flagged a block of 3 % of the frame.",
+        "2026-12-29: 1.1.0 redraws mask feather, faux italic, CFF letters and downscaled pictures; 1.2.0 redraws sideways, HLG and PQ clips (changelog, not run)."
       ],
-      "documentation_status": "listed-in-prd",
+      "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "not-validated",
-        "evidence": []
+        "status": "partial",
+        "evidence": [
+          {
+            "date": "2026-12-29",
+            "hostname": "vm",
+            "version": "1.0.0",
+            "command": "examples/nakkash-lower-third/run.sh",
+            "result": "19 of 23 checks. 50 PNG frames: easing within 0.01 px of formulas, colours within 1 level, title ink edges equal to Pillow, reruns byte-identical, straight alpha with a clear bg; AV1 MP4 25/1, bt709. check reported 17 of 17 planned faults, 1 false alarm in 8 controls. Failed: alpha without bg, MOV, one exit code, one flash control.",
+            "example": "examples/nakkash-lower-third",
+            "scope": "Linux x86_64, CPU: rects, text, one image to PNG and AV1 MP4, and check. Fails: MOV, alpha without bg, a flash control. No sound, effects, 3D, --gpu, macOS."
+          }
+        ]
       },
       "adapter_maturity": "none",
-      "checked_at": "2026-12-26",
+      "checked_at": "2026-12-29",
       "source": "prospects/inbox/2026-12-25-discovery.md",
-      "summary": "Rust command that renders a JSON scene to numbered PNG frames, MP4 or MOV with no browser. nakkash check first reports layers leaving the frame, text too faint or brief to read, and flashing, each with a fix, and exits 1 on errors. Small edits are single commands.",
+      "summary": "Rust command that renders a JSON scene to numbered PNG frames or video with no browser. nakkash check first reports layers leaving the frame, text too faint or brief to read, and flashing, some with a fix line, and exits 1 on errors, 0 on warnings. Small edits are single commands.",
       "use_when": [
         "Title card, lower third or social clip that fits a data-driven template",
         "Many variants of one scene, each checked before it renders"
@@ -15155,7 +15200,7 @@
         "ffmpeg-ffprobe",
         "iris-pse-detection"
       ],
-      "license": "MIT OR Apache-2.0; prebuilt binaries embed Inter (OFL-1.1)",
+      "license": "MIT OR Apache-2.0; prebuilt binaries embed Inter (OFL-1.1); optional OpenH264 has Cisco's binary licence",
       "install": {
         "macos": "cargo install --locked nakkash (Rust 1.92 or later), or the Apple silicon binary from GitHub Releases",
         "check_command": "nakkash --help"
@@ -15176,7 +15221,11 @@
           "https://registry.npmjs.org/@nakkash/sdk",
           "https://registry.npmjs.org/hyperframes"
         ]
-      }
+      },
+      "skill": "skills/nakkash/SKILL.md",
+      "examples": [
+        "nakkash-lower-third"
+      ]
     },
     {
       "id": "natron",

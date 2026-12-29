@@ -1,0 +1,16 @@
+{
+  "frames": 48,
+  "shuffled_matches_sequential": true,
+  "partition_within_1_px_in_every_frame": true,
+  "label_px_bare_a3_page": {
+    "room_name": 12.7,
+    "area": 9.1,
+    "dimension": 9.1
+  },
+  "label_px_cropped": {
+    "room_name": 42,
+    "area": 30,
+    "dimension": 30
+  },
+  "area_label_contrast": 4.11
+}

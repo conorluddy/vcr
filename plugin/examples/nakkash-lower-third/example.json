@@ -1,0 +1,10 @@
+{
+  "id": "nakkash-lower-third",
+  "title": "nakkash 1.0.0: a JSON lower third checked, then rendered to PNG and MP4 with no browser",
+  "summary": "Text, shapes and an image from one JSON file. Easing, colours, text ink and alpha are measured against formulas and Pillow; 35 small scenes test which faults nakkash check reports. MOV, alpha without a clear bg and one flash control fail.",
+  "status": "not-validated",
+  "tools": [
+    "nakkash"
+  ],
+  "run": "./run.sh"
+}

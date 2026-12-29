@@ -1,0 +1,37 @@
+{
+  "faulty_plans": {
+    "rooms: overlap by 600 mm": "default exit 2, reported; strict exit 2, reported",
+    "rooms: door wider than its wall": "default exit 2, reported; strict exit 2, reported",
+    "rooms: door past the end of its wall": "default exit 2, reported; strict exit 2, reported",
+    "rooms: window on a partition": "default exit 2, reported; strict exit 2, reported",
+    "typed: rooms overlap by 1000 mm": "default exit 0, reported; strict exit 2, reported",
+    "typed: room 1000 mm short of its wall": "default exit 0, nothing reported; strict exit 2, reported",
+    "typed: outer wall not closed": "default exit 0, reported; strict exit 2, reported",
+    "typed: partition stops 2000 mm short": "default exit 0, nothing reported; strict exit 2, reported",
+    "typed: door 7000 wide in a 6000 wall": "default exit 0, nothing reported; strict exit 2, reported",
+    "typed: door beyond the building": "default exit 0, reported; strict exit 2, reported",
+    "typed: window on a partition": "default exit 0, nothing reported; strict exit 0, nothing reported",
+    "typed: window 50 mm off its wall line": "default exit 0, nothing reported; strict exit 0, nothing reported",
+    "typed: window 200 mm off its wall line": "default exit 0, nothing reported; strict exit 0, nothing reported",
+    "typed: label states a false area": "default exit 0, nothing reported; strict exit 0, nothing reported",
+    "typed: dimension text is false": "default exit 0, nothing reported; strict exit 2, reported",
+    "metres typed as millimetres": "default exit 0, reported; strict exit 2, reported",
+    "units m": "default exit 2, reported; strict exit 2, reported",
+    "misspelt attribute": "default exit 2, reported; strict exit 2, reported",
+    "misspelt wall category": "default exit 0, nothing reported; strict exit 0, nothing reported",
+    "misspelt furniture": "default exit 0, reported; strict exit 2, reported",
+    "misspelt furniture with a label": "default exit 0, nothing reported; strict exit 0, nothing reported",
+    "misspelt theme key": "default exit 0, reported; strict exit 2, reported",
+    "scale 1:20 too big for A3": "default exit 0, reported; strict exit 2, reported"
+  },
+  "wall_left_in_window_opening": {
+    "on_line": 0,
+    "off_50_mm": 0.25,
+    "off_200_mm": 1
+  },
+  "misspelt_wall_category_same_drawing": true,
+  "old_file_after_failed_compile": "exit 2, old drawing still there",
+  "grid_50_draws_split_5389_as": 5400,
+  "png_warns_about_arabic": true,
+  "svg_warns_about_arabic": false
+}

@@ -74,6 +74,31 @@ importers:
         specifier: ^4.23.15
         version: 4.23.15
 
+  examples/archlang-floor-plan:
+    dependencies:
+      '@chanmeng666/archlang':
+        specifier: 1.75.0
+        version: 1.75.0
+      '@fontsource/inter':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@resvg/resvg-js':
+        specifier: 2.6.2
+        version: 2.6.2
+    devDependencies:
+      '@vcr/capture':
+        specifier: workspace:*
+        version: link:../../packages/capture
+      playwright:
+        specifier: 1.64.1
+        version: 1.64.1
+      sharp:
+        specifier: 0.35.5
+        version: 0.35.5(@types/node@26.6.5)
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   examples/assimp-convert-check:
     dependencies:
       gltf-validator:
@@ -1303,6 +1328,12 @@ importers:
       tsx:
         specifier: 4.23.15
         version: 4.23.15
+
+  examples/nakkash-lower-third:
+    dependencies:
+      '@fontsource/inter':
+        specifier: 6.0.0
+        version: 6.0.0
 
   examples/node-av-decode-encode:
     dependencies:
@@ -2809,6 +2840,15 @@ packages:
   '@cesium/widgets@16.3.3':
     resolution: {integrity: sha512-JU2dtuFbK/QASpz7S7+AEHefAJAS/ZdxFMI8Cd4Sy37+n/zi1O0mSraogEjZry0f3sE01GmnQvX9tNgVHgHXsg==}
     engines: {node: '>=22.17.0'}
+
+  '@chanmeng666/archlang-font-cjk@1.0.1':
+    resolution: {integrity: sha512-39E/VdqF1HV+VgNqGc+aaXHp1lRfAtbFoJLoImfn4w+F/dlyTENllqpZSaQh4TNMbKaSKJEl+rLWDZbXkhmyoQ==}
+    engines: {node: '>=18'}
+
+  '@chanmeng666/archlang@1.75.0':
+    resolution: {integrity: sha512-ZOCtNNWYfFL7mns5+dd7APAlH35KKGjmiV4BXJ/CYr/PSHLcJ5W9RL6rSOtVUN9KD6G0M5jSiRDTTs2UVbIYDQ==}
+    engines: {node: '>=18'}
+    hasBin: true
 
   '@chenglou/pretext@1.0.0':
     resolution: {integrity: sha512-BxKiDMxWJhyzL8asvcgg3T9YnUU7OUFsKO8oRaR2SYAPX4Sh2wM9gqTBjrBaZ4fnl84cEQ8czC0Q1M83z3chsA==}
@@ -5233,6 +5273,10 @@ packages:
   '@ngageoint/geopackage@4.2.10':
     resolution: {integrity: sha512-+QV4/N0JDW0iXJAtdvYnvzYt5GXZWh/RqELjIg61FSXIxKE/fy+j+EIxlThF29KueP3mL9hEN3ijqDwAEIl6DQ==}
     hasBin: true
+
+  '@noble/ciphers@1.3.0':
+    resolution: {integrity: sha512-2I0gnIVPtfnMw9ee9h1dJG7tp81+8Ob3OJb3Mv37rx5L40/b0i7djjCVvGOVqc9AEIQyvyu1i6ypKdFw8R8gQw==}
+    engines: {node: ^14.21.3 || >=16}
 
   '@noble/hashes@1.8.0':
     resolution: {integrity: sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==}
@@ -11628,6 +11672,9 @@ packages:
     resolution: {integrity: sha512-mnvGdvOrIvJOBGUEdGkrVXjN8E/VkIJCkf2eS1DH2yv82ORUlLttmDt0rWY38yYZmVwciZwBUvHM20qxBZf40w==}
     hasBin: true
 
+  pdfkit@0.20.2:
+    resolution: {integrity: sha512-Q/w03ICAQyXfHNfTsg1udp0ADerdBN0s7a6XSPL7J7Ro6ABnafoBOCDBstIO9U02mvzHEV8HrvFIw5iV5ejIRA==}
+
   peberminta@0.10.0:
     resolution: {integrity: sha512-80B2AsU+I4Qdb0ZAPSfe9UwvGzwkM37IKIFEvdS3D/3Ndgv2bsuJ0bfG1+iEYO+l7Gfd4EUJmuRyq7efLgRMzQ==}
 
@@ -11763,6 +11810,9 @@ packages:
 
   pmtiles@4.5.0:
     resolution: {integrity: sha512-CBeD4SoUluFziGdy/8k7FOjQxQy486n+929W/tWophauvMICpkZ26vGBWhDt/6b1FZQWNaf4jFdT/5+q0Wii5w==}
+
+  png-js@2.0.0:
+    resolution: {integrity: sha512-GdzJuUMc6ZSpxFJWVxtOH1bzYHym+TOnveqUjb+VJIbZWbZzyiRGFiKhbiielfpYbgMlhHVhsJ0FTazfuRFkMA==}
 
   pngjs@6.0.0:
     resolution: {integrity: sha512-TRzzuFRRmEoSW/p1KVAmiOgPco2Irlah+bGFCeNfJXxxYGwSw7YwAOAcd7X28K/m5bjBWKsC29KyoMfHbypayg==}
@@ -14675,6 +14725,15 @@ snapshots:
       '@cesium/engine': 26.7.0
       nosleep.js: 0.12.0
 
+  '@chanmeng666/archlang-font-cjk@1.0.1':
+    optional: true
+
+  '@chanmeng666/archlang@1.75.0':
+    optionalDependencies:
+      '@chanmeng666/archlang-font-cjk': 1.0.1
+      '@resvg/resvg-js': 2.6.2
+      pdfkit: 0.20.2
+
   '@chenglou/pretext@1.0.0': {}
 
   '@chevrotain/cst-dts-gen@13.2.0':
@@ -16888,6 +16947,9 @@ snapshots:
       inquirer: 14.3.1(@types/node@26.6.5)
     transitivePeerDependencies:
       - '@types/node'
+
+  '@noble/ciphers@1.3.0':
+    optional: true
 
   '@noble/hashes@1.8.0': {}
 
@@ -24295,6 +24357,16 @@ snapshots:
     dependencies:
       resolve-protobuf-schema: 2.1.0
 
+  pdfkit@0.20.2:
+    dependencies:
+      '@noble/ciphers': 1.3.0
+      '@noble/hashes': 1.8.0
+      fflate: 0.8.4
+      fontkit: 2.0.4
+      linebreak: 1.1.0
+      png-js: 2.0.0
+    optional: true
+
   peberminta@0.10.0: {}
 
   peek-readable@5.4.2:
@@ -24429,6 +24501,11 @@ snapshots:
   pmtiles@4.5.0:
     dependencies:
       fflate: 0.8.3
+
+  png-js@2.0.0:
+    dependencies:
+      fflate: 0.8.4
+    optional: true
 
   pngjs@6.0.0: {}
 
