@@ -1,0 +1,254 @@
+{
+ "version": "2.4.2.6",
+ "profile_bytes": {
+  "small": 520,
+  "large": 98828
+ },
+ "checks": {
+  "good-valid": "KNOWN FAIL",
+  "srgb-valid": "pass",
+  "broken-flagged": "KNOWN FAIL",
+  "png-profile-bytes": "pass",
+  "png-pixels": "pass",
+  "png-metadata": "pass",
+  "jpeg-profile-bytes": "pass",
+  "jpeg-rest": "pass",
+  "extract-bytes": "pass",
+  "transform": "pass",
+  "wrong-input": "pass"
+ },
+ "verdicts": {
+  "good": {
+   "exit": 0,
+   "verdict": "Profile has warning(s)"
+  },
+  "large": {
+   "exit": 0,
+   "verdict": "Profile has warning(s)"
+  },
+  "other": {
+   "exit": 0,
+   "verdict": "Profile is valid"
+  }
+ },
+ "broken": {
+  "bad-file-signature": {
+   "exit": 255,
+   "verdict": "Profile has Critical Error(s) that violate ICC specification",
+   "has_error_or_noncompliant_line": true,
+   "exit_without_v": 1,
+   "littlecms_builds_transform": false
+  },
+  "truncated-to-half": {
+   "exit": 255,
+   "verdict": "Profile has Critical Error(s) that violate ICC specification",
+   "has_error_or_noncompliant_line": true,
+   "exit_without_v": 0,
+   "littlecms_builds_transform": false
+  },
+  "header-size-too-big": {
+   "exit": 0,
+   "verdict": "Profile violates ICC specification",
+   "has_error_or_noncompliant_line": true,
+   "exit_without_v": 0,
+   "littlecms_builds_transform": true
+  },
+  "header-illuminant-d65": {
+   "exit": 0,
+   "verdict": "Profile has warning(s)",
+   "has_error_or_noncompliant_line": false,
+   "exit_without_v": 0,
+   "littlecms_builds_transform": true
+  },
+  "no-copyright-tag": {
+   "exit": 0,
+   "verdict": "Profile violates ICC specification",
+   "has_error_or_noncompliant_line": true,
+   "exit_without_v": 0,
+   "littlecms_builds_transform": true
+  },
+  "no-green-curve": {
+   "exit": 255,
+   "verdict": "Profile has Critical Error(s) that violate ICC specification",
+   "has_error_or_noncompliant_line": true,
+   "exit_without_v": 0,
+   "littlecms_builds_transform": false
+  },
+  "tag-past-end": {
+   "exit": 255,
+   "verdict": "Profile has Critical Error(s) that violate ICC specification",
+   "has_error_or_noncompliant_line": true,
+   "exit_without_v": 0,
+   "littlecms_builds_transform": true
+  },
+  "colorant-changed-stale-id": {
+   "exit": 0,
+   "verdict": "Profile violates ICC specification",
+   "has_error_or_noncompliant_line": true,
+   "exit_without_v": 0,
+   "littlecms_builds_transform": true
+  },
+  "padding-not-zero": {
+   "exit": 0,
+   "verdict": "Profile violates ICC specification",
+   "has_error_or_noncompliant_line": true,
+   "exit_without_v": 0,
+   "littlecms_builds_transform": true
+  },
+  "colorant-wrong-type": {
+   "exit": 0,
+   "verdict": "Profile violates ICC specification",
+   "has_error_or_noncompliant_line": true,
+   "exit_without_v": 0,
+   "littlecms_builds_transform": false
+  },
+  "reserved-header-bytes-set": {
+   "exit": 255,
+   "verdict": "Profile has Critical Error(s) that violate ICC specification",
+   "has_error_or_noncompliant_line": true,
+   "exit_without_v": 0,
+   "littlecms_builds_transform": true
+  },
+  "white-point-d65": {
+   "exit": 0,
+   "verdict": "Profile is valid",
+   "has_error_or_noncompliant_line": false,
+   "exit_without_v": 0,
+   "littlecms_builds_transform": true
+  }
+ },
+ "details": {
+  "png": {
+   "rgb8": true,
+   "rgba8": true,
+   "rgb16": true,
+   "rgb8-with-old-profile": true
+  },
+  "pixels": {
+   "rgb8": true,
+   "rgba8": true,
+   "rgb16": true,
+   "rgb8-with-old-profile": true
+  },
+  "metadata": {
+   "gAMA": true,
+   "cHRM": true,
+   "pHYs": true,
+   "tEXt": true,
+   "eXIf": true
+  },
+  "jpeg": {
+   "jpeg-small": true,
+   "jpeg-large": true,
+   "jpeg-with-old-profile": true
+  },
+  "jpeg_rest": {
+   "jpeg-small": true,
+   "jpeg-large": true,
+   "jpeg-with-old-profile": true
+  },
+  "extract": {
+   "rgb8": true,
+   "rgba8": true,
+   "rgb16": true,
+   "rgb8-with-old-profile": true,
+   "jpeg-small": true,
+   "jpeg-large": true,
+   "jpeg-with-old-profile": true
+  },
+  "wrong_input": {
+   "flipped_profile_byte_fails_bytes_check": true,
+   "changed_pixel_fails_pixel_check": true,
+   "swapped_primaries_fail_transform": true
+  }
+ },
+ "recorded": {
+  "png_profile_name": "icc",
+  "jpeg_first_segments": [
+   "E2",
+   "E0"
+  ],
+  "extract_from_untagged": {
+   "Png": {
+    "exit": 0,
+    "file_written": false,
+    "exit_over_old_file": 0,
+    "old_file_left": true
+   },
+   "Jpeg": {
+    "exit": 1,
+    "file_written": false,
+    "exit_over_old_file": 1,
+    "old_file_left": true
+   }
+  },
+  "wide_with_swapped_primaries": {
+   "exit": 0,
+   "verdict": "Profile has warning(s)"
+  },
+  "srgb_with_swapped_primaries": {
+   "exit": 0,
+   "verdict": "Profile is valid"
+  },
+  "littlecms_srgb": {
+   "exit": 0,
+   "verdict": "Profile is valid"
+  },
+  "embed_bad_input": {
+   "png text-file": {
+    "exit": 1,
+    "says_success": false,
+    "output": "no file"
+   },
+   "png bad-file-signature": {
+    "exit": 1,
+    "says_success": false,
+    "output": "no file"
+   },
+   "png truncated-to-half": {
+    "exit": 1,
+    "says_success": false,
+    "output": "no file"
+   },
+   "png header-illuminant-d65": {
+    "exit": 1,
+    "says_success": false,
+    "output": "no file"
+   },
+   "jpeg text-file": {
+    "exit": 0,
+    "says_success": true,
+    "output": "profile embedded as given"
+   },
+   "jpeg bad-file-signature": {
+    "exit": 0,
+    "says_success": true,
+    "output": "profile embedded as given"
+   },
+   "jpeg truncated-to-half": {
+    "exit": 0,
+    "says_success": true,
+    "output": "profile embedded as given"
+   },
+   "jpeg header-illuminant-d65": {
+    "exit": 0,
+    "says_success": true,
+    "output": "profile embedded as given"
+   }
+  },
+  "animated_png": {
+   "exit": 1,
+   "file_written": false
+  },
+  "cube": {
+   "exit": 0,
+   "rows": 125,
+   "matches_formula_if_red_fastest": false,
+   "matches_formula_if_blue_fastest": true
+  },
+  "jpeg_output_flag_forgotten": {
+   "exit": 0,
+   "file_named_jpg_is_the_old_profile": true
+  }
+ }
+}

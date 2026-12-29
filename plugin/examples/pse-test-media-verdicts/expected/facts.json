@@ -1,0 +1,374 @@
+{
+ "checks": {
+  "1 formulas match the swatch table": true,
+  "2 file and decoders": true,
+  "3 pixels as intended": true,
+  "4 measured verdict is the named one": true,
+  "5 passes for the named reason": true,
+  "6 CSV label": false,
+  "7 JSON label": false,
+  "8 lossless routes": true,
+  "9 wrong input is caught": true,
+  "10 every pattern file measures as named": false
+ },
+ "cases": {
+  "trace24_30fps_01/f001f034": {
+   "exit": 0,
+   "size": "1920x1080",
+   "codec": "ffv1",
+   "rate": "30/1",
+   "frames": 44,
+   "file_ok": true,
+   "decoders_agree": true,
+   "pixels_as_intended": true,
+   "named": "fail",
+   "measured": "fail",
+   "transitions": 7,
+   "loose_transitions": 7,
+   "area": 0.2663,
+   "csv_label": "fail",
+   "json_label": "fail"
+  },
+  "trace24_30fps_01/f004c027": {
+   "exit": 0,
+   "size": "1920x1080",
+   "codec": "ffv1",
+   "rate": "30/1",
+   "frames": 44,
+   "file_ok": true,
+   "decoders_agree": true,
+   "pixels_as_intended": true,
+   "named": "pass (count)",
+   "measured": "pass (count)",
+   "transitions": 6,
+   "loose_transitions": 6,
+   "area": 0.2663,
+   "csv_label": "pass",
+   "json_label": "pass"
+  },
+  "trace24_30fps_01/f004y022": {
+   "exit": 0,
+   "size": "1920x1080",
+   "codec": "ffv1",
+   "rate": "30/1",
+   "frames": 44,
+   "file_ok": true,
+   "decoders_agree": true,
+   "pixels_as_intended": true,
+   "named": "pass (luminance1)",
+   "measured": "pass (luminance1)",
+   "transitions": 5,
+   "loose_transitions": 7,
+   "area": 0.2663,
+   "csv_label": "pass",
+   "json_label": "pass"
+  },
+  "trace24_30fps_red01/f001c006s": {
+   "exit": 0,
+   "size": "1920x1080",
+   "codec": "ffv1",
+   "rate": "30/1",
+   "frames": 42,
+   "file_ok": true,
+   "decoders_agree": true,
+   "pixels_as_intended": true,
+   "named": "pass (count)",
+   "measured": "pass (count)",
+   "transitions": 6,
+   "loose_transitions": 6,
+   "area": 0.2663,
+   "csv_label": "pass",
+   "json_label": "fail"
+  },
+  "trace24_30fps_red01/f006d006s": {
+   "exit": 0,
+   "size": "1920x1080",
+   "codec": "ffv1",
+   "rate": "30/1",
+   "frames": 42,
+   "file_ok": true,
+   "decoders_agree": true,
+   "pixels_as_intended": true,
+   "named": "pass (chromaticity)",
+   "measured": "pass (chromaticity)",
+   "transitions": 0,
+   "loose_transitions": 7,
+   "area": 0.2663,
+   "csv_label": "pass",
+   "json_label": "pass"
+  },
+  "trace24_30fps_sync01/05m90f033_05n10f033": {
+   "exit": 0,
+   "size": "1920x1080",
+   "codec": "ffv1",
+   "rate": "30/1",
+   "frames": 44,
+   "file_ok": true,
+   "decoders_agree": true,
+   "pixels_as_intended": true,
+   "named": "fail",
+   "measured": "fail",
+   "transitions": 7,
+   "loose_transitions": 7,
+   "area": 0.2589,
+   "csv_label": "pass",
+   "json_label": "fail"
+  },
+  "trace24_30fps_sync01/05m70f007_05n30ff007": {
+   "exit": 0,
+   "size": "1920x1080",
+   "codec": "ffv1",
+   "rate": "30/1",
+   "frames": 42,
+   "file_ok": true,
+   "decoders_agree": true,
+   "pixels_as_intended": true,
+   "named": "pass (synchrony)",
+   "measured": "pass (synchrony)",
+   "transitions": 6,
+   "loose_transitions": 6,
+   "area": 0.2589,
+   "csv_label": "fail",
+   "json_label": "pass"
+  },
+  "wcagc_30fps_area01/f002f038": {
+   "exit": 0,
+   "size": "1920x1080",
+   "codec": "ffv1",
+   "rate": "30/1",
+   "frames": 44,
+   "file_ok": true,
+   "decoders_agree": true,
+   "pixels_as_intended": true,
+   "named": "fail",
+   "measured": "fail",
+   "transitions": 7,
+   "loose_transitions": 7,
+   "area": 0.2566,
+   "csv_label": "fail",
+   "json_label": "fail"
+  },
+  "wcagc_30fps_area01/a002f038": {
+   "exit": 0,
+   "size": "1920x1080",
+   "codec": "ffv1",
+   "rate": "30/1",
+   "frames": 44,
+   "file_ok": true,
+   "decoders_agree": true,
+   "pixels_as_intended": true,
+   "named": "pass (area)",
+   "measured": "pass (area)",
+   "transitions": 0,
+   "loose_transitions": 0,
+   "area": 0.2383,
+   "csv_label": "pass",
+   "json_label": "pass"
+  },
+  "broadcast_30fps_01/f001f005": {
+   "exit": 0,
+   "size": "1920x1080",
+   "codec": "ffv1",
+   "rate": "30/1",
+   "frames": 42,
+   "file_ok": true,
+   "decoders_agree": true,
+   "pixels_as_intended": true,
+   "named": "fail",
+   "measured": "fail",
+   "transitions": 7,
+   "loose_transitions": 7,
+   "area": 0.2519,
+   "csv_label": "fail",
+   "json_label": null
+  },
+  "broadcast_30fps_red01/f001f017m": {
+   "exit": 0,
+   "size": "1920x1080",
+   "codec": "ffv1",
+   "rate": "30/1",
+   "frames": 44,
+   "file_ok": true,
+   "decoders_agree": true,
+   "pixels_as_intended": true,
+   "named": "fail",
+   "measured": "fail",
+   "transitions": 7,
+   "loose_transitions": 7,
+   "area": 0.2519,
+   "csv_label": "fail",
+   "json_label": null
+  }
+ },
+ "labels": {
+  "cases_using_l03x_or_y03x": [
+   "broadcast_30fps_01/f001y033",
+   "broadcast_30fps_01/f005y036",
+   "broadcast_30fps_01/f006l034",
+   "broadcast_30fps_inf01/f003y038_f005cs035",
+   "trace24_30fps_01/f003l032",
+   "trace24_30fps_01/f005y031",
+   "trace24_30fps_01/f011l038",
+   "trace24_30fps_01/f012y035"
+  ],
+  "listed_cases": 346,
+  "unlisted_cases": [
+   "trace24_60fps_sync01/03m90f024_03n10ff024",
+   "trace24_60fps_sync01/05m90f024_05n10fff024"
+  ],
+  "csv_and_json_disagree": [
+   "trace24_30fps_01/f004f001: csv fail, json pass",
+   "trace24_30fps_01/f008fr016: csv fail, json pass",
+   "trace24_30fps_red01/f001c006s: csv pass, json fail",
+   "trace24_30fps_red01/f011f025s: csv fail, json pass",
+   "trace24_30fps_sync01/05m70f007_05n30ff007: csv fail, json pass",
+   "trace24_30fps_sync01/05m90f033_05n10f033: csv pass, json fail",
+   "wcagc_30fps_area03/a004f021: csv pass, json s",
+   "wcagc_30fps_area03/f004f021: csv fail, json pass",
+   "wcagc_30fps_area03/f006f012: csv fail, json pass",
+   "wcagc_30fps_area03/f008f024: csv fail, json pass",
+   "wcagc_30fps_area03/f009f019: csv fail, json pass",
+   "wcagc_30fps_area03/f011f005: csv fail, json pass",
+   "wcagc_30fps_area03/f012fr013: csv fail, json pass"
+  ],
+  "csv_and_name_disagree": [
+   "trace24_30fps_sync01/05m70f007_05n30ff007: csv fail",
+   "trace24_30fps_sync01/05m90f033_05n10f033: csv pass"
+  ]
+ },
+ "wrong_input": {
+  "wrong-flash": "pass (count)",
+  "wrong-area": "pass (area)"
+ },
+ "silent_failures": {
+  "control": {
+   "exit": 0,
+   "says": "",
+   "file": "written",
+   "frames": 22
+  },
+  "unknown codec ZZZZ": {
+   "exit": 0,
+   "says": "",
+   "file": "none",
+   "frames": 0
+  },
+  "HFYU in .mp4": {
+   "exit": 0,
+   "says": "",
+   "file": "none",
+   "frames": 0
+  },
+  "area PNGs of different sizes": {
+   "exit": 0,
+   "says": "An error occurred: Command '['python', 'generate_frames.py', 'video_creation/probe/sizes.j",
+   "file": "none",
+   "frames": 0
+  },
+  "missing case file": {
+   "exit": 0,
+   "says": "An error occurred: Command '['python', 'generate_frames.py', 'video_creation/probe/missing",
+   "file": "none",
+   "frames": 0
+  },
+  "run from another directory": {
+   "exit": 0,
+   "says": "An error occurred: Command '['python', 'generate_frames.py', '<output>/src/video_creation/",
+   "file": "none",
+   "frames": 0
+  },
+  "second CSV too short": {
+   "exit": 0,
+   "says": "",
+   "file": "written",
+   "frames": 22,
+   "second area, rows 6 and 7": [
+    [
+     200,
+     200,
+     200
+    ],
+    [
+     100,
+     100,
+     100
+    ]
+   ]
+  },
+  "--precedence=config": {
+   "exit": 0,
+   "says": "",
+   "file": "written",
+   "frames": 22,
+   "codec": "ffv1"
+  },
+  "make_videos without trailing slash": {
+   "exit": 0,
+   "says": "The file video_creation/trace24_30fps_01/video_creation.csv does not exist."
+  }
+ },
+ "patterns": {
+  "files": 442,
+  "named_fail": 142,
+  "not_as_named": [
+   "l031_srgba.csv",
+   "l032_srgba.csv",
+   "l033_srgba.csv",
+   "l034_srgba.csv",
+   "l035_srgba.csv",
+   "l036_srgba.csv",
+   "l037_srgba.csv",
+   "l038_srgba.csv",
+   "l039_srgba.csv",
+   "y031_srgba.csv",
+   "y032_srgba.csv",
+   "y033_srgba.csv",
+   "y034_srgba.csv",
+   "y035_srgba.csv",
+   "y036_srgba.csv",
+   "y037_srgba.csv",
+   "y038_srgba.csv",
+   "y039_srgba.csv",
+   "d015_multi.csv",
+   "dr011_multi.csv",
+   "dr015_multi.csv",
+   "s013_multi.csv",
+   "s014_multi.csv"
+  ],
+  "not_as_named_and_used_by_a_case": [
+   "l032_srgba.csv",
+   "l034_srgba.csv",
+   "l038_srgba.csv",
+   "y031_srgba.csv",
+   "y033_srgba.csv",
+   "y035_srgba.csv",
+   "y036_srgba.csv",
+   "y038_srgba.csv"
+  ],
+  "luminance_not_as_named_step_by_step": [],
+  "codec_changes_a_verdict": {
+   "FFV1": false,
+   "I420": true,
+   "MJPG": true,
+   "mp4v": true,
+   "x264-crf18-420": true
+  }
+ },
+ "codec_exact": {
+  "trace24_30fps_01/f004y022": {
+   "HFYU": true,
+   "I420": false,
+   "x264rgb-qp0": true,
+   "x264-crf18-420": false
+  }
+ },
+ "iris": {
+  "agrees": [
+   "broadcast_30fps_red01/f001f017m"
+  ],
+  "differs": {
+   "wcagc_30fps_area01/f002f038": "Pass",
+   "broadcast_30fps_01/f001f005": "Pass"
+  }
+ }
+}

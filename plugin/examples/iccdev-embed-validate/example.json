@@ -1,0 +1,10 @@
+{
+  "id": "iccdev-embed-validate",
+  "title": "iccDEV embeds, validates and extracts an ICC profile",
+  "summary": "Write a Display P3 profile byte by byte, embed it in PNG and JPEG with iccPngDump and iccJpegDump, extract it unchanged, check pixels and colour with our own parsers and LittleCMS, and compare iccDumpProfile's verdict and exit code on twelve broken profiles.",
+  "status": "not-validated",
+  "tools": [
+    "iccdev"
+  ],
+  "run": "./run.sh"
+}

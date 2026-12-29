@@ -1,0 +1,10 @@
+{
+  "id": "pse-test-media-verdicts",
+  "title": "PSE Test Media: clips measured against their case names",
+  "summary": "partial: 11 benchmark cases (19 with --all) decode to the exact frames their files ask for and measure as named. CSV and JSON labels disagree in 13 cases, 23 of 442 pattern files do not measure as named, and lossy codecs change verdicts. Clips flash: stills only.",
+  "status": "not-validated",
+  "tools": [
+    "pse-test-media"
+  ],
+  "run": "./run.sh"
+}

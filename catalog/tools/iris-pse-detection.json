@@ -31,7 +31,8 @@
     "iris-pse-flash-detection"
   ],
   "notes": [
-    "2026-11-27: the lead left the upstream licence unverified; EA IRIS is BSD-3-Clause and the port's LICENSE omits EA's notice. Pulls opencv-python, numpy and scipy. analyse_video prints timings to stdout and writes Results/ CSVs in the cwd. overall_result is an enum: compare .name, str() gives a number."
+    "2026-11-27: the lead left the upstream licence unverified; EA IRIS is BSD-3-Clause and the port's LICENSE omits EA's notice. Pulls opencv-python, numpy and scipy. analyse_video prints timings to stdout and writes Results/ CSVs in the cwd. overall_result is an enum: compare .name, str() gives a number.",
+    "2026-12-29: 1.1.2 passed 6 of 7 benchmark cases built to fail (examples/pse-test-media-verdicts, --all): every luminance one, and the small-area red one. It takes area and the average luminance change over the whole frame, so a pass near the limits, or of a small flashing area, does not show that WCAG limits are met."
   ],
   "assessment": {
     "date": "2026-11-27",

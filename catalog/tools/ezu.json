@@ -15,16 +15,29 @@
     "2026-12-28: pre-1.0, and its changelog says a minor version may carry a breaking change. Pin the version with each style.",
     "2026-12-28: the docs call a tile a function of style, parameters, tile id, source data and seed. That is the project's own statement and was not checked here.",
     "2026-12-28: the example watercolour style reads a hosted Protomaps basemap. Pass a local archive with --pmtiles to pin the data. OpenStreetMap data needs attribution.",
-    "2026-12-28: reearth.github.io was unreachable, so the CLI reference and determinism page were read from their source in the repository."
+    "2026-12-28: reearth.github.io was unreachable, so the CLI reference and determinism page were read from their source in the repository.",
+    "2026-12-29: corrects the seed statement above for the CLI: 0.15.0 has no seed flag, the seed comes from the tile address, and fill-dabs ignores a seed field. noise nodes take one.",
+    "2026-12-29: a misspelt layer paints without that layer, with no error even under --strict. Export the node with --features to check it.",
+    "2026-12-29: ezu bbox paints whole tiles, so more ground than the box. Use ezu frame for an exact size."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "0.15.0",
+        "command": "examples/ezu-painted-map/run.sh",
+        "result": "19/19 checks. 1920x1080 frame and 1536x1536 mosaic from a local .pmtiles: towns within 0.22 px of projected points, coast shift 0-1 px, 99.95% of pixels 14 px from a coast right, seam step 0.68-1.09x (2.89-6.47x with no tile buffer), same bytes on repeat, one thread and offline. Route ink 3.99 px from its line against a limit of 4, a narrow pass.",
+        "example": "examples/ezu-painted-map",
+        "scope": "One watercolour style, one brush, point labels, tiles from a Python writer, Linux x86_64. No pencil or risograph, MapLibre styles, tippecanoe archives or macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-28",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-28-discovery.md",
   "summary": "Rust CLI that turns vector tiles (MVT or PMTiles) into painted maps: watercolour, pencil, risograph or stained glass. A style is a JSON graph of brush and image operations. ezu bbox stitches an area at one zoom level and ezu frame renders a set pixel size, to PNG, WebP or raw RGBA. It needs no GPU or browser, and can convert a MapLibre style.",
   "use_when": [
@@ -68,5 +81,9 @@
       "https://index.crates.io/ez/u-/ezu-cli",
       "https://raw.githubusercontent.com/reearth/homebrew-tap/HEAD/Formula/ezu.rb"
     ]
-  }
+  },
+  "skill": "skills/ezu/SKILL.md",
+  "examples": [
+    "ezu-painted-map"
+  ]
 }

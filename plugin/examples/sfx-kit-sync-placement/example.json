@@ -1,0 +1,8 @@
+{
+  "id": "sfx-kit-sync-placement",
+  "title": "SFX Kit sounds measured and placed on picture beats",
+  "summary": "All 320 SFX Kit WAVs are checked against sounds.json, then seven sounds chosen by metadata are mixed with FFmpeg so their stated sync points land on the beats of a 30 fps movie.",
+  "status": "not-validated",
+  "tools": ["sfx-kit"],
+  "run": "./run.sh"
+}

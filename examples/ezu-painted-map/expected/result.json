@@ -1,0 +1,162 @@
+{
+ "checks": {
+  "hosted_style_blocked": true,
+  "mosaic_labels": true,
+  "mosaic_land_sea": true,
+  "mosaic_offset": true,
+  "mosaic_one_thread": true,
+  "mosaic_repeat": true,
+  "mosaic_route": true,
+  "mosaic_seams": true,
+  "mosaic_size": true,
+  "mosaic_towns": true,
+  "plate_labels": true,
+  "plate_land_sea": true,
+  "plate_offset": true,
+  "plate_one_thread": true,
+  "plate_repeat": true,
+  "plate_route": true,
+  "plate_size": true,
+  "plate_towns": true,
+  "seed_changes_picture": true
+ },
+ "mosaic": [
+  1536,
+  1536
+ ],
+ "plate": [
+  1920,
+  1080
+ ],
+ "traps": {
+  "correct": {
+   "exported_water_features": 1,
+   "refused": false,
+   "same_as_correct": true,
+   "sea_painted": true,
+   "warned": false,
+   "wrote_file": true
+  },
+  "dab_seed": {
+   "refused": false,
+   "same_as_correct": true,
+   "sea_painted": true,
+   "warned": false,
+   "wrote_file": true
+  },
+  "field_misspelt": {
+   "refused": false,
+   "same_as_correct": true,
+   "sea_painted": true,
+   "warned": false,
+   "wrote_file": true
+  },
+  "font_file_missing": {
+   "refused": true,
+   "same_as_correct": false,
+   "sea_painted": null,
+   "warned": false,
+   "wrote_file": false
+  },
+  "font_woff2": {
+   "refused": true,
+   "same_as_correct": false,
+   "sea_painted": null,
+   "warned": false,
+   "wrote_file": false
+  },
+  "lat_lon_swapped_box_default": {
+   "refused": false,
+   "same_as_correct": false,
+   "sea_painted": false,
+   "warned": false,
+   "wrote_file": true
+  },
+  "layer_misspelt": {
+   "check_strict_refuses": false,
+   "exported_water_features": 0,
+   "refused": false,
+   "same_as_correct": false,
+   "sea_painted": false,
+   "warned": false,
+   "wrote_file": true
+  },
+  "letters_not_in_font": {
+   "refused": false,
+   "same_as_correct": true,
+   "sea_painted": true,
+   "warned": true,
+   "wrote_file": true
+  },
+  "property_misspelt": {
+   "refused": false,
+   "same_as_correct": false,
+   "sea_painted": true,
+   "warned": false,
+   "wrote_file": true
+  },
+  "shipped_style_hosted_basemap_blocked": {
+   "refused": true,
+   "same_as_correct": false,
+   "sea_painted": null,
+   "warned": false,
+   "wrote_file": false
+  },
+  "shipped_style_local_archive": {
+   "refused": false,
+   "same_as_correct": false,
+   "sea_painted": true,
+   "warned": false,
+   "wrote_file": true
+  },
+  "source_misspelt": {
+   "refused": true,
+   "same_as_correct": false,
+   "sea_painted": null,
+   "warned": false,
+   "wrote_file": false
+  },
+  "tile_missing_default": {
+   "refused": false,
+   "same_as_correct": false,
+   "sea_painted": false,
+   "warned": false,
+   "wrote_file": true
+  },
+  "tile_missing_on_missing_error": {
+   "refused": true,
+   "same_as_correct": false,
+   "sea_painted": null,
+   "warned": false,
+   "wrote_file": false
+  },
+  "zoom_4_below_data_default": {
+   "refused": false,
+   "same_as_correct": false,
+   "sea_painted": false,
+   "warned": false,
+   "wrote_file": true
+  },
+  "zoom_4_below_data_on_missing_error": {
+   "refused": true,
+   "same_as_correct": false,
+   "sea_painted": null,
+   "warned": false,
+   "wrote_file": false
+  },
+  "zoom_9_above_data": {
+   "refused": false,
+   "same_as_correct": false,
+   "sea_painted": true,
+   "warned": false,
+   "wrote_file": true
+  }
+ },
+ "version": "ezu 0.15.0",
+ "wrong_inputs": {
+  "misspelt_water_fails_land_sea": true,
+  "no_buffer_fails_seams": true,
+  "wrong_centre_fails_offset": true,
+  "wrong_centre_fails_towns": true
+ }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Tempo",
+  "collections": [
+    {
+      "id": "phone",
+      "sourceSize": { "width": 440, "height": 956 },
+      "background": "#111827",
+      "localizations": "localizations.json",
+      "locales": ["en", "de", "ar"],
+      "templates": [
+        { "src": "templates/01-hero.html", "name": "01-hero" },
+        { "src": "templates/02-list.html", "name": "02-list" }
+      ],
+      "export": [
+        { "name": "iphone-6.9", "size": { "width": 1320, "height": 2868 } },
+        { "name": "play-phone", "size": { "width": 1080, "height": 1920 } }
+      ]
+    },
+    {
+      "id": "tablet",
+      "sourceSize": { "width": 600, "height": 800 },
+      "background": "#111827",
+      "localizations": "localizations.json",
+      "locales": ["en", "de", "ar"],
+      "templates": [
+        { "src": "templates/01-hero.html", "name": "01-hero" }
+      ],
+      "export": [{ "name": "ipad-13", "size": { "width": 2064, "height": 2752 } }]
+    },
+    {
+      "id": "feature",
+      "sourceSize": { "width": 1024, "height": 500 },
+      "background": "#111827",
+      "localizations": "localizations.json",
+      "locales": ["en", "de", "ar"],
+      "templates": [{ "src": "templates/03-feature.html", "name": "03-feature" }],
+      "export": [{ "name": "feature-graphic", "size": { "width": 1024, "height": 500 } }]
+    }
+  ]
+}

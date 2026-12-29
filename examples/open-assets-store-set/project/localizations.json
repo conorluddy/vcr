@@ -1,0 +1,34 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "hero_title": { "localizations": {
+      "en": { "value": "Breathe. Focus. Start!" },
+      "de": { "value": "Atmen. Fokus finden. Loslegen!" },
+      "ar": { "value": "تنفّس. ركّز. ابدأ الآن!" } } },
+    "hero_sub": { "localizations": {
+      "en": { "value": "Short sessions that fit your day." },
+      "de": { "value": "Kurze Einheiten, die in deinen Tag passen." },
+      "ar": { "value": "جلسات قصيرة تناسب يومك." } } },
+    "list_title": { "localizations": {
+      "en": { "value": "Everything in one place" },
+      "de": { "value": "Alles an einem Ort" },
+      "ar": { "value": "كل شيء في مكان واحد" } } },
+    "row_plan": { "localizations": {
+      "en": { "value": "Plan the week" },
+      "de": { "value": "Woche planen" },
+      "ar": { "value": "خطّط لأسبوعك" } } },
+    "row_track": { "localizations": {
+      "en": { "value": "Track each session" },
+      "de": { "value": "Jede Einheit erfassen" },
+      "ar": { "value": "تابع كل جلسة" } } },
+    "row_rest": { "localizations": {
+      "en": { "value": "Know when to rest" },
+      "de": { "value": "Pausen erkennen" },
+      "ar": { "value": "اعرف متى ترتاح" } } },
+    "footer": { "localizations": {
+      "en": { "value": "{{n:12500}} sessions completed" },
+      "de": { "value": "{{n:12500}} Einheiten geschafft" },
+      "ar": { "value": "{{n:12500}} جلسة مكتملة" } } },
+    "unused_note": { "localizations": { "en": { "value": "Not on any template" } } }
+  }
+}

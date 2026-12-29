@@ -1,0 +1,108 @@
+{
+  "version": "0.7.2",
+  "outputs": 18,
+  "checks": {
+    "sizes_exact": true,
+    "no_alpha": true,
+    "repeat_identical": true,
+    "pixels_equal_own_render": true,
+    "nothing_cropped": true,
+    "pixels_near_device_scale_render": true,
+    "arabic_right_aligned": true,
+    "fonts_loaded": true,
+    "lock_clean_when_unchanged": true,
+    "lock_notices_template": true,
+    "lock_notices_image": true,
+    "lock_notices_font": true,
+    "lock_notices_translation": true,
+    "lock_ignores_unused_string": true
+  },
+  "wrong_locale_is_caught": true,
+  "own_boxes_overflowing": 0,
+  "faults": {
+    "render_exit": 0,
+    "check_exit": 0,
+    "validate_exit": 1,
+    "missing_translation": {
+      "picture_shows_the_fault": true,
+      "named_by_validate": false,
+      "named_by_doctor": false
+    },
+    "misspelt_placeholder": {
+      "picture_shows_the_fault": true,
+      "named_by_validate": true,
+      "named_by_doctor": true
+    },
+    "placeholder_in_attribute": {
+      "picture_shows_the_fault": true,
+      "named_by_validate": false,
+      "named_by_doctor": false
+    },
+    "text_overflow": {
+      "picture_shows_the_fault": true,
+      "named_by_validate": false,
+      "named_by_doctor": false
+    },
+    "missing_image": {
+      "picture_shows_the_fault": true,
+      "named_by_validate": false,
+      "named_by_doctor": true
+    },
+    "missing_font": {
+      "picture_shows_the_fault": true,
+      "named_by_validate": false,
+      "named_by_doctor": true
+    }
+  },
+  "locale_without_strings": {
+    "rendered": false,
+    "mentioned_by_render": false,
+    "named_by_validate": true
+  },
+  "fixed_height_page_at_wider_aspect": {
+    "width": 800,
+    "height": 400,
+    "colourType": 2,
+    "footer_visible": false
+  },
+  "see_through_page_colour_type": 6,
+  "lock_misses": {
+    "srcset": true,
+    "set_by_script": true,
+    "unquoted_src": true,
+    "srcset_listed_in_inputs": false
+  },
+  "edit_with_old_file_time": {
+    "render_would_redo": 0,
+    "check_exit": 1
+  },
+  "lock_records_browser": false,
+  "edited_output_check_exit": 1,
+  "dropped_locale": {
+    "render_exit": 0,
+    "german_files_still_there": true,
+    "check_require_outputs_exit": 0
+  },
+  "misspelt_filters": {
+    "size": {
+      "exit": 0,
+      "warned": true
+    },
+    "size_json": {
+      "exit": 0,
+      "warned": false
+    },
+    "locale": {
+      "exit": 0,
+      "warned": true
+    },
+    "template": {
+      "exit": 0,
+      "warned": false
+    },
+    "collection": {
+      "exit": 1,
+      "warned": true
+    }
+  }
+}

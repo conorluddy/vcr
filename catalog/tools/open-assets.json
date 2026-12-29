@@ -11,16 +11,29 @@
   ],
   "notes": [
     "2026-12-19: lead said 0.6.6 from package.json; npm latest is 0.7.2 (2026-12-18).",
-    "2026-12-19: stills only; real app screenshots come from another tool. Ships its own Claude Code skill, not reviewed."
+    "2026-12-19: stills only; real app screenshots come from another tool. Ships its own Claude Code skill, not reviewed.",
+    "2026-12-29: exit code 0 is not proof of a right set. A missing translation, a placeholder in an attribute and clipped text are named by no command; run validate and doctor for a misspelt key, a locale without strings, and missing images or fonts.",
+    "2026-12-29: assets.lock misses images in srcset, unquoted src or set by script unless listed in inputs, and records no browser version. Dropped locales leave their PNGs behind.",
+    "2026-12-29: package needs Node 24 or later. No telemetry or upload command in the 0.7.2 source; Puppeteer's install script downloads Chrome unless scripts are skipped, then set PUPPETEER_EXECUTABLE_PATH. The shipped agent skill was not installed."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-29",
+        "hostname": "vm",
+        "version": "0.7.2",
+        "command": "examples/open-assets-store-set/run.sh",
+        "result": "18 PNGs (4 sizes, en/de/ar) at exact size, RGB, 0 pixels different from a separate Playwright render, byte-identical on a second run. check named exactly the outputs using a changed template, image, font or string. Six injected faults all rendered with exit 0.",
+        "example": "examples/open-assets-store-set",
+        "scope": "PNG store sets from HTML with local fonts, Chromium 159.0.8154.112, Linux x86_64, Node 22 and 24. Not dev, deps, icons, JPEG, per-locale screenshots, store upload or macOS."
+      }
+    ]
   },
   "adapter_maturity": "none",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-29",
   "source": "prospects/inbox/2026-12-18-discovery.md",
   "summary": "Node CLI that renders App Store and Play Store screenshots, icons, OG images and favicons from HTML/CSS/SVG templates in an assets.json, at every store size and locale (placeholders, RTL). `assets.lock` checksums sources so `open-assets render` re-renders only what changed.",
   "use_when": [
@@ -39,8 +52,8 @@
   ],
   "license": "MIT (LICENSE, npm)",
   "install": {
-    "macos": "pnpm add --save-dev @open-assets/open-assets, then npx open-assets init",
-    "check_command": "npx open-assets --help"
+    "macos": "pnpm add --save-dev @open-assets/open-assets (Node 24 or later); Puppeteer's install script downloads Chrome",
+    "check_command": "npx --no-install open-assets --help"
   },
   "assessment": {
     "date": "2026-12-19",
@@ -55,5 +68,9 @@
       "https://raw.githubusercontent.com/Parra-Inc/open-assets/HEAD/README.md",
       "https://raw.githubusercontent.com/Parra-Inc/open-assets/HEAD/LICENSE"
     ]
-  }
+  },
+  "examples": [
+    "open-assets-store-set"
+  ],
+  "skill": "skills/open-assets/SKILL.md"
 }

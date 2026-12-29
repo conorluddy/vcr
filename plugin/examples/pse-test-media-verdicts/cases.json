@@ -1,0 +1,19 @@
+{
+  "run": [
+    "trace24_30fps_01/f001f034", "trace24_30fps_01/f004c027", "trace24_30fps_01/f004y022",
+    "trace24_30fps_red01/f001c006s", "trace24_30fps_red01/f006d006s", "trace24_30fps_sync01/05m90f033_05n10f033",
+    "trace24_30fps_sync01/05m70f007_05n30ff007", "wcagc_30fps_area01/f002f038", "wcagc_30fps_area01/a002f038",
+    "broadcast_30fps_01/f001f005", "broadcast_30fps_red01/f001f017m"
+  ],
+  "only_with_all": [
+    "trace24_30fps_red01/f007s003s", "trace24_30fps_01/f001l007", "trace24_30fps_red01/f001f014s",
+    "trace24_30fps_01/f004f001", "trace24_30fps_01/a010f037", "broadcast_30fps_01/a001f008",
+    "broadcast_30fps_01/f001c001", "broadcast_30fps_01/f001l012"
+  ],
+  "codecs": [
+    "trace24_30fps_01/f004y022", "trace24_30fps_01/f001f034", "trace24_30fps_red01/f006d006s"
+  ],
+  "iris": [
+    "wcagc_30fps_area01/f002f038", "broadcast_30fps_01/f001f005", "broadcast_30fps_red01/f001f017m"
+  ]
+}
