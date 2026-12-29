@@ -1,0 +1,55 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Word cloud that forms, then re-sorts</title>
+<style>html, body { margin: 0; background: #0b1220; } svg { display: block; } text { text-anchor: middle; font-weight: 700; font-family: "VCR Cloud"; }</style>
+<script type="importmap">{ "imports": { "d3-cloud": "./node_modules/d3-cloud/build/d3-cloud.js" } }</script>
+<svg id="stage" width="1280" height="720" viewBox="-640 -360 1280 720"></svg>
+<script type="module">
+  import { FAMILY, WORDS, makeCloud, plain, seeded, turned } from "./layout.js";
+
+  // d3-cloud measures with whatever font is there, so the font must be loaded before the first getSprite().
+  const face = new FontFace(FAMILY, 'url("./node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2")', { weight: "700" });
+  document.fonts.add(await face.load());
+
+  // Two layouts, both finished before the first frame. Every word keeps its size: animating the size of text
+  // made some frames depend on the order they were captured in (README, Observation).
+  const first = makeCloud(WORDS, { random: seeded(1), rotate: turned });
+  const second = makeCloud(WORDS, { random: seeded(2) });
+  if (first.dropped.length || second.dropped.length) throw new Error("a word does not fit");
+  const target = new Map(plain(second.placed).map((word) => [word.text, word]));
+  const colours = ["#f8fafc", "#7dd3fc", "#fcd34d", "#86efac", "#c4b5fd"];
+  const words = plain(first.placed).map((from, index) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    node.textContent = from.text;
+    node.setAttribute("fill", colours[index % colours.length]);
+    node.setAttribute("font-size", from.size);
+    document.getElementById("stage").append(node);
+    return { node, from, to: target.get(from.text), start: index * 0.01 };
+  });
+  const ease = (x) => { const u = Math.min(1, Math.max(0, x)); return u * u * (3 - 2 * u); };
+  const mix = (a, b, amount) => a + (b - a) * amount;
+
+  /** Where every word is at t seconds: in by 1.2 s, still until 1.6 s, second cloud from 2.6 s. */
+  function wordsAt(t) {
+    return words.map(({ from, to, start }) => {
+      const enter = ease((t - start) / 0.5);
+      const move = ease(t - 1.6);
+      return {
+        text: from.text, opacity: enter, size: from.size, rotate: mix(from.rotate, to.rotate, move),
+        x: mix(from.x * mix(1.4, 1, enter), to.x, move), y: mix(from.y * mix(1.4, 1, enter), to.y, move),
+      };
+    });
+  }
+  window.wordsAt = wordsAt;
+  window.__scene = {
+    duration: 3,
+    seek(t) {
+      wordsAt(t).forEach((word, index) => {
+        const { node } = words[index];
+        node.setAttribute("transform", `translate(${word.x},${word.y}) rotate(${word.rotate})`);
+        node.setAttribute("opacity", word.opacity);
+      });
+    },
+  };
+  window.__scene.seek(0);
+</script>

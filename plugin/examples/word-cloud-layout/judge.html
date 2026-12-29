@@ -1,0 +1,156 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Glyph-pixel judge</title>
+<script type="importmap">{ "imports": { "d3-cloud": "./node_modules/d3-cloud/build/d3-cloud.js" } }</script>
+<body style="margin:0;background:#0b1220"><canvas id="sheet"></canvas></body>
+<script type="module">
+  import * as cloud from "./layout.js";
+  const FONT_URL = "./node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2";
+  const MARGIN = 240;
+  const face = new FontFace(cloud.FAMILY, `url(${FONT_URL})`, { weight: "700" });
+  document.fonts.add(await face.load());
+  const bytes = new Uint8Array(await (await fetch(FONT_URL)).arrayBuffer());
+  const fontData = btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(""));
+
+  const surface = (width, height) => Object.assign(document.createElement("canvas"), { width, height }).getContext("2d", { willReadFrequently: true });
+  const cssFont = (word) => `700 ${word.size}px "${cloud.FAMILY}"`;
+
+  function drawOnCanvas(context, word) {
+    context.save();
+    context.font = cssFont(word);
+    context.textAlign = "center";
+    context.textBaseline = "alphabetic";
+    context.translate(word.x, word.y);
+    context.rotate((word.rotate * Math.PI) / 180);
+    context.fillText(word.text, 0, 0);
+    context.restore();
+  }
+
+  async function svgImage(word, left, top, width, height) {
+    const text = word.text.replace(/[&<>]/g, (character) => `&#${character.charCodeAt(0)};`);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${left} ${top} ${width} ${height}">`
+      + `<style>@font-face{font-family:"${cloud.FAMILY}";font-weight:700;src:url(data:font/woff2;base64,${fontData})}</style>`
+      + `<text text-anchor="middle" font-family="${cloud.FAMILY}" font-weight="700" font-size="${word.size}" transform="translate(${word.x},${word.y}) rotate(${word.rotate})">${text}</text></svg>`;
+    const image = new Image();
+    image.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+    await image.decode();
+    return image;
+  }
+
+  /** Draws each word alone and counts pixels inked by two words, pixels outside the box, and words with no ink. */
+  async function judge(words, { svg = false, scale = 1, gapLimit = 0, box = cloud.BOX } = {}) {
+    const width = Math.ceil((box[0] + 2 * MARGIN) * scale);
+    const height = Math.ceil((box[1] + 2 * MARGIN) * scale);
+    const originX = (box[0] / 2 + MARGIN) * scale;
+    const originY = (box[1] / 2 + MARGIN) * scale;
+    const anyInk = new Int16Array(width * height);
+    const solid = new Int16Array(width * height);
+    const result = { words: words.length, ink: 0, shared: 0, solidShared: 0, outside: 0, blank: 0, pairs: [], closest: null };
+    const pairs = new Set();
+    const pen = surface(1, 1);
+    for (const [index, word] of words.entries()) {
+      pen.font = cssFont(word);
+      const reach = (pen.measureText(word.text).width / 2 + 2 * word.size + 8) * scale;
+      const left = Math.max(0, Math.floor(originX + word.x * scale - reach));
+      const top = Math.max(0, Math.floor(originY + word.y * scale - reach));
+      const w = Math.min(width, Math.ceil(originX + word.x * scale + reach)) - left;
+      const h = Math.min(height, Math.ceil(originY + word.y * scale + reach)) - top;
+      if (w <= 0 || h <= 0) { result.blank++; continue; }
+      const context = surface(w, h);
+      if (svg) context.drawImage(await svgImage(word, left - originX, top - originY, w, h), 0, 0);
+      else {
+        context.setTransform(scale, 0, 0, scale, originX - left, originY - top);
+        drawOnCanvas(context, word);
+      }
+      const { data } = context.getImageData(0, 0, w, h);
+      let ink = 0;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const alpha = data[(y * w + x) * 4 + 3];
+        if (alpha === 0) continue;
+        ink++;
+        const pageX = x + left, pageY = y + top, at = pageY * width + pageX;
+        if (anyInk[at]) { result.shared++; pairs.add(`${words[anyInk[at] - 1].text}/${word.text}`); }
+        anyInk[at] = index + 1;
+        if (alpha >= 128) { if (solid[at]) result.solidShared++; solid[at] = index + 1; }
+        if (pageX < MARGIN * scale || pageY < MARGIN * scale || pageX >= (MARGIN + box[0]) * scale || pageY >= (MARGIN + box[1]) * scale) result.outside++;
+      }
+      result.ink += ink;
+      if (ink === 0) result.blank++;
+    }
+    result.pairs = [...pairs];
+    if (gapLimit) result.closest = closestGap(solid, width, height, gapLimit);
+    return result;
+  }
+
+  /** Smallest distance between solid pixels of two words, by looking round every pixel; null if above the limit. */
+  function closestGap(owner, width, height, limit) {
+    let best = Infinity;
+    const offsets = [];
+    for (let y = 0; y <= limit; y++) for (let x = -limit; x <= limit; x++) if ((y > 0 || x > 0) && Math.hypot(x, y) <= limit) offsets.push([x, y, Math.hypot(x, y)]);
+    offsets.sort((a, b) => a[2] - b[2]);
+    for (let y = 0; y < height - limit; y++) for (let x = limit; x < width - limit; x++) {
+      const self = owner[y * width + x];
+      if (!self) continue;
+      for (const [dx, dy, distance] of offsets) {
+        if (distance >= best) break;
+        const other = owner[(y + dy) * width + x + dx];
+        if (other && other !== self) { best = distance; break; }
+      }
+    }
+    return best === Infinity ? null : Math.round(best * 1000) / 1000;
+  }
+
+  const angles = { level: cloud.level, turned: cloud.turned };
+  const inBrowser = (words, { seed, angle = "level", ...options }) => {
+    const { placed, dropped } = cloud.makeCloud(words, { ...options, random: cloud.seeded(seed), rotate: angles[angle] });
+    return { placed: cloud.plain(placed), dropped };
+  };
+
+  /** Lays out with a declared web font that has not loaded yet, as a scene that forgets to wait would. */
+  async function layoutBeforeFontLoads(seed) {
+    const late = new FontFace("Late Cloud", `url(${FONT_URL}?late)`, { weight: "700" });
+    document.fonts.add(late);
+    const before = inBrowser(cloud.WORDS, { seed, font: '"Late Cloud"' });
+    await late.load();
+    const after = inBrowser(cloud.WORDS, { seed, font: '"Late Cloud"' });
+    return { before, after };
+  }
+
+  /** Six panels: words in colour, pixels shared by two words in red, the layout box outlined. */
+  function drawSheet(panels) {
+    const scale = 0.5, panelWidth = 800, panelHeight = 500;
+    const canvas = document.getElementById("sheet");
+    canvas.width = panelWidth * 2;
+    canvas.height = panelHeight * Math.ceil(panels.length / 2);
+    const context = canvas.getContext("2d");
+    const colours = ["#f8fafc", "#7dd3fc", "#fcd34d", "#86efac", "#c4b5fd"];
+    panels.forEach(({ title, words }, index) => {
+      const left = (index % 2) * panelWidth, top = Math.floor(index / 2) * panelHeight;
+      context.save();
+      context.beginPath(); context.rect(left, top, panelWidth, panelHeight); context.clip();
+      context.fillStyle = "#0b1220"; context.fillRect(left, top, panelWidth, panelHeight);
+      context.fillStyle = "#cbd5e1"; context.font = '700 20px "VCR Cloud"'; context.fillText(title, left + 80, top + 34);
+      context.translate(left + panelWidth / 2, top + panelHeight / 2 + 20);
+      context.scale(scale, scale);
+      context.strokeStyle = "#475569"; context.lineWidth = 2; context.strokeRect(-640, -360, 1280, 720);
+      // Red marks pixels inked by two words, found the same way as in judge(), at panel scale.
+      const owners = new Uint8Array(panelWidth * panelHeight);
+      const alone = surface(panelWidth, panelHeight);
+      words.forEach((word, order) => {
+        context.fillStyle = colours[order % colours.length];
+        drawOnCanvas(context, word);
+        alone.clearRect(0, 0, panelWidth, panelHeight);
+        alone.save(); alone.translate(panelWidth / 2, panelHeight / 2 + 20); alone.scale(scale, scale); drawOnCanvas(alone, word); alone.restore();
+        const { data } = alone.getImageData(0, 0, panelWidth, panelHeight);
+        for (let at = 0; at < owners.length; at++) if (data[at * 4 + 3] >= 128) owners[at]++;
+      });
+      context.resetTransform();
+      context.fillStyle = "#ff1744";
+      owners.forEach((count, at) => { if (count > 1) context.fillRect(left + (at % panelWidth), top + Math.floor(at / panelWidth), 1, 1); });
+      context.restore();
+    });
+  }
+
+  window.tools = { judge, inBrowser, layoutBeforeFontLoads, drawSheet };
+  window.__scene = { duration: 1, seek() {} };
+</script>

@@ -1,0 +1,10 @@
+{
+  "id": "thing-geom-svg-frames",
+  "title": "SVG frames in Node from thi.ng geom, hiccup-svg and color",
+  "summary": "A seeked composition is written as SVG in Node and checked against closed forms, Clipper2, Color.js and Chromium. Shapes, even dots, convex clips and colours hold; polygon offset and some resample counts are wrong.",
+  "status": "not-validated",
+  "tools": [
+    "thi-ng-umbrella"
+  ],
+  "run": "./run.sh"
+}

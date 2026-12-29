@@ -1,0 +1,65 @@
+{
+  "words": 65,
+  "layouts": 30,
+  "checks": {
+    "placed": "pass",
+    "no-overlap": "pass",
+    "inside": "pass",
+    "svg": "pass",
+    "scaled": "pass",
+    "padding": "pass",
+    "repeat": "pass",
+    "growing": "pass",
+    "scene": "pass"
+  },
+  "wrong_inputs": {
+    "one_word_moved_overlaps": true,
+    "pushed_sideways_leaves_box": true,
+    "misspelt_family_overlaps": true,
+    "font_loaded_late_overlaps": true
+  },
+  "traps": {
+    "default_random_repeats": false,
+    "same_random_function_used_twice_repeats": false,
+    "same_layout_used_twice_repeats": false,
+    "place_moves_other_words": 0,
+    "added_and_enlarged_words_placed": true,
+    "rebuilding_with_one_more_word_moves_others": true,
+    "too_big_words_dropped_without_error": true,
+    "largest_first_drops": 0,
+    "smallest_first_drops_the_biggest_word": true,
+    "fit_loop_drops": 0,
+    "repeated_words_placed": 3,
+    "size_40_9_becomes": 40,
+    "missing_size_becomes": 1,
+    "get_sprite": {
+      "size_0": "null",
+      "size_minus_5": "null",
+      "size_half": "null",
+      "size_NaN": "throws TypeError",
+      "size_text_40": "accepted",
+      "empty_text": "null",
+      "spaces": "null",
+      "long_word_at_40": "accepted",
+      "long_word_at_120": "null",
+      "misspelt_family": "accepted",
+      "unquoted_family_with_digit": "throws TypeError",
+      "rotate_NaN": "throws TypeError",
+      "padding_minus_1": "throws RangeError"
+    },
+    "random_returning_1": "throws RangeError",
+    "no_canvas_in_node": "throws ReferenceError",
+    "old_api_start_exists": false,
+    "old_api_time_interval_exists": false,
+    "require_in_node": "throws ERR_PACKAGE_PATH_NOT_EXPORTED",
+    "cjk_measured_in_shipped_font": false,
+    "latin_measured_in_shipped_font": true
+  },
+  "drawn_traps": {
+    "overflow_default_leaves_box": true,
+    "fitted_cloud_is_clean": true,
+    "crowded_cloud_is_clean": true,
+    "words_overlap_while_moving_between_clouds": true
+  },
+  "scene_frames": 37
+}

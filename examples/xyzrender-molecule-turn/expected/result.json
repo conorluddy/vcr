@@ -1,0 +1,270 @@
+{
+  "turn": {
+    "caffeine": {
+      "places": true,
+      "canvas": [
+        [
+          800.0,
+          800.0
+        ]
+      ],
+      "radius_constant": true,
+      "clear_of_edge": true,
+      "centre_colours": true,
+      "nearer_atom_on_top": true
+    },
+    "CHFClBr": {
+      "places": true,
+      "canvas": [
+        [
+          800.0,
+          800.0
+        ]
+      ],
+      "radius_constant": true,
+      "clear_of_edge": true,
+      "centre_colours": true,
+      "nearer_atom_on_top": true
+    },
+    "caffeine, default style": {
+      "places": true
+    }
+  },
+  "controls_pass": {
+    "mirrored": false,
+    "reversed angle": false,
+    "reversed depth": false
+  },
+  "canvas_and_scale_constant": {
+    "plain": false,
+    "turn": true
+  },
+  "bonds": {
+    "caffeine": "as listed",
+    "CHFClBr": "as listed",
+    "benzene": "as listed",
+    "water": "as listed",
+    "ethene": "as listed",
+    "HCN": "as listed",
+    "carbon dioxide": "as listed",
+    "nitrogen": "as listed"
+  },
+  "command_line_frames_same": [
+    true,
+    true,
+    true
+  ],
+  "second_process": {
+    "svg_same": true,
+    "png_same": true
+  },
+  "first_svg_ids_random": true,
+  "python_sockets": [],
+  "renderers_agree": {
+    "default, sharp": true,
+    "default, chromium": true,
+    "blur, sharp": true,
+    "blur, chromium": true,
+    "labels, sharp": true,
+    "labels, chromium": true,
+    "vdw, sharp": true,
+    "vdw, chromium": true
+  },
+  "sdf": {
+    "places": true,
+    "bonds": true,
+    "same_as_xyz": true
+  },
+  "traps": {
+    "benzene": {
+      "atoms": 12,
+      "bonds_by_order": {
+        "1": 6,
+        "1.5": 6
+      },
+      "circles": 6,
+      "warned": []
+    },
+    "bohr read as angstrom": {
+      "atoms": 12,
+      "bonds_by_order": {},
+      "circles": 12,
+      "warned": [
+        "Stated charge +0, but the bond orders give -6",
+        "Lewis structure validation failed: formal charges sum to -6, expected +0"
+      ]
+    },
+    "bohr with bohr=True": {
+      "atoms": 12,
+      "bonds_by_order": {},
+      "circles": 12,
+      "warned": [
+        "Stated charge +0, but the bond orders give -6",
+        "Lewis structure validation failed: formal charges sum to -6, expected +0"
+      ]
+    },
+    "nanometres read as angstrom": {
+      "atoms": 12,
+      "bonds_by_order": {
+        "1": 21
+      },
+      "circles": 6,
+      "warned": [
+        "Stated charge +0, but the bond orders give -12",
+        "Lewis structure validation failed: formal charges sum to -12, expected +0"
+      ]
+    },
+    "two frames, water then ethene": {
+      "atoms": 3,
+      "bonds_by_order": {
+        "1": 2
+      },
+      "circles": 3,
+      "warned": []
+    },
+    "header says 2 atoms, file has 3": {
+      "atoms": 2,
+      "bonds_by_order": {
+        "1": 1
+      },
+      "circles": 2,
+      "warned": []
+    },
+    "header says 4 atoms, file has 3": {
+      "error": "ValueError: Frame 0 truncated: expected 4 atoms, found 3"
+    },
+    "benzene without hydrogens": {
+      "atoms": 6,
+      "bonds_by_order": {
+        "1": 3,
+        "3": 3
+      },
+      "circles": 6,
+      "warned": []
+    },
+    "two carbons 1.95 apart": {
+      "atoms": 2,
+      "bonds_by_order": {
+        "3": 1
+      },
+      "circles": 2,
+      "warned": [
+        "Stated charge +0, but the bond orders give -2",
+        "Lewis structure validation failed: formal charges sum to -2, expected +0"
+      ]
+    },
+    "two oxygens in one place": {
+      "atoms": 3,
+      "bonds_by_order": {
+        "2": 1
+      },
+      "circles": 3,
+      "warned": [
+        "Stated charge +0, but the bond orders give -1",
+        "Lewis structure validation failed: formal charges sum to -1, expected +0"
+      ]
+    },
+    "water stretched 1.6 times": {
+      "atoms": 3,
+      "bonds_by_order": {},
+      "circles": 3,
+      "warned": [
+        "Stated charge +0, but the bond orders give -2",
+        "Lewis structure validation failed: formal charges sum to -2, expected +0"
+      ]
+    },
+    "sdf": {
+      "atoms": 12,
+      "bonds_by_order": {
+        "1": 9,
+        "2": 3
+      },
+      "circles": 6,
+      "warned": []
+    },
+    "sdf with all ring bonds single": {
+      "atoms": 12,
+      "bonds_by_order": {
+        "1": 12
+      },
+      "circles": 6,
+      "warned": []
+    },
+    "sdf wrong, rebuild=True": {
+      "atoms": 12,
+      "bonds_by_order": {
+        "1": 6,
+        "1.5": 6
+      },
+      "circles": 6,
+      "warned": []
+    },
+    "sdf with two records": {
+      "atoms": 12,
+      "bonds_by_order": {
+        "1": 6,
+        "1.5": 6
+      },
+      "circles": 6,
+      "warned": []
+    },
+    "element Xx": {
+      "error": "ValueError: Frame 0, atom 0: unknown element symbol 'Xx'"
+    },
+    "element cl": {
+      "error": "ValueError: Frame 0, atom 0: unknown element symbol 'cl'"
+    },
+    "element CL": {
+      "error": "ValueError: Frame 0, atom 0: unknown element symbol 'CL'"
+    },
+    "element D": {
+      "error": "ValueError: Frame 0, atom 0: unknown element symbol 'D'"
+    },
+    "element O1": {
+      "error": "ValueError: Frame 0, atom 0: unknown element symbol 'O1'"
+    },
+    "element 8": {
+      "atoms": 3,
+      "bonds_by_order": {
+        "1": 2
+      },
+      "circles": 3,
+      "warned": []
+    },
+    "nitrate, charge=-1": {
+      "atoms": 4,
+      "bonds_by_order": {
+        "1": 2,
+        "2": 1
+      },
+      "circles": 4,
+      "warned": []
+    }
+  },
+  "auto_orientation": {
+    "changes_the_view": true,
+    "keeps_handedness": true,
+    "coordinates_turned_by_40": "same view after a half turn",
+    "overrides_the_view_in_a_fixed_canvas": true
+  },
+  "hydrogens": {
+    "caffeine_atoms": 24,
+    "drawn_by_default": 14
+  },
+  "span_too_small": {
+    "atoms_outside_canvas": 1,
+    "warned": []
+  },
+  "animation_output": {
+    "turn.mp4": "render_gif: output must have .gif extension, got '.mp4'",
+    "turn.png": "render_gif: output must have .gif extension, got '.png'"
+  },
+  "png_from_canvas_800": [
+    2500,
+    2500
+  ],
+  "transparent": {
+    "corner_alpha": 0,
+    "atom_alpha": 255
+  }
+}

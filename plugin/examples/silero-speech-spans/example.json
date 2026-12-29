@@ -1,0 +1,10 @@
+{
+  "id": "silero-speech-spans",
+  "title": "Silero VAD speech spans against synthetic narration placed at known positions",
+  "summary": "Partial: over silence, a quiet room and a music bed 8 of 8 phrases are found within caption limits; over pink noise a faint phrase end is cut 113 to 145 ms early, and 8 kHz input fails. TorchScript, ONNX and torch-free ONNX agree.",
+  "status": "not-validated",
+  "tools": [
+    "silero-vad"
+  ],
+  "run": "./run.sh"
+}

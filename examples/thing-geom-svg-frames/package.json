@@ -1,0 +1,19 @@
+{
+  "name": "@vcr/example-thing-geom-svg-frames",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@thi.ng/color": "5.8.36",
+    "@thi.ng/geom": "8.3.41",
+    "@thi.ng/hiccup-svg": "5.6.26"
+  },
+  "devDependencies": {
+    "@vcr/capture": "workspace:*",
+    "clipper2-wasm": "0.4.0",
+    "colorjs.io": "0.7.1",
+    "playwright": "1.64.1",
+    "sharp": "0.35.5",
+    "tsx": "4.23.15"
+  }
+}
