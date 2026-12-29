@@ -4,7 +4,7 @@
 
 ## Find the cause
 
-1. Check the DOM first. Seek frame N after two different histories and compare the animated elements' inline styles and attributes. If they differ, the scene (or library) carries state between seeks. If they match, the renderer is the cause: see pitfalls 1 and 3.
+1. Check the DOM first. Seek frame N after two different histories and compare the animated elements' inline styles and attributes. If they differ, the scene (or library) carries state between seeks. If they match, the renderer is the cause: see pitfalls 1, 3 and 6.
 2. Bisect. Remove one tween at a time and rerun `--verify`. Elements that pass alone can fail together (pitfall 3).
 3. Note where the mismatches start. A run that starts failing at the frame where one tween ends points at that tween or at what it overlaps.
 
@@ -44,3 +44,9 @@ Chromium promotes elements whose opacity or transform is animating to compositor
 - CSS animations and transitions run on wall time: drive the property from `seek` instead, or pause them and set a negative `animation-delay` from `t`.
 - `Math.random()` and `Date.now()`: use a PRNG seeded per frame from `t` and a fixed seed.
 - Fonts: expose `window.__scene` only after `document.fonts.ready`, or the first frames lay out with the fallback font.
+
+## 6. Animating the size of text
+
+Text whose size changes over the shot can be drawn slightly differently depending on which frame came before, with an identical DOM: 4 of 90 frames mismatched in a word-cloud scene (`examples/word-cloud-layout`, "Resizing text"). Animating `scale()` instead of `font-size`, `text-rendering: geometricPrecision` and `will-change` did not cure it; holding the size did. Move or fade text at a fixed size.
+
+A run at 4 fps passed and only the full 30 fps capture found it, so run `--verify` at the delivery frame rate.

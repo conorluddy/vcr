@@ -21,7 +21,7 @@
   "documentation_status": "skill-written",
   "install": {
     "macos": "cd examples/bvh-mocap-playback && pnpm add --save-exact three@0.186.1",
-    "check_command": "node -e \"console.log(require('three/package.json').version)\""
+    "check_command": "node -p \"require('./node_modules/three/package.json').version\""
   },
   "installation_status": "unknown",
   "validation": {

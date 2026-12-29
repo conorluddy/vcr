@@ -24,7 +24,7 @@ The browser 3D renderer for VCR. A scene is a pure function of time: `seek(t)` s
 ## Install and doctor
 ```text
 npm install three
-node -e "console.log(require('three/package.json').version)"
+node -e "console.log(require('./node_modules/three/package.json').version)"
 ```
 Validated via `examples/three-capture`: three 0.186.1 on Linux x86_64 (container, Chrome for Testing 153 headless shell standing in for the pinned build), and an earlier run on macOS arm64 with Chromium 156 that did not record the three version. Nothing beyond that scope (other OS, GPU, three versions, WebGPU) is validated.
 

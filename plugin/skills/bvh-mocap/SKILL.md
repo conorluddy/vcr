@@ -25,7 +25,7 @@ Discovery, not coverage. Tested means the fixture exercised it.
 ## Install and doctor
 ```text
 cd examples/bvh-mocap-playback && pnpm add --save-exact three@0.186.1
-node -e "console.log(require('three/package.json').version)"
+node -e "console.log(require('./node_modules/three/package.json').version)"
 ```
 `vcr doctor` reports capture readiness, not this loader. Validated with three 0.186.1, Playwright 1.64.1, Chromium 156 on macOS arm64 only.
 

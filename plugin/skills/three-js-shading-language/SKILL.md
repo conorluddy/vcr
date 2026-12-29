@@ -18,7 +18,7 @@ The [TSL wiki](https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language
 ## Install and doctor
 ```sh
 npm install three@0.187.0
-node -p "require('three/package.json').version"
+node -p "require('./node_modules/three/package.json').version"
 # expect: 0.187.0
 ```
 `vcr doctor` does not probe this project-local package. Pin the Three.js minor version because TSL APIs change between releases.
