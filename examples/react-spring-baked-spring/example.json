@@ -2,7 +2,11 @@
   "id": "react-spring-baked-spring",
   "title": "react-spring spring run to rest offline, baked per millisecond and seeked from t",
   "summary": "A SpringValue (tension 180, friction 12) is stepped by hand in 1 ms updates before capture and baked to a table; seek looks it up. The table is checked against the closed-form damped spring and the box's pixels against the table; 90 alpha frames, shuffled order matches sequential.",
-  "status": "not-validated",
+  "status": "validated",
+  "validated_on": {
+    "date": "2026-12-30",
+    "hostname": "MAC-218F58.station"
+  },
   "tools": [
     "react-spring",
     "playwright",

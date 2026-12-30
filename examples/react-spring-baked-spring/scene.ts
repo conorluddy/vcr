@@ -1,5 +1,5 @@
 // A box whose x position is a spring's position, baked ahead of time (bake.ts) and looked up from t on every seek.
-import { bakeSpring, sampleAt, type SpringConfig } from "./bake";
+import { bakeSpring, sampleAt, type SpringConfig } from "./bake.js";
 
 const DURATION_S = 3;
 const SPRING: SpringConfig = { tension: 180, friction: 12, mass: 1 };

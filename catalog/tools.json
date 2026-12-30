@@ -9835,6 +9835,7 @@
         "drei-capture",
         "react-postprocessing-capture",
         "rapier-capture",
+        "react-spring-baked-spring",
         "react-spring-capture",
         "motion-capture",
         "troika-three-text-sync",
@@ -18680,6 +18681,7 @@
         "drei-capture",
         "react-postprocessing-capture",
         "rapier-capture",
+        "react-spring-baked-spring",
         "react-spring-capture",
         "motion-capture",
         "lottie-web-seek",
@@ -21108,11 +21110,11 @@
       "category": "A2. Animation and authored assets",
       "tier": "catalogued",
       "role": "Physics-based spring animation for React; velocity-aware, not time-seekable",
-      "summary": "Spring-physics animation library for React (and other targets) built on useSpring, useTransition and useTrail. Values settle by simulated physics rather than fixed durations, giving natural interruption and velocity carry-over. Because springs are stateful and clocked by requestAnimationFrame, frame-exact seeking needs the frameLoop override or offline sampling, which is unproven here.",
+      "summary": "Spring-physics animation library for React (and other targets) built on useSpring, useTransition and useTrail. Values settle by simulated physics rather than fixed durations, giving natural interruption and velocity carry-over. Springs are stateful and clocked by a frame loop, so they cannot be seeked; for capture, run the spring to rest offline and look its baked positions up from t.",
       "use_when": [
         "React UI where interruptible, velocity-carrying springs are the point",
         "Over Motion when you want hook-first physics and transitions on lists",
-        "Sampling spring curves offline to bake into keyframes"
+        "Spring motion in a captured scene, by baking the curve offline and seeking the table"
       ],
       "avoid_when": [
         "Exact-time seek for capture: Anime.js timelines",
@@ -21138,7 +21140,9 @@
         "check_command": "pnpm list @react-spring/web --depth 0"
       },
       "notes": [
-        "2026-10-26: offline sampling and a manual frame loop are unverified; the PRD item to evaluate it remains open."
+        "2026-10-26: offline sampling and a manual frame loop are unverified; the PRD item to evaluate it remains open.",
+        "2026-12-30: Status raised from partial to validated: examples/react-spring-baked-spring runs the real solver offline and checks it against the closed-form spring. The 2026-10-26 note's open item (offline sampling and a manual frame loop) is closed for one underdamped config.",
+        "2026-12-30: Two rules read from the 10.1.2 source and relied on by the bake: the solver takes Math.ceil(dt) steps of 1 ms, so step in whole milliseconds; and the first update after the frame loop has stopped is a fixed 16.667 ms (17 steps). The loop stops one update after the last spring goes idle, so drain it between bakes."
       ],
       "assessment": {
         "date": "2026-10-26",
@@ -21157,7 +21161,7 @@
       "documentation_status": "skill-written",
       "installation_status": "unknown",
       "validation": {
-        "status": "partial",
+        "status": "validated",
         "evidence": [
           {
             "date": "2026-11-12",
@@ -21167,6 +21171,15 @@
             "result": "90 frames at 1280x720, shuffled order matches sequential, distinct hashes, frame 45 alpha 0..1, no page errors; react 19.3.1, esbuild 0.25.12, Playwright 1.64.1, Chromium 156.0.8078.4.",
             "example": "examples/react-spring-capture",
             "scope": "animated.div set via SpringValue.set in flushSync from closed-form t; no spring started or seeked, harness-driven frames; macOS arm64, repo-only; spring physics unproven."
+          },
+          {
+            "date": "2026-12-30",
+            "hostname": "MAC-218F58.station",
+            "version": "10.1.2",
+            "command": "examples/react-spring-baked-spring/run.sh",
+            "result": "PASS, 12 of 12 after the fixture's bake was fixed to drain the frame loop between bakes: a SpringValue (tension 180, friction 12) stepped offline in 1 ms updates stays within 0.00565 of the closed-form spring; peak 1.20666 at 261 ms; idle at 933 ms; repeat bake identical; 90 alpha frames, box within 0.61 px of the table, shuffled equals sequential. Chromium 156.0.8078.4.",
+            "example": "examples/react-spring-baked-spring",
+            "scope": "One underdamped spring baked offline per ms and looked up from t, Chromium 156, macOS arm64: solver matches closed form, seek-order independent. Not live springs, hooks or interruption."
           }
         ]
       },
@@ -21174,7 +21187,8 @@
       "checked_at": null,
       "source": "specifications/vcr-prd.md#appendix-a",
       "examples": [
-        "react-spring-capture"
+        "react-spring-capture",
+        "react-spring-baked-spring"
       ],
       "skill": "skills/react-spring/SKILL.md"
     },

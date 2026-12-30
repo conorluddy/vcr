@@ -1,0 +1,41 @@
+{
+  "box_left_px": {
+    "0": 200.0,
+    "15": 775.0,
+    "3": 530.0,
+    "8": 923.0,
+    "89": 800.0
+  },
+  "box_pixel_error": {
+    "0": 0.0,
+    "15": 0.59,
+    "3": 0.61,
+    "8": 0.6,
+    "89": 0.0
+  },
+  "checks": {
+    "bake_has_3001_samples_starting_at_0": true,
+    "bake_within_0_01_of_analytic_spring": true,
+    "box_follows_table_within_6px_at_frames_3_8_15": true,
+    "box_overshoots_past_800px_at_frame_8": true,
+    "box_rests_at_800px": true,
+    "box_starts_at_200px": true,
+    "frames_90_at_1280x720": true,
+    "no_page_errors": true,
+    "overshoot_peak_within_0_01_and_10ms_of_analytic": true,
+    "second_bake_identical": true,
+    "shuffled_matches_sequential": true,
+    "spring_idle_before_3s_and_rests_at_1": true
+  },
+  "frames": 90,
+  "height": 720,
+  "idle_at_ms": 933,
+  "max_error_vs_analytic": 0.00565,
+  "peak": {
+    "analytic_ms": 261.8,
+    "analytic_value": 1.20788,
+    "ms": 261,
+    "value": 1.20666
+  },
+  "width": 1280
+}

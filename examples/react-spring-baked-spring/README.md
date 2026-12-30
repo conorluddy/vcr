@@ -1,6 +1,6 @@
 # react-spring: a real spring baked offline and seeked from t
 
-Status: planned 2026-12-30; not run. This is the second react-spring fixture. The first, [`react-spring-capture`](../react-spring-capture/README.md), passes its checks but sets every value in closed form with `SpringValue.set`, so the spring solver never runs; the record is `partial` for that reason.
+Status: pass, 2026-12-30, after a defect in this fixture's own bake was corrected (see the observation). Twelve of twelve checks hold and three captures reproduce `expected/summary.json`. This is the second react-spring fixture. The first, [`react-spring-capture`](../react-spring-capture/README.md), passes its checks but sets every value in closed form with `SpringValue.set`, so the spring solver never runs; the record is `partial` for that reason.
 
 ## Intent and scope
 
@@ -36,4 +36,28 @@ Status: planned 2026-12-30; not run. This is the second react-spring fixture. Th
 
 ## Observation, after running
 
-Not run yet.
+Executed 2026-12-30 on `MAC-218F58.station` (Apple M3 MacBook Pro, macOS arm64, Darwin 25.6.0; the machine earlier entries call `Conors-MacBook-Pro-2.local`). `@react-spring/web` 10.1.2; Playwright 1.64.1 with Chromium 156.0.8078.4; esbuild 0.25.12; ImageMagick 7.1.2-36; Python 3.12.2; Node v22.19.0. The plan above was committed (`ef6e5dfc`) before the scene was run. One edit preceded the first run and is not a correction to the plan: `scene.ts` imports `./bake.js` instead of `./bake`, which strict `pnpm typecheck` requires.
+
+### First run: 11 of 12
+
+Everything about the spring held, and matched the source reading: maximum error against the closed-form spring 0.00565 (predicted 0.0057); peak 1.20666 at 261 ms against 1.20788 at 261.8 ms; idle at 933 ms; box at x = 530, 923, 775 and 800 at frames 3, 8, 15 and 89, each within 0.61 px of the table; shuffled capture equal to sequential.
+
+`second_bake_identical` was false. Three bakes in Node (a temporary script, not kept) showed why: the second table equals the first shifted by exactly 16 ms (maximum difference 0 at a 16 ms shift, 0.0077 at 15 or 17). In rafz 10.1.2 the timestamp resets only in `stop()`, and `stop()` runs one update *after* the last spring goes idle. `bake.ts` stopped releasing frames the moment the spring was idle, so the loop stayed warm, and the next spring's first update advanced by the clock (1 ms) instead of the fixed 16.667 ms. The plan's rule "the first update is always 16.667 ms" was too broad: it is true only when the loop has stopped.
+
+### Correction
+
+`bake.ts` now releases the leftover frames after each bake (`drainFrameLoop`), so the loop stops and every bake starts cold. This fixes the bake, not a threshold: the check that failed is unchanged, and no other check or number moved. The first run's summary and the corrected run's are identical apart from that one boolean.
+
+### Run that counts
+
+`./run.sh --record`, then `./run.sh` twice: each printed `react-spring-baked-spring: OK` at about 20 frames per second, with no `KNOWN FAIL`. All twelve checks hold, with the numbers above.
+
+Inspection: `output/contact.png`, frames 0, 3, 8, 15, 30 and 89 on mid-grey. The box starts at the left, is past its resting place at frame 8, short of it at frame 15, and at rest by frame 30. Its size and colour do not change; nothing is clipped.
+
+Result: **pass**, with the correction above stated.
+
+What this establishes: with `@react-spring/web` 10.1.2 in Chromium 156 on macOS arm64, a `SpringValue` can be run to rest before capture by releasing one update per millisecond; its positions follow the closed-form damped spring within 0.006 of the travel; a repeat bake is identical once the frame loop is drained; and a scene that looks the table up from `t` is independent of seek order.
+
+What it does not establish: springs running during capture; the React hooks; interruption or velocity carry-over; other configs; the predicted 0.023 drift of a 60 Hz bake (computed from the solver's recurrence, never run); other versions, whose frame loop may differ.
+
+Reviewer, follow-up and revisit triggers: re-run on any react-spring upgrade, because both rules the bake depends on are read from source, not documentation.

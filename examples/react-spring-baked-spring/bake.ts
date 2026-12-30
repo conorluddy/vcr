@@ -46,6 +46,7 @@ export async function bakeSpring(config: SpringConfig, durationMs: number): Prom
     }
   }
   if (idleAtMs === null) spring.stop();
+  drainFrameLoop();
   return { samples: samples.slice(0, durationMs + 1), idleAtMs };
 }
 
@@ -77,6 +78,19 @@ function releasePendingFrame(): void {
   if (!frame) throw new Error("react-spring scheduled no frame; the spring is not running, so there is nothing to sample");
   pendingFrame = undefined;
   frame();
+}
+
+/**
+ * rafz only resets its timestamp when it stops, and it stops one update after the last spring goes idle. Left warm,
+ * the next spring's first update advances by the clock (1 ms here) instead of the fixed 16.667 ms, and its table
+ * comes out 16 ms early. Releasing the leftover frames lets the loop stop, so every bake starts cold.
+ */
+function drainFrameLoop(): void {
+  for (let release = 0; release < 10 && pendingFrame; release++) {
+    clockMs += 1;
+    releasePendingFrame();
+  }
+  if (pendingFrame) throw new Error("react-spring's frame loop is still scheduling frames after the spring went idle; something else is animating");
 }
 
 async function waitForPendingFrame(): Promise<void> {
