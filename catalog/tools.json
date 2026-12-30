@@ -1819,7 +1819,8 @@
         "2026-11-01: Captured from conversation; listed-in-prd is the schema's listed-only status. Licence, version and maintenance not yet assessed.",
         "2026-11-01: Triage: assess. Concrete job: human figures and character motion, absent from the catalogue.",
         "2026-11-15: Three.js dev package.json reports 0.187.0; no separate BVHLoader release is available in reviewed sources. CMU site describes its data as free for research projects only; rights for other uses remain unverified.",
-        "2026-11-24: Guide written at skills/bvh-mocap/SKILL.md from examples/bvh-mocap-playback (hand-written BVH only; no real mocap data, licences are the user's to check)."
+        "2026-11-24: Guide written at skills/bvh-mocap/SKILL.md from examples/bvh-mocap-playback (hand-written BVH only; no real mocap data, licences are the user's to check).",
+        "2026-12-30: examples/bvh-mocap-playback's pixel_difference helper now counts differing pixels from a thresholded difference image instead of ImageMagick AE, which is channel-averaged on 7.1.2-36. The fixture still prints OK; nothing was re-recorded."
       ],
       "documentation_status": "skill-written",
       "install": {
@@ -9887,7 +9888,8 @@
         "2026-11-04: Evidence scope (capability-graph G0 audit, specifications/spikes/capability-graph-g0.md): the ffmpeg-assembly frames are not retained; their count is evidenced only indirectly through the retained ffprobe probe.",
         "2026-11-04: vcr doctor probes only `magick` (ImageMagick 7), so a host with only ImageMagick 6 (`convert`) reads as missing even though the fixtures ran there through a shim.",
         "2026-12-04: documentation_status set to skill-written: no recorded verification of the guide exists. Guide revised for coverage (smoke test, scope, technique pointers); the skill-verified claim was not backed by a verification record.",
-        "2026-12-30: Status lowered from validated to partial by the house rule for a failed predeclared check. The earlier entries only show magick drawing frames. examples/imagemagick-known-answers shows the measuring operations are exact on 7.1.2-36, and that two assumptions about compare are false on this build: AE averages differing samples over channels (100 px in 1 of 3 channels prints 33.3333), and PSNR of identical images prints 120. Use AE on one extracted channel, or a difference-composite threshold, to count pixels."
+        "2026-12-30: Status lowered from validated to partial by the house rule for a failed predeclared check. The earlier entries only show magick drawing frames. examples/imagemagick-known-answers shows the measuring operations are exact on 7.1.2-36, and that two assumptions about compare are false on this build: AE averages differing samples over channels (100 px in 1 of 3 channels prints 33.3333), and PSNR of identical images prints 120. Use AE on one extracted channel, or a difference-composite threshold, to count pixels.",
+        "2026-12-30: AE changed meaning between ImageMagick builds on this machine. examples/pixijs-filters-pixelate recorded 15365 differing pixels from compare -metric AE on 2026-11-16; the same frames give 4756.18 on 7.1.2-36, and a thresholded difference image still gives 15365. examples/three-vrm-capture, recorded 2026-11-24 with 7.1.2-35, already held fractional readings. Which build changed it was not determined."
       ],
       "assessment": {
         "date": "2026-10-26",
@@ -12503,7 +12505,8 @@
         "2026-11-01: Captured from conversation; listed-in-prd is the schema's listed-only status. Licence, version and maintenance not yet assessed.",
         "2026-11-01: Triage: assess. Concrete job: human figures and character motion, absent from the catalogue.",
         "2026-11-15: Latest upstream release v5.2.3 dated 2026-10-06; repository LICENSE is GPL-3, not MIT.",
-        "2026-11-24: Guide written from partial evidence (mannequin-js-pose-capture): figure units about 1 per figure height; GPL-3.0 flagged for redistribution."
+        "2026-11-24: Guide written from partial evidence (mannequin-js-pose-capture): figure units about 1 per figure height; GPL-3.0 flagged for redistribution.",
+        "2026-12-30: examples/mannequin-js-pose-capture's pixel_difference helper now counts differing pixels from a thresholded difference image instead of ImageMagick AE, which is channel-averaged on 7.1.2-36. Its known failing wrist check is unchanged, and it has no expected/ to re-record."
       ],
       "documentation_status": "skill-written",
       "installation_status": "unknown",
@@ -18546,7 +18549,8 @@
       ],
       "adapter_maturity": "none",
       "notes": [
-        "2026-10-26: package name is pixi-filters while the repository is pixijs/filters; compatibility had not yet been verified. 2026-11-16: pixi-filters 6.1.5 peer supports pixi.js >=8.0.0-0; fixture verified it with pixi.js 8.23.0."
+        "2026-10-26: package name is pixi-filters while the repository is pixijs/filters; compatibility had not yet been verified. 2026-11-16: pixi-filters 6.1.5 peer supports pixi.js >=8.0.0-0; fixture verified it with pixi.js 8.23.0.",
+        "2026-12-30: examples/pixijs-filters-pixelate stopped reproducing because ImageMagick's AE changed meaning between the build of 2026-11-16 (which printed the pixel count, 15365) and 7.1.2-36 (which printed 4756.18, channel-averaged). The fixture now counts differing pixels from a thresholded difference image and reproduces the recorded 15365 without re-recording."
       ],
       "assessment": {
         "date": "2026-10-26",
@@ -26114,7 +26118,8 @@
         "2026-11-01: Triage: assess. Concrete job: human figures and character motion, absent from the catalogue.",
         "2026-11-15: Latest release is v3.6.0-beta.0 (2026-09-29); stable release listed as v3.5.5.",
         "2026-11-24: npm dist-tag latest is 3.6.0 (MIT, peer three >=0.137); evidence run pins 3.6.0 with three 0.186.1. Sample model VRM1_Constraint_Twist_Sample.vrm is not in the npm package; run.sh downloads it at a pinned commit and checks its sha256. Scope excludes spring-bone physics (disabled), lookAt, visemes and VRM 0.x.",
-        "2026-11-24: Guide written at skills/three-vrm/SKILL.md from examples/three-vrm-capture evidence; licence-per-model, spring bones disabled and untested areas stated."
+        "2026-11-24: Guide written at skills/three-vrm/SKILL.md from examples/three-vrm-capture evidence; licence-per-model, spring bones disabled and untested areas stated.",
+        "2026-12-30: examples/three-vrm-capture was re-recorded after a measurement fix, not a tool change: its pixel_difference values were ImageMagick AE readings (82.0137 and 5449.1), which are channel-averaged, not pixel counts. They are now true differing-pixel counts (2021 for the blink, 9132 for the arm raise). Frame hashes and every check are unchanged; the 2026-11-24 evidence entry's numbers are the old readings."
       ],
       "documentation_status": "skill-written",
       "installation_status": "unknown",

@@ -48,7 +48,7 @@ Contact sheet from a sequence:
 ```text
 magick montage frames/frame-00*.png -tile 6x -geometry 320x180+4+4 -background '#111410' sheet.png
 ```
-Difference between two renders. **`AE` is not a pixel count** on 7.1.2-36: it averages differing samples over the channels, so 100 pixels changed in one of three channels print `33.3333`. Zero still means identical.
+Difference between two renders. **`AE` is not a pixel count** on 7.1.2-36: it averages differing samples over the channels, so 100 pixels changed in one of three channels print `33.3333`. Zero still means identical. An older build on this machine did print the pixel count (a fixture recorded 15365 on 2026-11-16 that reads 4756.18 today), so never store an `AE` value as a count.
 ```text
 magick compare -metric AE a.png b.png null:                      # 0 only when identical; otherwise a channel-averaged count
 magick a.png b.png -compose difference -composite -alpha off -threshold 0 -format '%[fx:mean*w*h]' info:   # differing pixels

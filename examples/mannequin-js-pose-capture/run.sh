@@ -7,8 +7,9 @@ pnpm -s capture > /dev/null
 pnpm -s probe > /dev/null
 
 frame_hash() { shasum -a 256 "output/frames/frame-$1.png" | cut -d' ' -f1; }
-# ImageMagick prints "<count> (<normalised>)"; keep the count only.
-pixel_difference() { { magick compare -metric AE "output/frames/frame-$1.png" "output/frames/frame-$2.png" null: 2>&1 || true; } | awk '{print $1}'; }
+# Differing pixels. `compare -metric AE` is not this: since ImageMagick 7.1.2-35 at the latest it averages over channels
+# (examples/imagemagick-known-answers), so the count comes from a thresholded difference image instead.
+pixel_difference() { magick "output/frames/frame-$1.png" "output/frames/frame-$2.png" -compose difference -composite -alpha off -threshold 0 -format '%[fx:mean*w*h]' info:; }
 
 summary="$(jq -n --slurpfile report output/report.json \
   --arg h0000 "$(frame_hash 0000)" --arg h0030 "$(frame_hash 0030)" \
