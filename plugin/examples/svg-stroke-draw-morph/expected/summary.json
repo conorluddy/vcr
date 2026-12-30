@@ -1,0 +1,36 @@
+{
+  "checks": {
+    "frame_45_alpha_spans_0_to_1": true,
+    "frames_90_at_1280x720": true,
+    "last_two_frames_identical": true,
+    "line_absent_at_frame_0": true,
+    "line_coverage_strictly_increases_to_frame_60": true,
+    "line_full_coverage_within_1pct_of_length_times_width": true,
+    "line_half_drawn_at_frame_30_within_3pct": true,
+    "line_unchanged_after_draw_ends": true,
+    "morph_is_circle_from_frame_75_within_1pct": true,
+    "morph_is_square_until_frame_15_within_half_pct": true,
+    "morph_mid_area_within_1pct_of_interpolated_path": true,
+    "shuffled_matches_sequential": true
+  },
+  "expected_line_length_px": 791.97,
+  "expected_mid_morph_area_px": 30617.6,
+  "frames": 90,
+  "height": 720,
+  "line_coverage_px": {
+    "0": 0.0,
+    "15": 3167.1,
+    "30": 6332.9,
+    "45": 9510.3,
+    "60": 12616.9,
+    "89": 12616.9
+  },
+  "morph_coverage_px": {
+    "0": 40000.0,
+    "15": 40000.0,
+    "45": 30603.9,
+    "75": 31411.2,
+    "89": 31411.2
+  },
+  "width": 1280
+}

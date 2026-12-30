@@ -35,7 +35,7 @@ The catalogue holds 114 partial records (`pnpm vcr tools status --json`). The ev
 - **Wrong expectation in the fixture, not the tool:** `audiowaveform` (DAT header v1), `mannequin-js` (figure ≈ 1 unit tall), `open3d` (voxel count follows sample density), `revideo` (end frame is inclusive, so 61 frames), `typst` (SVG glyphs are outlines), `gstreamer` (gates file bytes, not stream bytes), `supercollider` (one 64-sample block overrun).
 - **Real tool limits, documented:** `pedalboard` (Limiter is not a peak ceiling), `odiff` (`--aa` leaves edge pixels), `kokoro-onnx` and `piper` (TTS output is not reproducible), `piper` (`--length-scale` is not linear), `librosa` and `essentia` (tempo scalar and beat-tick offset), `aubio` (low-pitch bias), `dovi-tool` (L1 read-back), `fluidsynth` (default reverb tail), `splishsplash` (needs `OMP_NUM_THREADS=1`), `three-globe` (mark size).
 - **Untested parts of the claim:** `openusd` (no `usdchecker` in the wheel), `gltfjsx` (typecheck and render need drei), `nerfstudio` (COLMAP registered 2/20 synthetic views; use textured, non-planar input), `gl-transitions` (alpha), `libavif` (lossy alpha 254), `colour-science` (relabelled from fail at integration; rounded sRGB matrices), `vhs` (PNG crop, real-time capture).
-- **Older partials, not from the backfill:** `build123d`, `react-spring`, `svg`. Check their records before you plan anything.
+- **Older partials, not from the backfill:** `build123d`, `react-spring`. Check their records before you plan anything. (`svg` was validated on 2026-12-30.)
 
 ## 4. Facts written but not verified
 

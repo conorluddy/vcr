@@ -40,7 +40,8 @@ Evidence: `native-svg` is a static file through resvg 0.47.0 and FFmpeg 8.0.1 on
 ## SMIL versus script
 - SMIL (`<animate>`, `<animateTransform>`) is declarative and plays in browsers, but cannot be seeked reliably from outside and is ignored by resvg. Do not use it for VCR renders.
 - Script: load the SVG inline in a scene page and animate with Anime.js (`skills/anime-js`) or paused Web Animations API (`skills/web-animations-api`).
-- Stroke-draw by hand: set `stroke-dasharray` and tween `stroke-dashoffset` from the path length (`path.getTotalLength()`).
+- Stroke-draw by hand: set `stroke-dasharray` to `path.getTotalLength()` and set `stroke-dashoffset` to `length * (1 - progress)` in `seek(t)`. Tested with no library in `examples/svg-stroke-draw-morph` (Chromium 156, macOS arm64): nothing is drawn at progress 0 with butt caps, and the drawn area tracks length times stroke width within 1%. Round caps are untested and would show a dot at progress 0.
+- Morph by hand: give both paths the same command structure and interpolate the numbers in `d`. Tested in the same example: the rendered area matched the interpolated path within 1%. Points are paired in order, so two shapes whose paths start at different angles turn and pinch on the way (a square from its corner to a circle from its top did). Start both paths at the same angle to avoid it.
 
 ## Rasterisation
 - Static: `resvg --width 1080 in.svg out.png`. Deterministic per resvg version; hash the PNG as evidence.

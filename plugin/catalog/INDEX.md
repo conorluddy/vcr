@@ -20,7 +20,7 @@ Tiers: core = operational target with skill and example; catalogued = known auto
 - `blender` ✓ — Headless 3D rendering, Python scene build and compositing from the macOS app bundle · 3d-rendering, native-authoring, compositing, physics-simulation, model-loading · guide
 - `ffmpeg-ffprobe` ✓ — Native encoding, muxing, filtergraphs, probing and sequence assembly; every renderer's delivery path · video-encoding, video-composition, media-inspection, audio, gif-encoding, image-sequence-processing · guide
 - `p5-js` ✓ — Generative 2D and WebGL sketches written as a pure function of time and seed · generative-2d, 2d-rendering, 3d-rendering · guide
-- `svg` ◐ — Dependency-free vector source for cards, logos and diagrams; rasterised by resvg or a browser · vector-authoring, svg-animation · guide
+- `svg` ✓ — Dependency-free vector source for cards, logos and diagrams; rasterised by resvg or a browser · vector-authoring, svg-animation · guide
 - `three-js` ✓ — Browser 3D rendered once per seek with alpha: product shots, hero objects, camera moves · 3d-rendering, shaders, effects, model-loading · guide
 
 ## catalogued (124)

@@ -2,7 +2,11 @@
   "id": "svg-stroke-draw-morph",
   "title": "Inline SVG stroke-draw and path morph seeked per frame with alpha, no library",
   "summary": "One path is revealed by stroke-dashoffset from getTotalLength() and one path's d morphs from a square to a circle, both as pure functions of t; 90 frames at 1280x720 with alpha, coverage checked against geometry, shuffled order matches sequential.",
-  "status": "not-validated",
+  "status": "validated",
+  "validated_on": {
+    "date": "2026-12-30",
+    "hostname": "MAC-218F58.station"
+  },
   "tools": [
     "svg",
     "playwright",

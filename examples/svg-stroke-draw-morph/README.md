@@ -1,6 +1,6 @@
 # Inline SVG stroke-draw and path morph, seeked per frame
 
-Status: planned 2026-12-30; not run.
+Status: pass, 2026-12-30, after one predeclared check was found to state wrong geometry and was replaced by a stricter one (see the observation). Twelve of twelve checks hold and three captures reproduce `expected/summary.json`.
 
 ## Intent and scope
 
@@ -36,4 +36,30 @@ Status: planned 2026-12-30; not run.
 
 ## Observation, after running
 
-Not run yet.
+Executed 2026-12-30 on `MAC-218F58.station` (Apple M3 MacBook Pro, macOS arm64, Darwin 25.6.0; the machine earlier entries call `Conors-MacBook-Pro-2.local`). Playwright 1.64.1 with its Chromium 156.0.8078.4; ImageMagick 7.1.2-36; Python 3.12.2; Node v22.19.0. The plan above was committed (`13ab2a22`) before the scene was captured.
+
+### First run: 11 of 12, and the failed check was mine
+
+`./run.sh --record` and `./run.sh` reproduced each other and printed `KNOWN FAIL: morph_mid_area_between_circle_and_square`. Measured: square 40,000.0 px, circle 31,411.2 px, frame 45 (halfway) 30,603.9 px. The plan said the halfway shape's area would lie between the two. It does not, and the browser is not at fault: the square's path starts at its top-left corner and the circle's at its top, 45° apart, so interpolating control points one to one turns the shape as it morphs and the halfway outline is pinched (visible in the contact sheet). The area of that interpolated path, computed outside the browser from the same constants (shoelace over 4,000 steps per segment), is 30,617.6 px. Chromium's 30,603.9 is 0.04% from it.
+
+### Correction
+
+The wrong check was replaced by `morph_mid_area_within_1pct_of_interpolated_path`: frame 45 coverage within 1% of the independently computed area. This is stricter than the original (a point target instead of a range) and it tests the claim, that the rendered morph is the interpolated geometry. The scene, the other eleven checks and every other threshold are unchanged. No capture was used to choose the new number; it comes from the path constants.
+
+### Run that counts
+
+`./run.sh --record`, then `./run.sh` three times: each printed `svg-stroke-draw-morph: OK` at about 20 frames per second, with no `KNOWN FAIL`.
+
+- `frames_90_at_1280x720`, `shuffled_matches_sequential`, `last_two_frames_identical`, `frame_45_alpha_spans_0_to_1`: hold.
+- Line: coverage 0.0 at frame 0, then 3,167.1, 6,332.9, 9,510.3 and 12,616.9 px at frames 15, 30, 45 and 60, unchanged at frame 89. The cubic's length is 791.97 px, so length × 16 is 12,671.5 px; the measured full coverage is 0.43% below it. Frame 30 is 50.2% of frame 60.
+- Morph: 40,000.0 px at frames 0 and 15 (exact); 30,603.9 px at frame 45 against 30,617.6 computed; 31,411.2 px at frames 75 and 89 against π·100² = 31,415.9.
+
+Inspection: `output/contact.png`, frames 0, 15, 30, 45, 60 and 89 on mid-grey. Frame 0 shows the square and no line. The line grows from its left end along the arch and is complete by frame 60, with square-cut ends. The blue shape turns and pinches on its way from square to circle and ends as a clean circle. Nothing is clipped; the background is transparent in the frames.
+
+Result: **pass**, with the correction above stated.
+
+What this establishes: in Chromium 156 on macOS arm64, an inline SVG scene with no library can reveal a path by `stroke-dashoffset` from `getTotalLength()` and morph a path by interpolating `d`, as pure functions of `t`; the rendered coverage matches independent geometry within 1%; frames have alpha; and shuffled capture equals sequential. It does not establish other browsers, round caps, text, filters, SMIL, CSS path transitions, or morphs between paths of different structure.
+
+What it teaches for the guide: interpolating two paths point by point turns the shape unless both start at the same angle. Rotate one path's start point, or accept the turn.
+
+Reviewer, follow-up and revisit triggers: revisit on a Playwright or Chromium upgrade.

@@ -9843,6 +9843,7 @@
         "waapi-word-stagger",
         "canvas2d-count-up",
         "svg-paper-collage",
+        "svg-stroke-draw-morph",
         "anime-diagram-build",
         "vmaf-ffmpeg-score",
         "chiitiler-offline-style",
@@ -18690,6 +18691,7 @@
         "waapi-word-stagger",
         "canvas2d-count-up",
         "svg-paper-collage",
+        "svg-stroke-draw-morph",
         "anime-diagram-build",
         "glslify-bundle",
         "three-globe-capture",
@@ -24535,15 +24537,17 @@
       "skill": "skills/svg/SKILL.md",
       "examples": [
         "native-svg",
-        "svg-paper-collage"
+        "svg-paper-collage",
+        "svg-stroke-draw-morph"
       ],
       "notes": [
-        "Static SVG is a native, dependency-free source format; Anime.js and Web Animations API can provide seekable browser motion."
+        "Static SVG is a native, dependency-free source format; Anime.js and Web Animations API can provide seekable browser motion.",
+        "2026-12-30: Status raised from partial to validated. The card's three claims each have a passing fixture: static rasterising (native-svg), animated groups and a filter (svg-paper-collage), and stroke-draw plus path morph (svg-stroke-draw-morph). Anime.js-driven SVG is evidenced on the anime-js record, not here."
       ],
       "documentation_status": "skill-verified",
       "installation_status": "not-applicable",
       "validation": {
-        "status": "partial",
+        "status": "validated",
         "evidence": [
           {
             "date": "2026-10-26",
@@ -24562,6 +24566,15 @@
             "result": "6 inline SVG paper pieces (image, irregular mat, feDropShadow) animated via seeked element.animate: 90 frames, shuffled equals sequential, settles",
             "example": "examples/svg-paper-collage",
             "scope": "Chromium 156 on macOS arm64: inline SVG image, filter and group animation with alpha. Not other browsers, photographs or other filters."
+          },
+          {
+            "date": "2026-12-30",
+            "hostname": "MAC-218F58.station",
+            "version": "Chromium 156.0.8078.4",
+            "command": "examples/svg-stroke-draw-morph/run.sh",
+            "result": "PASS, 12 of 12 checks after one wrongly predicted check was replaced by a stricter analytic one: library-free stroke-dashoffset draw and d-interpolated square-to-circle morph, 90 frames 1280x720 with alpha, shuffled equals sequential; line coverage 12616.9 px vs 12671.5 computed; mid-morph 30603.9 px vs 30617.6 computed.",
+            "example": "examples/svg-stroke-draw-morph",
+            "scope": "Chromium 156 on macOS arm64: scripted stroke-draw and same-structure path morph, coverage within 1% of geometry, alpha, seek-order independent. Not SMIL, CSS path transitions or other browsers."
           }
         ]
       },

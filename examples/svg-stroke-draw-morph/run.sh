@@ -30,6 +30,35 @@ def cubic_length(p0, p1, p2, p3, steps=20000):
     points = [point(i / steps) for i in range(steps + 1)]
     return sum(math.dist(points[i], points[i + 1]) for i in range(steps))
 
+def cubic_point(p0, p1, p2, p3, t):
+    return tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t ** 2 * c + t ** 3 * d for a, b, c, d in zip(p0, p1, p2, p3))
+
+def closed_cubics_area(points, steps=4000):
+    """Area of a closed path of cubic segments (shoelace over a fine polyline); points are start, then three per segment."""
+    doubled = 0.0
+    for segment in range((len(points) - 1) // 3):
+        controls = points[3 * segment:3 * segment + 4]
+        previous = cubic_point(*controls, 0)
+        for step in range(1, steps + 1):
+            current = cubic_point(*controls, step / steps)
+            doubled += previous[0] * current[1] - current[0] * previous[1]
+            previous = current
+    return abs(doubled) / 2
+
+# The scene's two shapes, rebuilt here from the same constants so the browser's rendering is checked against independent geometry.
+CENTRE_X, CENTRE_Y, HALF_SIDE, RADIUS = 320, 360, 100, 100
+KAPPA = 0.5522847498307936 * RADIUS
+def straight(start, end):
+    return [(start[0] + (end[0] - start[0]) / 3, start[1] + (end[1] - start[1]) / 3), (start[0] + 2 * (end[0] - start[0]) / 3, start[1] + 2 * (end[1] - start[1]) / 3), end]
+corners = [(CENTRE_X + sx * HALF_SIDE, CENTRE_Y + sy * HALF_SIDE) for sx, sy in ((1, -1), (1, 1), (-1, 1), (-1, -1))]
+SQUARE = [corners[3]] + straight(corners[3], corners[0]) + straight(corners[0], corners[1]) + straight(corners[1], corners[2]) + straight(corners[2], corners[3])
+CIRCLE = [(CENTRE_X, CENTRE_Y - RADIUS), (CENTRE_X + KAPPA, CENTRE_Y - RADIUS), (CENTRE_X + RADIUS, CENTRE_Y - KAPPA), (CENTRE_X + RADIUS, CENTRE_Y),
+          (CENTRE_X + RADIUS, CENTRE_Y + KAPPA), (CENTRE_X + KAPPA, CENTRE_Y + RADIUS), (CENTRE_X, CENTRE_Y + RADIUS),
+          (CENTRE_X - KAPPA, CENTRE_Y + RADIUS), (CENTRE_X - RADIUS, CENTRE_Y + KAPPA), (CENTRE_X - RADIUS, CENTRE_Y),
+          (CENTRE_X - RADIUS, CENTRE_Y - KAPPA), (CENTRE_X - KAPPA, CENTRE_Y - RADIUS), (CENTRE_X, CENTRE_Y - RADIUS)]
+# Frame 45 is t = 1.5 s, halfway through the 0.5 s to 2.5 s morph.
+mid_morph_area = closed_cubics_area([(a[0] + (b[0] - a[0]) * 0.5, a[1] + (b[1] - a[1]) * 0.5) for a, b in zip(SQUARE, CIRCLE)])
+
 line_length = cubic_length((720, 560), (820, 160), (1060, 160), (1160, 560))
 report = json.load(open("output/report.json"))
 line, morph = {}, {}
@@ -49,12 +78,13 @@ checks = {
     "line_unchanged_after_draw_ends": line[60] == line[89],
     "morph_is_square_until_frame_15_within_half_pct": within(morph[0], SQUARE_AREA, 0.005) and morph[0] == morph[15],
     "morph_is_circle_from_frame_75_within_1pct": within(morph[75], CIRCLE_AREA, 0.01) and morph[75] == morph[89],
-    "morph_mid_area_between_circle_and_square": morph[75] < morph[45] < morph[0],
+    "morph_mid_area_within_1pct_of_interpolated_path": within(morph[45], mid_morph_area, 0.01),
     "last_two_frames_identical": report["hashes"][-1] == report["hashes"][-2],
 }
 summary = {
     "frames": report["frames"], "width": report["width"], "height": report["height"],
     "expected_line_length_px": round(line_length, 2),
+    "expected_mid_morph_area_px": round(mid_morph_area, 1),
     "line_coverage_px": {str(frame): round(value, 1) for frame, value in sorted(line.items())},
     "morph_coverage_px": {str(frame): round(value, 1) for frame, value in sorted(morph.items())},
     "checks": checks,
