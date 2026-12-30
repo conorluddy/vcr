@@ -129,9 +129,22 @@ export function formatToolCard(tool: ToolSummary, examples: ExampleManifest[], r
   lines.push(`Readiness: ${readiness} · VCR adapter ${tool.adapter_maturity || "unknown"}`);
   lines.push(`Guide: ${tool.skill ? `${tool.skill} (${fileSizeKb(repositoryRoot, tool.skill) ?? "?"} KB) — vcr tools info ${tool.id} --full` : "none yet"}`);
   const own = examples.filter((example) => example.tools.includes(tool.id));
-  lines.push(`Examples: ${own.length ? `${own.map((example) => `${example.id} (${example.status})`).join(", ")} — vcr tools examples ${tool.id}` : "none yet"}`);
+  lines.push(`Examples: ${formatCardExamples(tool, own)}`);
   lines.push(`Docs: ${tool.official_url}`);
   return lines.join("\n");
+}
+
+/** A card names a few examples and counts the rest, so a widely used tool stays inside the tier 1 budget. */
+const CARD_EXAMPLE_LIMIT = 5;
+
+/** The card's Examples line: the tool's own evidence examples first, then others, capped; tier 3 lists them all. */
+export function formatCardExamples(tool: ToolSummary, own: ExampleManifest[]): string {
+  if (own.length === 0) return "none yet";
+  const cited = new Set((tool.validation.evidence ?? []).map((entry) => entry.example?.replace(/^examples\//, "")));
+  const ordered = [...own.filter((example) => cited.has(example.id)), ...own.filter((example) => !cited.has(example.id))];
+  const shown = ordered.slice(0, CARD_EXAMPLE_LIMIT).map((example) => `${example.id} (${example.status})`).join(", ");
+  const rest = ordered.length - CARD_EXAMPLE_LIMIT;
+  return `${shown}${rest > 0 ? `, and ${rest} more` : ""} — vcr tools examples ${tool.id}`;
 }
 
 /** Tier 2 appended to the card. */

@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { filterTools, findTool, formatExamplesForTool, formatToolCard, formatToolTable, type ExampleManifest, type ToolSummary } from "./tools.js";
+import { filterTools, findTool, formatCardExamples, formatExamplesForTool, formatToolCard, formatToolTable, type ExampleManifest, type ToolSummary } from "./tools.js";
 
 const tool = (id: string, extra: Partial<ToolSummary> = {}): ToolSummary => ({
   id,
@@ -128,5 +128,23 @@ describe("formatExamplesForTool", () => {
   test("names examples the tool record cites that this install does not ship", () => {
     const listing = formatExamplesForTool(tool("drei", { examples: ["drei-capture"] }), []);
     expect(listing).toContain("drei-capture (repo-only, not in this install) — https://github.com/conorluddy/vcr/tree/main/examples/drei-capture");
+  });
+});
+
+describe("formatCardExamples", () => {
+  const exampleNamed = (id: string): ExampleManifest => ({ id, title: id, status: "validated", tools: ["imagemagick"], run: "./run.sh", directory: `examples/${id}` });
+
+  test("a widely used tool's card names five examples and counts the rest", () => {
+    const line = formatCardExamples(tool("imagemagick"), ["a", "b", "c", "d", "e", "f", "g"].map(exampleNamed));
+    expect(line).toBe("a (validated), b (validated), c (validated), d (validated), e (validated), and 2 more — vcr tools examples imagemagick");
+  });
+
+  test("the example its evidence cites is named first", () => {
+    const cited = tool("imagemagick", { validation: { status: "validated", evidence: [{ date: "2026-11-04", example: "examples/g" }] } });
+    expect(formatCardExamples(cited, ["a", "b", "c", "d", "e", "f", "g"].map(exampleNamed))).toMatch(/^g \(validated\), a \(validated\)/);
+  });
+
+  test("five or fewer examples are all named", () => {
+    expect(formatCardExamples(tool("gifski"), ["a", "b"].map(exampleNamed))).toBe("a (validated), b (validated) — vcr tools examples gifski");
   });
 });
