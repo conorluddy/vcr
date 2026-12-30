@@ -2,7 +2,7 @@
   "id": "occt-wasm",
   "name": "occt-wasm",
   "category": "A7. Native applications and procedural tools",
-  "tier": "candidate",
+  "tier": "catalogued",
   "role": "OpenCascade CAD kernel in WebAssembly: exact solids, STEP/STL I/O and hidden-line SVG in Node",
   "summary": "OpenCascade V8 compiled to WebAssembly with a typed TypeScript API. From one pnpm dependency, Node builds exact solids (primitives, booleans, fillets, sweeps), reads and writes STEP, STL and BREP, tessellates for three-js or babylon-js, and draws hidden-line views as SVG or PNG. It is the JavaScript route to exact CAD, with no Python.",
   "use_when": [
@@ -35,7 +35,8 @@
     "occt-wasm-step-svg"
   ],
   "notes": [
-    "2026-11-27: Lead said 5.17.2; npm latest is 5.18.6 (modified 2026-11-25). Requires WASM SIMD, tail calls and wasm exceptions; no IGES. Node 22 lacks `using` syntax, so dispose the kernel by hand."
+    "2026-11-27: Lead said 5.17.2; npm latest is 5.18.6 (modified 2026-11-25). Requires WASM SIMD, tail calls and wasm exceptions; no IGES. Node 22 lacks `using` syntax, so dispose the kernel by hand.",
+    "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
   ],
   "documentation_status": "skill-written",
   "installation_status": "unknown",

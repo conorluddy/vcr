@@ -2,7 +2,7 @@
   "id": "svg-path-commander",
   "name": "svg-path-commander",
   "category": "A4. Vector, typography, diagrams and stills",
-  "tier": "candidate",
+  "tier": "catalogued",
   "role": "SVG path-string maths in Node: normalise to cubics, transform, measure, no DOM",
   "summary": "TypeScript library (svg-path-commander) that parses an SVG path string and normalises it to absolute cubic segments, converts arcs, reverses, optimises, applies matrix transforms and reports length, bounding box and point-at-length, all in Node with no DOM. Its strength is the path-data step a morph needs before any renderer: two different paths reduced to comparable cubic control points, ahead of resvg.",
   "use_when": [
@@ -37,7 +37,8 @@
   ],
   "notes": [
     "2026-11-27: it normalises but does not pair or split segments; two paths with 6 and 7 cubics after toCurve() stay unequal, so equal counts are the caller's job.",
-    "2026-11-27: toCurve() mutates the instance, so getTotalLength() afterwards measures the cubic approximation and differs slightly from a fresh instance."
+    "2026-11-27: toCurve() mutates the instance, so getTotalLength() afterwards measures the cubic approximation and differs slightly from a fresh instance.",
+    "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
   ],
   "assessment": {
     "date": "2026-11-27",

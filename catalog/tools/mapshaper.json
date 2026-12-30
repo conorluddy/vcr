@@ -2,7 +2,7 @@
   "id": "mapshaper",
   "name": "mapshaper",
   "category": "A11. Maps and geodata",
-  "tier": "candidate",
+  "tier": "catalogued",
   "role": "CLI that dissolves, simplifies, reprojects and styles GeoJSON and exports flat SVG maps",
   "summary": "mapshaper is an npm CLI that edits boundary data: dissolve, simplify by percentage, reproject, clip, join and style, then write GeoJSON, TopoJSON or a flat SVG. Its strength is shrinking heavy boundary files into a small map still or scene input with one pnpm dependency and no browser.",
   "use_when": [
@@ -35,7 +35,8 @@
   ],
   "notes": [
     "2026-11-27: GitHub reports NOASSERTION for the licence; README and npm both say MPL-2.0.",
-    "2026-11-27: -proj and -o format=svg work in 0.8.13 though the README omits them. An unstyled SVG has no fill and renders black; use -style."
+    "2026-11-27: -proj and -o format=svg work in 0.8.13 though the README omits them. An unstyled SVG has no fill and renders black; use -style.",
+    "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
   ],
   "assessment": {
     "date": "2026-11-27",

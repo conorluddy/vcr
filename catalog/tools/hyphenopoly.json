@@ -2,7 +2,7 @@
   "id": "hyphenopoly",
   "name": "Hyphenopoly",
   "category": "A4. Vector, typography, diagrams and stills",
-  "tier": "candidate",
+  "tier": "catalogued",
   "role": "TeX-pattern hyphenation: soft hyphens inserted into strings in Node and the browser",
   "summary": "Hyphenopoly 6 applies TeX hyphenation patterns, compiled to WebAssembly, to plain strings in Node and inserts soft hyphens at the break points. It runs from one pnpm dependency, needs no browser, and gives the same result on every platform, unlike CSS `hyphens: auto`. Its strength is deciding where long words may break before any layout engine wraps them, for German and many other languages.",
   "use_when": [
@@ -36,7 +36,8 @@
   ],
   "notes": [
     "2026-11-27: pattern files carry their own licences, unverified per language; the fixture uses de and en-us only. Pin the package version, because pattern updates change break points.",
-    "2026-11-27: typography pillar (references/typography, TYPO-FEATURES and KB 'Rag, hyphenation and justification') says justified text needs lang and hyphenation; this tool supplies the break points where the renderer lacks CSS hyphenation."
+    "2026-11-27: typography pillar (references/typography, TYPO-FEATURES and KB 'Rag, hyphenation and justification') says justified text needs lang and hyphenation; this tool supplies the break points where the renderer lacks CSS hyphenation.",
+    "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
   ],
   "assessment": {
     "date": "2026-11-27",

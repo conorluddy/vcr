@@ -2,7 +2,7 @@
   "id": "fontsource",
   "name": "Fontsource",
   "category": "A13. Reference data and asset sources",
-  "tier": "candidate",
+  "tier": "catalogued",
   "role": "Open-source (OFL) font families as version-pinned npm packages with CSS and per-subset WOFF2",
   "summary": "Fontsource publishes Google Fonts and other open families as npm packages such as @fontsource/inter, each with CSS @font-face rules and per-subset WOFF2/WOFF files. A pnpm lockfile entry pins the exact font bytes a browser capture loads, which removes system-font-fallback drift. It supplies fonts; it does not shape, subset or render them.",
   "use_when": [
@@ -35,7 +35,8 @@
   ],
   "notes": [
     "2026-11-27: Triage: assess. Package versions follow Fontsource's scheme, not the foundry's; record both when a font matters. Licence is per family, check each package. Not every Google Fonts family is mirrored the same day.",
-    "2026-11-27: Not yet checked: variable packages (@fontsource-variable/*), non-latin subsets, satori or resvg consuming the files."
+    "2026-11-27: Not yet checked: variable packages (@fontsource-variable/*), non-latin subsets, satori or resvg consuming the files.",
+    "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
   ],
   "assessment": {
     "date": "2026-11-27",

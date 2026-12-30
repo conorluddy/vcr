@@ -2,7 +2,7 @@
   "id": "pysubs2",
   "name": "pysubs2",
   "category": "A12. Captions, accessibility and provenance",
-  "tier": "candidate",
+  "tier": "catalogued",
   "role": "Python library and CLI to edit, retime and convert subtitle files, writing ASS styles from code",
   "summary": "Python library and `pysubs2` CLI for SRT, ASS/SSA, WebVTT, MicroDVD, MPL2, TMP, JSON and TTML. It writes ASS styles and override-tag events from code, retimes in milliseconds and converts between formats; it does not render.",
   "use_when": [
@@ -33,7 +33,8 @@
     "pysubs2-ass-authoring"
   ],
   "notes": [
-    "2026-11-27: the CLI's -o takes an output directory, not a file; without it files are rewritten in place. ASS times are written as centiseconds."
+    "2026-11-27: the CLI's -o takes an output directory, not a file; without it files are rewritten in place. ASS times are written as centiseconds.",
+    "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
   ],
   "assessment": {
     "date": "2026-11-27",
