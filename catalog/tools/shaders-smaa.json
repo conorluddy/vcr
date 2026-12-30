@@ -2,7 +2,7 @@
   "id": "shaders-smaa",
   "name": "shaders-smaa (glsl-smaa, wgsl-smaa)",
   "category": "A3. 3D rendering, shaders and effects",
-  "tier": "candidate",
+  "tier": "catalogued",
   "role": "SMAA antialiasing passes as GLSL and WGSL shader strings for raw WebGL and WebGPU renderers",
   "summary": "glsl-smaa 4.0.0 ships the SMAA edges, weights and blend shaders and the reference lookup textures as ES module strings; wgsl-smaa 1.0.0 is the WGSL port. You wire three framebuffer passes yourself in any raw WebGL renderer. Its strength is SMAA outside a Three.js composer. 1x mode is spatial only, so each frame depends only on its input and seeks cleanly; T2x is history-dependent.",
   "use_when": [
@@ -35,7 +35,8 @@
   },
   "notes": [
     "2026-11-27: wgsl-smaa 1.0.0 (WebGPU) is untested; the fixture covers glsl-smaa only. Quality against postprocessing's SMAA was not compared pixel for pixel.",
-    "2026-11-27: The README warns of a flipped y sign in WebGL T2x jitter and that alpha is overwritten when reprojection is on; neither was exercised."
+    "2026-11-27: The README warns of a flipped y sign in WebGL T2x jitter and that alpha is overwritten when reprojection is on; neither was exercised.",
+    "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
   ],
   "assessment": {
     "date": "2026-11-27",

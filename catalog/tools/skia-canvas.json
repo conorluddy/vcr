@@ -2,7 +2,7 @@
   "id": "skia-canvas",
   "name": "skia-canvas",
   "category": "A1. Creative coding and 2D",
-  "tier": "candidate",
+  "tier": "catalogued",
   "role": "Canvas 2D API on Skia for Node: PNG frames and outlined SVG from one drawing function, no browser",
   "summary": "skia-canvas implements the HTML Canvas 2D API in Node on Skia with prebuilt native binaries. It renders on the CPU to PNG, JPEG, WEBP, raw pixels, SVG and multi-page PDF, loads fonts from local files, and can outline text to paths in SVG. Its strength is running ordinary Canvas 2D scene code headlessly, with no Chromium capture loop.",
   "use_when": [
@@ -35,7 +35,8 @@
     "skia-canvas-frames"
   ],
   "notes": [
-    "2026-11-27: set canvas.gpu = false for reproducible CPU pixels; fonts must be registered with FontLibrary.use from files. Byte equality across macOS and Linux is not checked. @napi-rs/canvas is a similar alternative, not assessed."
+    "2026-11-27: set canvas.gpu = false for reproducible CPU pixels; fonts must be registered with FontLibrary.use from files. Byte equality across macOS and Linux is not checked. @napi-rs/canvas is a similar alternative, not assessed.",
+    "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
   ],
   "assessment": {
     "date": "2026-11-27",

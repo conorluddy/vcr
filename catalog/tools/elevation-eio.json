@@ -2,7 +2,7 @@
   "id": "elevation-eio",
   "name": "elevation (eio)",
   "category": "A11. Maps and geodata",
-  "tier": "candidate",
+  "tier": "catalogued",
   "role": "Python library and `eio` CLI that fetch, cache and clip global DEM data to a GeoTIFF for bounds",
   "summary": "Python package with the `eio` CLI: `eio clip --bounds left bottom right top -o dem.tif` downloads and caches global DEM data (Terrain Tiles MAPZEN default, Copernicus GLO-30/90, ALOS AW3D30, SRTM 30/90 m, GEDTM30) and clips it to a GeoTIFF in EPSG:4326. It needs GDAL's command-line tools and the network on first use; it gives heights, not relief rendering.",
   "use_when": [
@@ -34,7 +34,8 @@
   "notes": [
     "2026-11-27: the lead said `brew install gdal && uv tool install elevation`; Homebrew gdal failed to install here, so the fixture uses conda-forge gdal. PyPI lists no licence field; Apache-2.0 is from the GitHub repository.",
     "2026-11-27: datasets have provider terms (STAC `license: other`); SRTM3 forbids redistribution and resale without CIAT permission. GLO-30 and GLO-90 need an Earth Data Hub key in ~/.netrc and were not tried.",
-    "2026-11-27: PyPI shows 1.1.3 in 2021, then 1.1.4 on 2026-09-30 and 2.0.0 on 2026-10-21: a revival after five years, so the maintenance record is short."
+    "2026-11-27: PyPI shows 1.1.3 in 2021, then 1.1.4 on 2026-09-30 and 2.0.0 on 2026-10-21: a revival after five years, so the maintenance record is short.",
+    "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
   ],
   "assessment": {
     "date": "2026-11-27",

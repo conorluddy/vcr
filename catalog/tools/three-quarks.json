@@ -2,7 +2,7 @@
   "id": "three-quarks",
   "name": "three.quarks",
   "category": "A3. 3D rendering, shaders and effects",
-  "tier": "candidate",
+  "tier": "catalogued",
   "role": "Particle and VFX emitters for three.js; seek by replaying fixed steps with a seeded Math.random",
   "summary": "three.quarks adds batched particle systems to a three.js scene: emitters with shapes, start and over-life behaviours, billboard, mesh and trail rendering, and JSON effects from its editor. It advances only through batchRenderer.update(delta) and draws all randomness from Math.random, so VCR rebuilds the system, reseeds Math.random and steps at a fixed delta from 0 to t on every seek.",
   "use_when": [
@@ -34,7 +34,8 @@
     "three-quarks-capture"
   ],
   "notes": [
-    "2026-11-27: Seeded randomness is not a library feature. Every random draw in three.quarks 0.18.0 and quarks.core goes through Math.random, so the fixture replaces Math.random during each seek."
+    "2026-11-27: Seeded randomness is not a library feature. Every random draw in three.quarks 0.18.0 and quarks.core goes through Math.random, so the fixture replaces Math.random during each seek.",
+    "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
   ],
   "assessment": {
     "date": "2026-11-27",

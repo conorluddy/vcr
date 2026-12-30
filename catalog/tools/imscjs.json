@@ -2,7 +2,7 @@
   "id": "imscjs",
   "name": "imscJS",
   "category": "A12. Captions, accessibility and provenance",
-  "tier": "candidate",
+  "tier": "catalogued",
   "role": "Reference JS renderer drawing IMSC/TTML captions at any time offset into a DOM element",
   "summary": "imscJS (npm imsc 2.0.0) parses an IMSC/TTML document with fromXML, resolves it at any time offset with generateISD and draws it with renderHTML, so a browser scene can show captions exactly as an IMSC player lays them out (regions, styles, overlap) while seeking by frame time.",
   "use_when": [
@@ -36,7 +36,8 @@
     "imscjs-seek-render"
   ],
   "notes": [
-    "2026-11-27: Rendering needs a DOM (a browser, or a caller-supplied XML parser plus DOM in Node); final pixels depend on Chromium font fallback, so pin fonts for portable output. Roll-up keeps state between ISDs and was not tested. Version 2.0.0 migration notes were not checked."
+    "2026-11-27: Rendering needs a DOM (a browser, or a caller-supplied XML parser plus DOM in Node); final pixels depend on Chromium font fallback, so pin fonts for portable output. Roll-up keeps state between ISDs and was not tested. Version 2.0.0 migration notes were not checked.",
+    "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
   ],
   "assessment": {
     "date": "2026-11-27",

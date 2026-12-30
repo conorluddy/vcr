@@ -2,7 +2,7 @@
   "id": "manifold",
   "name": "Manifold",
   "category": "A10. 3D assets and interchange",
-  "tier": "candidate",
+  "tier": "catalogued",
   "role": "Fast mesh Booleans (CSG) with guaranteed watertight output, in Node/WASM or Python",
   "summary": "Manifold (manifold-3d on npm, manifold3d on PyPI) unions, subtracts and intersects triangle meshes and guarantees a manifold result, with volume, genus and status queries. In Node it runs as WASM from one pnpm dependency. It is not a CAD kernel: no fillets, no STEP.",
   "use_when": [
@@ -34,7 +34,8 @@
   ],
   "notes": [
     "2026-11-27: lead said 3.5.5 on PyPI and npm; npm 3.5.5 confirmed at install. Python manifold3d and glTF export were not exercised.",
-    "2026-11-27: thread-count determinism (TBB builds) untested; the npm WASM build ran single-threaded."
+    "2026-11-27: thread-count determinism (TBB builds) untested; the npm WASM build ran single-threaded.",
+    "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
   ],
   "assessment": {
     "date": "2026-11-27",

@@ -2,7 +2,7 @@
   "id": "mathjax",
   "name": "MathJax",
   "category": "A4. Vector, typography, diagrams and stills",
-  "tier": "candidate",
+  "tier": "catalogued",
   "role": "TeX, MathML or AsciiMath to self-contained SVG equations in Node, no browser or LaTeX",
   "summary": "MathJax 4 (@mathjax/src) typesets TeX, MathML or AsciiMath in Node with its lite DOM adaptor and emits SVG whose glyphs are path outlines, so the result needs no installed font and rasterises through resvg. Its strength is standard TeX notation as an SVG layer from one pnpm dependency, with no LaTeX install.",
   "use_when": [
@@ -35,7 +35,8 @@
     "mathjax-tex-svg"
   ],
   "notes": [
-    "2026-11-27: default font package in 4.x and whether output ids are stable across runs not yet checked; the fixture should pin the font and test byte equality."
+    "2026-11-27: default font package in 4.x and whether output ids are stable across runs not yet checked; the fixture should pin the font and test byte equality.",
+    "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
   ],
   "assessment": {
     "date": "2026-11-27",

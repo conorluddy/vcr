@@ -2,7 +2,7 @@
   "id": "clipper2",
   "name": "Clipper2",
   "category": "A4. Vector, typography, diagrams and stills",
-  "tier": "candidate",
+  "tier": "catalogued",
   "role": "Robust 2D polygon booleans, offsetting and triangulation; Node via the clipper2-wasm port",
   "summary": "Clipper2 clips polygons (union, intersection, difference, XOR), offsets them with miter, round or square joins, takes Minkowski sums and triangulates. VCR reaches it through the clipper2-wasm npm port, which runs in Node with no native build and returns point arrays that scripts write as SVG. Its strength is a robust integer-scaled engine for outline, inset and shape-union work on flattened curves.",
   "use_when": [
@@ -37,7 +37,8 @@
   "notes": [
     "2026-11-27: AngusJohnson/Clipper2 is archived; its README says development moved to PolyClipping/Clipper2 (BSL-1.0, pushed 2026-11-12). clipper2-wasm 0.4.0 is by Erik Sombroek (ErikSom/Clipper2-WASM, last push 2026-05-18); which Clipper2 release it bundles is not stated in its package.",
     "2026-11-27: BSL-1.0 is the Boost Software License, permissive, not the Business Source License.",
-    "2026-11-27: input must be flattened polygons; flattening tolerance and the decimal precision argument decide the output, so record both."
+    "2026-11-27: input must be flattened polygons; flattening tolerance and the decimal precision argument decide the output, so record both.",
+    "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
   ],
   "assessment": {
     "date": "2026-11-27",

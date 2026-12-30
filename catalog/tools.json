@@ -887,7 +887,7 @@
       "id": "auto-editor",
       "name": "auto-editor",
       "category": "A5. Video, capture and delivery",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "CLI that finds silent or static spans and exports the cuts as a timeline or rendered rough cut",
       "summary": "CLI that cuts silent (`--edit audio`) or low-motion (`--edit motion`) spans from video or audio and renders the result or exports a timeline (v1 chunks, v3 JSON, Premiere XML, others). It writes the rough cut of a recorded take; it does not detect shots or edit timelines by hand.",
       "use_when": [
@@ -918,7 +918,8 @@
         "auto-editor-silence-timeline"
       ],
       "notes": [
-        "2026-11-27: the lead said Homebrew 31.10.0; the PyPI launcher stops at 29.3.1 and downloads its native binary from GitHub on first run. Export names are v1, v3, premiere (not json); the -o extension does not choose the format."
+        "2026-11-27: the lead said Homebrew 31.10.0; the PyPI launcher stops at 29.3.1 and downloads its native binary from GitHub on first run. Export names are v1, v3, premiere (not json); the -o extension does not choose the format.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -1239,7 +1240,7 @@
       "id": "baguette",
       "name": "Baguette",
       "category": "A5. Video, capture and delivery",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "Apple Simulator control and capture CLI with multi-device orchestration",
       "official_url": "https://github.com/tddworks/baguette",
       "automation_route": "native-cli-or-scripting",
@@ -1249,7 +1250,8 @@
       "notes": [
         "2026-11-15: Triage: assess; scripted simulator gestures and capture fill a distinct native-app preview route. Revisit if supported macOS/Xcode requirements exceed the target environment or capture cannot be repeated reliably.",
         "2026-11-24: Guide written from examples/baguette-simulator-capture; tested 0.3.2 (assessment saw 0.2.14), one iPhone 17 Pro iOS 26.5 sim on macOS 26.6 arm64.",
-        "2026-11-15: Skill opportunity: consider a VCR simulator-capture guide if this becomes a recurring app-capture workflow; assess Xcode and host constraints in a scoped fixture."
+        "2026-11-15: Skill opportunity: consider a VCR simulator-capture guide if this becomes a recurring app-capture workflow; assess Xcode and host constraints in a scoped fixture.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "skill": "skills/baguette/SKILL.md",
       "documentation_status": "skill-written",
@@ -3091,7 +3093,7 @@
       "id": "claude-real-video",
       "name": "Claude Real Video",
       "category": "A5. Video, capture and delivery",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "Local video analysis CLI producing scene-aware keyframes and transcripts",
       "official_url": "https://github.com/HUANGCHIHHUNGLeo/claude-real-video",
       "automation_route": "native-cli-or-scripting",
@@ -3102,7 +3104,8 @@
       "notes": [
         "2026-11-24: Guide written at skills/claude-real-video/SKILL.md from the claude-real-video-keyframes evidence; default density-floor output, fades, real footage, transcripts and URL ingestion remain untested.",
         "2026-11-15: Triage: assess; selected keyframes and contact sheets could support agent-facing render review. Revisit when #63 frame sampling is exercised and frame selection repeatability is checked.",
-        "2026-11-15: Skill opportunity: a focused review-packet workflow may merit a VCR skill if the tool reliably produces the needed keyframes and transcript; fixture retrieval and transcription separately."
+        "2026-11-15: Skill opportunity: a focused review-packet workflow may merit a VCR skill if the tool reliably produces the needed keyframes and transcript; fixture retrieval and transcription separately.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "skill": "skills/claude-real-video/SKILL.md",
       "documentation_status": "skill-written",
@@ -3160,7 +3163,7 @@
       "id": "clipper2",
       "name": "Clipper2",
       "category": "A4. Vector, typography, diagrams and stills",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "Robust 2D polygon booleans, offsetting and triangulation; Node via the clipper2-wasm port",
       "summary": "Clipper2 clips polygons (union, intersection, difference, XOR), offsets them with miter, round or square joins, takes Minkowski sums and triangulates. VCR reaches it through the clipper2-wasm npm port, which runs in Node with no native build and returns point arrays that scripts write as SVG. Its strength is a robust integer-scaled engine for outline, inset and shape-union work on flattened curves.",
       "use_when": [
@@ -3195,7 +3198,8 @@
       "notes": [
         "2026-11-27: AngusJohnson/Clipper2 is archived; its README says development moved to PolyClipping/Clipper2 (BSL-1.0, pushed 2026-11-12). clipper2-wasm 0.4.0 is by Erik Sombroek (ErikSom/Clipper2-WASM, last push 2026-05-18); which Clipper2 release it bundles is not stated in its package.",
         "2026-11-27: BSL-1.0 is the Boost Software License, permissive, not the Business Source License.",
-        "2026-11-27: input must be flattened polygons; flattening tolerance and the decimal precision argument decide the output, so record both."
+        "2026-11-27: input must be flattened polygons; flattening tolerance and the decimal precision argument decide the output, so record both.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -5534,7 +5538,7 @@
       "id": "elevation-eio",
       "name": "elevation (eio)",
       "category": "A11. Maps and geodata",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "Python library and `eio` CLI that fetch, cache and clip global DEM data to a GeoTIFF for bounds",
       "summary": "Python package with the `eio` CLI: `eio clip --bounds left bottom right top -o dem.tif` downloads and caches global DEM data (Terrain Tiles MAPZEN default, Copernicus GLO-30/90, ALOS AW3D30, SRTM 30/90 m, GEDTM30) and clips it to a GeoTIFF in EPSG:4326. It needs GDAL's command-line tools and the network on first use; it gives heights, not relief rendering.",
       "use_when": [
@@ -5566,7 +5570,8 @@
       "notes": [
         "2026-11-27: the lead said `brew install gdal && uv tool install elevation`; Homebrew gdal failed to install here, so the fixture uses conda-forge gdal. PyPI lists no licence field; Apache-2.0 is from the GitHub repository.",
         "2026-11-27: datasets have provider terms (STAC `license: other`); SRTM3 forbids redistribution and resale without CIAT permission. GLO-30 and GLO-90 need an Earth Data Hub key in ~/.netrc and were not tried.",
-        "2026-11-27: PyPI shows 1.1.3 in 2021, then 1.1.4 on 2026-09-30 and 2.0.0 on 2026-10-21: a revival after five years, so the maintenance record is short."
+        "2026-11-27: PyPI shows 1.1.3 in 2021, then 1.1.4 on 2026-09-30 and 2.0.0 on 2026-10-21: a revival after five years, so the maintenance record is short.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -6854,7 +6859,7 @@
       "id": "fontsource",
       "name": "Fontsource",
       "category": "A13. Reference data and asset sources",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "Open-source (OFL) font families as version-pinned npm packages with CSS and per-subset WOFF2",
       "summary": "Fontsource publishes Google Fonts and other open families as npm packages such as @fontsource/inter, each with CSS @font-face rules and per-subset WOFF2/WOFF files. A pnpm lockfile entry pins the exact font bytes a browser capture loads, which removes system-font-fallback drift. It supplies fonts; it does not shape, subset or render them.",
       "use_when": [
@@ -6887,7 +6892,8 @@
       ],
       "notes": [
         "2026-11-27: Triage: assess. Package versions follow Fontsource's scheme, not the foundry's; record both when a font matters. Licence is per family, check each package. Not every Google Fonts family is mirrored the same day.",
-        "2026-11-27: Not yet checked: variable packages (@fontsource-variable/*), non-latin subsets, satori or resvg consuming the files."
+        "2026-11-27: Not yet checked: variable packages (@fontsource-variable/*), non-latin subsets, satori or resvg consuming the files.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -9694,7 +9700,7 @@
       "id": "hyphenopoly",
       "name": "Hyphenopoly",
       "category": "A4. Vector, typography, diagrams and stills",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "TeX-pattern hyphenation: soft hyphens inserted into strings in Node and the browser",
       "summary": "Hyphenopoly 6 applies TeX hyphenation patterns, compiled to WebAssembly, to plain strings in Node and inserts soft hyphens at the break points. It runs from one pnpm dependency, needs no browser, and gives the same result on every platform, unlike CSS `hyphens: auto`. Its strength is deciding where long words may break before any layout engine wraps them, for German and many other languages.",
       "use_when": [
@@ -9728,7 +9734,8 @@
       ],
       "notes": [
         "2026-11-27: pattern files carry their own licences, unverified per language; the fixture uses de and en-us only. Pin the package version, because pattern updates change break points.",
-        "2026-11-27: typography pillar (references/typography, TYPO-FEATURES and KB 'Rag, hyphenation and justification') says justified text needs lang and hyphenation; this tool supplies the break points where the renderer lacks CSS hyphenation."
+        "2026-11-27: typography pillar (references/typography, TYPO-FEATURES and KB 'Rag, hyphenation and justification') says justified text needs lang and hyphenation; this tool supplies the break points where the renderer lacks CSS hyphenation.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -9864,7 +9871,7 @@
       "id": "iconify",
       "name": "Iconify",
       "category": "A13. Reference data and asset sources",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "Offline icon data for 280+ open sets as SVG, with per-set licence and author metadata",
       "summary": "@iconify/json bundles every open icon set as JSON with each set's SPDX licence and author; @iconify/utils turns an icon into SVG offline. Its strength is a machine-readable licence per set, so a credits or licence check can gate icons before they enter a scene.",
       "use_when": [
@@ -9896,7 +9903,8 @@
       ],
       "notes": [
         "2026-11-27: Tooling is MIT; each icon set keeps its own licence. Of 281 sets in @iconify/json 2.2.562: 184 notice-retained (MIT, ISC, Apache-2.0, BSD-3), 68 attribution-required (CC-BY, OFL), 11 free (CC0, Unlicense), 10 share-alike review (CC-BY-SA, MPL-2.0), 6 GPL (gridicons, wordpress, dashicons, gala, icomoon-free, et) and 2 non-commercial (cbi, ps).",
-        "2026-11-27: @iconify/json publishes almost daily and installs about 730 MB; pin the exact version and prefer the local JSON over api.iconify.design."
+        "2026-11-27: @iconify/json publishes almost daily and installs about 730 MB; pin the exact version and prefer the local JSON over api.iconify.design.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -10088,7 +10096,7 @@
       "id": "imscjs",
       "name": "imscJS",
       "category": "A12. Captions, accessibility and provenance",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "Reference JS renderer drawing IMSC/TTML captions at any time offset into a DOM element",
       "summary": "imscJS (npm imsc 2.0.0) parses an IMSC/TTML document with fromXML, resolves it at any time offset with generateISD and draws it with renderHTML, so a browser scene can show captions exactly as an IMSC player lays them out (regions, styles, overlap) while seeking by frame time.",
       "use_when": [
@@ -10122,7 +10130,8 @@
         "imscjs-seek-render"
       ],
       "notes": [
-        "2026-11-27: Rendering needs a DOM (a browser, or a caller-supplied XML parser plus DOM in Node); final pixels depend on Chromium font fallback, so pin fonts for portable output. Roll-up keeps state between ISDs and was not tested. Version 2.0.0 migration notes were not checked."
+        "2026-11-27: Rendering needs a DOM (a browser, or a caller-supplied XML parser plus DOM in Node); final pixels depend on Chromium font fallback, so pin fonts for portable output. Roll-up keeps state between ISDs and was not tested. Version 2.0.0 migration notes were not checked.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -12481,7 +12490,7 @@
       "id": "manifold",
       "name": "Manifold",
       "category": "A10. 3D assets and interchange",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "Fast mesh Booleans (CSG) with guaranteed watertight output, in Node/WASM or Python",
       "summary": "Manifold (manifold-3d on npm, manifold3d on PyPI) unions, subtracts and intersects triangle meshes and guarantees a manifold result, with volume, genus and status queries. In Node it runs as WASM from one pnpm dependency. It is not a CAD kernel: no fillets, no STEP.",
       "use_when": [
@@ -12513,7 +12522,8 @@
       ],
       "notes": [
         "2026-11-27: lead said 3.5.5 on PyPI and npm; npm 3.5.5 confirmed at install. Python manifold3d and glTF export were not exercised.",
-        "2026-11-27: thread-count determinism (TBB builds) untested; the npm WASM build ran single-threaded."
+        "2026-11-27: thread-count determinism (TBB builds) untested; the npm WASM build ran single-threaded.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -12938,7 +12948,7 @@
       "id": "mapshaper",
       "name": "mapshaper",
       "category": "A11. Maps and geodata",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "CLI that dissolves, simplifies, reprojects and styles GeoJSON and exports flat SVG maps",
       "summary": "mapshaper is an npm CLI that edits boundary data: dissolve, simplify by percentage, reproject, clip, join and style, then write GeoJSON, TopoJSON or a flat SVG. Its strength is shrinking heavy boundary files into a small map still or scene input with one pnpm dependency and no browser.",
       "use_when": [
@@ -12971,7 +12981,8 @@
       ],
       "notes": [
         "2026-11-27: GitHub reports NOASSERTION for the licence; README and npm both say MPL-2.0.",
-        "2026-11-27: -proj and -o format=svg work in 0.8.13 though the README omits them. An unstyled SVG has no fill and renders black; use -style."
+        "2026-11-27: -proj and -o format=svg work in 0.8.13 though the README omits them. An unstyled SVG has no fill and renders black; use -style.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -13243,7 +13254,7 @@
       "id": "mathjax",
       "name": "MathJax",
       "category": "A4. Vector, typography, diagrams and stills",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "TeX, MathML or AsciiMath to self-contained SVG equations in Node, no browser or LaTeX",
       "summary": "MathJax 4 (@mathjax/src) typesets TeX, MathML or AsciiMath in Node with its lite DOM adaptor and emits SVG whose glyphs are path outlines, so the result needs no installed font and rasterises through resvg. Its strength is standard TeX notation as an SVG layer from one pnpm dependency, with no LaTeX install.",
       "use_when": [
@@ -13276,7 +13287,8 @@
         "mathjax-tex-svg"
       ],
       "notes": [
-        "2026-11-27: default font package in 4.x and whether output ids are stable across runs not yet checked; the fixture should pin the font and test byte equality."
+        "2026-11-27: default font package in 4.x and whether output ids are stable across runs not yet checked; the fixture should pin the font and test byte equality.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -14812,7 +14824,7 @@
       "id": "morphicons",
       "name": "morphicons",
       "category": "A2. Animation and authored assets",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "Morph one SVG icon path into another by a progress value; DOM-free core runs in Node",
       "summary": "morphicons matches points between two unrelated icon paths (stroked or filled, on a 24 grid) and interpolates rotation, scale and translation separately. Its root entry is a pure core: build a plan once, then turn any progress in 0..1 into an SVG path string, so a morph can follow capture time with no spring or DOM.",
       "use_when": [
@@ -14845,7 +14857,8 @@
         "morphicons-icon-morph"
       ],
       "notes": [
-        "2026-11-27: the lead's install and licence lines held; its playground icons carry their own ISC and MIT licences. The pure core it called undocumented is exported from the root entry and works in Node."
+        "2026-11-27: the lead's install and licence lines held; its playground icons carry their own ISC and MIT licences. The pure core it called undocumented is exported from the root entry and works in Node.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -16015,7 +16028,7 @@
       "id": "occt-wasm",
       "name": "occt-wasm",
       "category": "A7. Native applications and procedural tools",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "OpenCascade CAD kernel in WebAssembly: exact solids, STEP/STL I/O and hidden-line SVG in Node",
       "summary": "OpenCascade V8 compiled to WebAssembly with a typed TypeScript API. From one pnpm dependency, Node builds exact solids (primitives, booleans, fillets, sweeps), reads and writes STEP, STL and BREP, tessellates for three-js or babylon-js, and draws hidden-line views as SVG or PNG. It is the JavaScript route to exact CAD, with no Python.",
       "use_when": [
@@ -16048,7 +16061,8 @@
         "occt-wasm-step-svg"
       ],
       "notes": [
-        "2026-11-27: Lead said 5.17.2; npm latest is 5.18.6 (modified 2026-11-25). Requires WASM SIMD, tail calls and wasm exceptions; no IGES. Node 22 lacks `using` syntax, so dispose the kernel by hand."
+        "2026-11-27: Lead said 5.17.2; npm latest is 5.18.6 (modified 2026-11-25). Requires WASM SIMD, tail calls and wasm exceptions; no IGES. Node 22 lacks `using` syntax, so dispose the kernel by hand.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "documentation_status": "skill-written",
       "installation_status": "unknown",
@@ -16915,7 +16929,7 @@
       "id": "opensheetmusicdisplay",
       "name": "OpenSheetMusicDisplay",
       "category": "A9. Audio, music and speech",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "MusicXML scores to SVG notation in Node (with jsdom) or a browser, VexFlow-based",
       "summary": "OpenSheetMusicDisplay (OSMD) parses MusicXML and engraves it with VexFlow into SVG or canvas. In Node it needs jsdom plus a canvas package for text measurement; it is a library, not a CLI. Its SVG is mostly paths for notes, clefs and stems, with semantic classes (vf-stavenote, vf-notehead) so a scene can recolour or animate single notes; titles and lyrics are font-dependent <text>.",
       "use_when": [
@@ -16952,7 +16966,8 @@
         "2026-11-27: The lead said 2.3.1; npm shows 3.0.0 (published 2026-11-26) and the example pins 3.0.0.",
         "2026-11-27: Node route needs jsdom and HTMLCanvasElement.getContext patched to a @napi-rs/canvas context; the package is a CJS bundle, so ESM reads default.OpenSheetMusicDisplay.",
         "2026-11-27: Lyric and title text stays <text font-family=\"Times New Roman\">, so output depends on installed fonts and layout on measurement fonts; not path-only like mathjax.",
-        "2026-11-27: Proposed capability \"music-notation\" (and category \"music notation engraving\"); existing vocabulary used for now."
+        "2026-11-27: Proposed capability \"music-notation\" (and category \"music notation engraving\"); existing vocabulary used for now.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -17677,7 +17692,7 @@
       "id": "p5-brush",
       "name": "p5.brush",
       "category": "A1. Creative coding and 2D",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "Natural-media brushes, wash fills, hatching and flow-field strokes for p5.js sketches",
       "summary": "p5.brush 3.x adds pencils, charcoal, markers, watercolour-style fills, hatch patterns and vector fields that bend strokes to a p5 WEBGL canvas (a standalone build needs no p5). In VCR a scene clears and redraws from scratch at each seek with its seeds reset, so the hand-drawn look captures deterministically with alpha.",
       "use_when": [
@@ -17710,7 +17725,8 @@
         "p5-brush-hatching"
       ],
       "notes": [
-        "2026-11-27: the lead said 3.0.0; npm latest is 3.3.0 (published 2026-11-26), and that is the version the fixture ran."
+        "2026-11-27: the lead said 3.0.0; npm latest is 3.3.0 (published 2026-11-26), and that is the version the fixture ran.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -18064,7 +18080,7 @@
       "id": "penrose",
       "name": "Penrose",
       "category": "A4. Vector, typography, diagrams and stills",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "Domain, Substance and Style programs to optimised SVG diagrams of sets, geometry and concepts",
       "summary": "Penrose compiles a Domain, Substance and Style trio and solves the layout by optimisation, returning SVG whose labels are MathJax paths. One Style file restyles many diagrams, and a fixed variation string reproduces a layout. Its strength is mathematical and conceptual explainer stills; it makes stills, not motion.",
       "use_when": [
@@ -18096,7 +18112,8 @@
         "penrose-venn-svg"
       ],
       "notes": [
-        "2026-11-27: lead named a global @penrose/roger install and a native-cli route; the fixture used @penrose/core in Node with jsdom instead, which needs no global or native install. roger 3.3.1 pulls native canvas."
+        "2026-11-27: lead named a global @penrose/roger install and a native-cli route; the fixture used @penrose/core in Node with jsdom instead, which needs no global or native install. roger 3.3.1 pulls native canvas.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -20398,7 +20415,7 @@
       "id": "pygfx",
       "name": "pygfx",
       "category": "A3. 3D rendering, shaders and effects",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "Python scene-graph 3D renderer on wgpu (Metal on macOS) with an offscreen canvas",
       "summary": "Python render engine in the Three.js mould on wgpu-py: meshes, lines, points, text, volumes and PBR materials. With rendercanvas's offscreen canvas it renders to NumPy RGBA arrays without a window, so a scene can be a function of t in one Python process.",
       "use_when": [
@@ -20433,7 +20450,8 @@
       ],
       "notes": [
         "2026-11-27: the lead's version (0.18.0, PyPI 2026-11-17) and BSD-2-Clause matched the registry; PyPI lists Python >=3.11. Rotations use pylinalg (pygfx.linalg does not exist). Offscreen canvas is rendercanvas.offscreen.RenderCanvas; canvas.draw() returns the RGBA array.",
-        "2026-11-27: pre-1.0, so pin pygfx, wgpu and rendercanvas together. Pixel hashes are only claimed on one Apple M3 Pro Metal adapter; other GPUs may differ."
+        "2026-11-27: pre-1.0, so pin pygfx, wgpu and rendercanvas together. Pixel hashes are only claimed on one Apple M3 Pro Metal adapter; other GPUs may differ.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -20686,7 +20704,7 @@
       "id": "pysubs2",
       "name": "pysubs2",
       "category": "A12. Captions, accessibility and provenance",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "Python library and CLI to edit, retime and convert subtitle files, writing ASS styles from code",
       "summary": "Python library and `pysubs2` CLI for SRT, ASS/SSA, WebVTT, MicroDVD, MPL2, TMP, JSON and TTML. It writes ASS styles and override-tag events from code, retimes in milliseconds and converts between formats; it does not render.",
       "use_when": [
@@ -20717,7 +20735,8 @@
         "pysubs2-ass-authoring"
       ],
       "notes": [
-        "2026-11-27: the CLI's -o takes an output directory, not a file; without it files are rewritten in place. ASS times are written as centiseconds."
+        "2026-11-27: the CLI's -o takes an output directory, not a file; without it files are rewritten in place. ASS times are written as centiseconds.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -20758,7 +20777,7 @@
       "id": "pyvista",
       "name": "PyVista",
       "category": "A3. 3D rendering, shaders and effects",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "Pythonic VTK wrapper that renders meshes off-screen to PNG with numpy image access",
       "summary": "Python library over VTK for meshes, point clouds and volumes. Plotter(off_screen=True) renders a fixed camera and window size to a PNG or a numpy array with no window, and can write movies. Choose it over vedo when you want the larger API and numpy image return; both sit on VTK.",
       "use_when": [
@@ -20795,7 +20814,8 @@
       ],
       "notes": [
         "2026-11-27: the lead named uv pip install pyvista; a plain pip venv worked. Python >=3.10 required.",
-        "2026-11-27: off-screen rendering worked headless on macOS arm64 with no Xvfb, from an agent shell."
+        "2026-11-27: off-screen rendering worked headless on macOS arm64 with no Xvfb, from an agent shell.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -23401,7 +23421,7 @@
       "id": "shaders-smaa",
       "name": "shaders-smaa (glsl-smaa, wgsl-smaa)",
       "category": "A3. 3D rendering, shaders and effects",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "SMAA antialiasing passes as GLSL and WGSL shader strings for raw WebGL and WebGPU renderers",
       "summary": "glsl-smaa 4.0.0 ships the SMAA edges, weights and blend shaders and the reference lookup textures as ES module strings; wgsl-smaa 1.0.0 is the WGSL port. You wire three framebuffer passes yourself in any raw WebGL renderer. Its strength is SMAA outside a Three.js composer. 1x mode is spatial only, so each frame depends only on its input and seeks cleanly; T2x is history-dependent.",
       "use_when": [
@@ -23434,7 +23454,8 @@
       },
       "notes": [
         "2026-11-27: wgsl-smaa 1.0.0 (WebGPU) is untested; the fixture covers glsl-smaa only. Quality against postprocessing's SMAA was not compared pixel for pixel.",
-        "2026-11-27: The README warns of a flipped y sign in WebGL T2x jitter and that alpha is overwritten when reprojection is on; neither was exercised."
+        "2026-11-27: The README warns of a flipped y sign in WebGL T2x jitter and that alpha is overwritten when reprojection is on; neither was exercised.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -23862,7 +23883,7 @@
       "id": "skia-canvas",
       "name": "skia-canvas",
       "category": "A1. Creative coding and 2D",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "Canvas 2D API on Skia for Node: PNG frames and outlined SVG from one drawing function, no browser",
       "summary": "skia-canvas implements the HTML Canvas 2D API in Node on Skia with prebuilt native binaries. It renders on the CPU to PNG, JPEG, WEBP, raw pixels, SVG and multi-page PDF, loads fonts from local files, and can outline text to paths in SVG. Its strength is running ordinary Canvas 2D scene code headlessly, with no Chromium capture loop.",
       "use_when": [
@@ -23895,7 +23916,8 @@
         "skia-canvas-frames"
       ],
       "notes": [
-        "2026-11-27: set canvas.gpu = false for reproducible CPU pixels; fonts must be registered with FontLibrary.use from files. Byte equality across macOS and Linux is not checked. @napi-rs/canvas is a similar alternative, not assessed."
+        "2026-11-27: set canvas.gpu = false for reproducible CPU pixels; fonts must be registered with FontLibrary.use from files. Byte equality across macOS and Linux is not checked. @napi-rs/canvas is a similar alternative, not assessed.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -24155,7 +24177,7 @@
       "id": "spark-splats",
       "name": "Spark",
       "category": "A3. 3D rendering, shaders and effects",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "three.js renderer for 3D Gaussian splats (PLY, SPZ, SPLAT, KSPLAT, SOG) as an ordinary Object3D",
       "summary": "Spark (@sparkjsdev/spark 2.4.0, World Labs) adds SplatMesh to three.js: splat files load as an Object3D that shares the scene, camera and depth buffer with meshes. It draws in WebGL2 and sorts splats on a worker per view, so a seek-driven capture must wait for that sort before reading pixels. Its strength is rendering captured splat scenes inside a capturable three.js scene.",
       "use_when": [
@@ -24187,7 +24209,8 @@
         "spark-splats-capture"
       ],
       "notes": [
-        "2026-11-27: Spark sorts splats asynchronously and the shared capture harness does not await it, so the fixture drives frames itself and awaits the scene's whenSettled(). The first run without that wait failed the shuffled-order check."
+        "2026-11-27: Spark sorts splats asynchronously and the shared capture harness does not await it, so the fixture drives frames itself and awaits the scene's whenSettled(). The first run without that wait failed the shuffled-order check.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -24900,7 +24923,7 @@
       "id": "svg-path-commander",
       "name": "svg-path-commander",
       "category": "A4. Vector, typography, diagrams and stills",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "SVG path-string maths in Node: normalise to cubics, transform, measure, no DOM",
       "summary": "TypeScript library (svg-path-commander) that parses an SVG path string and normalises it to absolute cubic segments, converts arcs, reverses, optimises, applies matrix transforms and reports length, bounding box and point-at-length, all in Node with no DOM. Its strength is the path-data step a morph needs before any renderer: two different paths reduced to comparable cubic control points, ahead of resvg.",
       "use_when": [
@@ -24935,7 +24958,8 @@
       ],
       "notes": [
         "2026-11-27: it normalises but does not pair or split segments; two paths with 6 and 7 cubics after toCurve() stay unequal, so equal counts are the caller's job.",
-        "2026-11-27: toCurve() mutates the instance, so getTotalLength() afterwards measures the cubic approximation and differs slightly from a fresh instance."
+        "2026-11-27: toCurve() mutates the instance, so getTotalLength() afterwards measures the cubic approximation and differs slightly from a fresh instance.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -26286,7 +26310,7 @@
       "id": "three-quarks",
       "name": "three.quarks",
       "category": "A3. 3D rendering, shaders and effects",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "Particle and VFX emitters for three.js; seek by replaying fixed steps with a seeded Math.random",
       "summary": "three.quarks adds batched particle systems to a three.js scene: emitters with shapes, start and over-life behaviours, billboard, mesh and trail rendering, and JSON effects from its editor. It advances only through batchRenderer.update(delta) and draws all randomness from Math.random, so VCR rebuilds the system, reseeds Math.random and steps at a fixed delta from 0 to t on every seek.",
       "use_when": [
@@ -26318,7 +26342,8 @@
         "three-quarks-capture"
       ],
       "notes": [
-        "2026-11-27: Seeded randomness is not a library feature. Every random draw in three.quarks 0.18.0 and quarks.core goes through Math.random, so the fixture replaces Math.random during each seek."
+        "2026-11-27: Seeded randomness is not a library feature. Every random draw in three.quarks 0.18.0 and quarks.core goes through Math.random, so the fixture replaces Math.random during each seek.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",
@@ -27618,7 +27643,7 @@
       "id": "verovio",
       "name": "Verovio",
       "category": "A9. Audio, music and speech",
-      "tier": "candidate",
+      "tier": "catalogued",
       "role": "MEI, MusicXML, Humdrum and ABC scores engraved to SVG with a native CLI, Python or WASM",
       "summary": "Verovio is a C++ music engraver from RISM Digital. It reads MEI, MusicXML, Humdrum and ABC and writes SVG with the bundled Leipzig SMuFL font, plus MIDI and a timemap of note onsets for playback sync. It is a library or CLI, not an editor. Notation glyphs are SVG paths with semantic classes (note, notehead, measure); titles and lyrics are font-dependent <text>. Element ids are random unless xmlIdSeed is set.",
       "use_when": [
@@ -27655,7 +27680,8 @@
         "2026-11-27: Lead version 6.4.1 confirmed on PyPI; installed the arm64 wheel into a venv, no brew.",
         "2026-11-27: Default SVG ids are random per process, so output differs every run; set the xmlIdSeed option for byte-identical output.",
         "2026-11-27: resvg clipped the title (text-anchor middle on a nested tspan); lyrics were fine.",
-        "2026-11-27: LGPL-3.0-only: calling the library or CLI as a dependency is the low-friction route; check obligations before bundling it."
+        "2026-11-27: LGPL-3.0-only: calling the library or CLI as a dependency is the low-friction route; check obligations before bundling it.",
+        "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
       ],
       "assessment": {
         "date": "2026-11-27",

@@ -2,7 +2,7 @@
   "id": "opensheetmusicdisplay",
   "name": "OpenSheetMusicDisplay",
   "category": "A9. Audio, music and speech",
-  "tier": "candidate",
+  "tier": "catalogued",
   "role": "MusicXML scores to SVG notation in Node (with jsdom) or a browser, VexFlow-based",
   "summary": "OpenSheetMusicDisplay (OSMD) parses MusicXML and engraves it with VexFlow into SVG or canvas. In Node it needs jsdom plus a canvas package for text measurement; it is a library, not a CLI. Its SVG is mostly paths for notes, clefs and stems, with semantic classes (vf-stavenote, vf-notehead) so a scene can recolour or animate single notes; titles and lyrics are font-dependent <text>.",
   "use_when": [
@@ -39,7 +39,8 @@
     "2026-11-27: The lead said 2.3.1; npm shows 3.0.0 (published 2026-11-26) and the example pins 3.0.0.",
     "2026-11-27: Node route needs jsdom and HTMLCanvasElement.getContext patched to a @napi-rs/canvas context; the package is a CJS bundle, so ESM reads default.OpenSheetMusicDisplay.",
     "2026-11-27: Lyric and title text stays <text font-family=\"Times New Roman\">, so output depends on installed fonts and layout on measurement fonts; not path-only like mathjax.",
-    "2026-11-27: Proposed capability \"music-notation\" (and category \"music notation engraving\"); existing vocabulary used for now."
+    "2026-11-27: Proposed capability \"music-notation\" (and category \"music notation engraving\"); existing vocabulary used for now.",
+    "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
   ],
   "assessment": {
     "date": "2026-11-27",

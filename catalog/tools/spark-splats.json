@@ -2,7 +2,7 @@
   "id": "spark-splats",
   "name": "Spark",
   "category": "A3. 3D rendering, shaders and effects",
-  "tier": "candidate",
+  "tier": "catalogued",
   "role": "three.js renderer for 3D Gaussian splats (PLY, SPZ, SPLAT, KSPLAT, SOG) as an ordinary Object3D",
   "summary": "Spark (@sparkjsdev/spark 2.4.0, World Labs) adds SplatMesh to three.js: splat files load as an Object3D that shares the scene, camera and depth buffer with meshes. It draws in WebGL2 and sorts splats on a worker per view, so a seek-driven capture must wait for that sort before reading pixels. Its strength is rendering captured splat scenes inside a capturable three.js scene.",
   "use_when": [
@@ -34,7 +34,8 @@
     "spark-splats-capture"
   ],
   "notes": [
-    "2026-11-27: Spark sorts splats asynchronously and the shared capture harness does not await it, so the fixture drives frames itself and awaits the scene's whenSettled(). The first run without that wait failed the shuffled-order check."
+    "2026-11-27: Spark sorts splats asynchronously and the shared capture harness does not await it, so the fixture drives frames itself and awaits the scene's whenSettled(). The first run without that wait failed the shuffled-order check.",
+    "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
   ],
   "assessment": {
     "date": "2026-11-27",

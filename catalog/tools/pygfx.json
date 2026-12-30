@@ -2,7 +2,7 @@
   "id": "pygfx",
   "name": "pygfx",
   "category": "A3. 3D rendering, shaders and effects",
-  "tier": "candidate",
+  "tier": "catalogued",
   "role": "Python scene-graph 3D renderer on wgpu (Metal on macOS) with an offscreen canvas",
   "summary": "Python render engine in the Three.js mould on wgpu-py: meshes, lines, points, text, volumes and PBR materials. With rendercanvas's offscreen canvas it renders to NumPy RGBA arrays without a window, so a scene can be a function of t in one Python process.",
   "use_when": [
@@ -37,7 +37,8 @@
   ],
   "notes": [
     "2026-11-27: the lead's version (0.18.0, PyPI 2026-11-17) and BSD-2-Clause matched the registry; PyPI lists Python >=3.11. Rotations use pylinalg (pygfx.linalg does not exist). Offscreen canvas is rendercanvas.offscreen.RenderCanvas; canvas.draw() returns the RGBA array.",
-    "2026-11-27: pre-1.0, so pin pygfx, wgpu and rendercanvas together. Pixel hashes are only claimed on one Apple M3 Pro Metal adapter; other GPUs may differ."
+    "2026-11-27: pre-1.0, so pin pygfx, wgpu and rendercanvas together. Pixel hashes are only claimed on one Apple M3 Pro Metal adapter; other GPUs may differ.",
+    "2026-12-30: Maintainer applied the assessment's promote verdict in review: promoted to catalogued on the existing validated evidence, within that evidence's scope only. No new run, no adapter."
   ],
   "assessment": {
     "date": "2026-11-27",
