@@ -14,7 +14,7 @@ All 11 have an **unproven guide** (`skills/<id>/SKILL.md`, description starting 
 
 **Skip unless the decision changes (2).** `chainner` and `magenta-studio` are manual-only. The backfill skips them, so they stay in the backlog until someone decides to retire them. Five demoted tools were retired on 2026-12-30 (`diffusion-studio-core`, `easeljs`, `editly`, `mediarecorder`, `mo-js`).
 
-**Reassess first (1).** `natron` was demoted on 2026-10-26 as stalled with no arm64 macOS build. On 2026-12-30 upstream was merging pull requests daily and publishing weekly arm64 macOS dmg builds of the 2.6 branch (`natron-weekly` pre-release), with no stable release since 2.5.0. Next step: an `ingest` pass, then a fixture with `NatronRenderer` if a weekly build opens under Gatekeeper. Its unproven guide still states the old facts.
+**Needs a go-ahead to install (1).** `natron` was reassessed on 2026-12-30: active again, with arm64 macOS dmgs in the `natron-weekly` pre-release and no stable release since 2.5.0. Its record and unproven guide now say so. Next step: a person approves downloading one weekly build (180 to 250 MB, Gatekeeper behaviour unknown), then a `NatronRenderer` fixture.
 
 **Blocked on install access (4):**
 - `surge-xt` and `clap`: the Surge XT cask installs a `.pkg` that needs sudo. A person runs `brew install --cask surge-xt`, then a fixture can host the Surge XT CLAP plugin for `clap`. A CLAP host or validator is still to be chosen.

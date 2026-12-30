@@ -1,6 +1,6 @@
 ---
 name: natron
-description: "Unproven in VCR: Natron is demoted (stalled compositor, no arm64 macOS build); prefer blender-background's compositor, mlt-melt or ffmpeg for compositing."
+description: "Unproven in VCR: Natron is a node compositor with a headless renderer; development is active again and arm64 macOS builds exist only as weekly pre-releases, none tested. Prefer blender-background's compositor, mlt-melt or ffmpeg for compositing today."
 ---
 
 # Natron (unproven)
@@ -8,11 +8,13 @@ description: "Unproven in VCR: Natron is demoted (stalled compositor, no arm64 m
 Written from official docs only. No VCR fixture has run it; every command is documentation-only, untested in VCR.
 
 ## Status
-Demoted. Assessment rationale: "Latest release is a September 2024 pre-release with an x86_64-only macOS dmg; the Homebrew cask was disabled on 2026-09-01 for Gatekeeper. Repo still gets sporadic commits (July 2026). Blender's compositor covers the arm64 case." Not tested. Might be worth it only to render an existing `.ntp` project someone supplies, where Rosetta and Gatekeeper are acceptable.
+Candidate, untested. Reassessed 2026-12-30 from GitHub: development is active again (at least 100 commits on `RB-2.6` since October 2026) and the `natron-weekly` pre-release carries arm64 macOS dmgs, newest 2026-12-29. Upstream describes those as "not releases". The last stable release is 2.5.0 (2022-11-26) and the Homebrew cask is still disabled. The 2026-10-26 assessment that called the project stalled is superseded.
+
+Next step: with the person's go-ahead, download one weekly arm64 build, check it opens under Gatekeeper, and run a fixture with `NatronRenderer`.
 
 ## Use cases and limits
 - Open-source node compositor. `NatronRenderer` renders a `.ntp` project headlessly; Reader and Writer files and frame ranges can be overridden from the command line; Python can build graphs.
-- Latest release is a 2024 pre-release (2.5.1-pre2); macOS builds are x86_64 only, so Apple Silicon runs it under Rosetta if at all. Docs read were 2.3.15, not the newest.
+- Stable builds (2.5.0 and the 2.5.1 pre-releases) are x86_64 only on macOS. arm64 builds exist as weekly pre-releases of the 2.6 branch; none has been downloaded or run. Docs read were 2.3.15, not 2.6.
 - Not seek-driven web capture: it consumes image sequences or video and writes image sequences or video.
 
 ## Prefer instead
@@ -22,7 +24,7 @@ Demoted. Assessment rationale: "Latest release is a September 2024 pre-release w
 - `skills/imagemagick/SKILL.md`, `skills/libvips/SKILL.md` for single-pass layer ops; `skills/openimageio-oiiotool/SKILL.md`, `skills/opencolorio/SKILL.md` for image ops and colour.
 
 ## Install route
-No supported route is recorded: the Homebrew cask `natron` 2.5.0 was disabled and `install.macos` was removed. The latest GitHub release asset is an x86_64 macOS dmg. Check: `NatronRenderer --version`. Review Gatekeeper and provenance before installing; not done here.
+No supported route is recorded: the Homebrew cask `natron` 2.5.0 is disabled (Gatekeeper, 2026-09-01) and `install.macos` was removed. The only arm64 macOS builds are the weekly pre-release dmgs on GitHub (`natron-weekly`), about 180 to 250 MB each. Check: `NatronRenderer --version`. Review Gatekeeper and provenance before installing; not done here.
 
 ## Surface (2.3.15 execution docs, unverified in VCR)
 - `NatronRenderer [options] project.ntp` renders without a GUI.

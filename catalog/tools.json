@@ -15186,7 +15186,7 @@
         "compositing",
         "native-authoring"
       ],
-      "license": "GPL-2.0; community-maintained, no arm64 macOS build published",
+      "license": "GPL-2.0; community-maintained. arm64 macOS builds exist only as weekly pre-releases (2026-12-30)",
       "install": {
         "check_command": "NatronRenderer --version"
       },
@@ -15194,7 +15194,8 @@
         "2026-10-26: The Homebrew cask natron 2.5.0 was disabled 2026-09-01 for failing Gatekeeper, so install.macos was removed. The latest GitHub release asset is Natron-RB-2.5 macOS12 x86_64 dmg (2024-09-13 pre-release); repo last pushed 2026-07-24. Natron 2.3.15 docs were the ones read.",
         "2026-10-29: Skill opportunity: further research first; a standalone Natron guide would need a supported machine and reproducible headless fixture.",
         "2026-11-24: Unproven guide written from official docs; no VCR evidence.",
-        "2026-12-30: The 2026-10-26 assessment is out of date and due a reassessment before any retire decision. Checked on GitHub: pull requests merged on 2026-12-30, and the natron-weekly pre-release carries arm64 macOS dmg builds of the 2.6 branch (for example Natron-RB-2.6-macOS-arm64-20261220-df34ac2.dmg). Still no stable release since 2.5.0 (2022-11-26); the weekly builds were not downloaded or run, and Gatekeeper behaviour is unknown."
+        "2026-12-30: The 2026-10-26 assessment is out of date and due a reassessment before any retire decision. Checked on GitHub: pull requests merged on 2026-12-30, and the natron-weekly pre-release carries arm64 macOS dmg builds of the 2.6 branch (for example Natron-RB-2.6-macOS-arm64-20261220-df34ac2.dmg). Still no stable release since 2.5.0 (2022-11-26); the weekly builds were not downloaded or run, and Gatekeeper behaviour is unknown.",
+        "2026-12-30: Reassessed from GitHub (repository, commits and release metadata; no build downloaded). Supersedes the 2026-10-26 demote: slow, \"Latest release is a September 2024 pre-release with an x86_64-only macOS dmg; the Homebrew cask was disabled on 2026-09-01 for Gatekeeper. Repo still gets sporadic commits (July 2026). Blender's compositor covers the arm64 case.\" The weekly builds' Gatekeeper behaviour, NatronRenderer on arm64 and docs for 2.6 are all unverified. Installing one is a 250 MB unsigned-status-unknown download, so it needs the person's go-ahead."
       ],
       "documentation_status": "listed-in-prd",
       "installation_status": "unknown",
@@ -15204,16 +15205,17 @@
       },
       "adapter_maturity": "none",
       "assessment": {
-        "date": "2026-10-26",
-        "assessed_by": "assess-a7",
-        "version_seen": "2.5.1-pre2 (latest GitHub release); docs read were v2.3.15",
-        "last_release": "2024-09-13",
-        "maintenance": "slow",
-        "verdict": "demote",
-        "rationale": "Latest release is a September 2024 pre-release with an x86_64-only macOS dmg; the Homebrew cask was disabled on 2026-09-01 for Gatekeeper. Repo still gets sporadic commits (July 2026). Blender's compositor covers the arm64 case.",
+        "date": "2026-12-30",
+        "assessed_by": "maintainer-review",
+        "version_seen": "RB-2.6 weekly build 20261229-9d8f402 (pre-release, not run); latest stable 2.5.0",
+        "last_release": "2022-11-26 (stable 2.5.0); weekly pre-release builds to 2026-12-29",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Active again: at least 100 commits since 2026-10-01 on RB-2.6 and merges on 2026-12-30. The natron-weekly pre-release carries arm64 macOS dmgs, newest 2026-12-29; upstream calls them not releases. No stable release since 2.5.0 (2022-11-26) and the Homebrew cask is still disabled. Keep as a candidate; a weekly build needs a fixture before any claim.",
         "sources": [
-          "https://github.com/NatronGitHub/Natron/releases",
-          "https://natron.readthedocs.io/en/v2.3.15/devel/natronexecution.html"
+          "https://github.com/NatronGitHub/Natron",
+          "https://github.com/NatronGitHub/Natron/releases/tag/natron-weekly",
+          "https://github.com/NatronGitHub/Natron/releases"
         ]
       },
       "checked_at": "2026-10-26",
