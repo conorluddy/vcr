@@ -44,6 +44,7 @@ Metadata below comes from GitHub repository search results (stars, last push, li
 
 ### c2pa-rs / c2patool (`c2pa`) — 🆕 new category: provenance and metadata — worth cataloguing
 - [x] triage: assess
+  Already catalogued as `c2patool`; the SDK routes are `c2pa-node` and `c2pa-ts`.
 - URL: https://github.com/contentauth/c2pa-rs (CLI: https://github.com/contentauth/c2patool, 159 stars)
 - Role: Rust SDK and CLI to read, sign and verify C2PA Content Credentials in images and video.
 - Category: new category: provenance and metadata

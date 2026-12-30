@@ -29,16 +29,17 @@
   "notes": [
     "2026-10-26: Container and codec support in headless Chromium not checked; call MediaRecorder.isTypeSupported at runtime.",
     "2026-10-29: Skill opportunity: no new skill yet; VCR capture and FFmpeg cover the frame-accurate workflow, while browser codec support remains untested.",
-    "2026-11-24: Unproven guide written from official docs; no VCR evidence."
+    "2026-11-24: Unproven guide written from official docs; no VCR evidence.",
+    "2026-12-30: Retired in review. The 2026-10-26 assessment said demote (active): \"Chrome 47+ and widely available per MDN, but real-time only. WebCodecs plus ffmpeg cover VCR's deterministic capture with more control, so incremental value is low.\" Reassessed as drop; the unproven guide at skills/mediarecorder/SKILL.md was removed with it. No VCR evidence was ever recorded."
   ],
   "assessment": {
-    "date": "2026-10-26",
-    "assessed_by": "assess-a8-web",
+    "date": "2026-12-30",
+    "assessed_by": "maintainer-review",
     "version_seen": "W3C MediaStream Recording (MDN: widely available)",
     "last_release": "n/a (platform)",
     "maintenance": "active",
-    "verdict": "demote",
-    "rationale": "Chrome 47+ and widely available per MDN, but real-time only. WebCodecs plus ffmpeg cover VCR's deterministic capture with more control, so incremental value is low.",
+    "verdict": "drop",
+    "rationale": "Real-time only, so it cannot give frame-exact capture. WebCodecs, canvas-record and FFmpeg cover deterministic capture with more control; no incremental value over those catalogued neighbours. Upstream facts not rechecked on 2026-12-30.",
     "sources": [
       "https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder",
       "https://unpkg.com/@mdn/browser-compat-data/data.json"
@@ -52,6 +53,5 @@
   },
   "adapter_maturity": "none",
   "checked_at": null,
-  "source": "specifications/vcr-prd.md#appendix-a",
-  "skill": "skills/mediarecorder/SKILL.md"
+  "source": "specifications/vcr-prd.md#appendix-a"
 }

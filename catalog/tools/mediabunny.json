@@ -19,8 +19,7 @@
     "webcodecs",
     "canvas-record",
     "ffmpeg-wasm",
-    "mediabunny-server-extension",
-    "diffusion-studio-core"
+    "mediabunny-server-extension"
   ],
   "official_url": "https://mediabunny.dev/guide/introduction",
   "repository_url": "https://github.com/Vanilagy/mediabunny",

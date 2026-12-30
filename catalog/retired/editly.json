@@ -32,16 +32,17 @@
   "notes": [
     "2026-10-26: GitHub shows v0.15.0-rc.1 (2025-01-19) but npm latest is 0.14.2 (2022-12-23); the README says the project is maintained by one person. Native headless-gl dependency may fail to build on current Node; not tested.",
     "2026-10-29: Skill opportunity: Further research first: evaluate the headless-gl dependency and a reproducible montage against the existing FFmpeg skill.",
-    "2026-11-24: Unproven guide written from official docs; demoted; no VCR evidence."
+    "2026-11-24: Unproven guide written from official docs; demoted; no VCR evidence.",
+    "2026-12-30: Retired in review. The 2026-10-26 assessment said demote (slow): \"Last npm stable 2022-12-23; last release candidate 2025-01-19; last push 2025-05-12 (about 17 months ago). Single maintainer, native headless-gl dependency. Adds little over FFmpeg filtergraphs plus VCR's own timeline.\" Reassessed as drop; the unproven guide at skills/editly/SKILL.md was removed with it. No VCR evidence was ever recorded."
   ],
   "assessment": {
-    "date": "2026-10-26",
-    "assessed_by": "assess-a5",
+    "date": "2026-12-30",
+    "assessed_by": "maintainer-review",
     "version_seen": "0.14.2 (npm); 0.15.0-rc.1 (GitHub)",
     "last_release": "2025-01-19 (rc); 2022-12-23 (npm stable)",
     "maintenance": "slow",
-    "verdict": "demote",
-    "rationale": "Last npm stable 2022-12-23; last release candidate 2025-01-19; last push 2025-05-12 (about 17 months ago). Single maintainer, native headless-gl dependency. Adds little over FFmpeg filtergraphs plus VCR's own timeline.",
+    "verdict": "drop",
+    "rationale": "npm stable is still 0.14.2 (2022-12-23); last release candidate 2025-01-19; last push 2025-05-12, about 19 months ago. Single maintainer, native headless-gl dependency. Adds nothing over FFmpeg filtergraphs, mlt-melt and VCR's own timeline.",
     "sources": [
       "https://github.com/mifi/editly",
       "https://www.npmjs.com/package/editly"
@@ -55,6 +56,5 @@
   },
   "adapter_maturity": "none",
   "checked_at": "2026-10-26",
-  "source": "specifications/vcr-prd.md#appendix-a",
-  "skill": "skills/editly/SKILL.md"
+  "source": "specifications/vcr-prd.md#appendix-a"
 }
