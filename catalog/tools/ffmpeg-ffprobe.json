@@ -104,8 +104,7 @@
     "vapoursynth-script-frames",
     "rhubarb-lip-sync-cues",
     "revideo-headless-render",
-    "sonic-annotator-features",
-    "raea-render"
+    "sonic-annotator-features"
   ],
   "notes": [
     "Delivery path for every renderer; first FFmpeg assembly example planned in M0."

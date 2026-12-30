@@ -16,7 +16,8 @@
     "2026-11-15: Legacy schema value used for a listed-only candidate; this is not evidence of PRD inclusion.",
     "2026-11-24: Source build at 66eb15448f69ab29a801fe1bde75d3889d34d04e stopped in opusic-sys (cmake not installed on the test host); blocked, see examples/raea-render. No render, headless path or determinism tested.",
     "2026-11-24: Retry with cmake 4.5.1 installed: release build passes at the same pin; hello.tsx renders headlessly to MP4 and PNG stills and the predeclared checks pass (see examples/raea-render README, run 2). Needed bun 1.4.2 for the SDK, not 1.2.18.",
-    "2026-11-24: Toolkit guide written at skills/raea/SKILL.md from the run 2 evidence; scope is the pinned source build and hello.tsx headless render on macOS arm64."
+    "2026-11-24: Toolkit guide written at skills/raea/SKILL.md from the run 2 evidence; scope is the pinned source build and hello.tsx headless render on macOS arm64.",
+    "2026-12-30: Retired from the routable catalogue under ADR 0009. The licence was recorded as FSL-1.1-ALv2 from the first triage, and the 2026-11-15 assessment noted it \"restricts competing products\" but returned keep: \"React/TypeScript-authored GPU creative engine uses Rust and Bevy for video, motion graphics and 3D output. FSL-1.1-ALv2 restricts competing products; third-party notices apply. Need release/version evidence and headless determinism details.\" The record then gained a fixture and a guide without the gate being applied. The evidence above is historical: it ran on 2026-11-24 and its example (examples/raea-render), guide (skills/raea) and install recipe were removed with this retirement; they remain in Git history. Reinstate only if a release is published under a free licence, or once a pinned version's two-year conversion to Apache-2.0 has passed, and reassess then."
   ],
   "documentation_status": "skill-written",
   "installation_status": "unknown",
@@ -56,24 +57,16 @@
   ],
   "pairs_with": [],
   "assessment": {
-    "date": "2026-11-15",
-    "assessed_by": "assessment_batch_c",
+    "date": "2026-12-30",
+    "assessed_by": "maintainer-review",
     "version_seen": "unknown",
     "last_release": "unknown",
     "maintenance": "active",
-    "verdict": "keep",
-    "rationale": "React/TypeScript-authored GPU creative engine uses Rust and Bevy for video, motion graphics and 3D output. FSL-1.1-ALv2 restricts competing products; third-party notices apply. Need release/version evidence and headless determinism details.",
+    "verdict": "drop",
+    "rationale": "FSL-1.1-ALv2 (upstream LICENSE, read 2026-12-30) permits use only for a Permitted Purpose and excludes competing products until each version converts to Apache-2.0 after two years. That is source-available, not free software, so the tool fails ADR 0009 whatever its technical merit.",
     "sources": [
       "https://github.com/shinyobjectz/raea",
-      "https://github.com/shinyobjectz/raea"
+      "https://github.com/shinyobjectz/raea/blob/main/LICENSE"
     ]
-  },
-  "install": {
-    "macos": "git clone --depth 1 https://github.com/shinyobjectz/raea at 66eb15448f69ab29a801fe1bde75d3889d34d04e; cmake on PATH (Homebrew cmake 4.5.1); CARGO_TARGET_DIR set to a directory outside the clone; cargo build --release -p raea-cli --no-default-features (rust 1.99.1 from rust-toolchain.toml); bun 1.4.2 (npm install --prefix <dir> bun@1.4.2, not global) then bun install --frozen-lockfile in sdk/raea, sdk/react/js and sdk/react/tw and bun run build in sdk/react/js (bun 1.2.18 cannot read bun.lock v2). Binary at target/release/raea; RAEA_OFFLINE=1, RAEA_EXPORT_CACHE=0. No verified Homebrew route",
-    "check_command": "raea --version"
-  },
-  "examples": [
-    "raea-render"
-  ],
-  "skill": "skills/raea/SKILL.md"
+  }
 }
