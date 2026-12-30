@@ -17,6 +17,13 @@ export interface Probe {
   fallbackPath?: string;
 }
 
+/** A catalogue tool whose executable is looked for but never run. */
+export interface PresenceCheck {
+  tool_id: string;
+  /** A bare command name to find on PATH, or an absolute path that must exist. */
+  executable: string;
+}
+
 export type ProbeStatus = "installed" | "missing" | "error";
 
 export interface ProbeResult {
@@ -51,8 +58,8 @@ export const DEFAULT_PROBES: Probe[] = [
   { tool_id: "python", command: "python3", args: ["--version"], versionPattern: /Python (\S+)/ },
 ];
 
-export async function runDoctor(probes: Probe[] = DEFAULT_PROBES): Promise<EnvironmentRecord> {
-  const tools = await Promise.all(probes.map(runProbe));
+export async function runDoctor(probes: Probe[] = DEFAULT_PROBES, presenceChecks: PresenceCheck[] = []): Promise<EnvironmentRecord> {
+  const tools = [...(await Promise.all(probes.map(runProbe))), ...(await Promise.all(presenceChecks.map(runPresenceCheck)))];
   return {
     schema_version: "1.0.0",
     hostname: hostname(),
@@ -60,6 +67,27 @@ export async function runDoctor(probes: Probe[] = DEFAULT_PROBES): Promise<Envir
     checked_at: new Date().toISOString(),
     tools,
   };
+}
+
+/**
+ * Presence checks for catalogue tools that no probe covers, read from each record's `install.check_command`.
+ * Only the first word is used, and only when it names the tool's own executable; the command itself is never run,
+ * because records are data and may be written unattended.
+ */
+export function presenceChecksFor(tools: Array<{ id: string; install?: { check_command?: string } }>, probes: Probe[] = DEFAULT_PROBES): PresenceCheck[] {
+  const probed = new Set(probes.map((probe) => probe.tool_id));
+  return tools.flatMap((tool) => {
+    const executable = probed.has(tool.id) ? null : ownExecutable(tool.install?.check_command);
+    return executable ? [{ tool_id: tool.id, executable }] : [];
+  });
+}
+
+/** The executable a check command starts with, or null when it is a shared runner, a shell builtin or a project-relative path. */
+export function ownExecutable(checkCommand: string | undefined): string | null {
+  const first = checkCommand?.trim().split(/\s+/)[0] ?? "";
+  if (first.startsWith("/")) return first;
+  if (!/^[A-Za-z0-9][A-Za-z0-9._+-]*$/.test(first)) return null;
+  return SHARED_RUNNERS.test(first) ? null : first;
 }
 
 /** Parses tool stdout/stderr into a probe result; exported so it can be tested against fixture output. */
@@ -70,11 +98,21 @@ export function parseProbeOutput(probe: Probe, executable: string, output: strin
 }
 
 export function formatDoctorTable(record: EnvironmentRecord): string {
-  const rows = record.tools.map((tool) => `${tool.status.padEnd(10)} ${tool.tool_id.padEnd(18)} ${tool.version ?? "-"}  ${tool.executable ?? tool.detail ?? ""}`);
+  const idWidth = Math.max(18, ...record.tools.map((tool) => tool.tool_id.length));
+  const rows = record.tools.map((tool) => `${tool.status.padEnd(10)} ${tool.tool_id.padEnd(idWidth)} ${tool.version ?? "-"}  ${tool.executable ?? tool.detail ?? ""}`);
   return [`${record.hostname} ${record.os.platform} ${record.os.release} ${record.os.arch}`, ...rows].join("\n");
 }
 
 // === PRIVATE HELPERS ===
+
+/** Commands that say nothing about one tool: interpreters, package managers and shell builtins. */
+const SHARED_RUNNERS = /^(node|python[\d.]*|pnpm|npm|npx|uv|uvx|pip[\d.]*|pipx|cargo|git|brew|conda|sh|bash|zsh|env|test|cd|command|grep|which|pkg-config)$/;
+
+async function runPresenceCheck(check: PresenceCheck): Promise<ProbeResult> {
+  const found = check.executable.startsWith("/") ? (existsSync(check.executable) ? check.executable : null) : await findOnPath(check.executable);
+  if (!found) return { tool_id: check.tool_id, status: "missing", executable: null, version: null };
+  return { tool_id: check.tool_id, status: "installed", executable: found, version: null, detail: "found, not run: version not checked" };
+}
 
 async function runProbe(probe: Probe): Promise<ProbeResult> {
   const executable = await resolveExecutable(probe);
@@ -89,12 +127,16 @@ async function runProbe(probe: Probe): Promise<ProbeResult> {
 }
 
 async function resolveExecutable(probe: Probe): Promise<string | null> {
-  try {
-    const { stdout } = await execFileAsync("which", [probe.command]);
-    const found = stdout.trim();
-    if (found) return found;
-  } catch {
-    // not on PATH; fall through to the bundle path
-  }
+  const found = await findOnPath(probe.command);
+  if (found) return found;
   return probe.fallbackPath && existsSync(probe.fallbackPath) ? probe.fallbackPath : null;
+}
+
+async function findOnPath(command: string): Promise<string | null> {
+  try {
+    const { stdout } = await execFileAsync("which", [command]);
+    return stdout.trim() || null;
+  } catch {
+    return null;
+  }
 }

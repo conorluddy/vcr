@@ -83,7 +83,7 @@ export function formatReadiness(readiness: Readiness, evidence: EvidenceRef | un
     case "probe-error":
       return `this machine: probe failed (doctor ${day(readiness.checkedAt)})`;
     case "installed":
-      return `this machine: has ${readiness.version ?? "an unparsed version"}${evidenceNote(readiness, evidence)} (doctor ${day(readiness.checkedAt)})`;
+      return `this machine: has ${readiness.version ?? "it (found, version not checked)"}${evidenceNote(readiness, evidence)} (doctor ${day(readiness.checkedAt)})`;
   }
 }
 

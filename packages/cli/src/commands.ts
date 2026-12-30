@@ -374,7 +374,7 @@ export const COMMANDS: CommandSpec[] = [
   },
   {
     name: "doctor",
-    summary: "Probe local tools and write <VCR_HOME>/environment/<hostname>.json",
+    summary: "Probe local tools and write <VCR_HOME>/environment/<hostname>.json; other catalogue tools are only looked for on PATH, never run",
     flags: [{ name: "record", description: "Also write environment/ in the harness repository (maintainer only)" }],
     example: "vcr doctor",
   },

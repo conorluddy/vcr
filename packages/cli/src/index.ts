@@ -8,7 +8,7 @@ import { buildCatalogIndex, formatToolStatusTable, writeCatalogIndex } from "./c
 import { filterPillarRules, findPillarRule, formatPillarRule, formatPillarRuleList, loadPillarRules, loadPillars, readKnowledgeBaseSection, renderReferencesIndex, writeReferencesIndex } from "./references.js";
 import { checkLintSampleFlags, DEFAULT_LINT_SAMPLES, formatLintReport, parseSampleTimes, runLint } from "./lint.js";
 import { disclosureReport, formatDisclosureReport } from "./disclosure.js";
-import { formatDoctorTable, runDoctor } from "./doctor.js";
+import { DEFAULT_PROBES, formatDoctorTable, presenceChecksFor, runDoctor } from "./doctor.js";
 import { assessReadiness, loadMachineRecord } from "./evidence.js";
 import { createExample } from "./examples.js";
 import { logEvent, startTimer } from "./log.js";
@@ -447,7 +447,9 @@ async function dispatch(args: string[], options: Record<string, string | true>, 
     const shouldRecord = options["record"] === true;
     const devMode = requireDevMode(roots, "doctor --record");
     if (shouldRecord && !devMode.ok) return failWith(devMode.error, asJson);
-    const record = await runDoctor();
+    // Outside a harness or plugin there is no catalogue to read; the built-in probes still run.
+    const catalogue = buildCatalogIndex(repositoryRoot);
+    const record = await runDoctor(DEFAULT_PROBES, catalogue.ok ? presenceChecksFor(catalogue.value.resources) : []);
     const outputDirectories = [join(roots.machine, "environment"), ...(shouldRecord ? [join(repositoryRoot, "environment")] : [])];
     const writtenPaths = outputDirectories.map((directory) => writeEnvironmentRecord(directory, record));
     print(asJson ? record : `${formatDoctorTable(record)}\n\nwritten ${writtenPaths.join(", ")}`);

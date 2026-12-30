@@ -537,7 +537,7 @@ vcr plan markers --video demo/teaser --json
 
 ## `vcr doctor [--record]`
 
-Probe local tools and write <VCR_HOME>/environment/<hostname>.json
+Probe local tools and write <VCR_HOME>/environment/<hostname>.json; other catalogue tools are only looked for on PATH, never run
 
 | Flag | Description | Default |
 | --- | --- | --- |
