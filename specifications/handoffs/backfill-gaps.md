@@ -8,9 +8,9 @@ Resume with the `backfill` skill for tool work, and with `evidence` or `guide` f
 
 The list, the reason for each and a plan for closing them on a local Mac are in [`local-tool-gaps.md`](local-tool-gaps.md).
 
-## 2. Unproven guides, still `listed-in-prd` (14)
+## 2. Unproven guides, still `listed-in-prd` (12)
 
-All 14 have an **unproven guide** (`skills/<id>/SKILL.md`, description starting `Unproven in VCR:`), written on 2026-11-24 from official docs, the failed fixtures, and the agents' recall. The records stay `listed-in-prd`. The guides mark every unverified flag and fact. Several writers had no web access and wrote CLI flags from memory, so check those with `--help` before relying on them. Evidence work replaces an unproven guide with a normal one.
+All 12 have an **unproven guide** (`skills/<id>/SKILL.md`, description starting `Unproven in VCR:`), written on 2026-11-24 from official docs, the failed fixtures, and the agents' recall. The records stay `listed-in-prd`. The guides mark every unverified flag and fact. Several writers had no web access and wrote CLI flags from memory, so check those with `--help` before relying on them. Evidence work replaces an unproven guide with a normal one.
 
 **Skip unless the decision changes (2).** `chainner` and `magenta-studio` are manual-only. The backfill skips them, so they stay in the backlog until someone decides to retire them. Five demoted tools were retired on 2026-12-30 (`diffusion-studio-core`, `easeljs`, `editly`, `mediarecorder`, `mo-js`).
 
@@ -21,10 +21,8 @@ All 14 have an **unproven guide** (`skills/<id>/SKILL.md`, description starting 
 - `lmms`: Homebrew disabled the cask on 2026-09-01 because it fails Gatekeeper. The options are a signed upstream build or a retire decision.
 - `ardour`: macOS builds sit behind a payment flow. The demo build's terms were not read. This needs a human decision (buy a licence, try the demo, or retire).
 
-**Recorded fail or blocked; a better fixture could pass (7):**
-- `pngquant`: the claim was too strict for a 64-colour gradient. Try more colours or a non-gradient source.
+**Recorded fail or blocked; a better fixture could pass (5):**
 - `real-esrgan`: PSNR over bicubic is the wrong metric for a GAN upscaler. Use a perceptual metric (dssim, LPIPS) on photographic input.
-- `rubber-band`: the R2 engine missed pitch by 11–14 cents on pure tones. Try the R3 engine (`-3`/`--fine`) and real material.
 - `splat-transform`: `-t` translates in the tool's frame, with x and y flipped against the PLY. Predeclare bounds in that frame and test the compressed formats.
 - `syncalong`: the default lyrics prompt looped Whisper. Without the prompt it was repeatable and within 0.5 s, apart from line 1. That needs a new predeclared run.
 - `rhubarb-lip-sync`: the x86_64 build segfaults in PocketSphinx under Rosetta. Wait for a native arm64 build, or test the phonetic recogniser.

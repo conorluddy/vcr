@@ -1,52 +1,74 @@
 ---
 name: rubber-band
-description: "Unproven in VCR: Rubber Band is a GPL audio time-stretch and pitch-shift library with a `rubberband` CLI; load it when audio must change length or pitch independently, knowing its only VCR fixture failed."
+description: Audio time-stretch and pitch-shift with the rubberband CLI, R3 engine. Load when a WAV must change length without changing pitch, or pitch without changing length; use ffmpeg for encoding and muxing and sox for trims, fades and gain.
 ---
 
-# Rubber Band (unproven)
+# Rubber Band
 
-`vcr` below means `pnpm vcr` inside the VCR repository. This guide was written from official docs and a failed fixture. No run has passed; treat every recipe as a lead to test, not a rule.
-
-## Status
-- Validation: `not-validated`. The record has one evidence entry, a FAIL, from `examples/rubber-band-stretch` (rubberband 4.0.0, Homebrew, macOS arm64, R2 engine via `-2`, 2026-11-24).
-- Measured: durations exact (1.5x stretch 144000 samples; +12 semitones 96000 samples). The stretched 440 Hz tone read +10.71 cents and the +12 st tone -13.94 cents against a predeclared 5-cent limit (FFT peak). Click onsets landed 12 to 14 ms early against a 10 ms limit. Outputs were not byte-identical across invocations.
-- Likely cause: the R2 engine's amplitude modulation on a pure sine moved the FFT peak onto sidebands (stretched tone: 442.75 Hz and 438.40 Hz strong, 440 Hz weak; shifted tone: 872.96 and 887.05 Hz strong, 880 Hz bin weak). Pure tones may be a worst case for this engine; the fixture did not test whether real material behaves better. Not proven.
-- Next fixture to try (new predeclared plan, tolerances not edited after the fact): the R3 engine (`-3` / `--fine`, and the separate `rubberband-r3` binary the fixture host also had) on real material (speech or a drum loop), pitch measured by a method tolerant of sidebands, plus a rerun check across separate invocations.
+`vcr` below means `node <plugin-root>/cli/vcr.mjs`; inside the VCR repository it is `pnpm vcr`.
 
 ## Use cases and limits
-- Would do: change duration without changing pitch, change pitch without changing duration, or both, on WAV. A small shift can also vary a repeated sound effect (`SOUND-SFX-REPEAT`).
-- Does not do: encode, mux or loudness work (FFmpeg, `ffmpeg-normalize`). Not for MIDI (`pretty-midi`).
-- Licence: GPL (project page); a commercial licence is offered for proprietary distribution. VCR runs the CLI locally and ships nothing.
-- Evidence covers R2, generated tones and clicks, 48 kHz mono float, ratio 1.5 and +12 semitones, one machine. Nothing about speech, music, formants, R3 or the realtime options.
 
-## Install
-Record route: `brew install rubberband`, check `rubberband --version` (4.0.0 seen). Run `vcr doctor`; never assume it is installed. Unverified: what the `rubberband-r3` formula provides was not read.
+- Changes duration at constant pitch, or pitch at constant duration, on WAV files. A small shift can also vary a repeated sound effect (`SOUND-SFX-REPEAT`).
+- **Use the R3 engine, `-3`.** Evidence covers rubberband 4.0.0 on macOS arm64 with `-3`, a generated 440 Hz sine and a click train, 48 kHz mono float, ratio 1.5 and +12 semitones: `examples/rubber-band-r3-stretch`.
+- The R2 engine (`-2`, the default when invoked as `rubberband`) failed the same checks on the same inputs: pitch read +10.7 and -13.9 cents by FFT peak, and clicks landed 12 to 14 ms early (`examples/rubber-band-stretch`, recorded fail).
+- Untested: speech, music, formant preservation (`-F`), other ratios and shifts, realtime mode, time and pitch maps. No listening test was done; this is measurement, not a quality claim.
+- Does not encode, mux or set loudness (`ffmpeg`, `ffmpeg-normalize`). Not for MIDI (`pretty-midi`).
 
-## CLI surface (documentation-only, untested in VCR)
-From the official page and `rubberband --help`; confirm flags on your build before use.
-```text
-rubberband -t 1.5 in.wav out.wav      # time ratio: output is 1.5x as long
-rubberband -T 1.5 in.wav out.wav      # tempo ratio instead (faster)
-rubberband -p 12 in.wav out.wav       # pitch shift, semitones
-rubberband -f 2.0 in.wav out.wav      # frequency ratio
-rubberband -3 -t 1.5 in.wav out.wav   # R3 engine (--fine); -2 selects R2
-rubberband -F ...                     # formant preservation
-rubberband -q ...                     # quiet
+## Capability map
+
+From the [project page](https://breakfastquay.com/rubberband/) and `rubberband --help`.
+
+| Area | Flags | In the fixture |
+| --- | --- | --- |
+| Time | `-t ratio`, `-T tempo`, `-D seconds` | `-t 1.5` |
+| Pitch | `-p semitones`, `-f ratio` | `-p 12` |
+| Engine | `-3` / `--fine`, `-2` / `--fast` | `-3` passes; `-2` fails |
+| Formants | `-F` | untested |
+| Maps | `--timemap`, `--pitchmap` | untested |
+| Realtime, threading | `-R`, `--no-threads` | untested |
+| R2-only tuning | crispness `-c`, transient and phase options | untested |
+
+## Install and doctor
+
+```sh
+brew install rubberband
+vcr doctor              # reports rubber-band as found or missing; it does not read the version
+rubberband --version    # 4.0.0 is the version that ran
 ```
-Also documented: crispness levels, transient and phase options, `--timemap`, `--pitchmap`, `--realtime`, `--no-threads`.
 
-## What the failed fixture taught (observed in the failed fixture)
-- Sample counts are a reliable duration check: 144000 and 96000 samples matched prediction and ffprobe `duration_ts`.
-- Do not read pitch from zero-crossings: they landed near 440 Hz while the FFT peak sat on a sideband. The measurement method decides the verdict; state which one you used.
-- Determinism: inside one `run.sh` the a and b outputs matched, but across invocations the stretched-tone SHA-256 differed, and three direct `rubberband -2 -q -t 1.5` runs gave two identical files and a third differing in 56599 of 144000 samples (max difference 0.77). Do not use byte hashes as a regression gate; compare measured properties.
-- Click onsets kept the 0.375 s spacing but sat 12 to 14 ms early, with pre-echo smear before each peak. If stretched audio must stay aligned to picture, measure it (`SOUND-SYNC-LAG`, `SOUND-SYNC-LEAD`; read limits with `vcr rules info <ID>`).
-- Waveforms of the stretched tone showed regular dips (amplitude modulation). No listening test was done.
+## Smoke test
 
-## Neighbours that are validated today
-- `sox`: validated for synth, trim, fade, gain and rate only. Its `tempo`, `pitch` and `speed` effects are documented upstream, untested in VCR.
-- `ffmpeg`: `atempo` is documented, untested here. The `rubberband` filter was absent from FFmpeg 9.0.2 on the fixture host (`ffmpeg -filters`).
-- `aubio` and `librosa`: read onsets, tempo and pitch to check a result. `whisperx`: word timing for narration.
+```sh
+vcr example create rubber-band-r3-stretch
+cd examples/rubber-band-r3-stretch && ./run.sh
+# expect: rubber-band-r3-stretch: OK
+```
+
+Recorded on 2026-12-30: 1.5x stretch gives exactly 144000 samples with the tone 0.00 cents from 440 Hz; +12 semitones gives exactly 96000 samples, 0.00 cents from 880 Hz; eight click onsets 2 to 4 ms early against a 10 ms limit.
+
+## Recipes
+
+```sh
+rubberband -3 -q -t 1.5 in.wav out.wav    # 1.5 times as long, same pitch
+rubberband -3 -q -p 12 in.wav out.wav     # one octave up, same length
+```
+
+- Check duration by sample count: `ffprobe -show_entries stream=duration_ts` matched the prediction exactly.
+- Onsets move a few milliseconds early. If stretched audio must stay on picture, measure it (`SOUND-SYNC-LAG`, `SOUND-SYNC-LEAD`; `vcr rules info <ID>` gives the limits).
+- Say how pitch was measured. The fixture uses an FFT peak; on the R2 output zero crossings read near 440 Hz while the FFT peak sat on a sideband.
+
+## Reproducible output
+
+With `-3` the audio samples were identical across eight direct runs. The files were not: the WAV `PEAK` chunk carries a timestamp, so a file hash changes every second. Compare decoded samples or measured properties, never the file hash. R2 was not re-tested; its fixture saw one run differ in the samples themselves.
+
+## Troubleshooting
+
+- Pitch looks wrong on a steady tone, or the waveform shows regular dips: the R2 engine is in use. Add `-3`.
+- A hash-based regression check flaps: the `PEAK` timestamp, see above.
+- `ffmpeg -af rubberband` is unavailable: FFmpeg 9.0.2 from Homebrew had no `rubberband` filter. Use the CLI.
 
 ## Official docs
+
 - https://breakfastquay.com/rubberband/ (v4.0.0, 2024-10-25)
-- Fixture: `examples/rubber-band-stretch/` (README Observation section)
+- Licence: GPL-2.0-or-later (Homebrew metadata and the project page); a commercial licence is offered for proprietary distribution. VCR runs the CLI locally and ships nothing.

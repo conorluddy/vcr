@@ -17,13 +17,15 @@
     "2026-11-01: Captured from research report; listed-in-prd is the schema's listed-only status. Version and maintenance not yet assessed.",
     "2026-11-01: Triage: assess. Report rates it worth cataloguing.",
     "2026-11-15: snapcraft.yaml declares version 3.0.4; GitHub releases page is empty, so release date and maintenance recency remain unverified.",
-    "2026-11-24: Unproven guide written from official docs and the failed fixture; no passing evidence."
+    "2026-11-24: Unproven guide written from official docs and the failed fixture; no passing evidence.",
+    "2026-12-30: examples/pngquant-flat-graphic-quantise passed all predeclared checks on pngquant 3.0.3 with a flat-colour input at 256 colours; the 2026-11-24 gradient failure stands as recorded. Guide rewritten from the passing fixture.",
+    "2026-12-30: pngquant copies the source PNG's text metadata into its output, so ImageMagick's date chunks make hashes differ between runs; strip them with -define png:exclude-chunks=date,time or pngquant --strip (untested; --help calls it the default on a Mac, yet the date chunks were copied)."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "skill": "skills/pngquant/SKILL.md",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
+    "status": "validated",
     "evidence": [
       {
         "date": "2026-11-24",
@@ -33,12 +35,22 @@
         "result": "FAIL as predeclared: 256x256 RGBA gradient to 64 colours at --quality 70-95 exits 99 (MSE Q=54, floor 70); no palette written. Unrecorded diagnostic at --quality 0-100: exit 0, 14817 B vs 1754 B source, alpha 3/255..244/255, PSNR 31.17 dB.",
         "example": "examples/pngquant-palette-quantise",
         "scope": "Fixture-reported: q70 floor fails for 256px RGBA gradient at 64 colours (exit 99, Q=54); no palette written. Says nothing on alpha or size; macOS arm64 only."
+      },
+      {
+        "date": "2026-12-30",
+        "hostname": "MAC-218F58.station",
+        "version": "3.0.3",
+        "command": "examples/pngquant-flat-graphic-quantise/run.sh",
+        "result": "PASS, 12 of 12 predeclared checks: 512x512 flat-colour RGBA card with soft shadow to 256 colours at --quality 70-95 --speed 1 exits 0 (Q=97); indexed, 34 palette entries, tRNS; alpha 0..1 kept; #ff5e3a probe exact; 3964 B vs 53144 B source; PSNR 51.416 dB; repeat byte-identical; three invocations match expected.",
+        "example": "examples/pngquant-flat-graphic-quantise",
+        "scope": "One generated flat-colour RGBA graphic, 256 colours, quality 70-95, macOS arm64: floor met, alpha and brand colour exact, smaller, repeatable. Not photos, gradients or other settings."
       }
     ]
   },
   "adapter_maturity": "none",
   "examples": [
-    "pngquant-palette-quantise"
+    "pngquant-palette-quantise",
+    "pngquant-flat-graphic-quantise"
   ],
   "checked_at": "2026-11-24",
   "source": "references/ideas/new-candidate-tools-2026-11.md",

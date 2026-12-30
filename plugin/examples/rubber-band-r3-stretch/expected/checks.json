@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "distinct_hashes": true,
+    "ffprobe_sample_count_agrees": true,
+    "input_clicks": true,
+    "input_tone": true,
+    "pitch_tone_duration_and_octave": true,
+    "stretch_click_duration_and_onsets": true,
+    "stretch_tone_duration_and_pitch": true
+  },
+  "input_sha256": {
+    "click_track": "a03c3ba9153d13c449bc246a898fe0fefe654741f34e63645c7e5bf358039628",
+    "tone": "57dbc115bae48b5d5e38c76b48f7d0e1191f33ebdce9420d6759f9195e469b52"
+  },
+  "samples": {
+    "click_stretch": 144000,
+    "tone_pitch": 96000,
+    "tone_stretch": 144000
+  },
+  "stretch": {
+    "pitch_semitones": 12,
+    "ratio": 1.5
+  }
+}

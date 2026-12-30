@@ -232,6 +232,8 @@ Tier 3 of the catalogue tree: runnable fixtures, loaded one at a time. Each dire
 | `sam2-click-track-mask` | sam2 | partial: one click follows a deforming textured shape at mean IoU 0.994, and 0.991 past a look-alike; a bar that splits the shape loses it for good, with no error; macOS (2026-12-29) |
 | `pocket-tts-sentence` | pocket-tts | 4.0.1 on CPU, supplied voice marius, no login: 15-word sentence to 24 kHz WAV, whisper.cpp hears it with at most 1 word error, offline rerun; no cloning; macOS (2026-12-29) |
 | `ctc-forced-aligner-word-starts` | ctc-forced-aligner | partial: non-commercial model; default CLI word starts 11/12 within 100 ms with short gaps, 1/12 after pauses; macOS (2026-12-29) |
+| `pngquant-flat-graphic-quantise` | pngquant | flat-colour RGBA card to 256 colours at quality 70-95: exit 0 (Q=97), alpha and brand colour exact, 3,964 B against 53,144 B, repeat byte-identical (2026-12-30) |
+| `rubber-band-r3-stretch` | rubber-band, ffmpeg-ffprobe | R3 engine: 1.5x stretch and +12 semitones on a generated tone and clicks; pitch 0.00 cents off, onsets 2 to 4 ms early, samples identical across runs (2026-12-30) |
 
 The original six were validated on the primary Mac on 2026-10-26; later rows give their own dates. Browser examples use `packages/capture`; their scenes expose `window.__scene = { duration, seek }` and schedule canvas renders on an animation frame.
 

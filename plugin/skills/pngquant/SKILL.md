@@ -1,74 +1,80 @@
 ---
 name: pngquant
-description: "Unproven in VCR: lossy PNG palette quantisation with alpha via pngquant; the only fixture failed its quality floor, so treat every recipe here as documentation-only."
+description: Lossy PNG palette quantisation with alpha via the pngquant CLI. Load when a flat-colour overlay PNG (sticker, icon, lower third, sprite) must get much smaller and controlled colour loss is acceptable; use oxipng for lossless recompression and libwebp for photographs.
 ---
 
-# pngquant (unproven)
+# pngquant
 
 `vcr` below means `node <plugin-root>/cli/vcr.mjs`; inside the VCR repository it is `pnpm vcr`.
 
-## Status
-
-**Unproven.** No passing evidence. The record stays `not-validated`, `documentation_status: listed-in-prd`.
-
-- Recorded fail, `examples/pngquant-palette-quantise/` (pngquant 3.0.3, macOS arm64, 2026-11-24): a generated 256x256 RGBA gradient to 64 colours with `--quality 70-95 --speed 1` exited 99. pngquant reported `MSE=15.604 (Q=54) exceeded limit of 9.511 (70)`. No palette was written, so size, alpha and determinism were never checked in the predeclared run.
-- Cause: the quality floor (minimum 70) was too strict for a smooth two-axis gradient squeezed into 64 colours. This is a property of the plan, not evidence that the tool is broken.
-- Next fixture to try: a predeclared run with more colours (for example 256) or a flat, few-colour source (UI art, logo, sprite sheet), a floor chosen from a no-floor measurement, and size and alpha gates declared up front. A gradient is the worst case for a palette; do not reuse it as the pass case.
-
 ## Use cases and limits
-- Intended job: shrink flat or limited-palette PNG stills and sprites for web delivery when controlled colour loss is acceptable and alpha must survive. Choosing PNG for a still is a delivery decision (`DELIVERY-STILL-FORMAT`); dithering and banding risk are covered by `DELIVERY-DITHER` and `DELIVERY-BANDING`.
-- Lossy. Never run it on masters or fixtures; quantise copies and keep the originals. Record checksums of delivered files per `DELIVERY-CHECKSUM`.
-- Not for pixel-identical recompression: use oxipng. Not for photographs where size matters: use libwebp. Not for animation: gifsicle.
-- Untested in VCR: everything except the failed invocation above.
 
-## What the failed fixture taught
-Observed in the failed fixture (pngquant 3.0.3):
-- The colour count is a positional argument (`pngquant ... 64 -- in.png`); `--ncolors 64` was rejected.
-- `--quality MIN-MAX` is a gate: when the result would fall below MIN, pngquant exits 99 and writes nothing.
-- Unrecorded diagnostic at `--quality 0-100`, 64 colours: exit 0, 14,817 B against a 1,754 B source (output larger), alpha range 3/255 to 244/255 (fully transparent and fully opaque pixels not preserved), PSNR 31.17 dB, SSIM about 0.81 as read from ImageMagick, Floyd-Steinberg speckle visible across the gradient, two runs byte-identical.
-- Not established: behaviour on photographs, other colour counts, other versions, other platforms.
-
-Treat the diagnostic as a warning, not a measurement: a smooth gradient PNG can already be tiny, so quantising can grow it.
+- Shrinks a flat-colour RGBA graphic to an indexed PNG (at most 256 colours) and keeps its alpha. Choosing PNG for a still is a delivery decision (`DELIVERY-STILL-FORMAT`); banding and dithering risk are covered by `DELIVERY-BANDING` and `DELIVERY-DITHER`.
+- Lossy. Never run it on masters or fixture inputs; quantise a copy and keep the original (`DELIVERY-CHECKSUM` for the delivered file).
+- Evidence covers pngquant 3.0.3 on macOS arm64, one generated 512x512 card with antialiased shapes and a soft shadow, 256 colours, `--quality 70-95 --speed 1`: `examples/pngquant-flat-graphic-quantise`.
+- **Smooth gradients are the wrong input.** An earlier fixture (`examples/pngquant-palette-quantise`, recorded fail) pushed a two-axis gradient into 64 colours: the quality floor was missed (exit 99), and without the floor the file grew from 1,754 B to 14,817 B and lost its fully transparent and fully opaque pixels.
+- Not for pixel-identical recompression (`oxipng`), photographs where size matters (`libwebp`) or animation (`gifsicle`). Untested: photographs, noise, other colour counts and quality ranges.
 
 ## Capability map
-From the [official README](https://github.com/kornelski/pngquant/blob/main/README.md) and `pngquant --help`; documentation-only, untested in VCR except the exit-99 behaviour above.
-- **Colour count:** positional `[ncolors]` (2 to 256).
-- **Quality gate:** `--quality min-max` (0 to 100); `--skip-if-larger`.
-- **Dithering:** default Floyd-Steinberg; `--nofs` disables; `--floyd=` strength.
-- **Speed:** `--speed 1..11` (1 slowest, best).
-- **Output:** `--output file`, `--ext`, `--force`, `--strip`, stdin/stdout with `-`.
-- **Library:** libimagequant (embeddable).
+
+From the [README](https://github.com/kornelski/pngquant/blob/main/README.md) and `pngquant --help`.
+
+| Area | Flags | In the fixture |
+| --- | --- | --- |
+| Colour count | positional `[ncolors]`, 2 to 256 | 256 (and 64 in the failed run) |
+| Quality gate | `--quality min-max`; exit 99 below `min` | 70-95 |
+| Speed | `--speed 1..11` | 1 |
+| Output | `--output`, `--force`, `--ext` | `--output`, `--force` |
+| Dithering | `--nofs` | default only |
+| Size guard, metadata | `--skip-if-larger`, `--strip` | untested |
+| Library | libimagequant | untested |
 
 ## Install and doctor
+
 ```sh
 brew install pngquant
-pngquant --version
+vcr doctor            # reports pngquant as found or missing; it does not read the version
+pngquant --version    # 3.0.3 is the version that ran
 ```
-The record's check command is `pngquant --version`; `vcr doctor` does not probe candidates. The record's 3.0.4 comes from upstream `snapcraft.yaml`; the fixture ran 3.0.3.
 
 ## Smoke test
+
 ```sh
-vcr example create pngquant-palette-quantise
-cd examples/pngquant-palette-quantise && ./run.sh
-# expect today: exit 99 (the recorded failure); the OK line appears only after a new passing plan
+vcr example create pngquant-flat-graphic-quantise
+cd examples/pngquant-flat-graphic-quantise && ./run.sh
+# expect: pngquant-flat-graphic-quantise: OK
 ```
 
-## Recipe (documentation-only, untested in VCR)
-```sh
-pngquant --quality 0-100 --speed 1 --force --output out/sprite.png 256 -- in/sprite.png
-```
-Then compare against the original (dssim, or ImageMagick `compare`), check the alpha range, and keep the smaller of the two files. Only add a `--quality` floor after measuring what a no-floor run scores.
+Recorded on 2026-12-30: exit 0 (pngquant reports Q=97), 34 palette entries with tRNS, alpha range 0 to 1, the `#ff5e3a` probe exact, 3,964 B against a 53,144 B source, PSNR 51.416 dB, repeat byte-identical.
 
-## Validated neighbours to use today
-- oxipng: lossless PNG recompression (`skills/oxipng/SKILL.md`).
-- libwebp: smaller lossy or lossless stills with alpha (`skills/libwebp/SKILL.md`).
-- gifsicle: palette-limited animation (`skills/gifsicle/SKILL.md`).
-- dssim: score the quantised still against the original (`skills/dssim/SKILL.md`).
+## Recipe
+
+```sh
+pngquant --quality 70-95 --speed 1 --force --output out/card.png 256 -- in/card.png
+status=$?   # 0 written; 99 quality floor missed, nothing written
+```
+
+- The colour count is positional. `--ncolors 256` is rejected.
+- `--quality` is a gate and a target: below `min` pngquant exits 99 and writes nothing; once `max` is reached it stops adding colours (34 of 256 here).
+- Check the result, do not assume it: alpha minimum and maximum, a brand-colour pixel, and file size against the source (`magick identify`, `magick compare -metric PSNR`, or `dssim`).
+
+## Reproducible bytes
+
+pngquant with the same input bytes and options gave the same output bytes. It also copies the source's text metadata. ImageMagick writes `date:create` and `date:modify` into every PNG, so two exports seconds apart quantise to different hashes. Write the source with:
+
+```sh
+magick ... -define png:exclude-chunks=date,time source.png
+```
+
+`pngquant --strip` is documented for the same purpose and untested here. `--help` on 3.0.3 calls it the default on a Mac, yet the fixture's output still carried the source's date chunks.
 
 ## Troubleshooting
-- Exit 99: the `--quality` minimum was not reachable. Lower MIN, raise the colour count, or change the source. Observed in the failed fixture.
-- Output larger than source: observed in the diagnostic on a gradient; `--skip-if-larger` is documented (untested) or keep the original.
+
+- Exit 99: the `--quality` minimum was not reachable. Raise the colour count or lower `min`; if the source is a gradient or a photograph, use another tool.
+- Output larger than the source: seen on the gradient. Keep the original; `--skip-if-larger` is documented, untested.
+- Hashes differ between runs of the same pipeline: source metadata, see above.
 
 ## Official docs
-- [pngquant.org](https://pngquant.org/) and [README](https://github.com/kornelski/pngquant/blob/main/README.md)
-- Licence: GPL-3.0-or-later with an additional legacy copyright notice; a commercial licence is offered (per the README; text not read in full). Check before bundling in a distributed product.
+
+- [pngquant.org](https://pngquant.org/) and the [README](https://github.com/kornelski/pngquant/blob/main/README.md)
+- Licence: GPL-3.0-or-later with an additional legacy copyright notice; a commercial licence is offered (per the README; the full text was not read). Check before bundling it in a distributed product.
