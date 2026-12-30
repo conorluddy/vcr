@@ -1,6 +1,6 @@
 ---
 name: playwright
-description: Use when Playwright is the browser automation or frame-capture runtime for a VCR scene. Covers the documented library surface and the narrower behavior exercised by VCR capture fixtures.
+description: Use when Playwright is the browser automation or frame-capture runtime for a VCR scene. Covers the documented library surface and the narrower behavior exercised by VCR capture fixtures. Not for encoding captured frames (use ffmpeg) or for choosing how a scene is drawn (use three-js, p5-js or anime-js).
 ---
 
 # Playwright
@@ -53,7 +53,7 @@ Create the validated example with `vcr example create browser-capture`; change t
 ```sh
 pnpm install
 vcr setup capture --yes
-./run.sh
+./run.sh   # in this repository: examples/browser-capture/run.sh
 # expect: browser-capture: OK (fps varies by machine)
 ```
 
