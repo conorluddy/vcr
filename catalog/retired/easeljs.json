@@ -31,16 +31,17 @@
   "notes": [
     "2026-10-26: createjs.com/easeljs returned only a stub page; the repository on GitHub (CreateJS/EaselJS) is a likelier official_url. Last npm release date comes from the registry; the Jan 2026 commit was a minor touch-input fix.",
     "2026-10-29: Skill opportunity: No skill yet: existing evidence points to legacy CreateJS exports; revisit if an actual migration needs a reproducible fixture.",
-    "2026-11-24: Unproven guide written from official docs; demoted; no VCR evidence."
+    "2026-11-24: Unproven guide written from official docs; demoted; no VCR evidence.",
+    "2026-12-30: Retired in review. The 2026-10-26 assessment said demote (slow): \"No npm release since 2017-09-18 (1.0.2); repo's latest commit is a minor touch fix on 2026-01-24. Konva covers Canvas scene graphs and PixiJS the GPU case, so incremental value is limited to legacy CreateJS content.\" Reassessed as drop; the unproven guide at skills/easeljs/SKILL.md was removed with it. No VCR evidence was ever recorded."
   ],
   "assessment": {
-    "date": "2026-10-26",
-    "assessed_by": "assess-a1",
+    "date": "2026-12-30",
+    "assessed_by": "maintainer-review",
     "version_seen": "1.0.2 (npm)",
     "last_release": "2017-09-18",
-    "maintenance": "slow",
-    "verdict": "demote",
-    "rationale": "No npm release since 2017-09-18 (1.0.2); repo's latest commit is a minor touch fix on 2026-01-24. Konva covers Canvas scene graphs and PixiJS the GPU case, so incremental value is limited to legacy CreateJS content.",
+    "maintenance": "unmaintained",
+    "verdict": "drop",
+    "rationale": "No GitHub release since 1.0.0 (2017-09-15); npm 1.0.2; last push 2026-01-24. Konva covers Canvas scene graphs and PixiJS the GPU case, so it adds nothing over catalogued neighbours beyond legacy CreateJS content.",
     "sources": [
       "https://createjs.com/easeljs",
       "https://github.com/CreateJS/EaselJS",
@@ -56,6 +57,5 @@
   },
   "adapter_maturity": "none",
   "checked_at": null,
-  "source": "specifications/vcr-prd.md#appendix-a",
-  "skill": "skills/easeljs/SKILL.md"
+  "source": "specifications/vcr-prd.md#appendix-a"
 }

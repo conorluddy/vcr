@@ -8,11 +8,13 @@ Resume with the `backfill` skill for tool work, and with `evidence` or `guide` f
 
 The list, the reason for each and a plan for closing them on a local Mac are in [`local-tool-gaps.md`](local-tool-gaps.md).
 
-## 2. Unproven guides, still `listed-in-prd` (19)
+## 2. Unproven guides, still `listed-in-prd` (14)
 
-All 19 have an **unproven guide** (`skills/<id>/SKILL.md`, description starting `Unproven in VCR:`), written on 2026-11-24 from official docs, the failed fixtures, and the agents' recall. The records stay `listed-in-prd`. The guides mark every unverified flag and fact. Several writers had no web access and wrote CLI flags from memory, so check those with `--help` before relying on them. Evidence work replaces an unproven guide with a normal one.
+All 14 have an **unproven guide** (`skills/<id>/SKILL.md`, description starting `Unproven in VCR:`), written on 2026-11-24 from official docs, the failed fixtures, and the agents' recall. The records stay `listed-in-prd`. The guides mark every unverified flag and fact. Several writers had no web access and wrote CLI flags from memory, so check those with `--help` before relying on them. Evidence work replaces an unproven guide with a normal one.
 
-**Skip unless the decision changes (8).** These are demoted (`diffusion-studio-core`, `easeljs`, `editly`, `mediarecorder`, `mo-js`, `natron`) or manual-only (`chainner`, `magenta-studio`). Next step: an `ingest` pass to *retire* the demoted ones. The backfill skips them, so they stay in the backlog for good.
+**Skip unless the decision changes (2).** `chainner` and `magenta-studio` are manual-only. The backfill skips them, so they stay in the backlog until someone decides to retire them. Five demoted tools were retired on 2026-12-30 (`diffusion-studio-core`, `easeljs`, `editly`, `mediarecorder`, `mo-js`).
+
+**Reassess first (1).** `natron` was demoted on 2026-10-26 as stalled with no arm64 macOS build. On 2026-12-30 upstream was merging pull requests daily and publishing weekly arm64 macOS dmg builds of the 2.6 branch (`natron-weekly` pre-release), with no stable release since 2.5.0. Next step: an `ingest` pass, then a fixture with `NatronRenderer` if a weekly build opens under Gatekeeper. Its unproven guide still states the old facts.
 
 **Blocked on install access (4):**
 - `surge-xt` and `clap`: the Surge XT cask installs a `.pkg` that needs sudo. A person runs `brew install --cask surge-xt`, then a fixture can host the Surge XT CLAP plugin for `clap`. A CLAP host or validator is still to be chosen.

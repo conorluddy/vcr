@@ -12,7 +12,7 @@
   ],
   "avoid_when": [
     "Offline encode, trim or mux: ffmpeg-ffprobe",
-    "Timeline-style compositing: mlt-melt or editly",
+    "Timeline-style compositing: mlt-melt",
     "Frame-by-frame capture to video: ffmpeg-ffprobe on an image sequence"
   ],
   "pairs_with": [
