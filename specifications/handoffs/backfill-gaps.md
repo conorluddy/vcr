@@ -29,7 +29,7 @@ All 11 have an **unproven guide** (`skills/<id>/SKILL.md`, description starting 
 
 ## 3. Partial evidence worth a second fixture
 
-The catalogue holds 114 partial records (`pnpm vcr tools status --json`). The evidence waves keep each failed check as a `KNOWN FAIL` in the example's README, so read that first. The list below covers the November backfill only. Each of these has a guide that states its limit. A new predeclared run, with a new evidence entry, could turn it into a pass:
+The catalogue holds over a hundred partial records; `pnpm vcr tools status --validation partial` lists them, and the count is not kept here. The evidence waves keep each failed check as a `KNOWN FAIL` in the example's README, so read that first. The list below covers the November backfill only. Each of these has a guide that states its limit. A new predeclared run, with a new evidence entry, could turn it into a pass:
 
 - **Wrong expectation in the fixture, not the tool:** `audiowaveform` (DAT header v1), `mannequin-js` (figure ≈ 1 unit tall), `open3d` (voxel count follows sample density), `revideo` (end frame is inclusive, so 61 frames), `typst` (SVG glyphs are outlines), `gstreamer` (gates file bytes, not stream bytes), `supercollider` (one 64-sample block overrun).
 - **Real tool limits, documented:** `pedalboard` (Limiter is not a peak ceiling), `odiff` (`--aa` leaves edge pixels), `kokoro-onnx` and `piper` (TTS output is not reproducible), `piper` (`--length-scale` is not linear), `librosa` and `essentia` (tempo scalar and beat-tick offset), `aubio` (low-pitch bias), `dovi-tool` (L1 read-back), `fluidsynth` (default reverb tail), `splishsplash` (needs `OMP_NUM_THREADS=1`), `three-globe` (mark size).

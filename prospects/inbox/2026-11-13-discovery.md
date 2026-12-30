@@ -14,7 +14,8 @@ Facts below come from GitHub search metadata (stars, licence, last push) and the
 ## Leads
 
 ### raea — Render Anything Engine (`raea`) — strong candidate
-- [x] triage: assess
+- [x] triage: retire
+  Retired as `raea` on 2026-12-30: FSL-1.1-ALv2 is source-available, not free software (ADR 0009). It was first ticked assess and later validated before the gate was applied.
 - URL: https://github.com/shinyobjectz/raea
 - Role: Rust/Bevy GPU engine that renders videos, motion graphics and 3D scenes authored as React/TypeScript, from the CLI to MP4 or a single PNG frame (`--frame N`).
 - Category: A5. Video and capture (neighbours: `remotion`, `revideo`, `hyperframes`).
