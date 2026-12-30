@@ -76,6 +76,24 @@
       ]
     },
     {
+      "id": "svg-script-dashoffset",
+      "one_line": "Set an inline SVG path's stroke offset from t in plain script, with no animation library",
+      "example": "svg-stroke-draw-morph",
+      "steps": [
+        {
+          "does": "Hide the stroke behind a dash as long as the path, then uncover it in proportion to t on each seek",
+          "capability": "svg-animation",
+          "tools": [
+            "svg"
+          ]
+        }
+      ],
+      "limits": [
+        "The fixture draws one cubic at constant speed with butt caps; eased draws and round caps are untested",
+        "Chromium only; resvg runs no script, so the route needs a browser capture"
+      ]
+    },
+    {
       "id": "canvas-partial-path",
       "one_line": "Redraw a path on a 2D canvas, stroking only the part reached at t",
       "steps": [
@@ -93,6 +111,6 @@
       ]
     }
   ],
-  "checked_at": "2026-11-20",
+  "checked_at": "2026-12-30",
   "source": "references/motion-director §4.2, references/pacing-editor §4; examples/anime-capture, examples/waapi-capture; tool records as of 2026-11-20"
 }

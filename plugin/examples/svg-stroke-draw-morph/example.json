@@ -12,6 +12,9 @@
     "playwright",
     "imagemagick"
   ],
+  "techniques": [
+    "line-draw/svg-script-dashoffset"
+  ],
   "run": "./run.sh",
   "capture": {
     "scene": "scene.html",

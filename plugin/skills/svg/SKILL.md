@@ -51,6 +51,7 @@ Evidence: `native-svg` is a static file through resvg 0.47.0 and FFmpeg 8.0.1 on
 ## Techniques
 Technique records that route through this tool; read the record (`vcr techniques info <id> --full`) before building.
 - `paper-collage` (tested): per-piece `<g>` with an irregular mat path, embedded `<image>` and `feDropShadow`, slid in by paused `element.animate()`, see `examples/svg-paper-collage`. Edge and premultiplication rules: `FX-MASK-EDGE`, `FX-PREMULT-EDGES`.
+- `line-draw` (tested): the stroke-draw recipe above, with no library, see `examples/svg-stroke-draw-morph`. Lead and easing rules: `MOTION-CHOR-003`, `MOTION-EASE-003`.
 - `hand-drawn-sketch` and `line-boil`: seed from stepped scene time, never the wall clock (`FX-SEED-DECLARED`, `FX-NO-WALLCLOCK`). Untested here.
 - `card-stack`, `carousel`, `lockup-reveal`, `progress-sweep`, `wipe-transition`: vector authoring only is claimed (stable ids, one group per part, `viewBox`); their motion belongs to `skills/anime-js` or `skills/web-animations-api`. Untested on this page.
 
