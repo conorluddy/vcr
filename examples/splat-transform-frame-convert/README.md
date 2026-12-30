@@ -1,6 +1,6 @@
 # splat-transform conversion with bounds predicted in the PLY frame
 
-Status: planned 2026-12-30; not run. This is the second splat-transform fixture. The first, [`splat-transform-convert`](../splat-transform-convert/README.md), failed as predeclared on 2026-11-24 because its predicted bounds assumed `-t` acts in the PLY file's own axes. It is kept as a recorded failure.
+Status: pass, 2026-12-30: every predeclared check holds and three invocations reproduce `expected/summary.json`. This is the second splat-transform fixture. The first, [`splat-transform-convert`](../splat-transform-convert/README.md), failed as predeclared on 2026-11-24 because its predicted bounds assumed `-t` acts in the PLY file's own axes. It is kept as a recorded failure.
 
 ## Intent and scope
 
@@ -33,4 +33,16 @@ Status: planned 2026-12-30; not run. This is the second splat-transform fixture.
 
 ## Observation, after running
 
-Not run yet.
+- 2026-12-30, `MAC-218F58.station` (Apple M3 MacBook Pro, macOS arm64, Darwin 25.6.0; the machine earlier entries call `Conors-MacBook-Pro-2.local`). splat-transform 3.12.0 (CLI banner `v3.12.0 (5d5be2b)`), Node v22.19.0, tsx 4.23.15. The plan above was committed (`00351995`) before the fixture was run.
+- Commands: `./run.sh --record`, then `./run.sh` twice. All exited 0; the plain runs printed `splat-transform-frame-convert: OK (splat-transform 3.12.0, node v22.19.0, sog rerun byte-identical: true, not gated)`.
+- Checks:
+  1. Input: 100 splats, bounds (0,0,0) to (4,4,3): pass.
+  2. Single axis, all count 100, all within 1e-4: `-t 1,0,0` gave x in [−1, 3]; `-t 0,1,0` gave y in [−1, 3]; `-t 0,0,1` gave z in [1, 4]: **pass**. The untouched x or y minimum reads ±1.2e-16 where the input had 0, which is sin 180° in double precision and agrees with a 180° turn about Z.
+  3. Combined, PLY, compressed PLY and SOG: count 60 and bounds (−20, 4, 1) to (−16, 12, 7) in every run, maximum error 0 in all three formats: **pass**.
+  4. PLY kept opacity 0.9: pass.
+  5. PLY and compressed PLY reruns byte-identical: pass. SOG reruns were byte-identical too in all three invocations (recorded, not gating).
+- Inspection: no frames, so no contact sheet. The evidence is the read-back numbers in `expected/summary.json`.
+- Deviations: none.
+- What this establishes: splat-transform 3.12.0 on this machine translates, scales and opacity-filters this generated PLY and writes PLY, compressed PLY and SOG that read back with the predicted count and bounds, when the prediction uses the tool's PLY frame rule: `-t x,y,z` moves the file by (−x, −y, +z).
+- What it does not establish: rotation; anything about a real capture; visual correctness in a renderer; SOG determinism at larger sizes (60 splats may never reach the random k-means path); the compressed and SOG bounds as seen by a reader other than the tool's own `--stats`; other versions or platforms. The rule is read from shipped source, not from documentation, so a release could change it without notice.
+- Reviewer, follow-up and revisit triggers: load an output in `spark-splats` to check the frame by eye; re-run on any splat-transform upgrade.

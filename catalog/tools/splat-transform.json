@@ -12,13 +12,15 @@
   ],
   "notes": [
     "2026-11-15: Assess because the digest identifies a conversion and filtering gap between splat producers and mesh-only tools. Revisit after confirming the official automation interface and supported formats.",
-    "2026-11-24: Unproven guide written from official docs and the failed fixture; no passing evidence."
+    "2026-11-24: Unproven guide written from official docs and the failed fixture; no passing evidence.",
+    "2026-12-30: examples/splat-transform-frame-convert passed on 3.12.0 with bounds predicted in the PLY frame; the 2026-11-24 failure stands as recorded. Guide rewritten from the passing fixture.",
+    "2026-12-30: Frame rule read from the shipped source (dist/cli.mjs, Transform.PLY = fromEulers(0, 0, 180)), not from documentation: -t x,y,z moves a PLY by (-x, -y, +z). The package's LICENSE file and package.json both say MIT."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "skill": "skills/splat-transform/SKILL.md",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
+    "status": "validated",
     "evidence": [
       {
         "date": "2026-11-24",
@@ -28,6 +30,15 @@
         "example": "examples/splat-transform-convert",
         "result": "FAIL as predeclared: synthetic 100-splat 3DGS PLY, translate + filter to PLY. Count 60 and PLY rerun byte-identical pass; predicted bounds miss by 40 because -t acts in the tool's frame (x and y negated for this PLY). Compressed PLY and SOG not reached in the predeclared run.",
         "scope": "Fixture-reported: translate acts in splat-transform's frame (x,y flipped vs PLY) so predeclared bounds fail; count and PLY reruns hold; compressed formats unverified; macOS arm64."
+      },
+      {
+        "date": "2026-12-30",
+        "hostname": "MAC-218F58.station",
+        "version": "3.12.0",
+        "command": "examples/splat-transform-frame-convert/run.sh",
+        "result": "PASS: bounds predicted in the PLY frame (-t x,y,z moves the file by -x,-y,+z; source defines PLY space as 180 degrees about Z). Three single-axis translations exact; -t 10,-2,0.5 -s 2 -V opacity,gt,0.5 gives 60 splats, bounds (-20,4,1)..(-16,12,7), error 0 in PLY, compressed PLY and SOG; PLY and compressed PLY reruns byte-identical; SOG too (not gated).",
+        "example": "examples/splat-transform-frame-convert",
+        "scope": "One generated 100-splat PLY, macOS arm64: translate, uniform scale and opacity filter to PLY, compressed PLY and SOG, read back by count and bounds. Not rotation, real captures or rendering."
       }
     ]
   },
@@ -46,13 +57,14 @@
   "pairs_with": [
     "playwright"
   ],
-  "license": "MIT (per official PlayCanvas open-source listing)",
+  "license": "MIT",
   "install": {
     "macos": "in examples/splat-transform-convert: pnpm add @playcanvas/splat-transform@3.12.0 (project-local exact pin; no global install)",
     "check_command": "node_modules/.bin/splat-transform --help"
   },
   "examples": [
-    "splat-transform-convert"
+    "splat-transform-convert",
+    "splat-transform-frame-convert"
   ],
   "assessment": {
     "date": "2026-11-15",
