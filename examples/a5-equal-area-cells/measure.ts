@@ -7,7 +7,11 @@ import {
   getRes0Cells, getResolution, hexToU64, isValidCell, lonLatToCell, u64ToHex,
 } from "a5-js";
 
+// a5-js brands its angles (Degrees); a plain pair is the same data.
 type LonLat = [number, number];
+type A5LonLat = Parameters<typeof lonLatToCell>[0];
+const toA5 = (point: LonLat): A5LonLat => point as unknown as A5LonLat;
+const fromA5 = (point: A5LonLat): LonLat => [Number(point[0]), Number(point[1])];
 type Vector3 = [number, number, number];
 
 // === PREDECLARED (README "Plan, before running") ===
@@ -22,14 +26,18 @@ const SPREAD_TOLERANCE = 0.002; // (largest - smallest) / mean
 const AUTHALIC_RADIUS_M = 6371007.2;
 const DUBLIN: LonLat = [-6.26, 53.35];
 const PICTURE_RESOLUTION = 2;
+// Measurement constant, not a threshold: WGS84 first eccentricity, for the geodetic to authalic latitude conversion.
+const WGS84_ECCENTRICITY = Math.sqrt(0.00669437999014);
 
 // === MAIN ===
 
-const sampledCells = uniqueCells(samplePoints(SAMPLE_POINTS, SAMPLE_SEED).map((point) => lonLatToCell(point, SAMPLE_RESOLUTION)));
+const sampledCells = uniqueCells(samplePoints(SAMPLE_POINTS, SAMPLE_SEED).map((point) => lonLatToCell(toA5(point), SAMPLE_RESOLUTION)));
 const cellCount = getNumCells(SAMPLE_RESOLUTION);
 const expectedSteradians = (4 * Math.PI) / cellCount;
-const fineAreas = sampledCells.map((cell) => outlineSteradians(cell, FINE_SEGMENTS));
-const coarseAreas = sampledCells.map((cell) => outlineSteradians(cell, COARSE_SEGMENTS));
+const fineAreas = sampledCells.map((cell) => outlineSteradians(cell, FINE_SEGMENTS, toAuthalicVector));
+const coarseAreas = sampledCells.map((cell) => outlineSteradians(cell, COARSE_SEGMENTS, toAuthalicVector));
+// The same outlines with the returned latitude read as a latitude on a sphere: recorded, not a check.
+const sphericalReadingAreas = sampledCells.map((cell) => outlineSteradians(cell, FINE_SEGMENTS, toVector));
 const relativeErrors = fineAreas.map((area) => Math.abs(area - expectedSteradians) / expectedSteradians);
 const mean = fineAreas.reduce((sum, area) => sum + area, 0) / fineAreas.length;
 const spread = (Math.max(...fineAreas) - Math.min(...fineAreas)) / mean;
@@ -38,9 +46,9 @@ const sphereAreasM2 = Array.from({ length: 11 }, (_, resolution) => cellArea(res
 const sphereAreaM2 = 4 * Math.PI * AUTHALIC_RADIUS_M ** 2;
 
 const resolutionThree = getRes0Cells().flatMap((cell) => cellToChildren(cell, 3));
-const dublinCell = lonLatToCell(DUBLIN, 7);
-const swappedCell = lonLatToCell([DUBLIN[1], DUBLIN[0]], 7);
-const dublinOffsetM = greatCircleRadians(toVector(DUBLIN), toVector(cellToLonLat(dublinCell))) * AUTHALIC_RADIUS_M;
+const dublinCell = lonLatToCell(toA5(DUBLIN), 7);
+const swappedCell = lonLatToCell(toA5([DUBLIN[1], DUBLIN[0]]), 7);
+const dublinOffsetM = greatCircleRadians(toVector(DUBLIN), toVector(fromA5(cellToLonLat(dublinCell)))) * AUTHALIC_RADIUS_M;
 
 const checks = {
   sampled_cells_are_valid_at_resolution_5: sampledCells.every((cell) => isValidCell(cell) && getResolution(cell) === SAMPLE_RESOLUTION),
@@ -70,6 +78,7 @@ const result = {
     max_relative_error_32_segments: round(Math.max(...relativeErrors), 9),
     spread_32_segments: round(spread, 9),
     max_relative_error_8_segments: round(Math.max(...coarseAreas.map((area) => Math.abs(area - expectedSteradians) / expectedSteradians)), 9),
+    max_relative_error_if_latitude_read_as_spherical: round(Math.max(...sphericalReadingAreas.map((area) => Math.abs(area - expectedSteradians) / expectedSteradians)), 9),
   },
   library_area: { cell_area_m2_resolution_5: cellArea(SAMPLE_RESOLUTION), sphere_area_m2: sphereAreasM2[0], authalic_sphere_area_m2: sphereAreaM2 },
   cells_per_resolution: Array.from({ length: 6 }, (_, resolution) => getNumCells(resolution)),
@@ -85,9 +94,9 @@ for (const [name, holds] of Object.entries(checks)) if (!holds) console.log(`KNO
 // === GEOMETRY ===
 
 /** Solid angle of the cell's outline: a fan of spherical triangles from the cell centre (Van Oosterom and Strackee). */
-function outlineSteradians(cell: bigint, segments: number): number {
-  const centre = toVector(cellToLonLat(cell));
-  const ring = cellToBoundary(cell, { closedRing: false, segments }).map(toVector);
+function outlineSteradians(cell: bigint, segments: number, vectorOf: (point: LonLat) => Vector3): number {
+  const centre = vectorOf(fromA5(cellToLonLat(cell)));
+  const ring = cellToBoundary(cell, { closedRing: false, segments }).map((point) => vectorOf(fromA5(point)));
   let total = 0;
   for (let index = 0; index < ring.length; index++) {
     const from = ring[index]!;
@@ -103,6 +112,17 @@ function toVector([lon, lat]: LonLat): Vector3 {
   const lambda = (lon * Math.PI) / 180;
   const phi = (lat * Math.PI) / 180;
   return [Math.cos(phi) * Math.cos(lambda), Math.cos(phi) * Math.sin(lambda), Math.sin(phi)];
+}
+
+// a5-js returns WGS84 geodetic latitude; its cells are equal-area on the authalic sphere, the sphere with the
+// ellipsoid's surface area. Closed form (Snyder 1987, eq. 3-11 and 3-12), written here independently of the library's series.
+function authalicQ(sinPhi: number): number {
+  const e = WGS84_ECCENTRICITY;
+  return (1 - e * e) * (sinPhi / (1 - e * e * sinPhi * sinPhi) - (1 / (2 * e)) * Math.log((1 - e * sinPhi) / (1 + e * sinPhi)));
+}
+function toAuthalicVector([lon, lat]: LonLat): Vector3 {
+  const sinBeta = Math.min(1, Math.max(-1, authalicQ(Math.sin((lat * Math.PI) / 180)) / authalicQ(1)));
+  return toVector([lon, (Math.asin(sinBeta) * 180) / Math.PI]);
 }
 
 function greatCircleRadians(a: Vector3, b: Vector3): number {
@@ -157,7 +177,7 @@ function drawCells(resolution: number): string {
   const paths: string[] = [];
   let skipped = 0;
   for (const cell of cells) {
-    const ring = cellToBoundary(cell, { closedRing: false, segments: 12 });
+    const ring = cellToBoundary(cell, { closedRing: false, segments: 12 }).map(fromA5);
     const longitudes = ring.map(([lon]) => lon);
     if (Math.max(...longitudes) - Math.min(...longitudes) > 180) {
       skipped++;
