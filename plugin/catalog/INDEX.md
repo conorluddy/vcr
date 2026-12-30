@@ -112,7 +112,7 @@ Tiers: core = operational target with skill and example; catalogued = known auto
 - `ranim` ✓ — Rust scenes rendered headless through wgpu and FFmpeg to MP4, PNG frames and timed captures · timeline-animation, 2d-rendering, video-encoding · guide
 - `rapier` ✓ — Rust/WASM 2D and 3D physics with optional cross-platform determinism and world snapshots · physics-simulation · guide
 - `rawtherapee-cli` ✓ — Headless RAW development with .pp3 profiles; camera RAW to TIFF or PNG for the pipeline · raw-processing · guide
-- `react-spring` ◐ — Physics-based spring animation for React; velocity-aware, not time-seekable · tweening, physics-simulation, react-integration · guide
+- `react-spring` ✓ — Physics-based spring animation for React; velocity-aware, not time-seekable · tweening, physics-simulation, react-integration · guide
 - `react-three-fiber` ✓ — React renderer for Three.js: declarative JSX scenes with hooks for the frame loop · 3d-rendering, react-integration · guide
 - `react-three-postprocessing` ✓ — Declarative post effects (bloom, DOF, SSAO, LUTs) for R3F, wrapping postprocessing · effects, react-integration · guide
 - `react-three-rapier` ✓ — Rapier physics for R3F as components: bodies, colliders, joints, manual stepping · physics-simulation, react-integration · guide

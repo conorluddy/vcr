@@ -69,6 +69,7 @@
     "drei-capture",
     "react-postprocessing-capture",
     "rapier-capture",
+    "react-spring-baked-spring",
     "react-spring-capture",
     "motion-capture",
     "lottie-web-seek",
