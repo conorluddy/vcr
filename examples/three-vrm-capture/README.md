@@ -101,3 +101,7 @@ What this does not establish:
 - The licence of any other model; only this one was read.
 
 Reviewer, decision, follow-up and invalidation: recorded in the catalogue entry. Revisit if three-vrm changes its update order (`VRM.update`), the VRM sample changes at the pinned commit (the sha256 gate catches this), or Chromium's WebGL output changes enough to alter the frame hashes.
+
+## Correction, 2026-12-30
+
+examples/three-vrm-capture was re-recorded after a measurement fix, not a tool change: its pixel_difference values were ImageMagick AE readings (82.0137 and 5449.1), which are channel-averaged, not pixel counts. They are now true differing-pixel counts (2021 for the blink, 9132 for the arm raise). Frame hashes and every check are unchanged; the 2026-11-24 evidence entry's numbers are the old readings. See `examples/imagemagick-known-answers` for the measurement behind this.

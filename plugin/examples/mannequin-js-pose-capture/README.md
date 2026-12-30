@@ -127,3 +127,7 @@ What this result establishes and does not establish:
 - Does not establish: the magnitude of the wrist motion against the predeclared threshold (failed), realistic motion, IK, other joints, other figure types, other hosts, or the GPL-3.0 implications of using the library.
 
 Reviewer, decision and follow-up: the wrist threshold was mis-set. A follow-up fixture would need to declare a corrected threshold before its run; this run cannot be re-scored. Revisit if mannequin-js changes its joint setters (`Joint.z`, `Torso.bend`, `Arm.raise`, `Knee.bend`) or if three's `Clock` or random helpers reach the frames.
+
+## Correction, 2026-12-30
+
+examples/mannequin-js-pose-capture's pixel_difference helper now counts differing pixels from a thresholded difference image instead of ImageMagick AE, which is channel-averaged on 7.1.2-36. Its known failing wrist check is unchanged, and it has no expected/ to re-record. See `examples/imagemagick-known-answers` for the measurement behind this.

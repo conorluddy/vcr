@@ -38,7 +38,7 @@ The catalogue holds over a hundred partial records; `pnpm vcr tools status --val
 
 ## 4. Facts written but not verified
 
-- **`compare -metric AE` read as a pixel count:** on ImageMagick 7.1.2-36 it is averaged over channels (`examples/imagemagick-known-answers`). Five fixtures label it a pixel difference: `bvh-mocap-playback`, `mannequin-js-pose-capture`, `pixijs-filters-pixelate`, `real-esrgan-upscale`, `three-vrm-capture`. Their "differs" and "differs more" checks still mean something; the numbers and any prose calling them pixels do not. Re-word them, or switch to the difference-threshold recipe in `skills/imagemagick`, and re-record.
+- **`compare -metric AE` read as a pixel count:** on ImageMagick 7.1.2-36 it is averaged over channels (`examples/imagemagick-known-answers`). Four fixtures were switched to a true pixel count on 2026-12-30. `real-esrgan-upscale` still uses AE for its rerun check; it only tests for zero, which is still correct, and its binary is not installed, so it was left.
 - **Reference data:**
   - The Sharma CIEDE2000 rows in `colorjs-conversions` and `colour-science-conversions` come from the `delta-e` package's tests, not the paper. Check them against Table 1 of Sharma, Wu and Dalal (2005).
   - The BT.2087 coefficients in `colour-science-conversions` were typed in without a PDF check.

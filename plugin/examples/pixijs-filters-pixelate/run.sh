@@ -4,8 +4,9 @@ cd "$(dirname "$0")"
 mkdir -p output expected
 node capture.mjs > output/raw-metrics.json
 node check.mjs
-magick compare -metric AE output/baseline.png output/effect.png null: 2> output/differing-pixels.txt || true
-diff_pixels=$(awk '{print $1}' output/differing-pixels.txt)
+# Differing pixels from a thresholded difference image. `compare -metric AE` printed this count when the fixture was
+# recorded; since ImageMagick 7.1.2-35 at the latest it averages over channels (examples/imagemagick-known-answers).
+diff_pixels=$(magick output/baseline.png output/effect.png -compose difference -composite -alpha off -threshold 0 -format '%[fx:mean*w*h]' info:)
 awk -v n="$diff_pixels" 'BEGIN { exit !(n >= 500) }'
 jq --argjson changed "$diff_pixels" '. + {differing_pixels: $changed}' output/metrics.json > output/summary.json
 magick identify -format '%wx%h' output/effect.png | grep -qx '128x128'

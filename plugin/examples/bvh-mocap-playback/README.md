@@ -137,3 +137,7 @@ What this does not establish:
 - Cross-host hash stability: hashes are recorded for this host only.
 
 Reviewer, decision, follow-up and invalidation: recorded in the catalogue entry. Revisit if three changes `BVHLoader` (its keyframe build) or `AnimationAction` time handling, if the scene's sample clamp changes, or if the Chromium build changes the frame hashes.
+
+## Correction, 2026-12-30
+
+examples/bvh-mocap-playback's pixel_difference helper now counts differing pixels from a thresholded difference image instead of ImageMagick AE, which is channel-averaged on 7.1.2-36. The fixture still prints OK; nothing was re-recorded. See `examples/imagemagick-known-answers` for the measurement behind this.
