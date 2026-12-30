@@ -237,6 +237,7 @@ Tier 3 of the catalogue tree: runnable fixtures, loaded one at a time. Each dire
 | `splat-transform-frame-convert` | splat-transform | translate, scale and opacity filter to PLY, compressed PLY and SOG; count 60 and bounds exact when predicted in the tool's PLY frame (2026-12-30) |
 | `react-spring-baked-spring` | react-spring, playwright, imagemagick | a real SpringValue stepped offline per millisecond, within 0.006 of the closed-form spring, repeat bake identical, table seeked from t, shuffled equals sequential (2026-12-30) |
 | `a5-equal-area-cells` | a5 | 1,876 resolution-5 cells each within 0.001% of an equal share of the WGS84 ellipsoid, measured from their outlines; hierarchy, hex ids and lon/lat order (2026-12-30) |
+| `imagemagick-known-answers` | imagemagick | partial: identify, alpha stats, covered area, trim, probes, resize, append and montage exact on 7.1.2-36; compare AE is channel-averaged, not a pixel count, and identical PSNR prints 120 (2026-12-30) |
 
 The original six were validated on the primary Mac on 2026-10-26; later rows give their own dates. Browser examples use `packages/capture`; their scenes expose `window.__scene = { duration, seek }` and schedule canvas renders on an animation frame.
 
