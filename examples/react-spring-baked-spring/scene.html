@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+  /* will-change keeps the box on its own layer whatever the seek order. */
+  #box { position: absolute; left: 200px; top: 300px; width: 120px; height: 120px; background: #ff5e3a; will-change: transform; }
+</style>
+</head>
+<body>
+<div id="box"></div>
+<!-- Built by capture.ts from scene.ts; output/ is git-ignored. -->
+<script type="module" src="./output/bundle/scene.js"></script>
+</body>
+</html>
