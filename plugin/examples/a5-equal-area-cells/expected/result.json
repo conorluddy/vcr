@@ -1,0 +1,51 @@
+{
+  "version": "1.0.0",
+  "sample": {
+    "resolution": 5,
+    "points": 2000,
+    "seed": 7,
+    "distinct_cells": 1876,
+    "cells_at_resolution": 15360
+  },
+  "outline_area": {
+    "expected_steradians": 0.000818123087,
+    "max_relative_error_32_segments": 0.000010526,
+    "spread_32_segments": 0.000014677,
+    "max_relative_error_8_segments": 0.000168311,
+    "max_relative_error_if_latitude_read_as_spherical": 0.008886301
+  },
+  "library_area": {
+    "cell_area_m2_resolution_5": 33207397446.578068,
+    "sphere_area_m2": 510065624779439.1,
+    "authalic_sphere_area_m2": 510065624779439.2
+  },
+  "cells_per_resolution": [
+    12,
+    60,
+    240,
+    960,
+    3840,
+    15360
+  ],
+  "dublin": {
+    "cell_hex": "63ace00000000000",
+    "centre_offset_m": 22647.9,
+    "edge_length_avg_m": 37407.1,
+    "swapped_cell_hex": "7019e00000000000"
+  },
+  "checks": {
+    "sampled_cells_are_valid_at_resolution_5": true,
+    "at_least_1500_distinct_cells_sampled": true,
+    "every_outline_area_within_0_1pct_of_equal_share": true,
+    "area_spread_at_most_0_2pct": true,
+    "cell_area_times_count_is_constant_res_0_to_10": true,
+    "cell_area_times_count_is_earth_within_0_1pct": true,
+    "centre_maps_back_to_its_cell": true,
+    "parent_lists_the_cell_among_its_children": true,
+    "resolution_3_children_cover_every_cell_once": true,
+    "hex_ids_round_trip": true,
+    "bigint_ids_are_rejected_by_json_stringify": true,
+    "lon_lat_order_dublin_cell_is_near_dublin": true,
+    "swapped_lat_lon_gives_a_different_cell": true
+  }
+}

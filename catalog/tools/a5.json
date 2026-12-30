@@ -15,13 +15,25 @@
     "2026-12-30: @deck.gl/geo-layers 9.4.3 depends on a5-js ^0.10.0 and 10.0.0 on ^1.0.0. With deck.gl 9.4, ids made by a5-js 1.x would be read under the old numbering; match the major versions.",
     "2026-12-30: cells do not nest geometrically across resolutions, so roll points up with cellToSupercell or re-index them rather than trusting a parent's outline.",
     "2026-12-30: ids are 64-bit BigInt values, which JSON.stringify rejects; use u64ToHex and hexToU64. Coordinates are lon, lat, the reverse of latLngToCell in h3-js.",
-    "2026-12-30: the project site was unreachable from this run, so its A5 and H3 comparison was not read. Equal area is the project's claim and was not measured."
+    "2026-12-30: the project site was unreachable from the triage run, so its A5 and H3 comparison was not read.",
+    "2026-12-30: Equal area measured in examples/a5-equal-area-cells. Returned latitudes are WGS84 geodetic and the cells are equal-area on the ellipsoid: a spherical area formula applied to them is off by up to 0.9% with latitude. Convert to authalic latitude first, or use cellArea().",
+    "2026-12-30: Toolkit guide written at skills/a5/SKILL.md from that evidence."
   ],
-  "documentation_status": "listed-in-prd",
+  "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "not-validated",
-    "evidence": []
+    "status": "validated",
+    "evidence": [
+      {
+        "date": "2026-12-30",
+        "hostname": "MAC-218F58.station",
+        "version": "1.0.0",
+        "command": "examples/a5-equal-area-cells/run.sh",
+        "result": "PASS, 13 of 13 after the fixture's area measurement was corrected to use authalic latitude: 1876 resolution-5 cells from 2000 seeded points each enclose 4pi/15360 sr within 0.00105% (32 segments per edge), spread 0.00147%; read as spherical latitude the same outlines are off by up to 0.889%. cellArea x getNumCells constant for resolutions 0-10; centre, parent/child, hex id and lon/lat order checks hold.",
+        "example": "examples/a5-equal-area-cells",
+        "scope": "a5-js 1.0.0 in Node, macOS arm64: resolution-5 cells equal-area on the WGS84 ellipsoid from their outlines, hierarchy, ids, lon/lat order. Not covering or set functions, pya5 or deck.gl."
+      }
+    ]
   },
   "adapter_maturity": "none",
   "checked_at": "2026-12-30",
@@ -59,5 +71,9 @@
       "https://pypi.org/pypi/pya5/json",
       "https://registry.npmjs.org/@deck.gl/geo-layers"
     ]
-  }
+  },
+  "examples": [
+    "a5-equal-area-cells"
+  ],
+  "skill": "skills/a5/SKILL.md"
 }

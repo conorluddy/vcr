@@ -1,0 +1,15 @@
+{
+  "name": "@vcr/example-a5-equal-area-cells",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "measure": "tsx measure.ts"
+  },
+  "dependencies": {
+    "a5-js": "1.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}
