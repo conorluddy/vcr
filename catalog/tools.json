@@ -3,6 +3,69 @@
   "generated_from": "catalog/tools/*.json",
   "resources": [
     {
+      "id": "a5",
+      "name": "A5",
+      "category": "A11. Maps and geodata",
+      "tier": "candidate",
+      "role": "Equal-area pentagonal cell ids for the globe",
+      "official_url": "https://github.com/felixpalmer/a5",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "geospatial",
+        "math-utilities"
+      ],
+      "notes": [
+        "2026-12-30: 1.0 changed the cell ids. Ids from a5-js 0.10 or earlier name different cells until passed through migrate().",
+        "2026-12-30: @deck.gl/geo-layers 9.4.3 depends on a5-js ^0.10.0 and 10.0.0 on ^1.0.0. With deck.gl 9.4, ids made by a5-js 1.x would be read under the old numbering; match the major versions.",
+        "2026-12-30: cells do not nest geometrically across resolutions, so roll points up with cellToSupercell or re-index them rather than trusting a parent's outline.",
+        "2026-12-30: ids are 64-bit BigInt values, which JSON.stringify rejects; use u64ToHex and hexToU64. Coordinates are lon, lat, the reverse of latLngToCell in h3-js.",
+        "2026-12-30: the project site was unreachable from this run, so its A5 and H3 comparison was not read. Equal area is the project's claim and was not measured."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-30",
+      "source": "prospects/inbox/2026-12-30-discovery.md",
+      "summary": "TypeScript library that divides the globe into pentagonal cells, all the same area at a given resolution. Functions turn a lon/lat into a cell id, a cell into its outline, and a polygon, line or radius into the cells it covers. It draws nothing: outlines go to a map or globe renderer. Equal area is its advantage over h3-js for world-scale density.",
+      "use_when": [
+        "World-scale density maps where unequal H3 cell areas would skew the counts",
+        "A deck-gl A5Layer needs cell ids computed from points or polygons"
+      ],
+      "avoid_when": [
+        "Hexagons are wanted, or the map covers one city or country: h3-js",
+        "Bins in screen space for a flat chart: d3"
+      ],
+      "pairs_with": [
+        "deck-gl",
+        "d3",
+        "three-globe"
+      ],
+      "license": "Apache-2.0",
+      "install": {
+        "macos": "pnpm add a5-js@1.0.0 (Python equivalent: uv pip install pya5)",
+        "check_command": "node -e \"const a=require('a5-js');console.log(a.u64ToHex(a.lonLatToCell([-6.26,53.35],7)))\""
+      },
+      "assessment": {
+        "date": "2026-12-30",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.0.0 (npm a5-js); 1.0.0 (PyPI pya5)",
+        "last_release": "2026-10-15",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "Apache-2.0, 1.0.0 released 2026-10-15 with no runtime dependencies. h3-js cells vary in area; A5 states equal area at each resolution. Check areas and outlines first, then the deck.gl version match.",
+        "sources": [
+          "https://registry.npmjs.org/a5-js",
+          "https://registry.npmjs.org/a5-js/-/a5-js-1.0.0.tgz",
+          "https://pypi.org/pypi/pya5/json",
+          "https://registry.npmjs.org/@deck.gl/geo-layers"
+        ]
+      }
+    },
+    {
       "id": "ab-av1",
       "name": "ab-av1",
       "category": "A5. Video, capture and delivery",

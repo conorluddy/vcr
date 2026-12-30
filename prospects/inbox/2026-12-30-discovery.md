@@ -15,7 +15,8 @@ Two leads render video on macOS (Dormer, Kadr), two are in the maps gap area (A5
 ## Leads
 
 ### Kadr (`kadr`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Needs macOS, Xcode 26 and a small Swift program per scene. Its licence could not be checked from this run. No VCR job draws SwiftUI yet; `hyperframes` covers code-drawn scenes. Revisit when the roadmap or a brief names SwiftUI or Swift Charts footage.
 - URL: https://github.com/SteliyanH/kadr (docs: https://steliyanh.github.io/kadr/)
 - Role: Swift library that describes a video in code (clips, transitions, keyframed transforms, text, audio) and exports it. `ViewClip` draws any SwiftUI view, including Swift Charts, once per frame from a time and progress value.
 - Category: A5. Video, capture and delivery
@@ -30,7 +31,8 @@ Two leads render video on macOS (Dormer, Kadr), two are in the maps gap area (A5
 - Found via: GitHub topic `avfoundation`
 
 ### Dormer (`dormer`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  The scout read it as one week old and early alpha, with no confirmed release; none of that could be rechecked in this run. `hyperframes` and `playwright` cover HTML to video. Revisit when a tagged release documents Canvas, WebGL and SVG support.
 - URL: https://github.com/danielwh2/dormer (site: https://dormer.dev)
 - Role: renders a local HTML animation to MP4 without Chromium. `dormer render index.html demo.mp4 --frames 120 --fps 30 --audio voice.wav` samples the page at exact frame times from a clock the tool controls.
 - Category: A5. Video, capture and delivery
@@ -45,7 +47,8 @@ Two leads render video on macOS (Dormer, Kadr), two are in the maps gap area (A5
 - Found via: GitHub topics `avfoundation` and `videotoolbox`
 
 ### A5 (`a5`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  Apache-2.0, `a5-js` 1.0.0. Every cell at a resolution has the same area, the case where the `h3-js` record says not to use H3. Pure functions in Node, so an agent can drive it.
 - URL: https://github.com/felixpalmer/a5 (docs: https://a5geo.org)
 - Role: divides the globe into pentagonal cells of equal area. It finds the cell for a point, the cells that cover a region, and the parents and neighbours of a cell.
 - Category: A11. Maps and geodata
@@ -60,7 +63,8 @@ Two leads render video on macOS (Dormer, Kadr), two are in the maps gap area (A5
 - Found via: GitHub topics `deck-gl` and `dggs`
 
 ### maplibre-three-plugin (`maplibre-three-plugin`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Apache-2.0, 1.7.1. Its peer range is three ^0.178.0, which excludes the 0.186 VCR examples use. `deck-gl`, `cesiumjs` and `three-globe` cover 3D on maps. Revisit when its peer range accepts three 0.186.
 - URL: https://github.com/dvt3d/maplibre-three-plugin
 - Role: places Three.js objects on a MapLibre GL JS map at a longitude and latitude, sharing the map's camera. Its examples cover glTF models, sunlight, 3D Tiles, Gaussian splats and heat maps.
 - Category: A11. Maps and geodata
@@ -75,7 +79,8 @@ Two leads render video on macOS (Dormer, Kadr), two are in the maps gap area (A5
 - Found via: GitHub topic `mvt`
 
 ### Kanti Tiny (`kanti-tts`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Apache-2.0, 1.0.0, released 2026-12-29. `piper`, `kokoro-onnx` and `pocket-tts` already narrate English locally; small size is the main gain. Revisit when a later release ships or the roadmap names a speech fixture with no model download.
 - URL: https://github.com/kantiai/kanti-tts (site: https://kantiai.com)
 - Role: English text to speech in 254 KB, with the voice, engine and dictionary included. `./kanti "Your coffee is ready." kanti.wav` writes a 24 kHz mono WAV.
 - Category: A9. Audio, music and speech
