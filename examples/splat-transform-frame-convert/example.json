@@ -1,0 +1,8 @@
+{
+  "id": "splat-transform-frame-convert",
+  "title": "splat-transform translate, scale and filter to PLY, compressed PLY and SOG, bounds in the PLY frame",
+  "summary": "A 100-splat synthetic PLY is translated on each axis alone, then translated, scaled and opacity-filtered to PLY, compressed PLY and SOG; counts and bounds are predicted from the tool's 180-degree-about-Z PLY frame and read back.",
+  "status": "not-validated",
+  "tools": ["splat-transform"],
+  "run": "./run.sh"
+}
