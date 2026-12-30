@@ -1,0 +1,10 @@
+{
+  "id": "pngquant-flat-graphic-quantise",
+  "title": "pngquant quantises a flat-colour RGBA overlay graphic to a 256-colour palette PNG",
+  "summary": "Generates one flat-colour card with antialiased shapes and a soft shadow on transparency, quantises it to at most 256 colours at quality 70-95, and checks palette size, alpha, a brand-colour probe, size, PSNR and repeat bytes.",
+  "status": "planned",
+  "tools": [
+    "pngquant"
+  ],
+  "run": "./run.sh"
+}

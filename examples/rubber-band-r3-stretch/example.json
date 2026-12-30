@@ -1,0 +1,11 @@
+{
+  "id": "rubber-band-r3-stretch",
+  "title": "rubberband R3 engine: 1.5x time-stretch and +12 semitone pitch shift of a generated tone and click track",
+  "summary": "The rubber-band-stretch fixture repeated with the R3 engine (-3): generated 440 Hz tone and click track (2 s) stretched 1.5x and tone pitch-shifted +12 semitones; FFT-peak cents, click onsets, ffprobe sample counts and rerun identity.",
+  "status": "planned",
+  "tools": [
+    "rubber-band",
+    "ffmpeg-ffprobe"
+  ],
+  "run": "./run.sh"
+}
