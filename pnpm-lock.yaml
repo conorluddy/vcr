@@ -2111,11 +2111,25 @@ importers:
         specifier: ^4.23.15
         version: 4.23.15
 
+
   examples/svg-path-commander-cubic:
     dependencies:
       svg-path-commander:
         specifier: 2.4.0
         version: 2.4.0
+
+  examples/svg-stroke-draw-morph:
+    dependencies:
+      '@vcr/capture':
+        specifier: workspace:*
+        version: link:../../packages/capture
+      playwright:
+        specifier: ^1.64.1
+        version: 1.64.1
+    devDependencies:
+      tsx:
+        specifier: ^4.23.15
+        version: 4.23.15
 
   examples/svgbob-ascii-diagram:
     dependencies:
