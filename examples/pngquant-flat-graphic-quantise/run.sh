@@ -14,7 +14,7 @@ generate_source() {
     -fill '#ffffff' -draw 'circle 160,240 160,180' \
     -fill '#2a6bff' -draw 'roundrectangle 250,190 410,222 16,16' \
     -fill '#101828' -draw 'roundrectangle 250,250 370,282 16,16' \
-    -define png:color-type=6 "$1"
+    -define png:color-type=6 -define png:exclude-chunks=date,time "$1"
 }
 
 generate_source output/source.png

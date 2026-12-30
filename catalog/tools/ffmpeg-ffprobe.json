@@ -81,6 +81,7 @@
     "ffmpeg-assembly",
     "gstreamer-pipeline-encode",
     "rubber-band-stretch",
+    "rubber-band-r3-stretch",
     "browser-capture",
     "svt-av1-encode",
     "vhs-tape-recording",

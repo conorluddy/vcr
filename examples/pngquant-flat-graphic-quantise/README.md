@@ -1,6 +1,6 @@
 # pngquant flat-graphic quantisation fixture
 
-Status: planned 2026-12-30; not run. This is the second pngquant fixture. The first, [`pngquant-palette-quantise`](../pngquant-palette-quantise/README.md), failed as predeclared on a pure gradient at 64 colours and is kept as a recorded failure.
+Status: pass, 2026-12-30: all twelve predeclared checks hold and three invocations reproduce `expected/metrics.json`. This is the second pngquant fixture. The first, [`pngquant-palette-quantise`](../pngquant-palette-quantise/README.md), failed as predeclared on a pure gradient at 64 colours and is kept as a recorded failure.
 
 ## Intent and scope
 
@@ -41,4 +41,23 @@ Status: planned 2026-12-30; not run. This is the second pngquant fixture. The fi
 
 ## Observation, after running
 
-Not run yet.
+Executed 2026-12-30 on `MAC-218F58.station` (Apple M3 MacBook Pro, macOS arm64, Darwin 25.6.0; the machine earlier entries call `Conors-MacBook-Pro-2.local`). pngquant 3.0.3; ImageMagick 7.1.2-36 Q16-HDRI; Python 3.12.2. The plan above was committed (`40428fb1`) before pngquant was run on this input.
+
+Result: **pass**. `./run.sh --record` then two plain `./run.sh` runs, seconds apart, each printed `pngquant-flat-graphic-quantise: OK` with no `KNOWN FAIL` line.
+
+- `quality_floor_70_met_exit_0`: exit 0. `pngquant --verbose` reports `MSE=0.830 (Q=97)`.
+- `output_is_512_indexed`, `palette_at_most_256_with_trns`: 512×512, colour type 3, 8-bit; PLTE has 34 entries, ImageMagick counts 34 unique colours, tRNS present. pngquant stopped at 34 colours because that already met the `95` quality ceiling.
+- `alpha_range_kept_0_to_1`, `transparent_probe_alpha_0`: alpha minimum 0, maximum 1; pixel (4,4) is `0,0,0,0`.
+- `brand_probe_within_2_of_ff5e3a_and_opaque`: pixel (300,120) is `255,94,58,255`, exactly `#ff5e3a`.
+- `output_smaller_than_source`: 3,964 bytes against 53,144, about 7.5% of the source.
+- `psnr_at_least_35_db`: 51.416 dB over all channels.
+- `repeat_is_byte_identical`: the second quantisation has the same SHA-256 (`e1a95e20…` in the first run; see `expected/metrics.json` for the recorded one).
+- Source checks and the version check hold.
+
+One correction, to the input step and not to a threshold or the tool. The first run on 2026-12-30 showed eleven checks true and `source_regenerates_identically` false: ImageMagick writes `date:create` and `date:modify` text chunks into each PNG, so two generations seconds apart differ in bytes, and pngquant copies that metadata into its output ("copied 1KB of additional PNG metadata"), so no hash would reproduce between invocations. The first fixture's 256-pixel source generated fast enough that both copies got the same second. `generate_source` now adds `-define png:exclude-chunks=date,time`. The corrected source is pixel-identical to the first run's (`magick compare -metric AE`: 0), and it is 169 bytes smaller (53,144 against 53,313). The first run's tool measurements were the same where metadata does not enter: exit 0, 34 colours, PSNR 51.416 dB, same probes; its output was 4,114 bytes. The run that counts is the corrected one.
+
+Inspection: `output/contact.png`, source left and palette right on mid-grey, viewed at full size. The card, circle and bars are indistinguishable between the two; edges stay smooth and the soft shadow shows no visible banding or speckle at this scale. Not blank, not clipped.
+
+What this establishes: pngquant 3.0.3 on this machine quantises this flat-colour RGBA graphic to an indexed PNG that meets a quality floor of 70, keeps fully transparent and fully opaque pixels and a flat brand colour exact, is much smaller than the source, and is byte-identical on repeat when the input bytes are identical. It does not establish behaviour on photographs, gradients or noise (the first fixture shows a pure gradient at 64 colours misses the floor and grows), other colour counts or quality ranges, other versions or platforms, or how the 34-colour shadow looks when composited over a moving background.
+
+Pass / partial / fail: **pass**. Follow-up: a photographic or textured input would need its own predeclared plan. Revisit if pngquant or ImageMagick is upgraded.

@@ -1,0 +1,63 @@
+{
+  "checks": {
+    "alpha_range_kept_0_to_1": true,
+    "brand_probe_within_2_of_ff5e3a_and_opaque": true,
+    "output_is_512_indexed": true,
+    "output_smaller_than_source": true,
+    "palette_at_most_256_with_trns": true,
+    "pngquant_version_is_3_0_3": true,
+    "psnr_at_least_35_db": true,
+    "quality_floor_70_met_exit_0": true,
+    "repeat_is_byte_identical": true,
+    "source_is_512_rgba_with_full_alpha_range": true,
+    "source_regenerates_identically": true,
+    "transparent_probe_alpha_0": true
+  },
+  "imagemagick_version": "Version: ImageMagick 7.1.2-36 Q16-HDRI aarch64 983df25e4:20261116 https://imagemagick.org",
+  "measures": {
+    "brand_probe_rgba": [
+      255,
+      94,
+      58,
+      255
+    ],
+    "psnr_db": 51.416,
+    "transparent_probe_rgba": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unique_colours": 34
+  },
+  "palette": {
+    "alpha_range": [
+      0.0,
+      1.0
+    ],
+    "bit_depth": 8,
+    "bytes": 3964,
+    "colour_type": 3,
+    "height": 512,
+    "plte_entries": 34,
+    "sha256": "9ac3865c4efd258c6c458eee47b710fd12cd408ab8fc4202256ebb0a8420a65e",
+    "trns_present": true,
+    "width": 512
+  },
+  "pngquant_exit_status": 0,
+  "pngquant_version": "3.0.3",
+  "source": {
+    "alpha_range": [
+      0.0,
+      1.0
+    ],
+    "bit_depth": 16,
+    "bytes": 53144,
+    "colour_type": 6,
+    "height": 512,
+    "plte_entries": 0,
+    "sha256": "4753ee1b2f018a849a26a45d616629098c83fda92a82fc93e07019b3e093ad5b",
+    "trns_present": false,
+    "width": 512
+  }
+}
