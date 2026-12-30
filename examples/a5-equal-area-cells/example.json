@@ -1,0 +1,10 @@
+{
+  "id": "a5-equal-area-cells",
+  "title": "A5 cells measured from their outlines: equal area, hierarchy and id round trips",
+  "summary": "About 1,900 A5 cells at resolution 5, from 2,000 seeded points, have their areas computed as solid angles from their own outlines and compared with an equal share of the sphere; parent and child links, hex ids and lon/lat order are checked too.",
+  "status": "not-validated",
+  "tools": [
+    "a5"
+  ],
+  "run": "./run.sh"
+}
