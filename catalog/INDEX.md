@@ -58,7 +58,7 @@ Tiers: core = operational target with skill and example; catalogued = known auto
 - `hyperframes` ✓ — HTML-to-MP4 renderer seeking a paused timeline in headless Chrome; reference, not a VCR dependency · video-composition, video-encoding, capture, timeline-animation · guide
 - `hyphenopoly` ✓ — TeX-pattern hyphenation: soft hyphens inserted into strings in Node and the browser · typography, text-rendering · guide
 - `iconify` ✓ — Offline icon data for 280+ open sets as SVG, with per-set licence and author metadata · vector-authoring · guide
-- `imagemagick` ✓ — Baseline CLI for image ops, montage, compare and inspection; the validated stills toolchain · image-processing, media-inspection, image-sequence-processing · guide
+- `imagemagick` ◐ — Baseline CLI for image ops, montage, compare and inspection; the validated stills toolchain · image-processing, media-inspection, image-sequence-processing · guide
 - `imscjs` ✓ — Reference JS renderer drawing IMSC/TTML captions at any time offset into a DOM element · text-rendering, 2d-rendering, capture · guide
 - `inkscape` ✓ — Command-line actions export and convert SVG and other vector source to PNG, PDF and plain SVG · vector-authoring, svg-rasterisation, native-authoring · guide
 - `jimp` ✓ — Pure-JavaScript image manipulation, no native dependencies; slow but trivially portable · image-processing · guide

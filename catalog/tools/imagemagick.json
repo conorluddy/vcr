@@ -37,6 +37,7 @@
   },
   "skill": "skills/imagemagick/SKILL.md",
   "examples": [
+    "imagemagick-known-answers",
     "vtracer-colour-trace",
     "dssim-still-compare",
     "gl-transitions-seek",
@@ -106,7 +107,8 @@
     "2026-10-26: official_url ends in a trailing slash and the fetch returned a redirect to /command-line-tools/; consider dropping the slash. Homebrew formula is at 7.1.2-34 while validation evidence was taken on 7.1.2-15.",
     "2026-11-04: Evidence scope (capability-graph G0 audit, specifications/spikes/capability-graph-g0.md): the ffmpeg-assembly frames are not retained; their count is evidenced only indirectly through the retained ffprobe probe.",
     "2026-11-04: vcr doctor probes only `magick` (ImageMagick 7), so a host with only ImageMagick 6 (`convert`) reads as missing even though the fixtures ran there through a shim.",
-    "2026-12-04: documentation_status set to skill-written: no recorded verification of the guide exists. Guide revised for coverage (smoke test, scope, technique pointers); the skill-verified claim was not backed by a verification record."
+    "2026-12-04: documentation_status set to skill-written: no recorded verification of the guide exists. Guide revised for coverage (smoke test, scope, technique pointers); the skill-verified claim was not backed by a verification record.",
+    "2026-12-30: Status lowered from validated to partial by the house rule for a failed predeclared check. The earlier entries only show magick drawing frames. examples/imagemagick-known-answers shows the measuring operations are exact on 7.1.2-36, and that two assumptions about compare are false on this build: AE averages differing samples over channels (100 px in 1 of 3 channels prints 33.3333), and PSNR of identical images prints 120. Use AE on one extracted channel, or a difference-composite threshold, to count pixels."
   ],
   "assessment": {
     "date": "2026-10-26",
@@ -124,7 +126,7 @@
   "documentation_status": "skill-written",
   "installation_status": "unknown",
   "validation": {
-    "status": "validated",
+    "status": "partial",
     "evidence": [
       {
         "date": "2026-10-26",
@@ -143,6 +145,15 @@
         "result": "Drew the 48 numbered 320x180 frames that FFmpeg muxed; the frames are not retained and are evidenced through the probe (48 h264 frames). Run via a magick-to-convert shim because this host has ImageMagick 6 only.",
         "example": "examples/ffmpeg-assembly",
         "scope": "ImageMagick 6 (convert), not 7 (magick), drawing solid hsl() frames with a rectangle on Linux x86_64; frames evidenced indirectly through the ffprobe count."
+      },
+      {
+        "date": "2026-12-30",
+        "hostname": "MAC-218F58.station",
+        "version": "7.1.2-36",
+        "command": "examples/imagemagick-known-answers/run.sh",
+        "result": "PARTIAL, 14 of 16 predeclared known answers: identify 200x100, alpha 0..1, mean alpha 0.25, covered 5000 px, trim +50+25 100x50, 2 colours, pixel probes, AE identical 0, resize, append, montage and byte-stable PNG all exact. KNOWN FAIL: compare -metric AE printed 50 for 100 changed pixels (it averages over channels); PSNR of identical images printed 120, not inf.",
+        "example": "examples/imagemagick-known-answers",
+        "scope": "ImageMagick 7.1.2-36, macOS arm64, hard-edged PNG: identify, alpha stats, trim, probes, resize, append, montage exact. Failed: AE is not a pixel count; identical PSNR is 120. Not antialiased input."
       }
     ]
   },

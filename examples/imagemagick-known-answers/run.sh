@@ -18,6 +18,11 @@ magick output/card.png -resize 50% output/card-half.png
 magick output/card.png output/card.png +append output/card-pair.png
 magick montage output/card-half.png output/card-half.png output/card-half.png output/card-half.png output/card-half.png output/card-half.png -tile 3x2 -geometry +0+0 -background none output/sheet.png
 
+# Opaque truecolour pairs for the recorded AE measures: 100 pixels changed in one channel, and in all three.
+magick -size 20x10 xc:black PNG24:output/rgb-black.png
+magick -size 20x10 xc:black -fill red -draw "rectangle 0,0 9,9" PNG24:output/rgb-red.png
+magick -size 20x10 xc:black -fill white -draw "rectangle 0,0 9,9" PNG24:output/rgb-white.png
+
 metric() { magick compare -metric "$1" "$2" "$3" null: 2>&1 || true; }
 {
   echo "version=$(magick -version | head -1 | awk '{print $3}')"
@@ -36,6 +41,11 @@ metric() { magick compare -metric "$1" "$2" "$3" null: 2>&1 || true; }
   echo "half_covered_px=$(magick output/card-half.png -alpha extract -format '%[fx:mean*w*h]' info:)"
   echo "pair_size=$(magick identify -format '%w %h' output/card-pair.png)"
   echo "sheet_size=$(magick identify -format '%w %h' output/sheet.png)"
+  # Recorded, not checks (added after the first run, see README): what AE does count, and a recipe that counts pixels.
+  echo "recorded_ae_rgb_100px_one_of_three_channels=$(metric AE output/rgb-black.png output/rgb-red.png)"
+  echo "recorded_ae_rgb_100px_three_of_three_channels=$(metric AE output/rgb-black.png output/rgb-white.png)"
+  echo "recorded_pixel_count_by_difference_threshold=$(magick output/card.png output/card-plus-row.png -compose difference -composite -alpha off -threshold 0 -format '%[fx:mean*w*h]' info:)"
+  echo "recorded_alpha_only_ae=$(magick compare -metric AE \( output/card.png -alpha extract \) \( output/card-plus-row.png -alpha extract \) null: 2>&1 || true)"
   echo "sha_card=$(shasum -a 256 output/card.png | awk '{print $1}')"
   echo "sha_card_again=$(shasum -a 256 output/card-again.png | awk '{print $1}')"
 } > output/measures.txt

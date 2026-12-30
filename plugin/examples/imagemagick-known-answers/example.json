@@ -1,0 +1,10 @@
+{
+  "id": "imagemagick-known-answers",
+  "title": "ImageMagick 7 measurement operations checked against exact answers",
+  "summary": "A rectangle covering exactly a quarter of a transparent canvas is measured with identify, alpha statistics, trim, pixel probes, compare, resize, append and montage; every answer is known from the geometry.",
+  "status": "not-validated",
+  "tools": [
+    "imagemagick"
+  ],
+  "run": "./run.sh"
+}

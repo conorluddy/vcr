@@ -1,6 +1,6 @@
 # ImageMagick measurement operations against exact answers
 
-Status: planned 2026-12-30; not run.
+Status: partial, 2026-12-30: 14 of 16 predeclared checks hold. Two fail and are kept as `KNOWN FAIL`, because they show what `compare` really reports on this build: `AE` is not a count of differing pixels, and `PSNR` of identical images is 120, not infinity. Three runs reproduce `expected/result.json`.
 
 ## Intent and scope
 
@@ -34,4 +34,42 @@ Status: planned 2026-12-30; not run.
 
 ## Observation, after running
 
-Not run yet.
+Executed 2026-12-30 on `MAC-218F58.station` (Apple M3 MacBook Pro, macOS arm64, Darwin 25.6.0; the machine earlier entries call `Conors-MacBook-Pro-2.local`). ImageMagick 7.1.2-36 Q16-HDRI; Python 3.12.2. The plan above was committed (`b6d2af36`) before `run.sh` was run. `./run.sh --record`, then `./run.sh` twice: each reproduced the record and printed the same two `KNOWN FAIL` lines, then `imagemagick-known-answers: OK`.
+
+### What holds (14)
+
+Exact, as predicted from the geometry: size 200×100; alpha range 0 to 1; mean alpha 0.25; covered area 5000 px; trim bounds `+50 +25 100 50`; 2 unique colours; inside pixel `srgba(255,0,0,1)`; outside alpha 0; `AE` of identical images 0; resize to 100×50 with 1250.27 px covered (limit ±12.5); append 400×100; 3×2 montage 300×100; two drawings without date chunks byte-identical.
+
+So the operations other fixtures lean on most (frame size, alpha range, covered area from mean alpha, trim bounds, pixel probes, contact-sheet geometry) are exact on this build.
+
+### What fails (2), and why it is kept
+
+- `compare_ae_counts_the_100_changed_pixels`: the two cards differ in exactly 100 pixels (covered area 5000 against 5100; trim height 50 against 51). `magick compare -metric AE` printed `50 (0.0025)`.
+- `compare_psnr_identical_is_infinite`: identical images printed `120 (1)`.
+
+Neither is a parsing slip in `run.sh`, so neither was corrected. Diagnosis, made in a scratch directory after the run:
+
+| Pair, 100 pixels changed | Channels that change | `AE` printed |
+| --- | --- | --- |
+| RGB black → red | 1 of 3 | 33.3333 |
+| RGB black → magenta | 2 of 3 | 66.6667 |
+| RGB black → white | 3 of 3 | 100 |
+| RGBA clear → opaque red | 2 of 4 | 50 |
+| RGBA clear → opaque white | 4 of 4 | 100 |
+
+On ImageMagick 7.1.2-36, `AE` is the number of differing samples averaged over the image's channels. It equals the number of differing pixels only when every channel changes. Zero still means identical. `PSNR` is capped at 120 for identical images.
+
+Two of those rows, and two recipes that do count pixels, were added to `run.sh` after the first run as **recorded measures, not checks**; they are in `result.json` under names starting `recorded_`:
+
+- `recorded_pixel_count_by_difference_threshold`: `magick a.png b.png -compose difference -composite -alpha off -threshold 0 -format '%[fx:mean*w*h]' info:` printed 100.
+- `recorded_alpha_only_ae`: `AE` on the extracted alpha channels printed 100 (one channel, so the count is exact).
+
+### Result
+
+**Partial.** 14 of 16; the failed checks are named above and kept. No picture needs inspecting beyond `output/card.png` (a red rectangle on transparency) and `output/sheet.png` (six of them, 3×2), both as drawn.
+
+What this establishes: on ImageMagick 7.1.2-36, macOS arm64, the listed identify, alpha, trim, probe, resize, append and montage operations return exact answers for hard-edged input, and PNG output without date chunks is byte-stable.
+
+What it does not establish: antialiased input; perceptual metrics; ImageMagick 6; whether `AE` behaved differently in earlier 7.x builds (not tested, so no claim about when this changed).
+
+Follow-up: five other fixtures read `AE` as a pixel difference (`bvh-mocap-playback`, `mannequin-js-pose-capture`, `pixijs-filters-pixelate`, `real-esrgan-upscale`, `three-vrm-capture`). Their zero and greater-than comparisons are still meaningful as "differs" and "differs more", but the numbers are not pixel counts and their labels say they are. They were not changed here.
