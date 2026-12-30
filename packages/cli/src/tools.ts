@@ -162,7 +162,9 @@ export function formatToolReadiness(tool: ToolSummary, machine: EnvironmentRecor
   const machineReadiness = assessReadiness(tool.id, machine);
   // A tool doctor probes is a machine tool; otherwise a per-project package is read from the project.
   const packages = npmPackagesFor(tool.install?.macos);
-  if (machineReadiness.state !== "not-probed" && machineReadiness.state !== "no-machine-record") return formatReadiness(machineReadiness, latest);
+  // A command missing from PATH says little about a tool installed per project, so the project's packages answer first.
+  const isAnsweredByMachine = machineReadiness.state === "installed" || machineReadiness.state === "probe-error" || (machineReadiness.state === "missing" && !(packages.length && project));
+  if (isAnsweredByMachine) return formatReadiness(machineReadiness, latest);
   if (packages.length && project) return formatProjectReadiness(projectPackageVersions(project.cwd, packages, project.stopAt), tool.install!.macos!, latest);
   return formatReadiness(machineReadiness, latest);
 }
