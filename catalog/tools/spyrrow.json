@@ -1,0 +1,65 @@
+{
+  "id": "spyrrow",
+  "name": "Spyrrow",
+  "category": "A4. Vector, typography, diagrams and stills",
+  "tier": "candidate",
+  "role": "Packs irregular polygons into a fixed-height strip; positions only",
+  "official_url": "https://github.com/PaulDL-RS/spyrrow",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "math-utilities"
+  ],
+  "notes": [
+    "2026-12-31: triaged from documentation only; nothing installed or run. The documentation site could not be reached; API facts come from doc comments in src/lib.rs.",
+    "2026-12-31: the binding compiles in jagua-rs 2.0.0 (MPL-2.0) and a pinned commit of sparrow (MIT); meet the MPL terms when redistributing.",
+    "2026-12-31: source comments say a fixed seed with max_evaluations gives the same result on any machine if the time limit is not reached, up to floating-point differences between CPU architectures. Not checked.",
+    "2026-12-31: the README example misspells num_workers as num_wokers; use the spelling in the source."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2026-12-31",
+  "source": "prospects/inbox/2026-12-31-discovery.md",
+  "summary": "Python library that nests irregular polygons into a strip of fixed height and returns each piece's rotation and translation, plus the strip width and density. It draws nothing: a script applies the placements to its own SVG or canvas shapes. Its strength is fitting real outlines rather than bounding boxes, with a seed and an evaluation budget for repeatable layouts.",
+  "use_when": [
+    "Over maxrects-packer when pieces are irregular outlines, not rectangles",
+    "Collage or sticker-sheet layouts, or pieces that fly into a tight arrangement"
+  ],
+  "avoid_when": [
+    "Rectangles such as sprites or glyph cells: use maxrects-packer",
+    "Polygon unions, insets or overlap tests: use clipper2 or shapely",
+    "Shapes with holes that must be filled: holes are not supported"
+  ],
+  "pairs_with": [
+    "shapely",
+    "svgpathtools",
+    "svg"
+  ],
+  "license": "MIT; compiled-in jagua-rs is MPL-2.0 and sparrow is MIT",
+  "install": {
+    "macos": "uv pip install spyrrow==0.10.0 (Python 3.10 or later; arm64 wheels for 3.11 and later)",
+    "check_command": "python -c \"import spyrrow\""
+  },
+  "assessment": {
+    "date": "2026-12-31",
+    "assessed_by": "triage-routine",
+    "version_seen": "0.10.0 (PyPI)",
+    "last_release": "2026-11-23",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT over an MPL-2.0 engine; 0.10.0 on PyPI 2026-11-23 with macOS arm64 wheels. maxrects-packer handles rectangles only, and clipper2 and shapely compute geometry without nesting it.",
+    "sources": [
+      "https://github.com/PaulDL-RS/spyrrow",
+      "https://raw.githubusercontent.com/PaulDL-RS/spyrrow/main/LICENSE.txt",
+      "https://raw.githubusercontent.com/PaulDL-RS/spyrrow/main/Cargo.toml",
+      "https://raw.githubusercontent.com/PaulDL-RS/spyrrow/main/src/lib.rs",
+      "https://pypi.org/pypi/spyrrow/json",
+      "https://raw.githubusercontent.com/JeroenGar/jagua-rs/main/LICENSE",
+      "https://raw.githubusercontent.com/JeroenGar/sparrow/main/LICENSE"
+    ]
+  }
+}
