@@ -10,6 +10,16 @@ import wave
 from pathlib import Path
 
 
+# The machine's name, operating system and Python version are recorded for the reader, but they are not measurements:
+# a fixture must not fail because the hostname or the interpreter changed. Everything else must match exactly.
+def without_environment(value):
+    if isinstance(value, dict):
+        return {key: without_environment(entry) for key, entry in value.items() if key not in {"host", "hostname", "python", "os"}}
+    if isinstance(value, list):
+        return [without_environment(entry) for entry in value]
+    return value
+
+
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "output"
 EXPECTED = ROOT / "expected" / "result.json"
@@ -93,5 +103,5 @@ if "--record" in sys.argv[1:]:
     EXPECTED.write_text(rendered)
 else:
     require(EXPECTED.is_file(), f"Missing {EXPECTED}; rerun with --record after reviewing measurements")
-    require(json.loads(EXPECTED.read_text()) == metrics, f"Metrics differ from expected/result.json:\n{rendered}")
+    require(without_environment(json.loads(EXPECTED.read_text())) == without_environment(metrics), f"Metrics differ from expected/result.json:\n{rendered}")
 print(rendered, end="")

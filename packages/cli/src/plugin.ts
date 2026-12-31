@@ -44,7 +44,9 @@ The CLI is \`node <this directory>/cli/vcr.mjs\` (Node 22 or newer). It never wr
 
 const LICENSE_FILES = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES"];
 const CATALOG_ENTRIES = ["INDEX.md", "CANDIDATES.md", "LEADS.md", "TECHNIQUES.md", "tools.json", "tools", "techniques", "schemas", "capabilities", "CANDIDATE-INGESTION.md", "ASSESSMENT-BRIEF.md", "FIXTURE-EVIDENCE-TEMPLATE.md"];
-const SKIPPED_DIRECTORIES = new Set(["node_modules", "output", ".cache", "dist"]);
+// Directories a fixture run leaves behind. Some examples build a `.venv` beside their sources instead of under output/;
+// git ignores it, and the plugin must too, or one fixture run puts a gigabyte of Python packages in plugin/.
+const SKIPPED_DIRECTORIES = new Set(["node_modules", "output", ".cache", "dist", ".venv", "venv", "__pycache__", ".hyperframes"]);
 const MEDIA_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".gif", ".webp", ".mp4", ".mov", ".webm", ".wav", ".mp3", ".aac", ".glb", ".gltf", ".blend", ".exr", ".woff", ".woff2"]);
 
 // === PUBLIC API ===

@@ -140,11 +140,21 @@ try {
     fs.writeFileSync(path.join(out, "ffmpeg.log"), browserResult.logs.join("\n") + "\n");
     console.log(`RECORDED ${expectedPath}`);
   } else {
-    if (fs.readFileSync(expectedPath, "utf8") !== JSON.stringify(metrics, null, 2) + "\n") throw new Error(`metrics differ from ${expectedPath}:\n${JSON.stringify(metrics, null, 2)}`);
+    if (!sameMeasurements(fs.readFileSync(expectedPath, "utf8"), JSON.stringify(metrics))) throw new Error(`metrics differ from ${expectedPath}:\n${JSON.stringify(metrics, null, 2)}`);
     console.log("OK: FFmpeg.wasm WAV trim sample count, exact data and repeat metrics match expected/result.json");
   }
   console.log(JSON.stringify(metrics, null, 2));
 } finally {
   if (browser) await browser.close();
   viteProcess.kill("SIGTERM");
+}
+
+// The machine's name, operating system and Node version are recorded for the reader, but they are not measurements:
+// a fixture must not fail because the hostname or the Node on PATH changed. Everything else must match exactly.
+function sameMeasurements(expectedJson, actualJson) {
+  const environmentKeys = new Set(["hostname", "host", "node", "nodeVersion", "osVersion"]);
+  const strip = (value) => Array.isArray(value) ? value.map(strip)
+    : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).filter(([key]) => !environmentKeys.has(key)).map(([key, entry]) => [key, strip(entry)]))
+    : value;
+  return JSON.stringify(strip(JSON.parse(expectedJson))) === JSON.stringify(strip(JSON.parse(actualJson)));
 }

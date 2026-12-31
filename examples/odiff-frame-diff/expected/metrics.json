@@ -1,6 +1,6 @@
 {
   "odiff_version": "4.5.0",
-  "magick_version": "Version: ImageMagick 7.1.2-35 Q16-HDRI aarch64 acaf7e418:20261031 https://imagemagick.org",
+  "magick_version": "Version: ImageMagick 7.1.2-36 Q16-HDRI aarch64 983df25e4:20261116 https://imagemagick.org",
   "frame-00_size": "256x144",
   "frame-00_pixel_signature": "99fc69f487e4b294321573a9b349619bb2b41af87937c2678a9c1bc907b160c6",
   "frame-01_size": "256x144",

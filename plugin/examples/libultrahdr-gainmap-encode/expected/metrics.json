@@ -32,7 +32,7 @@
     "exiftool": "13.50",
     "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
     "imagemagick": "Version: ImageMagick 7.1.2-36 Q16-HDRI aarch64 983df25e4:20261116 https://imagemagick.org",
-    "numpy": "1.26.4",
+    "numpy": "2.5.5",
     "python": "3.12.2",
     "ultrahdr_app": "v2.0.2"
   },

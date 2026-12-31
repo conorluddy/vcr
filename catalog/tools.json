@@ -9187,6 +9187,15 @@
             "result": "hb-shape JSON for 'a -> b != c' with JetBrains Mono Bold: 11 glyphs, clusters 0-10 in order, advances 600; ligature glyphs hyphen_greater.liga (cluster 3) and exclam_equal.liga (cluster 8); ID and name outputs match expected JSON; repeat runs byte-identical; hb-view SVG 666x158.72, 11 use elements, sha256 ff74b181 repeated; contact sheet shows both ligatures unclipped.",
             "example": "examples/harfbuzz-shape-text",
             "scope": "Fixed string with two ligatures, one OFL font, hb-shape JSON and hb-view SVG repeat output; HarfBuzz 15.1.0 on macOS arm64. Not kerning, other fonts, scripts, subset or formats."
+          },
+          {
+            "date": "2026-12-31",
+            "hostname": "MAC-218F58.station",
+            "version": "15.2.0",
+            "command": "examples/harfbuzz-shape-text/run.sh",
+            "result": "Re-run after Homebrew moved HarfBuzz from 15.1.0 to 15.2.0: every shaping fact matched the 2026-11-24 record (glyph ids, names, clusters, advances, both ligatures, hb-view SVG summary); only expected/versions.txt changed and was re-recorded.",
+            "example": "examples/harfbuzz-shape-text",
+            "scope": "Same fixed string, font and checks as the 15.1.0 entry, on HarfBuzz 15.2.0, macOS arm64: output unchanged across the upgrade. Not kerning, other fonts, scripts, subset or formats."
           }
         ]
       },
