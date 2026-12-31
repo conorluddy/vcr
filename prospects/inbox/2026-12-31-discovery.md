@@ -80,7 +80,7 @@ Two leads make scene backgrounds (Cloud Atlas skies, Battlemat Atlas fantasy map
 
 ### AnsiLove/C (`ansilove`) — niche-keep-in-mind
 - [x] triage: assess
-  BSD-2-Clause, 4.2.3, in Homebrew. Renders ANSI and other text-mode art files to PNG with their own fonts and colours; `freeze`, `vhs` and `agg` cover terminal output only.
+  BSD-2-Clause, 4.2.3, in Homebrew. Renders text-mode art files to PNG. `ffmpeg-ffprobe` decodes the common formats in VGA fonts; this adds Amiga fonts, 24-bit ANSI colour, transparency, PCBoard and TundraDraw.
 - URL: https://github.com/ansilove/ansilove (site: https://www.ansilove.org)
 - Role: converts ANSI and other text-mode art files (.ANS, .BIN, .XB and more) to PNG with the original DOS or Amiga fonts.
 - Category: A6. Image processing and colour

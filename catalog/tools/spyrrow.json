@@ -12,7 +12,7 @@
   "notes": [
     "2026-12-31: triaged from documentation only; nothing installed or run. The documentation site could not be reached; API facts come from doc comments in src/lib.rs.",
     "2026-12-31: the binding compiles in jagua-rs 2.0.0 (MPL-2.0) and a pinned commit of sparrow (MIT); meet the MPL terms when redistributing.",
-    "2026-12-31: source comments say a fixed seed with max_evaluations gives the same result on any machine if the time limit is not reached, up to floating-point differences between CPU architectures. Not checked.",
+    "2026-12-31: for repeatable layouts set seed, max_evaluations and num_workers. num_workers defaults to the CPU core count, and the README ties its same-width claim to a fixed seed and worker count. The time limit must not be reached, and results can differ between CPU architectures. Not checked.",
     "2026-12-31: the README example misspells num_workers as num_wokers; use the spelling in the source."
   ],
   "documentation_status": "listed-in-prd",
@@ -24,7 +24,7 @@
   "adapter_maturity": "none",
   "checked_at": "2026-12-31",
   "source": "prospects/inbox/2026-12-31-discovery.md",
-  "summary": "Python library that nests irregular polygons into a strip of fixed height and returns each piece's rotation and translation, plus the strip width and density. It draws nothing: a script applies the placements to its own SVG or canvas shapes. Its strength is fitting real outlines rather than bounding boxes, with a seed and an evaluation budget for repeatable layouts.",
+  "summary": "Python library that nests irregular polygons into a strip of fixed height and returns each piece's rotation and translation, plus the strip width and density. It draws nothing: a script applies the placements to its own SVG or canvas shapes. Its strength is fitting real outlines rather than bounding boxes, with a seed, worker count and evaluation budget to fix for repeatable layouts.",
   "use_when": [
     "Over maxrects-packer when pieces are irregular outlines, not rectangles",
     "Collage or sticker-sheet layouts, or pieces that fly into a tight arrangement"
@@ -59,7 +59,8 @@
       "https://raw.githubusercontent.com/PaulDL-RS/spyrrow/main/src/lib.rs",
       "https://pypi.org/pypi/spyrrow/json",
       "https://raw.githubusercontent.com/JeroenGar/jagua-rs/main/LICENSE",
-      "https://raw.githubusercontent.com/JeroenGar/sparrow/main/LICENSE"
+      "https://raw.githubusercontent.com/JeroenGar/sparrow/main/LICENSE",
+      "https://raw.githubusercontent.com/PaulDL-RS/spyrrow/main/README.md"
     ]
   }
 }
