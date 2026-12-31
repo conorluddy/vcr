@@ -13,6 +13,16 @@ import mediapipe as mp
 import numpy as np
 from PIL import Image, ImageDraw
 
+
+# The machine's name, operating system and Python version are recorded for the reader, but they are not measurements:
+# a fixture must not fail because the hostname or the interpreter changed. Everything else must match exactly.
+def without_environment(value):
+    if isinstance(value, dict):
+        return {key: without_environment(entry) for key, entry in value.items() if key not in {"host", "hostname", "python", "os"}}
+    if isinstance(value, list):
+        return [without_environment(entry) for entry in value]
+    return value
+
 HERE = Path(__file__).resolve().parent
 OUTPUT = HERE / "output"
 MODEL = OUTPUT / "selfie_segmenter.tflite"
@@ -127,7 +137,7 @@ def main() -> None:
         EXPECTED.write_text(serialized)
     else:
         expected = json.loads(EXPECTED.read_text())
-        if expected != result:
+        if without_environment(expected) != without_environment(result):
             raise RuntimeError("Observed output differs from expected/segment.json; review it before --record.")
     print(serialized, end="")
 

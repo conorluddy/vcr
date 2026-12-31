@@ -90,11 +90,21 @@ try {
   if (record) await writeFile(expectedPath, `${JSON.stringify(summary, null, 2)}\n`);
   else {
     const expected = JSON.parse(await readFile(expectedPath, 'utf8'));
-    if (JSON.stringify(summary) !== JSON.stringify(expected)) throw new Error('Metrics differ from expected/metrics.json');
+    if (!sameMeasurements(JSON.stringify(expected), JSON.stringify(summary))) throw new Error('Metrics differ from expected/metrics.json');
   }
   console.log(`deck.gl fixture ${record ? 'recorded' : 'OK'}: ${JSON.stringify(summary)}`);
   await context.close();
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
+}
+
+// The machine's name, operating system and Node version are recorded for the reader, but they are not measurements:
+// a fixture must not fail because the hostname or the Node on PATH changed. Everything else must match exactly.
+function sameMeasurements(expectedJson, actualJson) {
+  const environmentKeys = new Set(["hostname", "host", "node", "nodeVersion", "osVersion"]);
+  const strip = (value) => Array.isArray(value) ? value.map(strip)
+    : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).filter(([key]) => !environmentKeys.has(key)).map(([key, entry]) => [key, strip(entry)]))
+    : value;
+  return JSON.stringify(strip(JSON.parse(expectedJson))) === JSON.stringify(strip(JSON.parse(actualJson)));
 }

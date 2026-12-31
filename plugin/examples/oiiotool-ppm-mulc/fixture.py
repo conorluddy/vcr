@@ -8,6 +8,16 @@ import subprocess
 import sys
 from pathlib import Path
 
+
+# The machine's name, operating system and Python version are recorded for the reader, but they are not measurements:
+# a fixture must not fail because the hostname or the interpreter changed. Everything else must match exactly.
+def without_environment(value):
+    if isinstance(value, dict):
+        return {key: without_environment(entry) for key, entry in value.items() if key not in {"host", "hostname", "python", "os"}}
+    if isinstance(value, list):
+        return [without_environment(entry) for entry in value]
+    return value
+
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "output"
 EXPECTED = HERE / "expected" / "result.json"
@@ -128,7 +138,7 @@ def main():
         EXPECTED.write_text(rendered)
         print(f"RECORDED {EXPECTED}")
     else:
-        if EXPECTED.read_text() != rendered:
+        if without_environment(json.loads(EXPECTED.read_text())) != without_environment(json.loads(rendered)):
             raise RuntimeError(f"metrics differ from {EXPECTED}:\n{rendered}")
         print("OK: oiiotool pixels, metadata and repeat output match expected/result.json")
     print(rendered, end="")

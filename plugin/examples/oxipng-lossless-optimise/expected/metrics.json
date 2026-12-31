@@ -255,7 +255,7 @@
     }
   ],
   "input_total_bytes": 32671,
-  "magick_version": "Version: ImageMagick 7.1.2-35 Q16-HDRI aarch64 acaf7e418:20261031 https://imagemagick.org",
+  "magick_version": "Version: ImageMagick 7.1.2-36 Q16-HDRI aarch64 983df25e4:20261116 https://imagemagick.org",
   "oxipng_version": "oxipng 10.1.0",
   "preset": 4,
   "safe_total_bytes": 1120,

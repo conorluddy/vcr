@@ -126,7 +126,17 @@ if (mode === "--record") {
   fs.writeFileSync(expectedPath, rendered);
   console.log(`RECORDED ${expectedPath}`);
 } else {
-  if (!fs.existsSync(expectedPath) || fs.readFileSync(expectedPath, "utf8") !== rendered) throw new Error(`metrics differ from ${expectedPath}; actual metrics saved to ${path.join(out, "result.json")}`);
+  if (!fs.existsSync(expectedPath) || !sameMeasurements(fs.readFileSync(expectedPath, "utf8"), rendered)) throw new Error(`metrics differ from ${expectedPath}; actual metrics saved to ${path.join(out, "result.json")}`);
   console.log("OK: HyperFrames frame count, geometry, timing and repeat metrics match expected/result.json");
 }
 console.log(rendered);
+
+// The machine's name, operating system and Node version are recorded for the reader, but they are not measurements:
+// a fixture must not fail because the hostname or the Node on PATH changed. Everything else must match exactly.
+function sameMeasurements(expectedJson, actualJson) {
+  const environmentKeys = new Set(["hostname", "host", "node", "nodeVersion", "osVersion"]);
+  const strip = (value) => Array.isArray(value) ? value.map(strip)
+    : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).filter(([key]) => !environmentKeys.has(key)).map(([key, entry]) => [key, strip(entry)]))
+    : value;
+  return JSON.stringify(strip(JSON.parse(expectedJson))) === JSON.stringify(strip(JSON.parse(actualJson)));
+}

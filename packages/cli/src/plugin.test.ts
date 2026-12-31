@@ -85,4 +85,10 @@ describe("buildPlugin", () => {
     expect(existsSync(join(directory, "examples/three-capture/output"))).toBe(false);
     expect(existsSync(join(directory, "examples/react-capture"))).toBe(false);
   });
+
+  test("leaves out virtual environments and caches a fixture run creates beside its sources", () => {
+    const shipped = readdirSync(join(directory, "examples"), { recursive: true }).map(String);
+    const strays = shipped.filter((file) => file.split("/").some((segment) => [".venv", "venv", "__pycache__", ".hyperframes"].includes(segment)));
+    expect(strays).toEqual([]);
+  });
 });

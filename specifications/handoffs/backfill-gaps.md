@@ -70,3 +70,22 @@ The catalogue holds over a hundred partial records; `pnpm vcr tools status --val
   - Pass strict `pnpm typecheck` for example code.
   - Never gate on whole-file hashes of muxed media.
 - **Grapla-style product video:** VCR has the tools (baguette, frames-cli, ffmpeg, typst, whisper-cpp) but no workflow guide that chains them into an app-promo pipeline. Write that recipe after the first real production, not before.
+
+## 7. Fixture sweep, 2026-12-30 and 31
+
+Every `examples/*/run.sh` was run once on the maintainer's Mac without `--record`: 238 of 383 reproduced. CI does not run fixtures, so nothing had flagged the rest. Fixed the same day: fixtures that compared the hostname, OS string or interpreter version as if they were measurements (17), fixtures that read ImageMagick `AE` as a pixel count (4), and fixtures whose only change was a tool's version string (7, re-recorded). What is left:
+
+- **Need a decision, the measurement itself moved:**
+  - `native-svg` (core): the PNG hash changed with resvg still at 0.47.0. The card sets text in system Arial, so the hash depends on the OS's font files. Options: ship a font and pass it to resvg, convert the text to paths, or gate on facts that do not depend on glyph outlines.
+  - `hyperframes-static-square` and `motion-canvas-render`: both render with the system Google Chrome and pin its version (157); it has auto-updated to 159. Everything else in `hyperframes` still matches. Re-record on 159, or pin a browser the fixture controls.
+  - `three-globe-capture`: `central_crop_arc_or_point_present` was true and is now false.
+  - `music21-musicxml`: the normalised MusicXML hash changed.
+  - `f3d-headless-still`: the object's bounds fall outside the declared region.
+  - `gltfjsx-r3f-component`: the generated component no longer references the predeclared name.
+- **Crash before measuring:** `rive-web-state-machine` (timeout), `troika-three-text-sync` (a worker script request fails), `mediabunny-server-aac` (module not found), `c2pa-node-sign-verify` (the native module will not load).
+- **Exit non-zero by design.** Older partial and failed fixtures stop at their known failing check instead of printing `KNOWN FAIL` and reproducing: `typst-title-card`, `vhs-tape-recording`, `libavif-still-roundtrip`, `revideo-headless-render`, `odiff-frame-diff`, `mannequin-js-pose-capture`, `rubber-band-stretch`, `pngquant-palette-quantise`, `splat-transform-convert`. A sweep cannot tell these from a regression; converting them to the `KNOWN FAIL` pattern in `skills/evidence` would fix that.
+- **Recorded on the Linux VM only (48):** these fail here on pinned Linux binaries or on `sha256sum`, `timeout`, `flock` and `/proc`, which macOS lacks. They were not expected to run on a Mac.
+- **Environment no longer present (about 50):** per-example virtual environments and downloads under ignored `output/`, and Homebrew tools that ran here on 2026-11-24 and are not on PATH now (`ab-av1`, `aubio`, `audiowaveform`, `csound`, `dssim`, `fluidsynth`, `gstreamer`, `vapoursynth`, Pd, SuperCollider, and the `libass`, `libplacebo` and `thorvg` development files). Their evidence stands; it cannot be re-run without reinstalling.
+- **Write outside `output/`:** `music21-musicxml`, `opencolorio-matrix`, `opentype-js-generated`, `pyscenedetect-hard-cuts` and `vsketch-seeded` build a `.venv` beside their sources (1.8 GB between them); `hyperframes-static-square` leaves `.hyperframes/`. `vcr plugin build` now skips these, but `skills/evidence` says a venv belongs under the example's ignored `output/`.
+- **Still fragile:** `colorjs-conversions`, `dawn-node-webgpu-readback`, `framefields-render`, `glmatrix-camera-projection`, `heerich-voxel-svg`, `splat-transform-frame-convert` and `typegpu-typed-wgsl` keep the Node version in `expected/`. They pass today and will fail when the Node on PATH changes.
+
