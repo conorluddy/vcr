@@ -15,7 +15,8 @@ Two leads make scene backgrounds (Cloud Atlas skies, Battlemat Atlas fantasy map
 ## Leads
 
 ### Cloud Atlas (`cloud-atlas`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, exports CC0, 2.0.0 in package.json but no release, and the repository is 12 days old. Seeded HDR skies would suit 3D lighting; `ambientcg-api` supplies ready HDRIs meanwhile. Revisit when a tagged release ships.
 - URL: https://github.com/Michalogene/cloud-atlas (demo: https://michalogene.github.io/cloud-atlas/)
 - Role: renders seeded skies, clouds and ocean, and exports a 360° linear `.hdr` for lighting a 3D scene, a `.png` and a JSON recipe. `npm run sky -- export "golden hour cumulus" --seed 42017 --out ./skies --name golden --hdr 4096x2048`
 - Category: A3. 3D rendering, shaders and effects
@@ -30,7 +31,8 @@ Two leads make scene backgrounds (Cloud Atlas skies, Battlemat Atlas fantasy map
 - Found via: GitHub topic `fluid-simulation`
 
 ### Spyrrow (`spyrrow`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT over an MPL-2.0 engine, 0.10.0 on PyPI. Nests irregular outlines from Python with a seed and an evaluation budget; `maxrects-packer` packs rectangles only.
 - URL: https://github.com/PaulDL-RS/spyrrow (docs: https://spyrrow.readthedocs.io/)
 - Role: Python library that packs irregular polygons into a strip of fixed height and returns each piece's position and rotation.
 - Category: A4. Vector, typography, diagrams and stills
@@ -45,7 +47,8 @@ Two leads make scene backgrounds (Cloud Atlas skies, Battlemat Atlas fantasy map
 - Found via: GitHub topic `laser-cutting` (through `jagua-rs`)
 
 ### abcMIDI (`abcmidi`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  GPL-2.0-or-later, in Homebrew. One command turns text notation into MIDI, with chord and drum backing from `%%MIDI` lines; `verovio` and `music21` also read ABC but serve engraving and score analysis.
 - URL: https://ifdo.ca/~seymour/runabc/ (repository: https://github.com/sshlien/abcmidi)
 - Role: command-line tools for ABC, a plain-text music notation. `abc2midi` turns a typed tune into a MIDI file, `midi2abc` goes the other way and `abc2abc` transposes or reformats.
 - Category: A9. Audio, music and speech
@@ -60,7 +63,8 @@ Two leads make scene backgrounds (Cloud Atlas skies, Battlemat Atlas fantasy map
 - Found via: Homebrew formula list
 
 ### Battlemat Atlas (`battlemat-atlas`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT, 0.1.0, two days old, one star, no release. Seeded invented maps as SVG are new to the catalogue, but no VCR job needs them yet. Revisit when a tagged release ships and a brief or the roadmap names a fictional map.
 - URL: https://github.com/battlecorp/battlemat-atlas
 - Role: JavaScript library that draws fantasy world maps, towns, dungeons and battle maps as SVG, from code and a seed.
 - Category: A4. Vector, typography, diagrams and stills
@@ -75,7 +79,8 @@ Two leads make scene backgrounds (Cloud Atlas skies, Battlemat Atlas fantasy map
 - Found via: Show HN
 
 ### AnsiLove/C (`ansilove`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  BSD-2-Clause, 4.2.3, in Homebrew. Renders text-mode art files to PNG. `ffmpeg-ffprobe` decodes the common formats in VGA fonts; this adds Amiga fonts, 24-bit ANSI colour, transparency, PCBoard and TundraDraw.
 - URL: https://github.com/ansilove/ansilove (site: https://www.ansilove.org)
 - Role: converts ANSI and other text-mode art files (.ANS, .BIN, .XB and more) to PNG with the original DOS or Amiga fonts.
 - Category: A6. Image processing and colour

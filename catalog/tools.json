@@ -154,6 +154,70 @@
       "skill": "skills/ab-av1/SKILL.md"
     },
     {
+      "id": "abcmidi",
+      "name": "abcMIDI",
+      "category": "A9. Audio, music and speech",
+      "tier": "candidate",
+      "role": "Converts ABC text notation to MIDI files and back",
+      "official_url": "https://ifdo.ca/~seymour/runabc/",
+      "repository_url": "https://github.com/sshlien/abcmidi",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "audio"
+      ],
+      "notes": [
+        "2026-12-31: triaged from documentation only; nothing installed or run. The project site could not be reached; facts come from the repository and the Homebrew formula.",
+        "2026-12-31: the repository has no licence file on its front page; the GPL notice was read in the headers of store.c and genmidi.c, not in every source file.",
+        "2026-12-31: Homebrew pins 2026.11.20 while the repository VERSION file reads December 18 2026.",
+        "2026-12-31: %%MIDI randomchordattack varies note delays at random; avoid it where output must repeat."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-31",
+      "source": "prospects/inbox/2026-12-31-discovery.md",
+      "summary": "Small C command-line tools for ABC, a plain-text music notation. abc2midi writes a MIDI file from a tune, midi2abc goes the other way and abc2abc transposes. Its distinguishing strength is accompaniment from text: %%MIDI lines set instruments, generate a backing from chord symbols and add a drum pattern. It makes MIDI, not audio.",
+      "use_when": [
+        "Keep a short tune with chord and drum backing in the project as a few lines of text",
+        "Over music21 when one native command from ABC to MIDI is enough"
+      ],
+      "avoid_when": [
+        "Engraved notation on screen, or MIDI from the same score: use verovio",
+        "Editing or analysing scores in Python: use music21",
+        "Building MIDI events directly in code: use mido or pretty-midi"
+      ],
+      "pairs_with": [
+        "fluidsynth",
+        "spessasynth-core"
+      ],
+      "license": "GPL-2.0-or-later (source headers, Homebrew formula)",
+      "install": {
+        "macos": "brew install abcmidi",
+        "check_command": "abc2midi -ver"
+      },
+      "assessment": {
+        "date": "2026-12-31",
+        "assessed_by": "triage-routine",
+        "version_seen": "2026.11.20 (Homebrew formula)",
+        "last_release": "2026-11-20 (from the version number)",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "GPL-2.0-or-later, Homebrew formula at 2026.11.20 with arm64 builds, repository VERSION dated 2026-12-18. verovio and music21 also read ABC; chord and drum backing from %%MIDI lines in one native command is the addition.",
+        "sources": [
+          "https://github.com/sshlien/abcmidi",
+          "https://raw.githubusercontent.com/sshlien/abcmidi/master/store.c",
+          "https://raw.githubusercontent.com/sshlien/abcmidi/master/genmidi.c",
+          "https://raw.githubusercontent.com/sshlien/abcmidi/master/VERSION",
+          "https://raw.githubusercontent.com/sshlien/abcmidi/master/doc/abcguide.txt",
+          "https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/a/abcmidi.rb"
+        ]
+      }
+    },
+    {
       "id": "agg",
       "name": "asciinema agg",
       "category": "A5. Video, capture and delivery",
@@ -386,6 +450,76 @@
         "anime-diagram-build"
       ],
       "skill": "skills/anime-js/SKILL.md"
+    },
+    {
+      "id": "ansilove",
+      "name": "AnsiLove/C",
+      "category": "A6. Image processing and colour",
+      "tier": "candidate",
+      "role": "Renders ANSI and text-mode art files to PNG with period fonts",
+      "official_url": "https://github.com/ansilove/ansilove",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "image-processing",
+        "pixel-art"
+      ],
+      "notes": [
+        "2026-12-31: triaged from documentation only; nothing installed or run.",
+        "2026-12-31: rights in each artwork belong to its artist and are separate from the software licence; use owned or cleared files.",
+        "2026-12-31: the licence position of the bundled DOS and Amiga font data was not checked beyond the libansilove LICENSE file.",
+        "2026-12-31: SAUCE columns, font, iCE colours, 9-pixel cells and aspect ratio apply only with -S, and a matching SAUCE font then overrides -f (src/ansilove.c). Without SAUCE, set -c, -f and -i by hand; a wrong column count wraps the art.",
+        "2026-12-31: FFmpeg's ansi decoder uses VGA and CGA fonts and an opaque 256-colour palette, defaults to 640x400 and scrolls taller art unless video_size is set (libavcodec/ansi.c, libavformat/tty.c). Read from source; the two outputs were not compared."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-31",
+      "source": "prospects/inbox/2026-12-31-discovery.md",
+      "summary": "C command-line tool that renders text-mode art files (ANS, BIN, XBin, PCBoard, iCE Draw, Artworx and TundraDraw) to one PNG per file. Options set font, columns, 8 or 9 pixel cells, iCE colours, DOS aspect ratio, scale and, for ANS files, a transparent background. Over FFmpeg's text-art decoders it adds Amiga fonts, 24-bit ANSI colour, PCBoard and TundraDraw input, and transparency. Pass -S to follow the file's own SAUCE settings.",
+      "use_when": [
+        "Bulletin-board or Amiga-era scene needs a real text-mode art file as a crisp still",
+        "Over ffmpeg-ffprobe for Amiga fonts, 24-bit ANSI colour, transparency or PCBoard and TundraDraw files",
+        "Over freeze when the source is text-mode art, not code or terminal output"
+      ],
+      "avoid_when": [
+        "Plain ANS, BIN, XBin, ADF or IDF art in VGA fonts, or drawn in over time: ffmpeg-ffprobe decodes it",
+        "Recording a terminal session: use vhs or agg",
+        "Setting new text in a bitmap font: use monobit with pixijs"
+      ],
+      "pairs_with": [
+        "sharp",
+        "imagemagick",
+        "monobit",
+        "ffmpeg-ffprobe"
+      ],
+      "license": "BSD-2-Clause (ansilove and libansilove)",
+      "install": {
+        "macos": "brew install ansilove",
+        "check_command": "ansilove -v"
+      },
+      "assessment": {
+        "date": "2026-12-31",
+        "assessed_by": "triage-routine",
+        "version_seen": "4.2.3",
+        "last_release": "2026-11-02",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "BSD-2-Clause, 4.2.3 released 2026-11-02, in Homebrew with arm64 builds. FFmpeg already decodes ANS, BIN, XBin, ADF and IDF, but without Amiga fonts, 24-bit ANSI colour, transparency, PCBoard or TundraDraw. That narrower gap is the reason to keep it.",
+        "sources": [
+          "https://github.com/ansilove/ansilove",
+          "https://raw.githubusercontent.com/ansilove/ansilove/master/LICENSE",
+          "https://raw.githubusercontent.com/ansilove/ansilove/master/ChangeLog",
+          "https://raw.githubusercontent.com/ansilove/libansilove/master/LICENSE",
+          "https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/a/ansilove.rb",
+          "https://raw.githubusercontent.com/ansilove/ansilove/master/src/ansilove.c",
+          "https://raw.githubusercontent.com/FFmpeg/FFmpeg/master/libavcodec/ansi.c",
+          "https://raw.githubusercontent.com/FFmpeg/FFmpeg/master/libavformat/tty.c"
+        ]
+      }
     },
     {
       "id": "archlang",
@@ -24173,6 +24307,72 @@
         ]
       },
       "skill": "skills/splishsplash/SKILL.md"
+    },
+    {
+      "id": "spyrrow",
+      "name": "Spyrrow",
+      "category": "A4. Vector, typography, diagrams and stills",
+      "tier": "candidate",
+      "role": "Packs irregular polygons into a fixed-height strip; positions only",
+      "official_url": "https://github.com/PaulDL-RS/spyrrow",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "math-utilities"
+      ],
+      "notes": [
+        "2026-12-31: triaged from documentation only; nothing installed or run. The documentation site could not be reached; API facts come from doc comments in src/lib.rs.",
+        "2026-12-31: the binding compiles in jagua-rs 2.0.0 (MPL-2.0) and a pinned commit of sparrow (MIT); meet the MPL terms when redistributing.",
+        "2026-12-31: for repeatable layouts set seed, max_evaluations and num_workers. num_workers defaults to the CPU core count, and the README ties its same-width claim to a fixed seed and worker count. The time limit must not be reached, and results can differ between CPU architectures. Not checked.",
+        "2026-12-31: the README example misspells num_workers as num_wokers; use the spelling in the source."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2026-12-31",
+      "source": "prospects/inbox/2026-12-31-discovery.md",
+      "summary": "Python library that nests irregular polygons into a strip of fixed height and returns each piece's rotation and translation, plus the strip width and density. It draws nothing: a script applies the placements to its own SVG or canvas shapes. Its strength is fitting real outlines rather than bounding boxes, with a seed, worker count and evaluation budget to fix for repeatable layouts.",
+      "use_when": [
+        "Over maxrects-packer when pieces are irregular outlines, not rectangles",
+        "Collage or sticker-sheet layouts, or pieces that fly into a tight arrangement"
+      ],
+      "avoid_when": [
+        "Rectangles such as sprites or glyph cells: use maxrects-packer",
+        "Polygon unions, insets or overlap tests: use clipper2 or shapely",
+        "Shapes with holes that must be filled: holes are not supported"
+      ],
+      "pairs_with": [
+        "shapely",
+        "svgpathtools",
+        "svg"
+      ],
+      "license": "MIT; compiled-in jagua-rs is MPL-2.0 and sparrow is MIT",
+      "install": {
+        "macos": "uv pip install spyrrow==0.10.0 (Python 3.10 or later; arm64 wheels for 3.11 and later)",
+        "check_command": "python -c \"import spyrrow\""
+      },
+      "assessment": {
+        "date": "2026-12-31",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.10.0 (PyPI)",
+        "last_release": "2026-11-23",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT over an MPL-2.0 engine; 0.10.0 on PyPI 2026-11-23 with macOS arm64 wheels. maxrects-packer handles rectangles only, and clipper2 and shapely compute geometry without nesting it.",
+        "sources": [
+          "https://github.com/PaulDL-RS/spyrrow",
+          "https://raw.githubusercontent.com/PaulDL-RS/spyrrow/main/LICENSE.txt",
+          "https://raw.githubusercontent.com/PaulDL-RS/spyrrow/main/Cargo.toml",
+          "https://raw.githubusercontent.com/PaulDL-RS/spyrrow/main/src/lib.rs",
+          "https://pypi.org/pypi/spyrrow/json",
+          "https://raw.githubusercontent.com/JeroenGar/jagua-rs/main/LICENSE",
+          "https://raw.githubusercontent.com/JeroenGar/sparrow/main/LICENSE",
+          "https://raw.githubusercontent.com/PaulDL-RS/spyrrow/main/README.md"
+        ]
+      }
     },
     {
       "id": "ssam",
