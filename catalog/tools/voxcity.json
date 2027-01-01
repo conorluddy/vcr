@@ -1,0 +1,70 @@
+{
+  "id": "voxcity",
+  "name": "VoxCity",
+  "category": "A11. Maps and geodata",
+  "tier": "candidate",
+  "role": "Builds a voxel model of a real place and exports OBJ or VOX",
+  "official_url": "https://github.com/kunifujiwara/VoxCity",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "geospatial",
+    "3d-asset-processing"
+  ],
+  "notes": [
+    "2027-01-01: triaged from documentation and source only; nothing installed or run.",
+    "2027-01-01: the lead gave a library route; since 1.9.0 the package also installs a voxcity command, so the route is recorded as CLI.",
+    "2027-01-01: without Earth Engine, automatic selection takes FABDEM terrain (CC BY-NC-SA 4.0, non-commercial) everywhere except Japan and the US. Set --dem-source for commercial work. COPERNICUS is the no-account alternative, but it is a surface model that includes buildings and trees. Terms of the other sources were not checked one by one.",
+    "2027-01-01: the prebuilt example cities are ODbL 1.0, and the changelog limits those outside Japan and the US to non-commercial use.",
+    "2027-01-01: generation downloads live data, so keep the saved .h5 model with the project and export from that. Models over 255 voxels on a side are split into several .vox files.",
+    "2027-01-01: the README recommends conda for GDAL and timezonefinder; a pip-only install on macOS arm64 is unverified."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2027-01-01",
+  "source": "prospects/inbox/2027-01-01-discovery.md",
+  "summary": "Python library and CLI that downloads open building, tree, land-cover and terrain data for a longitude and latitude box and fuses it into one voxel model. It saves HDF5 and exports OBJ with MTL, MagicaVoxel .vox, GeoTIFF and NetCDF. Its strength is a labelled 3D model of a real place from one command; it does not animate.",
+  "use_when": [
+    "A real district should appear as a blocky 3D model to light and film in another renderer",
+    "Over overturemaps or osmnx when buildings, trees and terrain are wanted as one model, not as features"
+  ],
+  "avoid_when": [
+    "Map features or street networks as data: use overturemaps or osmnx",
+    "Terrain alone: use elevation-eio",
+    "A flat or tilted map shot: use maplibre-native or mapcast",
+    "An invented voxel scene: use heerich"
+  ],
+  "pairs_with": [
+    "blender",
+    "vengi",
+    "three-js"
+  ],
+  "license": "MIT (code); each data source has its own terms, and the usual default terrain, FABDEM, is CC BY-NC-SA 4.0",
+  "install": {
+    "macos": "conda install -c conda-forge gdal timezonefinder, then pip install voxcity==1.9.0 (Python 3.10 to 3.13)",
+    "check_command": "voxcity --help"
+  },
+  "assessment": {
+    "date": "2027-01-01",
+    "assessed_by": "triage-routine",
+    "version_seen": "1.9.0 (PyPI)",
+    "last_release": "2026-10-31",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, 1.9.0 on PyPI 2026-10-31, commits to 2026-11-26. The CLI joins data that overturemaps, osmnx and elevation-eio only supply separately, and writes files Blender and vengi can take. Heavy dependencies and a non-commercial default terrain source are the main costs.",
+    "sources": [
+      "https://github.com/kunifujiwara/VoxCity",
+      "https://raw.githubusercontent.com/kunifujiwara/VoxCity/main/README.md",
+      "https://raw.githubusercontent.com/kunifujiwara/VoxCity/main/LICENSE",
+      "https://raw.githubusercontent.com/kunifujiwara/VoxCity/main/CHANGELOG.md",
+      "https://raw.githubusercontent.com/kunifujiwara/VoxCity/main/src/voxcity/cli.py",
+      "https://raw.githubusercontent.com/kunifujiwara/VoxCity/main/src/voxcity/generator/api.py",
+      "https://raw.githubusercontent.com/kunifujiwara/VoxCity/main/src/voxcity/exporter/magicavoxel.py",
+      "https://pypi.org/pypi/voxcity/json"
+    ]
+  }
+}
