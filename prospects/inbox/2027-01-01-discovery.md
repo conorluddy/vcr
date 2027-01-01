@@ -15,7 +15,8 @@ Marbler makes seeded ink-marbling patterns as SVG, VoxCity builds voxel models o
 ## Leads
 
 ### Marbler (`paper-marbling`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Apache-2.0, part derived from `pst-marble` (LPPL 1.3c). Seeded SVG marbling with no catalogued neighbour, but first committed 2026-11-01, no stars, and no tag or package to pin. Revisit when a tagged release or an npm package ships.
 - URL: https://github.com/funkhouserw/paper-marbling (demo: https://marbler.corporateshill.com)
 - Role: simulates ink marbling (drops, rakes, combs, stylus, vortex) from short JavaScript scripts and exports SVG or PNG, with seamless repeats.
 - Category: A1. Creative coding and 2D
@@ -30,7 +31,8 @@ Marbler makes seeded ink-marbling patterns as SVG, VoxCity builds voxel models o
 - Found via: Show HN
 
 ### VoxCity (`voxcity`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 1.9.0 on PyPI, with a CLI. Builds one voxel model of a real place and exports OBJ or `.vox`; `overturemaps`, `osmnx` and `elevation-eio` supply only the data. Default terrain is often non-commercial, so the source must be set.
 - URL: https://github.com/kunifujiwara/VoxCity
 - Role: Python library that turns a latitude and longitude rectangle into one voxel model of buildings, trees, land cover and terrain, and exports OBJ, MagicaVoxel `.vox` or GeoTIFF.
 - Category: A11. Maps and geodata
@@ -45,7 +47,8 @@ Marbler makes seeded ink-marbling patterns as SVG, VoxCity builds voxel models o
 - Found via: GitHub topic `voxel`
 
 ### SnapshotPreviews (`snapshot-previews`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 0.20.0. `xcodebuild test` writes every Xcode preview to PNG with no navigation; `baguette` and `axe-simulator` capture a running app instead. Needs the app source and Xcode.
 - URL: https://github.com/getsentry/SnapshotPreviews
 - Role: renders every SwiftUI or UIKit Xcode preview in an app to a PNG with a JSON sidecar, through `xcodebuild test`.
 - Category: A5. Video, capture and delivery
@@ -60,7 +63,8 @@ Marbler makes seeded ink-marbling patterns as SVG, VoxCity builds voxel models o
 - Found via: GitHub search for "map animation" (an unrelated match)
 
 ### Swirly (`swirly`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT, 0.22.0 on npm. One command turns a text spec into a marble diagram as SVG; `d2`, `mermaid-cli` and `railroad-diagrams` have no event-stream form.
 - URL: https://github.com/timdp/swirly
 - Role: turns a text description of event streams into a marble diagram, as SVG or PNG. `swirly diagram.txt diagram.svg`
 - Category: A4. Vector, typography, diagrams and stills
@@ -75,7 +79,8 @@ Marbler makes seeded ink-marbling patterns as SVG, VoxCity builds voxel models o
 - Found via: GitHub search for "marbling"
 
 ### MMS Player (`mms-player`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  GPL-3.0 code, but the sign dictionary it needs is a separate download with no stated licence, and the README calls it a research prototype not ready for quality-approved signing. Revisit when the dictionary carries a free licence.
 - URL: https://github.com/DFKI-SignLanguage/MMS-Player
 - Role: reads a table of signs with timing and inflection, and drives a 3D avatar in headless Blender to make MP4, FBX, BVH or JSON animation data.
 - Category: A12. Captions, accessibility and provenance

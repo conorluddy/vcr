@@ -1,0 +1,66 @@
+{
+  "id": "swirly",
+  "name": "Swirly",
+  "category": "A4. Vector, typography, diagrams and stills",
+  "tier": "candidate",
+  "role": "Marble diagrams of event streams from text, as SVG",
+  "official_url": "https://github.com/timdp/swirly",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "diagram-generation",
+    "vector-authoring"
+  ],
+  "notes": [
+    "2027-01-01: triaged from documentation and source only; nothing installed or run.",
+    "2027-01-01: PNG and JPEG output starts a local rasterising server that listens on all interfaces (0.0.0.0) and uses Puppeteer by default, which downloads its own browser. Write SVG and rasterise it with resvg instead.",
+    "2027-01-01: the default theme sets labels in Arial, Helvetica or sans-serif; set the font styles in the [styles] block to a font the production supplies.",
+    "2027-01-01: an operator title can hold a small marble diagram between backticks. The output has no animation."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2027-01-01",
+  "source": "prospects/inbox/2027-01-01-discovery.md",
+  "summary": "Node CLI that turns a short text specification, an extension of RxJS marble-testing syntax, into a marble diagram: events as circles on parallel time tracks, with operators between them. It writes SVG, or PNG and JPEG through a browser. Its strength is the standard picture for reactive streams from a few lines of text, with light and dark themes and style overrides.",
+  "use_when": [
+    "Explainer that shows how a stream operator such as debounce or concatAll changes events over time",
+    "Over d2 or mermaid-cli when the content is values on parallel time tracks, not nodes and edges"
+  ],
+  "avoid_when": [
+    "Flowcharts, sequence or architecture diagrams: use d2 or mermaid-cli",
+    "Grammar or command syntax: use railroad-diagrams",
+    "Events that must move along the track: draw them with d3 or svg"
+  ],
+  "pairs_with": [
+    "svg",
+    "resvg",
+    "d3"
+  ],
+  "license": "MIT",
+  "install": {
+    "macos": "pnpm add -g swirly@0.22.0 (Node 22 or later)",
+    "check_command": "swirly --version"
+  },
+  "assessment": {
+    "date": "2027-01-01",
+    "assessed_by": "triage-routine",
+    "version_seen": "0.22.0 (npm)",
+    "last_release": "2026-11-19",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT, 0.22.0 on npm 2026-11-19. Writes SVG from text with no browser, and no catalogued diagram tool has a marble form. One narrow subject, so it stays a candidate.",
+    "sources": [
+      "https://github.com/timdp/swirly",
+      "https://raw.githubusercontent.com/timdp/swirly/v0.22.0/README.md",
+      "https://raw.githubusercontent.com/timdp/swirly/v0.22.0/LICENSE",
+      "https://raw.githubusercontent.com/timdp/swirly/v0.22.0/packages/swirly/src/get-opts.ts",
+      "https://raw.githubusercontent.com/timdp/swirly/v0.22.0/packages/swirly-rasterization-server/src/index.ts",
+      "https://raw.githubusercontent.com/timdp/swirly/v0.22.0/packages/swirly-theme-default-base/src/index.ts",
+      "https://registry.npmjs.org/swirly"
+    ]
+  }
+}
