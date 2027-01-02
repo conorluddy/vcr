@@ -39,6 +39,8 @@ Scheduled agents do most of the work, each following a written routine in [`rout
 3. **[Evidence](routines/EVIDENCE.md)** runs a small test of a candidate and writes a guide if it passes.
 4. **[Skill coverage](routines/SKILL-COVERAGE.md)** fills gaps in the existing guides.
 
+The routines read strangers' repositories unattended, so they work under [safety rules](routines/SAFETY.md): a check run from `main` limits what each may change, a separate agent reviews every diff, and untested tools run in a sandbox with no network.
+
 A person decides when a candidate is promoted. Only free software is listed: a free price or visible source code isn't enough on its own ([ADR 0009](specifications/decisions/0009-free-software-catalogue.md)).
 
 ## Install

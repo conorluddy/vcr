@@ -3,3 +3,6 @@ packages:
   - packages/*
   - examples/*
   - projects/*
+
+# A release must be this old (minutes) before pnpm will add it: most hijacked packages are pulled within days.
+minimumReleaseAge: 4320
