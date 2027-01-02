@@ -743,6 +743,80 @@
       "skill": "skills/artic-api/SKILL.md"
     },
     {
+      "id": "asciify-engine",
+      "name": "Asciify Engine",
+      "category": "A1. Creative coding and 2D",
+      "tier": "candidate",
+      "role": "ASCII, braille and dithered art from images, and animated glyph backgrounds",
+      "official_url": "https://github.com/ayangabryl/asciify-engine",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "generative-2d",
+        "image-processing",
+        "text-rendering",
+        "effects",
+        "image-sequence-processing"
+      ],
+      "notes": [
+        "2027-01-02: triaged from documentation and source only; nothing installed or run.",
+        "2027-01-02: MP4 and WebM output, and video input, call an ffmpeg on the PATH; PNG sequences, GIF and SVG do not need it.",
+        "2027-01-02: the README calls its video frames bit-reproducible, and the CLI takes --frame, --time and --seed. Not checked. STABILITY.md marks the headless API experimental: its output may change in minor releases, so pin the exact version.",
+        "2027-01-02: the CLI draws characters from masks made from DejaVu Sans Mono and Noto Sans JP, listed in THIRD_PARTY.md with their licences. The package also carries Mediabunny (MPL-2.0) for browser video encoding.",
+        "2027-01-02: the README still describes v5.7.0 in places while npm is at 5.9.5; check options against the CLI help. Its quality comparison with other ASCII renderers is the author's own."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2027-01-02",
+      "source": "prospects/inbox/2027-01-02-discovery.md",
+      "summary": "Node CLI and library that turn images, video and 3D models into ASCII, braille, block or dithered art, and render 25 animated glyph backgrounds by frame index and seed without a browser. It writes PNG, numbered PNG sequences, SVG, GIF, text, and MP4 through FFmpeg. Its strength is moving character art with exact frame addressing and 19 dithering methods in one command.",
+      "use_when": [
+        "Over agg when the character art comes from a picture or clip, not a terminal recording",
+        "Animated glyph or dithered background needed as a numbered PNG sequence",
+        "Over imagemagick when a dither needs error diffusion in OKLab or a named print palette"
+      ],
+      "avoid_when": [
+        "ASCII diagrams of boxes and arrows to SVG: use svgbob",
+        "Round-dot CMYK halftone of a still: use halftone-converter",
+        "One ordered or Floyd-Steinberg dither of a still: use imagemagick"
+      ],
+      "pairs_with": [
+        "ffmpeg-ffprobe",
+        "imagemagick",
+        "playwright"
+      ],
+      "license": "MIT; bundled parts are MIT and MPL-2.0 (Mediabunny), glyph masks from DejaVu and Noto Sans JP (OFL-1.1)",
+      "install": {
+        "macos": "pnpm add asciify-engine@5.9.5 (Node 18 or later); brew install ffmpeg for MP4, WebM and video input",
+        "check_command": "npx asciify-engine doctor"
+      },
+      "assessment": {
+        "date": "2027-01-02",
+        "assessed_by": "triage-routine",
+        "version_seen": "5.9.5 (npm)",
+        "last_release": "2026-12-27",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT; 5.9.5 on npm 2026-12-27 with frequent releases. Covers moving character art and error-diffusion dithering by frame index; svgbob draws diagrams, agg replays terminals and halftone-converter makes round dots from stills.",
+        "sources": [
+          "https://github.com/ayangabryl/asciify-engine",
+          "https://raw.githubusercontent.com/ayangabryl/asciify-engine/main/README.md",
+          "https://raw.githubusercontent.com/ayangabryl/asciify-engine/main/LICENSE",
+          "https://raw.githubusercontent.com/ayangabryl/asciify-engine/main/THIRD_PARTY.md",
+          "https://raw.githubusercontent.com/ayangabryl/asciify-engine/main/STABILITY.md",
+          "https://raw.githubusercontent.com/ayangabryl/asciify-engine/main/CHANGELOG.md",
+          "https://raw.githubusercontent.com/ayangabryl/asciify-engine/main/src/cli/help.ts",
+          "https://raw.githubusercontent.com/ayangabryl/asciify-engine/main/src/cli/video.ts",
+          "https://raw.githubusercontent.com/ayangabryl/asciify-engine/main/skills/asciify-engine/references/headless.md",
+          "https://registry.npmjs.org/asciify-engine"
+        ]
+      }
+    },
+    {
       "id": "assimp",
       "name": "Assimp",
       "category": "A10. 3D assets and interchange",
@@ -1605,6 +1679,72 @@
       "checked_at": null,
       "source": "prospects/inbox/2026-11-25-discovery.md",
       "skill": "skills/bezier-easing/SKILL.md"
+    },
+    {
+      "id": "bibibobo",
+      "name": "bibibobo",
+      "category": "A9. Audio, music and speech",
+      "tier": "candidate",
+      "role": "Gibberish character voice from text, as WAV",
+      "official_url": "https://github.com/hakihakii/bibibobo",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "audio"
+      ],
+      "notes": [
+        "2027-01-02: triaged from documentation and source only; nothing installed or run.",
+        "2027-01-02: there is no npm package and no git tag. package.json says 1.1.0; pin commit 682f6346fec75bc5ce9260feb0d7e081dd8c2924 or copy bibibobo.js into the project with its licence notice.",
+        "2027-01-02: the lead says one blip per character. That holds for Chinese, Japanese, Korean, Thai, Lao, Khmer and Burmese; English and most other scripts get one blip per word.",
+        "2027-01-02: the source picks pitch and mouth shape by hashing each unit and has no random calls, so repeat runs should match. Not checked.",
+        "2027-01-02: the repository was about seven weeks old when found. The CLI prints its messages in Chinese; README.en.md covers the same options in English.",
+        "2027-01-02: timing for on-screen text: the first blip starts at 0.02 s, blips follow at the step (0.13 s for fish, 0.16 s for lumo), and each clause ending in a comma, full stop, question mark or similar adds a gap of 0.22 s. The CLI sets only voice and step; the gap option is in the JavaScript API."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2027-01-02",
+      "source": "prospects/inbox/2027-01-02-discovery.md",
+      "summary": "Single-file JavaScript synthesiser, with a Node CLI, that turns a line of text into a wordless character voice as 44.1 kHz mono WAV. Each word, or each character in Chinese, Japanese and Korean, gets one blip at a fixed step within a clause; punctuation adds a pause and can bend the pitch. Its strength is a mascot voice timed to on-screen text with no samples, model or dependencies.",
+      "use_when": [
+        "Mascot or character needs a babble voice in the style of Animal Crossing or Undertale",
+        "Over jsfxr when blips must follow the words of a line, including questions and exclamations",
+        "Typewriter text needs a sound per word, timed from the step and the pause after each clause"
+      ],
+      "avoid_when": [
+        "Words must be understood: use kokoro-onnx or piper",
+        "Single clicks, pickups or hits: use jsfxr or plinkfx"
+      ],
+      "pairs_with": [
+        "ffmpeg-ffprobe",
+        "ffmpeg-normalize",
+        "svg"
+      ],
+      "license": "MIT",
+      "install": {
+        "macos": "git clone https://github.com/hakihakii/bibibobo, check out the pinned commit, and run node cli.mjs (Node, no dependencies)",
+        "check_command": "node cli.mjs \"Test\" test.wav"
+      },
+      "assessment": {
+        "date": "2027-01-02",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.1.0 (package.json at commit 682f634; no tag)",
+        "last_release": "unknown; no tagged release, last commit 2027-01-01",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT, no dependencies, last commit 2027-01-01. Gives a character a wordless voice timed to its text; kokoro-onnx and piper speak real words, and jsfxr and plinkfx make single effects. Young and untagged, but one file that can be vendored at a commit.",
+        "sources": [
+          "https://github.com/hakihakii/bibibobo",
+          "https://raw.githubusercontent.com/hakihakii/bibibobo/main/README.en.md",
+          "https://raw.githubusercontent.com/hakihakii/bibibobo/main/LICENSE",
+          "https://raw.githubusercontent.com/hakihakii/bibibobo/main/package.json",
+          "https://raw.githubusercontent.com/hakihakii/bibibobo/main/bibibobo.js",
+          "https://raw.githubusercontent.com/hakihakii/bibibobo/main/cli.mjs"
+        ]
+      }
     },
     {
       "id": "blender",
@@ -6461,6 +6601,85 @@
       "checked_at": "2026-10-26",
       "source": "specifications/vcr-prd.md#appendix-a",
       "skill": "skills/ffmpeg-wasm/SKILL.md"
+    },
+    {
+      "id": "fframes",
+      "name": "fframes",
+      "category": "A2. Animation and authored assets",
+      "tier": "candidate",
+      "role": "Rust video framework where each frame is an SVG tree, exported to MP4",
+      "official_url": "https://github.com/dmtrKovalenko/fframes",
+      "automation_route": "library-or-runtime",
+      "capabilities": [
+        "2d-rendering",
+        "timeline-animation",
+        "video-composition",
+        "video-encoding",
+        "svg-rasterisation",
+        "3d-rendering"
+      ],
+      "notes": [
+        "2027-01-02: triaged from documentation and source only; nothing installed or run.",
+        "2027-01-02: the crates are MIT. New projects from cargo-fframes enable the h264 and libav-agree-gpl features, which link GPL x264 statically into the binary; meet the GPL when redistributing that binary. The libav-agree-nonfree feature is outside the free-software gate, so leave it off.",
+        "2027-01-02: the README says system fonts load only when RenderOptions::load_system_fonts is on, and advises shipping fonts in media/ for reproducible renders. Identical output across machines, or between the CPU and Skia backends, was not checked.",
+        "2027-01-02: the project's own skill lists two macOS 27 build failures: Skia compiled from source, avoided by enabling one GPU backend so the prebuilt library matches, and proc macros linked by an older Rust, fixed by updating Rust.",
+        "2027-01-02: the speed comparison with Remotion is the author's, from one run of one scene. ADR 0001 keeps VCR's engine in-house, so this is a source of finished clips, not an engine dependency.",
+        "2027-01-02: the README on main documents GIF export, but the published fframes 1.5.0 and fframes-media 1.5.0 sources contain no GIF code. Render MP4 or frames and make the GIF with gifski or ffmpeg-ffprobe until a release has it."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2027-01-02",
+      "source": "prospects/inbox/2027-01-02-discovery.md",
+      "summary": "Rust framework where a function returns an SVG tree for each frame, with timelines, audio mixing, captions and optional Lottie, shaders and 3D. The project binary renders stills, strips and MP4 headlessly, through a CPU rasteriser or Skia on Metal or Vulkan. Its strength is taking SVG markup as the frame itself, with no browser; the cost is a Rust project to compile.",
+      "use_when": [
+        "Over ranim when the scene is already SVG markup rather than Manim-style objects",
+        "Over a browser capture when an SVG scene with audio should render from one compiled binary",
+        "Batches of one SVG design with changing data, such as a title card per talk"
+      ],
+      "avoid_when": [
+        "A single still from an SVG file: use resvg",
+        "Layout that needs HTML and CSS: capture it with playwright",
+        "Manim-style geometry explainers in Rust: use ranim",
+        "No Rust toolchain on the machine: use svg with playwright"
+      ],
+      "pairs_with": [
+        "svg",
+        "ffmpeg-ffprobe",
+        "lottie-web",
+        "fontsource"
+      ],
+      "license": "MIT; default projects statically link x264 (GPL)",
+      "install": {
+        "macos": "brew install pkg-config ffmpeg x264 x265 opus nasm ninja, then cargo install --locked cargo-fframes@1.5.0",
+        "check_command": "cargo fframes --help"
+      },
+      "assessment": {
+        "date": "2027-01-02",
+        "assessed_by": "triage-routine",
+        "version_seen": "1.5.0 (crates.io)",
+        "last_release": "2026-12-16",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT; 1.5.0 on crates.io 2026-12-16, with 1.5.1 release candidates since. The only candidate that takes an SVG tree as the video frame without a browser: ranim is object-based, resvg makes stills, and framefields and hyperframes are TypeScript and HTML.",
+        "sources": [
+          "https://github.com/dmtrKovalenko/fframes",
+          "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/README.md",
+          "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/LICENSE.txt",
+          "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/fframes/Cargo.toml",
+          "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/cargo-fframes/src/main.rs",
+          "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/skills/fframes-video/SKILL.md",
+          "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/skills/fframes-video/references/cpu-workflow.md",
+          "https://crates.io/api/v1/crates/fframes",
+          "https://crates.io/api/v1/crates/cargo-fframes",
+          "https://static.crates.io/crates/fframes/fframes-1.5.0.crate",
+          "https://static.crates.io/crates/fframes-media/fframes-media-1.5.0.crate"
+        ]
+      }
     },
     {
       "id": "ffsubsync",
@@ -24682,6 +24901,81 @@
         "version_seen": "3.14.1 (GitHub release; date year unverified)"
       },
       "skill": "skills/supercollider/SKILL.md"
+    },
+    {
+      "id": "supercut",
+      "name": "supercut",
+      "category": "A5. Video, capture and delivery",
+      "tier": "candidate",
+      "role": "Films a running web app from a JSON recipe and renders a staged product video",
+      "official_url": "https://github.com/Co-Messi/supercut",
+      "automation_route": "native-cli-or-scripting",
+      "capabilities": [
+        "capture",
+        "video-composition",
+        "video-encoding"
+      ],
+      "notes": [
+        "2027-01-02: triaged from documentation and source only; nothing installed or run.",
+        "2027-01-02: record clicks and types in the live app and can change its data, with no check for destructive controls: that filter covers only generate. Review every action in a hand-written recipe, and film staging or local data only.",
+        "2027-01-02: generate needs a language-model key and sends page text, and screenshots in vision mode, to that provider. record and render need no key and call no model.",
+        "2027-01-02: the README says identical runs give event logs whose timestamps agree within about 150 ms and are not byte-identical, so a re-recorded take is not frame-exact.",
+        "2027-01-02: a recipe is limited to an estimated 60 seconds, and the source fixes the render canvas at 1920 by 1080. Bundled music is credited as synthesised for the project and offered under CC0; the typeface is under the SIL OFL.",
+        "2027-01-02: the seven bundled wallpapers have no stated source or licence of their own, and render uses one (cobalt) by default. For published work pass --bg with a procedural palette (aurora, midnight, dusk or paper) or an image you own.",
+        "2027-01-02: supercut pins Playwright 1.62.0, and the README warns that npx playwright install chromium, run in a project with its own Playwright, installs a browser revision supercut cannot use. Use the command its doctor prints."
+      ],
+      "documentation_status": "listed-in-prd",
+      "installation_status": "unknown",
+      "validation": {
+        "status": "not-validated",
+        "evidence": []
+      },
+      "adapter_maturity": "none",
+      "checked_at": "2027-01-02",
+      "source": "prospects/inbox/2027-01-02-discovery.md",
+      "summary": "Node CLI that plays a JSON recipe of clicks and typing against a running web app in headless Chromium, then renders the take with camera moves towards each click, captions, title cards and a background. It writes a 1920 by 1080 MP4 and a JSON event log. Its strength is going from live app to staged demo with no manual recording or editing; the recipe route needs no model key.",
+      "use_when": [
+        "Over dolly when the footage does not exist yet and must be filmed from a running web app",
+        "Over plain playwright capture when the camera should follow clicks without building a scene",
+        "Short product demo that must be filmed again after the interface changes"
+      ],
+      "avoid_when": [
+        "Footage or screenshots already exist and need a 3D camera: use dolly",
+        "Frame-exact, repeatable capture of a scene: use playwright",
+        "iOS app capture: use baguette",
+        "Vertical or square output: capture with playwright and compose it yourself"
+      ],
+      "pairs_with": [
+        "playwright",
+        "ffmpeg-ffprobe",
+        "ffmpeg-normalize"
+      ],
+      "license": "MIT; bundled typeface OFL-1.1, bundled music CC0-1.0, bundled wallpapers of unstated origin",
+      "install": {
+        "macos": "npm install @co-messi/supercut@0.2.0 (Node 20 or later); brew install ffmpeg; then the Chromium command that npx @co-messi/supercut doctor prints",
+        "check_command": "npx @co-messi/supercut doctor"
+      },
+      "assessment": {
+        "date": "2027-01-02",
+        "assessed_by": "triage-routine",
+        "version_seen": "0.2.0 (npm)",
+        "last_release": "2026-12-31",
+        "maintenance": "active",
+        "verdict": "keep",
+        "rationale": "MIT; 0.2.0 on npm 2026-12-31. Early and little used, but one recipe covers filming and staging with no model key. dolly films footage that already exists, and playwright captures a page without camera moves or captions.",
+        "sources": [
+          "https://github.com/Co-Messi/supercut",
+          "https://raw.githubusercontent.com/Co-Messi/supercut/main/README.md",
+          "https://raw.githubusercontent.com/Co-Messi/supercut/main/LICENSE",
+          "https://raw.githubusercontent.com/Co-Messi/supercut/main/SECURITY.md",
+          "https://raw.githubusercontent.com/Co-Messi/supercut/main/package.json",
+          "https://raw.githubusercontent.com/Co-Messi/supercut/main/assets/music/CREDITS.md",
+          "https://raw.githubusercontent.com/Co-Messi/supercut/main/src/schema/recipe.ts",
+          "https://raw.githubusercontent.com/Co-Messi/supercut/main/src/render/plan.ts",
+          "https://registry.npmjs.org/@co-messi/supercut",
+          "https://registry.npmjs.org/@co-messi/supercut/-/supercut-0.2.0.tgz"
+        ]
+      }
     },
     {
       "id": "surge-xt",

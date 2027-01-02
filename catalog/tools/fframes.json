@@ -1,0 +1,79 @@
+{
+  "id": "fframes",
+  "name": "fframes",
+  "category": "A2. Animation and authored assets",
+  "tier": "candidate",
+  "role": "Rust video framework where each frame is an SVG tree, exported to MP4",
+  "official_url": "https://github.com/dmtrKovalenko/fframes",
+  "automation_route": "library-or-runtime",
+  "capabilities": [
+    "2d-rendering",
+    "timeline-animation",
+    "video-composition",
+    "video-encoding",
+    "svg-rasterisation",
+    "3d-rendering"
+  ],
+  "notes": [
+    "2027-01-02: triaged from documentation and source only; nothing installed or run.",
+    "2027-01-02: the crates are MIT. New projects from cargo-fframes enable the h264 and libav-agree-gpl features, which link GPL x264 statically into the binary; meet the GPL when redistributing that binary. The libav-agree-nonfree feature is outside the free-software gate, so leave it off.",
+    "2027-01-02: the README says system fonts load only when RenderOptions::load_system_fonts is on, and advises shipping fonts in media/ for reproducible renders. Identical output across machines, or between the CPU and Skia backends, was not checked.",
+    "2027-01-02: the project's own skill lists two macOS 27 build failures: Skia compiled from source, avoided by enabling one GPU backend so the prebuilt library matches, and proc macros linked by an older Rust, fixed by updating Rust.",
+    "2027-01-02: the speed comparison with Remotion is the author's, from one run of one scene. ADR 0001 keeps VCR's engine in-house, so this is a source of finished clips, not an engine dependency.",
+    "2027-01-02: the README on main documents GIF export, but the published fframes 1.5.0 and fframes-media 1.5.0 sources contain no GIF code. Render MP4 or frames and make the GIF with gifski or ffmpeg-ffprobe until a release has it."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2027-01-02",
+  "source": "prospects/inbox/2027-01-02-discovery.md",
+  "summary": "Rust framework where a function returns an SVG tree for each frame, with timelines, audio mixing, captions and optional Lottie, shaders and 3D. The project binary renders stills, strips and MP4 headlessly, through a CPU rasteriser or Skia on Metal or Vulkan. Its strength is taking SVG markup as the frame itself, with no browser; the cost is a Rust project to compile.",
+  "use_when": [
+    "Over ranim when the scene is already SVG markup rather than Manim-style objects",
+    "Over a browser capture when an SVG scene with audio should render from one compiled binary",
+    "Batches of one SVG design with changing data, such as a title card per talk"
+  ],
+  "avoid_when": [
+    "A single still from an SVG file: use resvg",
+    "Layout that needs HTML and CSS: capture it with playwright",
+    "Manim-style geometry explainers in Rust: use ranim",
+    "No Rust toolchain on the machine: use svg with playwright"
+  ],
+  "pairs_with": [
+    "svg",
+    "ffmpeg-ffprobe",
+    "lottie-web",
+    "fontsource"
+  ],
+  "license": "MIT; default projects statically link x264 (GPL)",
+  "install": {
+    "macos": "brew install pkg-config ffmpeg x264 x265 opus nasm ninja, then cargo install --locked cargo-fframes@1.5.0",
+    "check_command": "cargo fframes --help"
+  },
+  "assessment": {
+    "date": "2027-01-02",
+    "assessed_by": "triage-routine",
+    "version_seen": "1.5.0 (crates.io)",
+    "last_release": "2026-12-16",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT; 1.5.0 on crates.io 2026-12-16, with 1.5.1 release candidates since. The only candidate that takes an SVG tree as the video frame without a browser: ranim is object-based, resvg makes stills, and framefields and hyperframes are TypeScript and HTML.",
+    "sources": [
+      "https://github.com/dmtrKovalenko/fframes",
+      "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/README.md",
+      "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/LICENSE.txt",
+      "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/fframes/Cargo.toml",
+      "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/cargo-fframes/src/main.rs",
+      "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/skills/fframes-video/SKILL.md",
+      "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/skills/fframes-video/references/cpu-workflow.md",
+      "https://crates.io/api/v1/crates/fframes",
+      "https://crates.io/api/v1/crates/cargo-fframes",
+      "https://static.crates.io/crates/fframes/fframes-1.5.0.crate",
+      "https://static.crates.io/crates/fframes-media/fframes-media-1.5.0.crate"
+    ]
+  }
+}
