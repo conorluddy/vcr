@@ -23,6 +23,7 @@
     "blender"
   ],
   "official_url": "https://openscad.org",
+  "repository_url": "https://github.com/openscad/openscad",
   "documentation_urls": [
     "https://openscad.org/documentation.html",
     "https://github.com/openscad/openscad"

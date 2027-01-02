@@ -5,6 +5,7 @@ import { loadPillarRules, loadPillars, type PillarRule } from "./references.js";
 import { readJsonFile } from "./repository.js";
 import { ok, type Result } from "./result.types.js";
 import { deriveRouteEvidence, loadTechniques, type RouteEvidenceClass, type Technique } from "./techniques.js";
+import { upstreamRepositoryUrl } from "./catalog.js";
 import { loadExamples, loadTools, type ExampleManifest, type ToolSummary } from "./tools.js";
 
 // === TYPES ===
@@ -106,8 +107,7 @@ export function isInfrastructureTool(toolId: string): boolean {
 // === PRIVATE HELPERS ===
 
 function toSiteTool(tool: ToolSummary, allTools: ToolSummary[], examples: ExampleManifest[], techniques: Technique[]): SiteTool {
-  const repositoryUrl = tool.repository_url
-    ?? tool.official_url.match(/^https:\/\/github\.com\/[^/?#]+\/[^/?#]+/)?.[0];
+  const repositoryUrl = upstreamRepositoryUrl(tool);
   return {
     id: tool.id,
     name: tool.name,

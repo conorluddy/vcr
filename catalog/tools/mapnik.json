@@ -5,6 +5,7 @@
   "tier": "candidate",
   "role": "C++ map renderer with Python bindings: geodata plus XML style to PNG",
   "official_url": "https://mapnik.org",
+  "repository_url": "https://github.com/mapnik/mapnik",
   "automation_route": "library-or-runtime",
   "capabilities": [
     "geospatial",

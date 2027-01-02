@@ -22,6 +22,7 @@
     "d3"
   ],
   "official_url": "https://gdal.org",
+  "repository_url": "https://github.com/OSGeo/gdal",
   "automation_route": "native-cli-or-scripting",
   "capabilities": [
     "image-processing",
