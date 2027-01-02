@@ -27,7 +27,7 @@ const NON_PILLAR_REFERENCES = new Set(["research-prompts", "ideas"]);
 /** One source for both host manifests (PRD §6.7). */
 const PLUGIN_IDENTITY = {
   name: "vcr",
-  description: "Agent studio for code-first motion graphics and video: tool catalogue, operating guides, deterministic browser capture and a human review loop.",
+  description: "Helps coding agents make graphics, motion and video with code: a catalogue of free software tools, operating guides, deterministic browser capture and a human review loop.",
   author: { name: "Conor Luddy", url: "https://github.com/conorluddy" },
   repository: "https://github.com/conorluddy/vcr",
   keywords: ["video", "motion-graphics", "web-animations-api", "three-js", "p5", "ffmpeg", "capture"],
