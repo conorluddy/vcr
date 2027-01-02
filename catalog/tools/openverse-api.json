@@ -20,6 +20,7 @@
     "iconify"
   ],
   "official_url": "https://api.openverse.org/v1/",
+  "repository_url": "https://github.com/WordPress/openverse",
   "automation_route": "remote-api",
   "capabilities": [
     "image-processing"

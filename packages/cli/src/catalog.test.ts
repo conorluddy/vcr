@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { type CatalogIndex, isCardOnlyCandidate, README_TOC_MARKERS, renderCandidatesIndex, renderLeadsIndex, spliceReadmeToc } from "./catalog.js";
+import { type CatalogIndex, isCardOnlyCandidate, README_TOC_MARKERS, renderCandidatesIndex, renderLeadsIndex, renderReadmeToc, spliceReadmeToc } from "./catalog.js";
 import type { ToolSummary } from "./tools.js";
 
 const { start, end } = README_TOC_MARKERS;
@@ -54,5 +54,26 @@ describe("candidate and lead indexes", () => {
     expect(leads.indexOf("### A2. Audio")).toBeLessThan(leads.indexOf("### A10. Other"));
     expect(leads).toContain("- `card-a` — card-a role");
     expect(leads).not.toContain("`routable`");
+  });
+});
+
+describe("renderReadmeToc", () => {
+  const rows = (resources: ToolSummary[]) => renderReadmeToc({ schema_version: "1.1.0", generated_from: "catalog/tools/*.json", resources }).split("\n").filter((line) => line.startsWith("| ")).slice(2);
+
+  test("lists every tier, by category number then name", () => {
+    const listed = rows([tool("late", { category: "A10. Other" }), tool("b", { tier: "core" }), tool("a", { tier: "catalogued" })]);
+    expect(listed.map((row) => row.split(" | ")[0])).toEqual(["| a", "| b", "| late"]);
+  });
+
+  test("links the record and the upstream repository, falling back to the website", () => {
+    const [explicit, derived, none] = rows([
+      tool("a", { repository_url: "https://gitlab.com/x/a" }),
+      tool("b", { official_url: "https://github.com/x/b/tree/main/packages/b", role: "one | two" }),
+      tool("c"),
+    ]);
+    expect(explicit).toContain("| [a](catalog/tools/a.json) | [gitlab.com/x/a](https://gitlab.com/x/a) |");
+    expect(derived).toContain("| one \\| two |");
+    expect(derived).toContain("[x/b](https://github.com/x/b) |");
+    expect(none).toContain("[Website](https://example.test) |");
   });
 });

@@ -5,6 +5,7 @@
   "tier": "candidate",
   "role": "Kaldi CLI that aligns a known transcript to speech: word and phone timings as JSON or TextGrid",
   "official_url": "https://montrealcorpustools.github.io/Montreal-Forced-Aligner/",
+  "repository_url": "https://github.com/MontrealCorpusTools/Montreal-Forced-Aligner",
   "automation_route": "native-cli-or-scripting",
   "capabilities": [
     "audio"

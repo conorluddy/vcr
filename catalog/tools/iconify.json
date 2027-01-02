@@ -21,6 +21,7 @@
     "svgo"
   ],
   "official_url": "https://iconify.design",
+  "repository_url": "https://github.com/iconify/iconify",
   "automation_route": "library-or-runtime",
   "capabilities": [
     "vector-authoring"

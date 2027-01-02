@@ -7067,6 +7067,7 @@
         "fonttools"
       ],
       "official_url": "https://fontsource.org",
+      "repository_url": "https://github.com/fontsource/fontsource",
       "automation_route": "library-or-runtime",
       "capabilities": [
         "typography",
@@ -7757,6 +7758,7 @@
         "d3"
       ],
       "official_url": "https://gdal.org",
+      "repository_url": "https://github.com/OSGeo/gdal",
       "automation_route": "native-cli-or-scripting",
       "capabilities": [
         "image-processing",
@@ -10088,6 +10090,7 @@
         "svgo"
       ],
       "official_url": "https://iconify.design",
+      "repository_url": "https://github.com/iconify/iconify",
       "automation_route": "library-or-runtime",
       "capabilities": [
         "vector-authoring"
@@ -13090,6 +13093,7 @@
       "tier": "candidate",
       "role": "C++ map renderer with Python bindings: geodata plus XML style to PNG",
       "official_url": "https://mapnik.org",
+      "repository_url": "https://github.com/mapnik/mapnik",
       "automation_route": "library-or-runtime",
       "capabilities": [
         "geospatial",
@@ -14847,6 +14851,7 @@
       "tier": "candidate",
       "role": "Kaldi CLI that aligns a known transcript to speech: word and phone timings as JSON or TextGrid",
       "official_url": "https://montrealcorpustools.github.io/Montreal-Forced-Aligner/",
+      "repository_url": "https://github.com/MontrealCorpusTools/Montreal-Forced-Aligner",
       "automation_route": "native-cli-or-scripting",
       "capabilities": [
         "audio"
@@ -16966,6 +16971,7 @@
         "blender"
       ],
       "official_url": "https://openscad.org",
+      "repository_url": "https://github.com/openscad/openscad",
       "documentation_urls": [
         "https://openscad.org/documentation.html",
         "https://github.com/openscad/openscad"
@@ -17424,6 +17430,7 @@
         "iconify"
       ],
       "official_url": "https://api.openverse.org/v1/",
+      "repository_url": "https://github.com/WordPress/openverse",
       "automation_route": "remote-api",
       "capabilities": [
         "image-processing"
@@ -18499,6 +18506,7 @@
         "graphviz"
       ],
       "official_url": "https://pikchr.org",
+      "repository_url": "https://pikchr.org/home",
       "automation_route": "native-cli-or-scripting",
       "capabilities": [
         "diagram-generation",
