@@ -1,7 +1,7 @@
 {
   "name": "vcr",
   "owner": { "name": "Conor Luddy" },
-  "description": "VCR: agent studio for code-first motion graphics and video",
+  "description": "VCR: a tool catalogue that helps coding agents make graphics, motion and video with code",
   "plugins": [
     {
       "name": "vcr",

@@ -1,6 +1,6 @@
 # VCR
 
-Agent-friendly studio for code-first motion graphics and video, shipped as a plugin for Claude Code and Codex. Read in this order:
+Catalogue of free and open source tools for making graphics, motion and video with code, packaged for coding agents and shipped as a plugin for Claude Code and Codex. Read in this order:
 
 1. `AGENTS.md` — working rules and write boundaries.
 2. `specifications/vcr-prd.md` — product intent and release gates. `specifications/README.md` explains how it decomposes; `specifications/vcr-plugin-prd.md` covers the plugin and the review layer.

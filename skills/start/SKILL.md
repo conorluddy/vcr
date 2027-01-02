@@ -1,6 +1,6 @@
 ---
 name: start
-description: Entry point for VCR, the code-first motion graphics and video studio. Use when the user names VCR or the vcr CLI, or when the working directory (or an ancestor) holds a vcr.json workspace and they want to make, render or review a video, title card, loop or motion asset. Routes to the right toolkit through VCR's catalogue. Not for HyperFrames projects or requests that do not mention VCR outside a VCR workspace.
+description: Entry point for VCR, the tool catalogue and CLI for code-first motion graphics and video. Use when the user names VCR or the vcr CLI, or when the working directory (or an ancestor) holds a vcr.json workspace and they want to make, render or review a video, title card, loop or motion asset. Routes to the right toolkit through VCR's catalogue. Not for HyperFrames projects or requests that do not mention VCR outside a VCR workspace.
 ---
 
 # VCR: start here
