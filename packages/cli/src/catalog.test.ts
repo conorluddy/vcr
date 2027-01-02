@@ -1,22 +1,22 @@
 import { describe, expect, test } from "vitest";
-import { type CatalogIndex, isCardOnlyCandidate, README_TOC_MARKERS, renderCandidatesIndex, renderLeadsIndex, renderReadmeToc, spliceReadmeToc } from "./catalog.js";
+import { type CatalogIndex, isCardOnlyCandidate, README_TOC_MARKERS, renderCandidatesIndex, renderLeadsIndex, renderReadmeContents, renderReadmeToc, spliceReadmeBlock } from "./catalog.js";
 import type { ToolSummary } from "./tools.js";
 
 const { start, end } = README_TOC_MARKERS;
 
-describe("spliceReadmeToc", () => {
+describe("spliceReadmeBlock", () => {
   test("replaces only the marked block and is idempotent", () => {
     const readme = `# Title\n\nProse stays.\n\n${start}\nold list\n${end}\n\nTrailing prose stays.\n`;
-    const once = spliceReadmeToc(readme, "## Tool catalogue\n\n- new");
+    const once = spliceReadmeBlock(readme, README_TOC_MARKERS, "## Tool catalogue\n\n- new");
     expect(once.ok && once.value).toBe(`# Title\n\nProse stays.\n\n${start}\n## Tool catalogue\n\n- new\n${end}\n\nTrailing prose stays.\n`);
-    const twice = once.ok ? spliceReadmeToc(once.value, "## Tool catalogue\n\n- new") : once;
+    const twice = once.ok ? spliceReadmeBlock(once.value, README_TOC_MARKERS, "## Tool catalogue\n\n- new") : once;
     expect(twice).toEqual(once);
   });
 
   test.each([["no markers", "# Title\n"], ["markers out of order", `${end}\n${start}\n`]])("%s is an actionable error", (_label, readme) => {
-    const outcome = spliceReadmeToc(readme, "toc");
+    const outcome = spliceReadmeBlock(readme, README_TOC_MARKERS, "toc");
     expect(outcome.ok).toBe(false);
-    if (!outcome.ok) expect(outcome.error.code).toBe("README_TOC_MARKERS_MISSING");
+    if (!outcome.ok) expect(outcome.error.code).toBe("README_MARKERS_MISSING");
   });
 });
 
@@ -76,4 +76,16 @@ describe("renderReadmeToc", () => {
     expect(derived).toContain("[x/b](https://github.com/x/b) |");
     expect(none).toContain("[Website](https://example.test) |");
   });
+});
+
+test("renderReadmeContents counts tiers, testing and guides from the records", () => {
+  const contents = renderReadmeContents({ schema_version: "1.1.0", generated_from: "catalog/tools/*.json", resources: [
+    tool("a", { tier: "core", validation: { status: "validated" }, skill: "skills/a/SKILL.md" }),
+    tool("b", { tier: "catalogued", validation: { status: "partial" } }),
+    tool("c"),
+  ] }, { techniques: 4, pillars: 5, agents: 6 });
+  expect(contents).toContain("| 3: 1 core, 1 catalogued, 1 candidates |");
+  expect(contents).toContain("| 1 validated, 1 partly |");
+  expect(contents).toContain("operating guide | 1 |");
+  for (const figure of ["| 4 |", "| 5 |", "| 6 |"]) expect(contents).toContain(figure);
 });

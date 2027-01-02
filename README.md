@@ -1,46 +1,82 @@
 # VCR
 
-VCR is an agent-friendly studio for code-first motion graphics, images and video. It ships as a plugin for Claude Code and Codex. An agent can then pick the right native tool for a job, capture browser scenes frame by frame, plan a video before building it, and file review findings that only a person can close. It runs locally and has no editor: humans review renders, and agents do the building.
+VCR is a catalogue of free and open source tools for making graphics, motion and video with code, packaged so a coding agent can use it. It helps the agent choose a tool, operate it properly and check what came out.
 
-## What works today
+It installs as a plugin for Claude Code and Codex and runs on your own machine. You can also just [browse the catalogue](https://conorluddy.github.io/vcr/).
 
-| Area | What exists |
-| --- | --- |
-| **Tool catalogue** | 146 records (6 core, 88 catalogued, 52 candidates); 15 carry validation evidence from fixtures under `examples/`. Routed through `catalog/INDEX.md` and `vcr tools`; cross-catalogue progress and coverage are shown by `vcr tools status`. |
-| **Creative pillars** | Knowledge bases and rule tables for typography, motion, pacing, story, sound, art, accessibility, delivery and more, under `references/`. Read with `vcr refs` and `vcr rules`, one section or rule at a time. |
-| **Capture** | Deterministic browser frame capture (`vcr capture`, with `--verify` to recapture in shuffled order). `--video` records a render with a retained manifest. |
-| **Briefs and plans** | A series brief (`brief.json`) and a video brief (`brief.md`), written with the `brief` skill. A beat sheet (`beats.json`) is checked before anything renders (`vcr plan check`) and gives scenes their markers (`vcr plan markers`). |
-| **Inspiration library** | Reference material the person provides (saved images, clips, fonts, colour sets), taken in with `vcr inspiration add` and the `inspiration` skill. Each item keeps what the person said they like, what a tool measured and what an analyst agent observed in separate fields; files are copied to a git-ignored folder. Briefs cite items by id. |
-| **Review contract** | Findings, render manifests and approvals per video. `vcr lint --video` files layout findings, and agents claim fixes. Only a person approves a render or closes a finding, at their own terminal. |
-| **Plugin** | `plugin/` is a generated, committed bundle: a single-file CLI, the catalogue, 22 skills, the pillar references and a `typographer` reviewer agent. It works from any directory against a read-only harness. |
+This is a work in progress, and partly an exploration of how well agents can do creative work.
 
-**Not built yet:** the review pages (plugin PRD P3 onward), Layer 1 (timeline resolver, compositor), and approvals on plans ([#173](https://github.com/conorluddy/vcr/issues/173)). See [`specifications/roadmap.md`](specifications/roadmap.md) for the order.
+## What's in it
 
-## Install as a plugin
+<!-- vcr:contents:start -->
+| What | How many | Where |
+| --- | --- | --- |
+| Tool records | 391: 5 core, 124 catalogued, 262 candidates | [`catalog/tools/`](catalog/tools), [listed below](#tool-catalogue) |
+| Tools tested here | 249 validated, 119 partly | [`examples/`](examples) |
+| Tools with an operating guide | 379 | [`skills/`](skills) |
+| Visual techniques, linked to tools that make them | 24 | [`catalog/TECHNIQUES.md`](catalog/TECHNIQUES.md) |
+| Craft pillars, from typography to delivery | 21 | [`references/INDEX.md`](references/INDEX.md) |
+| Agents that review, research or run tests | 17 | [`agents/`](agents) |
+<!-- vcr:contents:end -->
 
-Both hosts install straight from GitHub. The repository is private, so your git credentials need access to `conorluddy/vcr`.
+Core and catalogued tools are the ones an agent should pick from. Candidates are still being assessed. "Validated" means a small test here ran the tool and recorded what it covered. It doesn't mean the tool is installed on your machine; `vcr doctor` checks that.
 
-```text
-# Claude Code
+Alongside the catalogue, the `vcr` command can:
+
+- **Capture** a browser scene frame by frame, so the same scene gives the same frames each time (`vcr capture --verify` checks this).
+- **Check** a scene's text for overflow and platform safe zones (`vcr lint`), and a video's plan before anything is rendered (`vcr plan check`).
+- **Keep a review trail** of renders, findings and approvals. Agents can claim a fix, but only a person can approve a render or close a finding.
+- **Hold your references** (images, clips, fonts, colours) with your own notes on what you like about them (`vcr inspiration`).
+
+There is no editor or timeline. Agents write the source and people look at the renders. A shared composition engine and browser-based review pages are planned but not built; the [roadmap](specifications/roadmap.md) has the order.
+
+## How the catalogue grows
+
+Scheduled agents do most of the work, each following a written routine in [`routines/`](routines):
+
+1. **[Scout](routines/SCOUT.md)** looks for open source tools that aren't in the catalogue yet.
+2. **[Triage](routines/TRIAGE.md)** reads each lead's documentation and decides whether to assess, defer or retire it.
+3. **[Evidence](routines/EVIDENCE.md)** runs a small test of a candidate and writes a guide if it passes.
+4. **[Skill coverage](routines/SKILL-COVERAGE.md)** fills gaps in the existing guides.
+
+A person decides when a candidate is promoted. Only free software is listed: a free price or visible source code isn't enough on its own ([ADR 0009](specifications/decisions/0009-free-software-catalogue.md)).
+
+## Install
+
+You need Node 22 or newer.
+
+**Claude Code**
+
+```bash
 claude plugin marketplace add conorluddy/vcr
-claude plugin install vcr@vcr
+```
 
-# Codex
+```bash
+claude plugin install vcr@vcr
+```
+
+**Codex**
+
+```bash
 codex plugin marketplace add conorluddy/vcr
+```
+
+```bash
 codex plugin add vcr@vcr
 ```
 
-Then, in any project, ask the agent to set up VCR (the `init` skill, or `/vcr:init` in Claude Code). It writes `vcr.json`, records the machine's tools in `~/.vcr`, and offers to install the capture runtime (Playwright and about 150 MB of Chromium, shared across projects). It needs Node 22 or newer, and installs nothing else until you agree.
+Then open a project and ask your agent to set up VCR (or run `/vcr:init` in Claude Code). It creates a `vcr.json`, checks which tools you already have, and asks before downloading the capture runtime (Playwright and about 150 MB of Chromium, shared across projects).
 
-- **Update:** `claude plugin marketplace update vcr && claude plugin update vcr@vcr`, then restart Claude Code. On Codex: `codex plugin marketplace upgrade vcr && codex plugin add vcr@vcr`.
-- **Remove:** `claude plugin uninstall vcr@vcr` or `codex plugin remove vcr@vcr`.
-- **Local development:** pass this checkout's path instead of `conorluddy/vcr`. The plugin then runs from `plugin/`, so run `pnpm vcr plugin build` after changes.
+| | Claude Code | Codex |
+| --- | --- | --- |
+| **Update** | `claude plugin marketplace update vcr && claude plugin update vcr@vcr`, then restart | `codex plugin marketplace upgrade vcr && codex plugin add vcr@vcr` |
+| **Remove** | `claude plugin uninstall vcr@vcr` | `codex plugin remove vcr@vcr` |
 
-### Codex: scope network access to VCR
+### Codex: network access
 
-Capture starts a loopback server and installs reach npm, so inside Codex's sandbox both need `sandbox_workspace_write.network_access = true`. **Don't set it in `~/.codex/config.toml`.** That would give every Codex session in every project network access from its commands, which makes it easier for an instruction hidden in a web page or file to send data out. Scope it instead:
+Capturing frames and installing packages both need network access inside Codex's sandbox. **Don't turn it on in `~/.codex/config.toml`**: that gives every Codex session in every project network access, which makes it easier for an instruction hidden in a web page or file to send your data out. Limit it to VCR instead.
 
-- **A profile:** create `~/.codex/vcr.config.toml` with
+- **With a profile:** create `~/.codex/vcr.config.toml` with the lines below, then run `codex -p vcr`.
 
   ```toml
   [sandbox_workspace_write]
@@ -49,86 +85,83 @@ Capture starts a loopback server and installs reach npm, so inside Codex's sandb
   # writable_roots = ["/Users/<you>/.vcr"]
   ```
 
-  and run `codex -p vcr` for VCR work.
-- **Per run:** `codex exec -c sandbox_workspace_write.network_access=true "…"`.
+- **For one run:** `codex exec -c sandbox_workspace_write.network_access=true "…"`.
 
-Without either, everything except capture and installs still works. Under the sandbox, VCR keeps machine files in `<workspace>/.vcr` and captures with `--single-process`, which gives byte-identical output. Download Chromium once outside the sandbox with `vcr setup capture --yes`.
+Everything else works without it. Download Chromium once, outside the sandbox, with `vcr setup capture --yes`.
 
-## How a video gets made
+## Use it
 
-A video lives at `projects/<project>/videos/<video>/` in the user's workspace, never in the plugin.
+Ask in plain language, for example:
 
-1. **Register it** with `vcr video init demo/teaser`.
-2. **Hand over references, if there are any:** `vcr inspiration add <file|dir>` takes local files in; the `inspiration` skill asks what the person likes in each and records their words.
-3. **Brief it:** the `brief` skill interviews for the series brief and the video brief. The person confirms the brief before anything is built.
-4. **Plan it:** write `beats.json`, then run `vcr plan check --video demo/teaser` until there are no blockers or majors. `vcr plan markers` gives the scene its `window.__scene.markers`.
-5. **Choose tools:** `vcr tools list`, then `vcr tools info <id>`, then `--full` for the guide, then `vcr tools examples <id>`. Read one tier at a time.
+> Help me turn my idea into a design brief.
 
-6. **Build and capture:** Inspect key frames with `vcr preview scene.html --width 1080 --height 1920 --fps 30 --at 2.4 --neighbors 1`, then run `vcr capture scene.html --width 1080 --height 1920 --fps 30 --video demo/teaser` to retain a render.
-7. **Review:** `vcr lint scene.html --safe-zone tiktok --markers --video demo/teaser` files findings. Agents fix them and run `vcr findings address`. A person approves or requests changes with `vcr review approve demo/teaser`.
+> Find a tool that can animate this chart, and show me a few frames.
 
-Capture and lint readiness errors report the serving root, failed resource URLs/statuses and page errors. A retained video capture refreshes its generated `review/REVIEW.md`; existing manual edits or drift are preserved with a warning.
+> Review my latest render against the brief.
 
-For catalogue-wide progress, run `vcr tools status`. It shows documentation status, this machine's installation/readiness, validation evidence and adapter maturity; filter with `--tier`, `--validation`, `--documentation` or `--adapter`, or use `--json` for structured output. Tool records and environment records are the sources of truth; agents run this view when answering progress or coverage questions.
+In these docs `vcr` is the plugin's command, which your agent runs for you. Inside this repository it is `pnpm vcr`.
 
-`vcr status --brief` shows what is waiting at any point. [`references/cli.md`](references/cli.md) is the full command reference, generated from the CLI. Every command also answers `--help`, and `--json` turns errors into `{ code, message, retryable }`.
+### Finding a tool
 
-## Developing the harness
+Each step shows more detail, so an agent reads only what it needs:
 
-You need Node 22 and pnpm. Run `pnpm install`, then:
+1. `vcr techniques list` when you know the look but not the tool.
+2. `vcr tools list` for one line per tool.
+3. `vcr tools info <id>` for a summary: when to use it, when not to, and how far it has been tested.
+4. `vcr tools info <id> --full` for the operating guide.
+5. `vcr tools examples <id>` for working examples, and `vcr example create <example-id>` to copy one into your project.
 
-```text
-pnpm vcr status                    # roots: harness, workspace, machine; "dev" mode inside this repository
-pnpm vcr tools list --tier core    # or any command: pnpm vcr <command> --help
-pnpm vcr tools status              # catalogue-wide progress and coverage
-pnpm doctor                        # probe local tools; writes ~/.vcr/environment/ and environment/<hostname>.json
-pnpm vcr catalog build             # regenerate tools.json, INDEX.md, CANDIDATES.md, LEADS.md and generated tables
-pnpm vcr plugin build              # regenerate plugin/ and references/cli.md; commit the result
-pnpm validate && pnpm test && pnpm typecheck
+### Making a video
+
+1. **Start:** `vcr video init demo/teaser` creates `projects/demo/videos/teaser/` in your project.
+2. **Brief:** the agent interviews you and writes the brief. You confirm it before anything is built.
+3. **Plan:** the agent writes a beat sheet, and `vcr plan check --video demo/teaser` checks it.
+4. **Look:** `vcr preview` renders a few stills while the layout is still changing.
+5. **Render:** `vcr capture` records the frames, and FFmpeg turns them into a video.
+6. **Review:** `vcr lint` and the reviewer agents report problems and the agent fixes them. You approve with `vcr review approve demo/teaser`, or ask for changes.
+
+`vcr status --brief` shows what is waiting for you. The [command reference](references/cli.md) covers every flag.
+
+## Work on VCR itself
+
+You need Node 22 and pnpm.
+
+```bash
+pnpm install
 ```
 
-- **Decisions and specs:** ADRs live in `specifications/decisions/` and feature PRDs in `specifications/prd/`, managed with `node scripts/whatwhy.mjs` (`status`, `new adr|prd`, `check`). A pull request names the PRD or ADR it implements, or says `no-spec: <reason>`. The process is in `AGENTS.md`.
-- **Before a PR:** after changing the CLI, catalogue, skills or examples, run `pnpm vcr plugin build`. The pre-commit hook in `.githooks/` runs it as well. Always run `pnpm validate && pnpm test` before opening a PR.
-- **Branches:** never push to `main`. Work on branches and merge through PRs.
-- **Releasing:** hosts only pick up a change when the version changes. Bump `version` in `packages/cli/package.json` (it flows into both manifests), rebuild the plugin, and merge.
-- **Roots** (plugin PRD §6.1, ADR 0003):
-  - The harness is this repository or the installed plugin. It is read-only outside dev mode.
-  - The workspace is the nearest ancestor holding `vcr.json`, or the one set by `--workspace` or `VCR_WORKSPACE`.
-  - Machine state lives in `VCR_HOME` (default `~/.vcr`).
-  - This repository has its own `vcr.json`, so here the harness and the workspace are the same directory, and maintainer commands are allowed.
-- **Logging:** every command logs one JSON line to stderr. Exit codes are 0 for ok, 1 for failed and 2 for a usage error.
-- **Committed media:**
-  - Media is ignored by directory, not by extension.
-  - Committed images stay under 200 KB, and audio or video under 1 MB.
-  - Where a content hash in `expected/` is enough to verify a result, use it instead of a committed render.
+```bash
+pnpm validate && pnpm typecheck && pnpm test
+```
 
-## Repository map
+| Command | What it does |
+| --- | --- |
+| `pnpm vcr <command> --help` | Runs the CLI from source |
+| `pnpm vcr tools status` | Shows progress and coverage across the catalogue |
+| `pnpm vcr catalog build` | Regenerates the catalogue indexes and the tables in this README |
+| `pnpm vcr plugin build` | Regenerates `plugin/` and the command reference |
+| `pnpm vcr site build` | Builds the public site into `site/` |
+| `pnpm doctor` | Records which tools this machine has |
 
-- `catalog/`: tool records (`tools/`, `retired/`), the generated `tools.json`, `INDEX.md`, `CANDIDATES.md` and `LEADS.md`, the capability vocabulary, and every JSON Schema (`schemas/`: briefs, beat sheet, findings, manifests, approvals and more).
-- `references/`: the creative pillars. Start at `INDEX.md`; each pillar has a README, a knowledge base and rules. `cli.md` is generated.
-- `skills/`: toolkit guides (`web-animations-api`, `three-js`, …) and workflow skills (`start`, `init`, `brief`, `inspiration`, `ingest`, `evidence`, `guide`, `typography` and the other pillar workflows). `agents/`: reviewer, research and analyst agents.
-- `packages/`:
-  - `cli`: the `vcr` command;
-  - `capture`: browser frame capture;
-  - `lint`: scene layout checks;
-  - `timeline`: time types.
-- `examples/`: fixtures with `example.json`, `run.sh` and `expected/`, which back the validation evidence and are copied out by `vcr example create`.
-- `plugin/`: the generated Claude Code and Codex plugin. Never edit it by hand.
-- `projects/`: local productions, ignored except `templates/`. `environment/`: the maintainer's machine records. `prospects/`: the inbox for weekly tool discovery.
-- `specifications/`: the [PRD](specifications/vcr-prd.md), the [plugin PRD](specifications/vcr-plugin-prd.md), the [roadmap](specifications/roadmap.md), the decision records and the spike reports.
+- **Generated files:** edit the records in `catalog/tools/`, never the indexes, `plugin/` or the marked blocks in this README. A commit hook rebuilds them, and `pnpm validate` fails if they are out of date.
+- **Pull requests:** work on a branch and name the PRD or ADR the change implements, or say `no-spec: <reason>`. [`AGENTS.md`](AGENTS.md) has the full working rules, for people and agents.
+- **Local plugin:** to try your checkout as a plugin, give `marketplace add` its path instead of `conorluddy/vcr`.
+- **Releases:** Claude Code and Codex only pick up a change when the version changes. Bump `version` in `packages/cli/package.json`, add a [changelog](CHANGELOG.md) entry and rebuild the plugin.
 
-The decisions behind it:
+### Where things are
 
-- ADR 0001: the composition engine is built in-house.
-- ADR 0002: VCR is headless, with no editor. The design studio moved to its own repository (ADR 0018).
-- ADR 0003: VCR ships as a plugin with three roots.
-- ADR 0004: progressive disclosure and structured feedback for agents.
-- ADR 0006: the creative pillars stay independent of tools.
-- ADR 0011: inspiration is a workspace library, separate from assets.
-- ADR 0012: what a person stated, a tool measured and a model judged are kept apart.
-- ADR 0013: models are chosen per agent, in the workspace.
-
-Working rules for agents are in [`AGENTS.md`](AGENTS.md).
+| Path | Contents |
+| --- | --- |
+| [`catalog/`](catalog) | Tool and technique records, generated indexes and JSON Schemas |
+| [`skills/`](skills) | Tool guides and workflow skills |
+| [`agents/`](agents) | Reviewer, research and test-running agents |
+| [`references/`](references) | Craft knowledge and rules, one folder per pillar |
+| [`examples/`](examples) | Small runnable tests that back the "validated" claims |
+| [`packages/`](packages) | The CLI, browser capture, scene checks and time types |
+| [`apps/pages/`](apps/pages) | The interactive parts of the public site |
+| [`plugin/`](plugin) | The generated plugin; don't edit it by hand |
+| [`prospects/`](prospects), [`routines/`](routines) | The inbox for new tools, and the scheduled routines that work through it |
+| [`specifications/`](specifications) | Product requirements, [decision records](specifications/decisions) and the [roadmap](specifications/roadmap.md) |
 
 <!-- vcr:catalog-toc:start -->
 ## Tool catalogue
