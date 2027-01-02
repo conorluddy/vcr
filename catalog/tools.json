@@ -1696,7 +1696,8 @@
         "2027-01-02: there is no npm package and no git tag. package.json says 1.1.0; pin commit 682f6346fec75bc5ce9260feb0d7e081dd8c2924 or copy bibibobo.js into the project with its licence notice.",
         "2027-01-02: the lead says one blip per character. That holds for Chinese, Japanese, Korean, Thai, Lao, Khmer and Burmese; English and most other scripts get one blip per word.",
         "2027-01-02: the source picks pitch and mouth shape by hashing each unit and has no random calls, so repeat runs should match. Not checked.",
-        "2027-01-02: the repository was about seven weeks old when found. The CLI prints its messages in Chinese; README.en.md covers the same options in English."
+        "2027-01-02: the repository was about seven weeks old when found. The CLI prints its messages in Chinese; README.en.md covers the same options in English.",
+        "2027-01-02: timing for on-screen text: the first blip starts at 0.02 s, blips follow at the step (0.13 s for fish, 0.16 s for lumo), and each clause ending in a comma, full stop, question mark or similar adds a gap of 0.22 s. The CLI sets only voice and step; the gap option is in the JavaScript API."
       ],
       "documentation_status": "listed-in-prd",
       "installation_status": "unknown",
@@ -1707,11 +1708,11 @@
       "adapter_maturity": "none",
       "checked_at": "2027-01-02",
       "source": "prospects/inbox/2027-01-02-discovery.md",
-      "summary": "Single-file JavaScript synthesiser, with a Node CLI, that turns a line of text into a wordless character voice as 44.1 kHz mono WAV. Each word, or each character in Chinese, Japanese and Korean, gets one blip at a fixed step, and punctuation bends the pitch. Its strength is a mascot voice timed to on-screen text with no samples, model or dependencies.",
+      "summary": "Single-file JavaScript synthesiser, with a Node CLI, that turns a line of text into a wordless character voice as 44.1 kHz mono WAV. Each word, or each character in Chinese, Japanese and Korean, gets one blip at a fixed step within a clause; punctuation adds a pause and can bend the pitch. Its strength is a mascot voice timed to on-screen text with no samples, model or dependencies.",
       "use_when": [
         "Mascot or character needs a babble voice in the style of Animal Crossing or Undertale",
         "Over jsfxr when blips must follow the words of a line, including questions and exclamations",
-        "Typewriter text needs a sound per word at a known interval"
+        "Typewriter text needs a sound per word, timed from the step and the pause after each clause"
       ],
       "avoid_when": [
         "Words must be understood: use kokoro-onnx or piper",
@@ -6606,7 +6607,7 @@
       "name": "fframes",
       "category": "A2. Animation and authored assets",
       "tier": "candidate",
-      "role": "Rust video framework where each frame is an SVG tree, exported to MP4 or GIF",
+      "role": "Rust video framework where each frame is an SVG tree, exported to MP4",
       "official_url": "https://github.com/dmtrKovalenko/fframes",
       "automation_route": "library-or-runtime",
       "capabilities": [
@@ -6622,7 +6623,8 @@
         "2027-01-02: the crates are MIT. New projects from cargo-fframes enable the h264 and libav-agree-gpl features, which link GPL x264 statically into the binary; meet the GPL when redistributing that binary. The libav-agree-nonfree feature is outside the free-software gate, so leave it off.",
         "2027-01-02: the README says system fonts load only when RenderOptions::load_system_fonts is on, and advises shipping fonts in media/ for reproducible renders. Identical output across machines, or between the CPU and Skia backends, was not checked.",
         "2027-01-02: the project's own skill lists two macOS 27 build failures: Skia compiled from source, avoided by enabling one GPU backend so the prebuilt library matches, and proc macros linked by an older Rust, fixed by updating Rust.",
-        "2027-01-02: the speed comparison with Remotion is the author's, from one run of one scene. ADR 0001 keeps VCR's engine in-house, so this is a source of finished clips, not an engine dependency."
+        "2027-01-02: the speed comparison with Remotion is the author's, from one run of one scene. ADR 0001 keeps VCR's engine in-house, so this is a source of finished clips, not an engine dependency.",
+        "2027-01-02: the README on main documents GIF export, but the published fframes 1.5.0 and fframes-media 1.5.0 sources contain no GIF code. Render MP4 or frames and make the GIF with gifski or ffmpeg-ffprobe until a release has it."
       ],
       "documentation_status": "listed-in-prd",
       "installation_status": "unknown",
@@ -6633,7 +6635,7 @@
       "adapter_maturity": "none",
       "checked_at": "2027-01-02",
       "source": "prospects/inbox/2027-01-02-discovery.md",
-      "summary": "Rust framework where a function returns an SVG tree for each frame, with timelines, audio mixing, captions and optional Lottie, shaders and 3D. The project binary renders stills, strips, MP4 and GIF headlessly, through a CPU rasteriser or Skia on Metal or Vulkan. Its strength is taking SVG markup as the frame itself, with no browser; the cost is a Rust project to compile.",
+      "summary": "Rust framework where a function returns an SVG tree for each frame, with timelines, audio mixing, captions and optional Lottie, shaders and 3D. The project binary renders stills, strips and MP4 headlessly, through a CPU rasteriser or Skia on Metal or Vulkan. Its strength is taking SVG markup as the frame itself, with no browser; the cost is a Rust project to compile.",
       "use_when": [
         "Over ranim when the scene is already SVG markup rather than Manim-style objects",
         "Over a browser capture when an SVG scene with audio should render from one compiled binary",
@@ -6673,7 +6675,9 @@
           "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/skills/fframes-video/SKILL.md",
           "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/skills/fframes-video/references/cpu-workflow.md",
           "https://crates.io/api/v1/crates/fframes",
-          "https://crates.io/api/v1/crates/cargo-fframes"
+          "https://crates.io/api/v1/crates/cargo-fframes",
+          "https://static.crates.io/crates/fframes/fframes-1.5.0.crate",
+          "https://static.crates.io/crates/fframes-media/fframes-media-1.5.0.crate"
         ]
       }
     },
@@ -24913,10 +24917,12 @@
       ],
       "notes": [
         "2027-01-02: triaged from documentation and source only; nothing installed or run.",
-        "2027-01-02: record clicks and types in the live app and can change its data. Film staging or local data only. The README calls its filter for destructive controls best effort.",
-        "2027-01-02: generate needs a language-model key and sends page text, and screenshots in vision mode, to that provider. record and render need no key and call no model; prefer them with a hand-written recipe.",
+        "2027-01-02: record clicks and types in the live app and can change its data, with no check for destructive controls: that filter covers only generate. Review every action in a hand-written recipe, and film staging or local data only.",
+        "2027-01-02: generate needs a language-model key and sends page text, and screenshots in vision mode, to that provider. record and render need no key and call no model.",
         "2027-01-02: the README says identical runs give event logs whose timestamps agree within about 150 ms and are not byte-identical, so a re-recorded take is not frame-exact.",
-        "2027-01-02: a recipe is limited to an estimated 60 seconds, and the source fixes the render canvas at 1920 by 1080. Bundled music is credited as synthesised for the project and offered under CC0; the typeface is under the SIL OFL."
+        "2027-01-02: a recipe is limited to an estimated 60 seconds, and the source fixes the render canvas at 1920 by 1080. Bundled music is credited as synthesised for the project and offered under CC0; the typeface is under the SIL OFL.",
+        "2027-01-02: the seven bundled wallpapers have no stated source or licence of their own, and render uses one (cobalt) by default. For published work pass --bg with a procedural palette (aurora, midnight, dusk or paper) or an image you own.",
+        "2027-01-02: supercut pins Playwright 1.62.0, and the README warns that npx playwright install chromium, run in a project with its own Playwright, installs a browser revision supercut cannot use. Use the command its doctor prints."
       ],
       "documentation_status": "listed-in-prd",
       "installation_status": "unknown",
@@ -24944,9 +24950,9 @@
         "ffmpeg-ffprobe",
         "ffmpeg-normalize"
       ],
-      "license": "MIT; bundled typeface OFL-1.1, bundled music CC0-1.0",
+      "license": "MIT; bundled typeface OFL-1.1, bundled music CC0-1.0, bundled wallpapers of unstated origin",
       "install": {
-        "macos": "npm install @co-messi/supercut@0.2.0 (Node 20 or later); needs Playwright Chromium and brew install ffmpeg",
+        "macos": "npm install @co-messi/supercut@0.2.0 (Node 20 or later); brew install ffmpeg; then the Chromium command that npx @co-messi/supercut doctor prints",
         "check_command": "npx @co-messi/supercut doctor"
       },
       "assessment": {
@@ -24966,7 +24972,8 @@
           "https://raw.githubusercontent.com/Co-Messi/supercut/main/assets/music/CREDITS.md",
           "https://raw.githubusercontent.com/Co-Messi/supercut/main/src/schema/recipe.ts",
           "https://raw.githubusercontent.com/Co-Messi/supercut/main/src/render/plan.ts",
-          "https://registry.npmjs.org/@co-messi/supercut"
+          "https://registry.npmjs.org/@co-messi/supercut",
+          "https://registry.npmjs.org/@co-messi/supercut/-/supercut-0.2.0.tgz"
         ]
       }
     },

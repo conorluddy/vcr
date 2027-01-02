@@ -3,7 +3,7 @@
   "name": "fframes",
   "category": "A2. Animation and authored assets",
   "tier": "candidate",
-  "role": "Rust video framework where each frame is an SVG tree, exported to MP4 or GIF",
+  "role": "Rust video framework where each frame is an SVG tree, exported to MP4",
   "official_url": "https://github.com/dmtrKovalenko/fframes",
   "automation_route": "library-or-runtime",
   "capabilities": [
@@ -19,7 +19,8 @@
     "2027-01-02: the crates are MIT. New projects from cargo-fframes enable the h264 and libav-agree-gpl features, which link GPL x264 statically into the binary; meet the GPL when redistributing that binary. The libav-agree-nonfree feature is outside the free-software gate, so leave it off.",
     "2027-01-02: the README says system fonts load only when RenderOptions::load_system_fonts is on, and advises shipping fonts in media/ for reproducible renders. Identical output across machines, or between the CPU and Skia backends, was not checked.",
     "2027-01-02: the project's own skill lists two macOS 27 build failures: Skia compiled from source, avoided by enabling one GPU backend so the prebuilt library matches, and proc macros linked by an older Rust, fixed by updating Rust.",
-    "2027-01-02: the speed comparison with Remotion is the author's, from one run of one scene. ADR 0001 keeps VCR's engine in-house, so this is a source of finished clips, not an engine dependency."
+    "2027-01-02: the speed comparison with Remotion is the author's, from one run of one scene. ADR 0001 keeps VCR's engine in-house, so this is a source of finished clips, not an engine dependency.",
+    "2027-01-02: the README on main documents GIF export, but the published fframes 1.5.0 and fframes-media 1.5.0 sources contain no GIF code. Render MP4 or frames and make the GIF with gifski or ffmpeg-ffprobe until a release has it."
   ],
   "documentation_status": "listed-in-prd",
   "installation_status": "unknown",
@@ -30,7 +31,7 @@
   "adapter_maturity": "none",
   "checked_at": "2027-01-02",
   "source": "prospects/inbox/2027-01-02-discovery.md",
-  "summary": "Rust framework where a function returns an SVG tree for each frame, with timelines, audio mixing, captions and optional Lottie, shaders and 3D. The project binary renders stills, strips, MP4 and GIF headlessly, through a CPU rasteriser or Skia on Metal or Vulkan. Its strength is taking SVG markup as the frame itself, with no browser; the cost is a Rust project to compile.",
+  "summary": "Rust framework where a function returns an SVG tree for each frame, with timelines, audio mixing, captions and optional Lottie, shaders and 3D. The project binary renders stills, strips and MP4 headlessly, through a CPU rasteriser or Skia on Metal or Vulkan. Its strength is taking SVG markup as the frame itself, with no browser; the cost is a Rust project to compile.",
   "use_when": [
     "Over ranim when the scene is already SVG markup rather than Manim-style objects",
     "Over a browser capture when an SVG scene with audio should render from one compiled binary",
@@ -70,7 +71,9 @@
       "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/skills/fframes-video/SKILL.md",
       "https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/skills/fframes-video/references/cpu-workflow.md",
       "https://crates.io/api/v1/crates/fframes",
-      "https://crates.io/api/v1/crates/cargo-fframes"
+      "https://crates.io/api/v1/crates/cargo-fframes",
+      "https://static.crates.io/crates/fframes/fframes-1.5.0.crate",
+      "https://static.crates.io/crates/fframes-media/fframes-media-1.5.0.crate"
     ]
   }
 }

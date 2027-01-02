@@ -13,10 +13,12 @@
   ],
   "notes": [
     "2027-01-02: triaged from documentation and source only; nothing installed or run.",
-    "2027-01-02: record clicks and types in the live app and can change its data. Film staging or local data only. The README calls its filter for destructive controls best effort.",
-    "2027-01-02: generate needs a language-model key and sends page text, and screenshots in vision mode, to that provider. record and render need no key and call no model; prefer them with a hand-written recipe.",
+    "2027-01-02: record clicks and types in the live app and can change its data, with no check for destructive controls: that filter covers only generate. Review every action in a hand-written recipe, and film staging or local data only.",
+    "2027-01-02: generate needs a language-model key and sends page text, and screenshots in vision mode, to that provider. record and render need no key and call no model.",
     "2027-01-02: the README says identical runs give event logs whose timestamps agree within about 150 ms and are not byte-identical, so a re-recorded take is not frame-exact.",
-    "2027-01-02: a recipe is limited to an estimated 60 seconds, and the source fixes the render canvas at 1920 by 1080. Bundled music is credited as synthesised for the project and offered under CC0; the typeface is under the SIL OFL."
+    "2027-01-02: a recipe is limited to an estimated 60 seconds, and the source fixes the render canvas at 1920 by 1080. Bundled music is credited as synthesised for the project and offered under CC0; the typeface is under the SIL OFL.",
+    "2027-01-02: the seven bundled wallpapers have no stated source or licence of their own, and render uses one (cobalt) by default. For published work pass --bg with a procedural palette (aurora, midnight, dusk or paper) or an image you own.",
+    "2027-01-02: supercut pins Playwright 1.62.0, and the README warns that npx playwright install chromium, run in a project with its own Playwright, installs a browser revision supercut cannot use. Use the command its doctor prints."
   ],
   "documentation_status": "listed-in-prd",
   "installation_status": "unknown",
@@ -44,9 +46,9 @@
     "ffmpeg-ffprobe",
     "ffmpeg-normalize"
   ],
-  "license": "MIT; bundled typeface OFL-1.1, bundled music CC0-1.0",
+  "license": "MIT; bundled typeface OFL-1.1, bundled music CC0-1.0, bundled wallpapers of unstated origin",
   "install": {
-    "macos": "npm install @co-messi/supercut@0.2.0 (Node 20 or later); needs Playwright Chromium and brew install ffmpeg",
+    "macos": "npm install @co-messi/supercut@0.2.0 (Node 20 or later); brew install ffmpeg; then the Chromium command that npx @co-messi/supercut doctor prints",
     "check_command": "npx @co-messi/supercut doctor"
   },
   "assessment": {
@@ -66,7 +68,8 @@
       "https://raw.githubusercontent.com/Co-Messi/supercut/main/assets/music/CREDITS.md",
       "https://raw.githubusercontent.com/Co-Messi/supercut/main/src/schema/recipe.ts",
       "https://raw.githubusercontent.com/Co-Messi/supercut/main/src/render/plan.ts",
-      "https://registry.npmjs.org/@co-messi/supercut"
+      "https://registry.npmjs.org/@co-messi/supercut",
+      "https://registry.npmjs.org/@co-messi/supercut/-/supercut-0.2.0.tgz"
     ]
   }
 }

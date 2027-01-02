@@ -14,7 +14,8 @@
     "2027-01-02: there is no npm package and no git tag. package.json says 1.1.0; pin commit 682f6346fec75bc5ce9260feb0d7e081dd8c2924 or copy bibibobo.js into the project with its licence notice.",
     "2027-01-02: the lead says one blip per character. That holds for Chinese, Japanese, Korean, Thai, Lao, Khmer and Burmese; English and most other scripts get one blip per word.",
     "2027-01-02: the source picks pitch and mouth shape by hashing each unit and has no random calls, so repeat runs should match. Not checked.",
-    "2027-01-02: the repository was about seven weeks old when found. The CLI prints its messages in Chinese; README.en.md covers the same options in English."
+    "2027-01-02: the repository was about seven weeks old when found. The CLI prints its messages in Chinese; README.en.md covers the same options in English.",
+    "2027-01-02: timing for on-screen text: the first blip starts at 0.02 s, blips follow at the step (0.13 s for fish, 0.16 s for lumo), and each clause ending in a comma, full stop, question mark or similar adds a gap of 0.22 s. The CLI sets only voice and step; the gap option is in the JavaScript API."
   ],
   "documentation_status": "listed-in-prd",
   "installation_status": "unknown",
@@ -25,11 +26,11 @@
   "adapter_maturity": "none",
   "checked_at": "2027-01-02",
   "source": "prospects/inbox/2027-01-02-discovery.md",
-  "summary": "Single-file JavaScript synthesiser, with a Node CLI, that turns a line of text into a wordless character voice as 44.1 kHz mono WAV. Each word, or each character in Chinese, Japanese and Korean, gets one blip at a fixed step, and punctuation bends the pitch. Its strength is a mascot voice timed to on-screen text with no samples, model or dependencies.",
+  "summary": "Single-file JavaScript synthesiser, with a Node CLI, that turns a line of text into a wordless character voice as 44.1 kHz mono WAV. Each word, or each character in Chinese, Japanese and Korean, gets one blip at a fixed step within a clause; punctuation adds a pause and can bend the pitch. Its strength is a mascot voice timed to on-screen text with no samples, model or dependencies.",
   "use_when": [
     "Mascot or character needs a babble voice in the style of Animal Crossing or Undertale",
     "Over jsfxr when blips must follow the words of a line, including questions and exclamations",
-    "Typewriter text needs a sound per word at a known interval"
+    "Typewriter text needs a sound per word, timed from the step and the pause after each clause"
   ],
   "avoid_when": [
     "Words must be understood: use kokoro-onnx or piper",
