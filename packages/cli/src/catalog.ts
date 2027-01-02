@@ -1,7 +1,9 @@
-import { readFileSync, statSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { loadPillars } from "./references.js";
 import { listJsonFiles, readJsonFile } from "./repository.js";
 import { fail, ok, type Result } from "./result.types.js";
+import { listTechniqueFiles } from "./techniques.js";
 import type { ToolSummary } from "./tools.js";
 import { assessReadiness } from "./evidence.js";
 import type { EnvironmentRecord } from "./doctor.js";
@@ -19,6 +21,17 @@ export interface BuildOutcome {
   /** True when a committed index file differs from what the per-tool files produce. */
   wasStale: boolean;
   staleFiles: string[];
+}
+
+export interface ContentCounts {
+  techniques: number;
+  pillars: number;
+  agents: number;
+}
+
+interface ReadmeMarkers {
+  start: string;
+  end: string;
 }
 
 /** Tier 0 lists the tools an agent may route to; candidates are listed separately in CANDIDATES.md. */
@@ -42,7 +55,8 @@ Tiers: core = operational target with skill and example; catalogued = known auto
 - Audio: mux and mix with \`ffmpeg-ffprobe\`; synthesise with \`web-audio\` or \`tone-js\`. No assessed tool does beat or onset detection; see \`aubio\`, \`meyda\` and \`essentia\` in \`CANDIDATES.md\`.
 `;
 
-/** The README keeps its own prose; only the text between these markers is generated. */
+/** The README keeps its own prose; only the text between these marker pairs is generated. */
+export const README_CONTENTS_MARKERS = { start: "<!-- vcr:contents:start -->", end: "<!-- vcr:contents:end -->" } as const;
 export const README_TOC_MARKERS = { start: "<!-- vcr:catalog-toc:start -->", end: "<!-- vcr:catalog-toc:end -->" } as const;
 
 const CANDIDATES_HEADER = `# VCR candidate tools
@@ -146,14 +160,29 @@ export function repositoryLabel(repositoryUrl: string): string {
   return repositoryUrl.replace(/^https:\/\/(github\.com\/)?/, "").replace(/\/$/, "");
 }
 
-/** Replaces the marked block in README.md; the README must carry both markers, in order. */
-export function spliceReadmeToc(readme: string, toc: string): Result<string> {
-  const start = readme.indexOf(README_TOC_MARKERS.start);
-  const end = readme.indexOf(README_TOC_MARKERS.end);
+/** What the repository holds, as a README table: every figure is counted from its source so none can go stale. */
+export function renderReadmeContents(index: CatalogIndex, counts: ContentCounts): string {
+  const count = (matches: (tool: ToolSummary) => boolean) => index.resources.filter(matches).length;
+  return [
+    "| What | How many | Where |",
+    "| --- | --- | --- |",
+    `| Tool records | ${index.resources.length}: ${count((tool) => tool.tier === "core")} core, ${count((tool) => tool.tier === "catalogued")} catalogued, ${count((tool) => tool.tier === "candidate")} candidates | [\`catalog/tools/\`](catalog/tools), [listed below](#tool-catalogue) |`,
+    `| Tools tested here | ${count((tool) => tool.validation.status === "validated")} validated, ${count((tool) => tool.validation.status === "partial")} partly | [\`examples/\`](examples) |`,
+    `| Tools with an operating guide | ${count((tool) => Boolean(tool.skill))} | [\`skills/\`](skills) |`,
+    `| Visual techniques, linked to tools that make them | ${counts.techniques} | [\`catalog/TECHNIQUES.md\`](catalog/TECHNIQUES.md) |`,
+    `| Craft pillars, from typography to delivery | ${counts.pillars} | [\`references/INDEX.md\`](references/INDEX.md) |`,
+    `| Agents that review, research or run tests | ${counts.agents} | [\`agents/\`](agents) |`,
+  ].join("\n");
+}
+
+/** Replaces one generated block in README.md; the README must carry both of its markers, in order. */
+export function spliceReadmeBlock(readme: string, markers: ReadmeMarkers, content: string): Result<string> {
+  const start = readme.indexOf(markers.start);
+  const end = readme.indexOf(markers.end);
   if (start === -1 || end === -1 || end < start) {
-    return fail("README_TOC_MARKERS_MISSING", `README.md needs ${README_TOC_MARKERS.start} followed by ${README_TOC_MARKERS.end}; add both where the tool catalogue should go and rerun vcr catalog build.`);
+    return fail("README_MARKERS_MISSING", `README.md needs ${markers.start} followed by ${markers.end}; add both where that block should go and rerun vcr catalog build.`);
   }
-  return ok(`${readme.slice(0, start + README_TOC_MARKERS.start.length)}\n${toc}\n${readme.slice(end)}`);
+  return ok(`${readme.slice(0, start + markers.start.length)}\n${content}\n${readme.slice(end)}`);
 }
 
 /** Writes both index files unless `checkOnly`; either way reports which committed files were stale. */
@@ -169,7 +198,11 @@ export function writeCatalogIndex(repositoryRoot: string, checkOnly: boolean): R
   // Fixture repositories in tests have no README; the harness README must carry the markers.
   const readme = safeRead(join(repositoryRoot, "README.md"));
   if (readme !== null) {
-    const spliced = spliceReadmeToc(readme, renderReadmeToc(built.value));
+    const counts = countContents(repositoryRoot);
+    if (!counts.ok) return counts;
+    const withContents = spliceReadmeBlock(readme, README_CONTENTS_MARKERS, renderReadmeContents(built.value, counts.value));
+    if (!withContents.ok) return withContents;
+    const spliced = spliceReadmeBlock(withContents.value, README_TOC_MARKERS, renderReadmeToc(built.value));
     if (!spliced.ok) return spliced;
     outputs.push(["README.md", spliced.value]);
   }
@@ -193,6 +226,13 @@ export function fileSizeKb(repositoryRoot: string, relativePath: string): number
 }
 
 // === PRIVATE HELPERS ===
+
+function countContents(repositoryRoot: string): Result<ContentCounts> {
+  const pillars = loadPillars(repositoryRoot);
+  if (!pillars.ok) return pillars;
+  const agents = readdirSync(join(repositoryRoot, "agents")).filter((file) => file.endsWith(".md")).length;
+  return ok({ techniques: listTechniqueFiles(repositoryRoot).length, pillars: pillars.value.length, agents });
+}
 
 function indexLine(tool: ToolSummary, repositoryRoot: string): string {
   const mark = evidenceMark(tool);
