@@ -48,6 +48,13 @@ describe("vcr site build", () => {
     expect(canvas).toContain('class="button" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" rel="noopener">Visit official site</a>');
   });
 
+  test("the tools table links every row to its upstream repository or website", () => {
+    const table = pages.get(join(outputDirectory, "tools/index.html"))!;
+    expect(table.match(/<td class="upstream"><a href="https:/g)).toHaveLength(table.match(/<tr data-tier=/g)!.length);
+    expect(table).toContain('<a href="https://github.com/processing/p5.js" rel="noopener">processing/p5.js</a>');
+    expect(table).toContain('<a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" rel="noopener" aria-label="Canvas 2D website">Website</a>');
+  });
+
   test("publishes the site model as versioned JSON beside the pages", () => {
     const data = JSON.parse(readFileSync(join(outputDirectory, SITE_DATA_FILE), "utf8")) as { schema_version: string; tools: unknown[]; techniques: unknown[]; capabilities: string[] };
     const tools = loadTools(harnessRoot());

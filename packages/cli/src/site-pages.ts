@@ -1,5 +1,6 @@
 // HTML pages for the catalogue site. Each renderer takes the site model and returns one document;
 // `base` is the relative path back to the site root, so the site works under any Pages subpath.
+import { repositoryLabel } from "./catalog.js";
 import { escapeHtml, renderNeighbourhood } from "./site-graphs.js";
 import { INFRASTRUCTURE_TOOLS, isInfrastructureTool, type SiteModel, type SiteTechnique, type SiteTool } from "./site-model.js";
 import type { RouteEvidenceClass } from "./techniques.js";
@@ -32,7 +33,8 @@ export function renderCatalogPage(model: SiteModel): string {
   <td>${escapeHtml(tool.role)}</td>
   <td>${tierBadge(tool.tier)}</td>
   <td>${validationBadge(tool.validationStatus)}</td>
-  <td><a class="source-link" href="${recordUrl("tools", tool.id)}" aria-label="${escapeHtml(tool.name)} record on GitHub">Source</a></td>
+  <td><a class="source-link" href="${recordUrl("tools", tool.id)}" aria-label="${escapeHtml(tool.name)} record on GitHub">Record</a></td>
+  <td class="upstream"><a href="${escapeHtml(tool.repositoryUrl ?? tool.officialUrl)}" rel="noopener"${tool.repositoryUrl ? "" : ` aria-label="${escapeHtml(tool.name)} website"`}>${tool.repositoryUrl ? escapeHtml(repositoryLabel(tool.repositoryUrl)) : "Website"}</a></td>
 </tr>`).join("\n");
   const body = `
 <section class="page-head">
@@ -48,7 +50,7 @@ export function renderCatalogPage(model: SiteModel): string {
 </form>
 <p class="result-count" aria-live="polite" data-count>${model.tools.length} tools</p>
 <table class="tool-table">
-  <thead><tr><th scope="col">Tool</th><th scope="col">Role</th><th scope="col">Tier</th><th scope="col">Testing</th><th scope="col"><span class="visually-hidden">Source</span></th></tr></thead>
+  <thead><tr><th scope="col">Tool</th><th scope="col">Role</th><th scope="col">Tier</th><th scope="col">Testing</th><th scope="col">VCR entry</th><th scope="col">Original repo</th></tr></thead>
   <tbody>${rows}</tbody>
 </table>
 <p class="empty" data-empty hidden>No tool matches every filter. Clear one to widen the list.</p>`;
