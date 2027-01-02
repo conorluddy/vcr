@@ -192,12 +192,13 @@ p, li, dd { max-width: var(--measure); }
 .tool-table, .count-table, .heatmap { width: 100%; border-collapse: collapse; }
 .tool-table th, .tool-table td, .count-table th, .count-table td, .heatmap th, .heatmap td { text-align: left; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .tool-table thead th, .count-table thead th, .heatmap thead th { font-variation-settings: "wdth" 87; font-size: 0.9rem; color: var(--muted); border-bottom: 2px solid var(--ink); }
-.tool-table tbody th { font-weight: 650; white-space: nowrap; }
-.tool-table td:nth-child(2) { color: var(--muted); }
+.tool-table tbody th { font-weight: 650; min-width: 7rem; max-width: 15rem; overflow-wrap: anywhere; }
+.tool-table td:nth-child(2) { color: var(--muted); min-width: 9rem; overflow-wrap: anywhere; }
+.tool-table .upstream { font-size: 0.9rem; overflow-wrap: anywhere; min-width: 8rem; }
 @media (max-width: 40rem) {
   .tool-table td:nth-child(2) { display: none; }
   .tool-table thead th:nth-child(2) { display: none; }
-  .tool-table td:nth-child(5), .tool-table thead th:nth-child(5) { display: none; }
+  .tool-table :is(td, thead th):nth-child(n + 5) { display: none; }
 }
 
 /* Palette (tokens.css) and public reading surfaces. */

@@ -141,6 +141,11 @@ export function upstreamRepositoryUrl(tool: ToolSummary): string | undefined {
   return tool.repository_url ?? tool.official_url.match(/^https:\/\/github\.com\/[^/?#]+\/[^/?#]+/)?.[0];
 }
 
+/** `owner/name` for a GitHub repository; host and path for any other. */
+export function repositoryLabel(repositoryUrl: string): string {
+  return repositoryUrl.replace(/^https:\/\/(github\.com\/)?/, "").replace(/\/$/, "");
+}
+
 /** Replaces the marked block in README.md; the README must carry both markers, in order. */
 export function spliceReadmeToc(readme: string, toc: string): Result<string> {
   const start = readme.indexOf(README_TOC_MARKERS.start);
@@ -199,7 +204,7 @@ function indexLine(tool: ToolSummary, repositoryRoot: string): string {
 
 function readmeRow(tool: ToolSummary): string {
   const repositoryUrl = upstreamRepositoryUrl(tool);
-  const upstream = repositoryUrl ? `[${repositoryUrl.replace(/^https:\/\/(github\.com\/)?/, "").replace(/\/$/, "")}](${repositoryUrl})` : `[Website](${tool.official_url})`;
+  const upstream = repositoryUrl ? `[${repositoryLabel(repositoryUrl)}](${repositoryUrl})` : `[Website](${tool.official_url})`;
   const cells = [tool.name, tool.category.replace(/^A\d+\.\s*/, ""), tool.tier, evidenceMark(tool), tool.role, `[${tool.id}](catalog/tools/${tool.id}.json)`, upstream];
   return `| ${cells.map((cell) => cell.replaceAll("|", "\\|")).join(" | ")} |`;
 }
