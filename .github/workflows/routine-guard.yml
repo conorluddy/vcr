@@ -1,0 +1,38 @@
+name: routine-guard
+
+# Stops an unattended routine from merging something outside its job (routines/SAFETY.md).
+# `pull_request_target` takes this file and the checker from main, so a branch cannot edit its own check.
+# That event is only safe while the pull request is data: never check it out, install it or run anything from it.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: routine-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  routine-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the diff
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          git fetch --quiet --no-tags origin "refs/pull/$PR_NUMBER/head" "refs/heads/$BASE_REF"
+          node scripts/routine-guard.mjs --base "origin/$BASE_REF" --head "$HEAD_SHA" --branch "$HEAD_REF"
