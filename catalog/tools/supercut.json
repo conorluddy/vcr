@@ -1,0 +1,72 @@
+{
+  "id": "supercut",
+  "name": "supercut",
+  "category": "A5. Video, capture and delivery",
+  "tier": "candidate",
+  "role": "Films a running web app from a JSON recipe and renders a staged product video",
+  "official_url": "https://github.com/Co-Messi/supercut",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "capture",
+    "video-composition",
+    "video-encoding"
+  ],
+  "notes": [
+    "2027-01-02: triaged from documentation and source only; nothing installed or run.",
+    "2027-01-02: record clicks and types in the live app and can change its data. Film staging or local data only. The README calls its filter for destructive controls best effort.",
+    "2027-01-02: generate needs a language-model key and sends page text, and screenshots in vision mode, to that provider. record and render need no key and call no model; prefer them with a hand-written recipe.",
+    "2027-01-02: the README says identical runs give event logs whose timestamps agree within about 150 ms and are not byte-identical, so a re-recorded take is not frame-exact.",
+    "2027-01-02: a recipe is limited to an estimated 60 seconds, and the source fixes the render canvas at 1920 by 1080. Bundled music is credited as synthesised for the project and offered under CC0; the typeface is under the SIL OFL."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2027-01-02",
+  "source": "prospects/inbox/2027-01-02-discovery.md",
+  "summary": "Node CLI that plays a JSON recipe of clicks and typing against a running web app in headless Chromium, then renders the take with camera moves towards each click, captions, title cards and a background. It writes a 1920 by 1080 MP4 and a JSON event log. Its strength is going from live app to staged demo with no manual recording or editing; the recipe route needs no model key.",
+  "use_when": [
+    "Over dolly when the footage does not exist yet and must be filmed from a running web app",
+    "Over plain playwright capture when the camera should follow clicks without building a scene",
+    "Short product demo that must be filmed again after the interface changes"
+  ],
+  "avoid_when": [
+    "Footage or screenshots already exist and need a 3D camera: use dolly",
+    "Frame-exact, repeatable capture of a scene: use playwright",
+    "iOS app capture: use baguette",
+    "Vertical or square output: capture with playwright and compose it yourself"
+  ],
+  "pairs_with": [
+    "playwright",
+    "ffmpeg-ffprobe",
+    "ffmpeg-normalize"
+  ],
+  "license": "MIT; bundled typeface OFL-1.1, bundled music CC0-1.0",
+  "install": {
+    "macos": "npm install @co-messi/supercut@0.2.0 (Node 20 or later); needs Playwright Chromium and brew install ffmpeg",
+    "check_command": "npx @co-messi/supercut doctor"
+  },
+  "assessment": {
+    "date": "2027-01-02",
+    "assessed_by": "triage-routine",
+    "version_seen": "0.2.0 (npm)",
+    "last_release": "2026-12-31",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT; 0.2.0 on npm 2026-12-31. Early and little used, but one recipe covers filming and staging with no model key. dolly films footage that already exists, and playwright captures a page without camera moves or captions.",
+    "sources": [
+      "https://github.com/Co-Messi/supercut",
+      "https://raw.githubusercontent.com/Co-Messi/supercut/main/README.md",
+      "https://raw.githubusercontent.com/Co-Messi/supercut/main/LICENSE",
+      "https://raw.githubusercontent.com/Co-Messi/supercut/main/SECURITY.md",
+      "https://raw.githubusercontent.com/Co-Messi/supercut/main/package.json",
+      "https://raw.githubusercontent.com/Co-Messi/supercut/main/assets/music/CREDITS.md",
+      "https://raw.githubusercontent.com/Co-Messi/supercut/main/src/schema/recipe.ts",
+      "https://raw.githubusercontent.com/Co-Messi/supercut/main/src/render/plan.ts",
+      "https://registry.npmjs.org/@co-messi/supercut"
+    ]
+  }
+}

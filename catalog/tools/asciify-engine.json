@@ -1,0 +1,74 @@
+{
+  "id": "asciify-engine",
+  "name": "Asciify Engine",
+  "category": "A1. Creative coding and 2D",
+  "tier": "candidate",
+  "role": "ASCII, braille and dithered art from images, and animated glyph backgrounds",
+  "official_url": "https://github.com/ayangabryl/asciify-engine",
+  "automation_route": "native-cli-or-scripting",
+  "capabilities": [
+    "generative-2d",
+    "image-processing",
+    "text-rendering",
+    "effects",
+    "image-sequence-processing"
+  ],
+  "notes": [
+    "2027-01-02: triaged from documentation and source only; nothing installed or run.",
+    "2027-01-02: MP4 and WebM output, and video input, call an ffmpeg on the PATH; PNG sequences, GIF and SVG do not need it.",
+    "2027-01-02: the README calls its video frames bit-reproducible, and the CLI takes --frame, --time and --seed. Not checked. STABILITY.md marks the headless API experimental: its output may change in minor releases, so pin the exact version.",
+    "2027-01-02: the CLI draws characters from masks made from DejaVu Sans Mono and Noto Sans JP, listed in THIRD_PARTY.md with their licences. The package also carries Mediabunny (MPL-2.0) for browser video encoding.",
+    "2027-01-02: the README still describes v5.7.0 in places while npm is at 5.9.5; check options against the CLI help. Its quality comparison with other ASCII renderers is the author's own."
+  ],
+  "documentation_status": "listed-in-prd",
+  "installation_status": "unknown",
+  "validation": {
+    "status": "not-validated",
+    "evidence": []
+  },
+  "adapter_maturity": "none",
+  "checked_at": "2027-01-02",
+  "source": "prospects/inbox/2027-01-02-discovery.md",
+  "summary": "Node CLI and library that turn images, video and 3D models into ASCII, braille, block or dithered art, and render 25 animated glyph backgrounds by frame index and seed without a browser. It writes PNG, numbered PNG sequences, SVG, GIF, text, and MP4 through FFmpeg. Its strength is moving character art with exact frame addressing and 19 dithering methods in one command.",
+  "use_when": [
+    "Over agg when the character art comes from a picture or clip, not a terminal recording",
+    "Animated glyph or dithered background needed as a numbered PNG sequence",
+    "Over imagemagick when a dither needs error diffusion in OKLab or a named print palette"
+  ],
+  "avoid_when": [
+    "ASCII diagrams of boxes and arrows to SVG: use svgbob",
+    "Round-dot CMYK halftone of a still: use halftone-converter",
+    "One ordered or Floyd-Steinberg dither of a still: use imagemagick"
+  ],
+  "pairs_with": [
+    "ffmpeg-ffprobe",
+    "imagemagick",
+    "playwright"
+  ],
+  "license": "MIT; bundled parts are MIT and MPL-2.0 (Mediabunny), glyph masks from DejaVu and Noto Sans JP (OFL-1.1)",
+  "install": {
+    "macos": "pnpm add asciify-engine@5.9.5 (Node 18 or later); brew install ffmpeg for MP4, WebM and video input",
+    "check_command": "npx asciify-engine doctor"
+  },
+  "assessment": {
+    "date": "2027-01-02",
+    "assessed_by": "triage-routine",
+    "version_seen": "5.9.5 (npm)",
+    "last_release": "2026-12-27",
+    "maintenance": "active",
+    "verdict": "keep",
+    "rationale": "MIT; 5.9.5 on npm 2026-12-27 with frequent releases. Covers moving character art and error-diffusion dithering by frame index; svgbob draws diagrams, agg replays terminals and halftone-converter makes round dots from stills.",
+    "sources": [
+      "https://github.com/ayangabryl/asciify-engine",
+      "https://raw.githubusercontent.com/ayangabryl/asciify-engine/main/README.md",
+      "https://raw.githubusercontent.com/ayangabryl/asciify-engine/main/LICENSE",
+      "https://raw.githubusercontent.com/ayangabryl/asciify-engine/main/THIRD_PARTY.md",
+      "https://raw.githubusercontent.com/ayangabryl/asciify-engine/main/STABILITY.md",
+      "https://raw.githubusercontent.com/ayangabryl/asciify-engine/main/CHANGELOG.md",
+      "https://raw.githubusercontent.com/ayangabryl/asciify-engine/main/src/cli/help.ts",
+      "https://raw.githubusercontent.com/ayangabryl/asciify-engine/main/src/cli/video.ts",
+      "https://raw.githubusercontent.com/ayangabryl/asciify-engine/main/skills/asciify-engine/references/headless.md",
+      "https://registry.npmjs.org/asciify-engine"
+    ]
+  }
+}

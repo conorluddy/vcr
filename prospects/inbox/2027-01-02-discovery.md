@@ -15,7 +15,8 @@ fframes renders video from Rust and SVG, Asciify Engine makes ASCII and dithered
 ## Leads
 
 ### fframes (`fframes`) — strong candidate
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT Rust framework that takes an SVG tree as each video frame and renders headlessly on CPU or GPU. `ranim` is object-based and `resvg` makes stills only.
 - URL: https://github.com/dmtrKovalenko/fframes (site: https://fframes.studio)
 - Role: Rust framework where a function returns an SVG tree for each frame. It rasterises frames on all CPU cores or through Skia on the GPU, mixes audio and encodes with FFmpeg.
 - Category: A2. Animation and authored assets
@@ -30,7 +31,8 @@ fframes renders video from Rust and SVG, Asciify Engine makes ASCII and dithered
 - Found via: reverse dependencies of `kurbo` and `resvg` on crates.io
 
 ### Asciify Engine (`asciify-engine`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT CLI that renders moving character art and dithers by frame index and seed without a browser. `svgbob`, `agg` and `halftone-converter` cover none of that.
 - URL: https://github.com/ayangabryl/asciify-engine (docs: https://asciify.org/docs)
 - Role: turns images into ASCII, braille or dithered art, and renders animated glyph backgrounds to PNG frames or video. `npx asciify-engine bg shaderArcs --fps 30 --frames 150 --width 1920 --height 1080 -o out.mp4`
 - Category: A1. Creative coding and 2D
@@ -45,7 +47,8 @@ fframes renders video from Rust and SVG, Asciify Engine makes ASCII and dithered
 - Found via: GitHub topic `dithering`
 
 ### bibibobo (`bibibobo`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT single-file synthesiser for a wordless mascot voice timed to its text. Speech tools say real words and `jsfxr` makes single effects. No tag, so pin a commit.
 - URL: https://github.com/hakihakii/bibibobo (English guide: `README.en.md`)
 - Role: turns a line of text into a gibberish character voice as WAV, one blip per character, in the style of Animal Crossing or Undertale. `node cli.mjs "Hello world!" out.wav`
 - Category: A9. Audio, music and speech
@@ -60,7 +63,8 @@ fframes renders video from Rust and SVG, Asciify Engine makes ASCII and dithered
 - Found via: GitHub topic `sound-effects`
 
 ### supercut (`supercut`) — worth cataloguing
-- [ ] triage: assess | defer | retire
+- [x] triage: assess
+  MIT CLI that films a live web app from a recipe and stages it with camera moves and captions, no model key needed. `dolly` needs existing footage.
 - URL: https://github.com/Co-Messi/supercut
 - Role: films a running web app from a JSON recipe in a headless browser, then renders it with camera moves, captions and a background. `supercut record --recipe recipe.json --out take`, then `supercut render --take take --out final.mp4`
 - Category: A5. Video, capture and delivery
@@ -75,7 +79,8 @@ fframes renders video from Rust and SVG, Asciify Engine makes ASCII and dithered
 - Found via: GitHub topic `screencast`
 
 ### ollev (`ollev`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  Keeps gradients that `vtracer` flattens, but it is a Rust library with no command, and its author says not every line was reviewed by a person. Revisit when it ships a command-line tool or the roadmap names gradient-preserving tracing.
 - URL: https://github.com/tagtraumen/ollev
 - Role: Rust library that traces a raster image into layered shapes, strokes, gradients, blurs and repeated objects, and can write SVG.
 - Category: A4. Vector, typography, diagrams and stills
@@ -90,7 +95,8 @@ fframes renders video from Rust and SVG, Asciify Engine makes ASCII and dithered
 - Found via: reverse dependencies of `kurbo` and `resvg` on crates.io
 
 ### Punchcutter (`punchcutter`) — niche-keep-in-mind
-- [ ] triage: assess | defer | retire
+- [x] triage: defer
+  MIT and scriptable, but seven weeks old, not on PyPI, and its letters need rounds of proofing by eye; `fontsource` already supplies title faces. Revisit when it is on PyPI or the roadmap names a custom or handwriting typeface.
 - URL: https://github.com/byrishi/punchcutter (docs: https://byrishi.github.io/punchcutter/)
 - Role: builds an original Latin font family from design parameters or a photo of handwriting. `punchcutter new "My Sans" --preset humanist --weights 300,400,700`
 - Category: A4. Vector, typography, diagrams and stills
