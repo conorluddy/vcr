@@ -1,6 +1,6 @@
 ---
 name: react-three-fiber
-description: Use when a VCR browser scene should compose Three.js objects as React components with React Three Fiber. Includes the documented API map and the exact seek-driven behavior demonstrated by the VCR fixture.
+description: Use when a VCR browser scene should compose Three.js objects as React components with React Three Fiber; for a scene without React use `three-js`, and for helper components or effects see `drei` and `postprocessing`. Includes the documented API map and the seek-driven behaviour the VCR fixture demonstrates.
 ---
 
 # React Three Fiber
@@ -39,7 +39,7 @@ For capture, use the repository fixture dependencies and capture setup described
 
 ## Smoke test
 
-Create the validated example with `vcr example create react-capture`; change to its printed destination, install the example dependencies, then run:
+The evidence entry's command is `examples/react-capture/run.sh` (example source: `examples/react-capture`, repository checkout only). Create a copy with `vcr example create react-capture`; change to its printed destination, install the example dependencies, then run:
 
 ```sh
 pnpm install
@@ -47,7 +47,7 @@ pnpm install
 # expect: react-capture: OK (13.95 fps; sample, varies by machine)
 ```
 
-The run builds TSX with esbuild, then asserts 90 frames at 1280×720, at least two distinct frame hashes, shuffled/sequential equality, and frame-45 alpha 0–1. The measured rate varies by machine. This fixture runs inside the repository; it does not demonstrate the plugin CLI building arbitrary TSX scenes.
+The recorded result is: 90 frames at 1280x720, shuffled order matches sequential, distinct hashes, frame 45 alpha 0..1 (macOS arm64, R3F 9.8.2). The run builds TSX with esbuild, then asserts 90 frames at 1280×720, at least two distinct frame hashes, shuffled/sequential equality, and frame-45 alpha 0–1. The measured rate varies by machine. This fixture runs inside the repository; it does not demonstrate the plugin CLI building arbitrary TSX scenes.
 
 ## Scene contract
 
@@ -71,6 +71,11 @@ function seek(t: number) {
 Publish `window.__scene = { duration, seek }` only after Canvas has created its renderer. The shared capture harness settles animation frames before screenshot. The fixture uses `useState` as an input value, but does not exercise `useFrame`; do not leave an independent clock, spring or tween controlling the captured state.
 
 The React fixture needs an esbuild step for `.tsx`; its `capture.ts` bundles the scene before calling `@vcr/capture`. That bundling route is repository-only at present.
+
+## Rules to meet
+
+- LIGHT-DETERMINISM: re-rendering a frame gives the same pixels. The fixture shows it for its scene (shuffled capture equals sequential); `vcr rules info LIGHT-DETERMINISM` owns the bar.
+- LIGHT-TONEMAP-EXPLICIT and LIGHT-OUTPUT-COLORSPACE: set the tone mapper and output colour space deliberately on the `<Canvas>`. The fixture does not vary either, so this is documented-only and untested here.
 
 ## Troubleshooting
 
